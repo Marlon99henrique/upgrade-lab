@@ -11,8 +11,10 @@
  * para o placeholder continuar visível e fácil de achar.
  */
 function limparNumero(numero) {
-  const digitos = String(numero).replace(/\D/g, '');
+  let digitos = String(numero).replace(/\D/g, '');
   if (digitos === '') return '55' + numero;
+  // DDD no formato antigo, com zero na frente: (061) -> 61
+  if (digitos.startsWith('0')) digitos = digitos.slice(1);
   // 12 ou 13 dígitos começando com 55: o código do Brasil já está lá.
   if (digitos.startsWith('55') && digitos.length >= 12) return digitos;
   return '55' + digitos;

@@ -29,6 +29,10 @@ test('limparNumero: telefone fixo (10 dígitos) ganha o 55', () => {
   assert.equal(limparNumero('61 3333-4444'), '556133334444');
 });
 
+test('limparNumero: DDD com zero na frente (061) não quebra o link', () => {
+  assert.equal(limparNumero('(061) 99999-9999'), '5561999999999');
+});
+
 test('limparNumero: placeholder sem dígitos continua visível', () => {
   assert.equal(limparNumero('[NUMERO]'), '55[NUMERO]');
 });
@@ -62,10 +66,12 @@ test('montarMensagemFormulario: negócio vazio é recusado', () => {
 });
 
 test('CONFIG tem as partes geral, mensagens e upgradeLab', () => {
-  assert.equal(CONFIG.geral.nomeEmpresa, 'Upgrade Lab');
-  assert.equal(CONFIG.geral.whatsapp, '[NUMERO]');
-  assert.equal(CONFIG.upgradeLab.demoAoVivo, false);
-  assert.equal(CONFIG.upgradeLab.mostrarPortfolio, false);
+  // Confere a FORMA do config, não os valores: assim o teste continua
+  // passando depois que você coloca o seu número e liga as chaves.
+  assert.equal(typeof CONFIG.geral.nomeEmpresa, 'string');
+  assert.ok(String(CONFIG.geral.whatsapp).trim().length > 0, 'número do WhatsApp vazio');
+  assert.equal(typeof CONFIG.upgradeLab.demoAoVivo, 'boolean');
+  assert.equal(typeof CONFIG.upgradeLab.mostrarPortfolio, 'boolean');
   for (const chave of ['padrao', 'hero', 'flutuante', 'sites', 'marketing', 'whatsappIA', 'pacote', 'demo', 'final']) {
     assert.equal(typeof CONFIG.mensagens[chave], 'string', chave);
     assert.ok(CONFIG.mensagens[chave].length > 10, chave);

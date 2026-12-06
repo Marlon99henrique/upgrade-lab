@@ -269,9 +269,9 @@ class TestConteudo(unittest.TestCase):
             for palavra in proibidos:
                 self.assertNotIn(palavra, texto, f"{palavra!r} em {arquivo.name}")
 
-    def test_sobre_placeholders(self):
+    def test_sobre_tem_foto_com_alt(self):
         s = trecho("sobre")
-        self.assertIn("[NOME]", s.texto)
+        self.assertTrue(s.texto_limpo, "a seção sobre está vazia")
         fotos = [a for a in s.todas("img") if a.get("src") == "img/foto-placeholder.svg"]
         self.assertEqual(len(fotos), 1)
         self.assertTrue(fotos[0].get("alt", "").strip())
@@ -299,8 +299,9 @@ class TestDemoEPortfolio(unittest.TestCase):
     def test_portfolio_escondido(self):
         s = trecho("resultados")
         self.assertIn("hidden", s.tags[0][1], "a seção resultados deve começar escondida")
-        self.assertIn("[AGUARDANDO PRIMEIROS CLIENTES]", s.texto)
-        self.assertIsNone(re.search(r"\d\s*%|\+\s*\d", s.texto), "nada de números de resultado")
+        # Enquanto for o modelo (sem case real), não pode ter número de resultado.
+        if "[AGUARDANDO PRIMEIROS CLIENTES]" in s.texto:
+            self.assertIsNone(re.search(r"\d\s*%|\+\s*\d", s.texto), "nada de números inventados")
         self.assertGreaterEqual(len(s.com_classe("case")), 1)
 
 
@@ -335,8 +336,10 @@ class TestContatoELegais(unittest.TestCase):
         hrefs = [a.get("href") for a in r.todas("a")]
         self.assertIn("privacidade.html", hrefs)
         self.assertIn("termos.html", hrefs)
-        for texto in ("Testado, medido, melhorado.", "Brasília-DF", "[EMAIL]", "[INSTAGRAM]"):
+        for texto in ("Testado, medido, melhorado.", "Brasília-DF"):
             self.assertIn(texto, r.texto_limpo)
+        self.assertTrue([h for h in hrefs if h and h.startswith("mailto:")], "falta o e-mail")
+        self.assertTrue([h for h in hrefs if h and "instagram.com/" in h], "falta o Instagram")
         self.assertTrue([a for a in r.todas("span") if "data-ano" in a])
 
     def test_paginas_legais(self):
@@ -348,7 +351,7 @@ class TestContatoELegais(unittest.TestCase):
             self.assertEqual(css, ["css/cores-e-fontes.css", "css/estilo.css"], nome)
             self.assertIn("index.html", [a.get("href") for a in p.todas("a")], nome)
         texto = analisar("privacidade.html").texto_limpo
-        for trecho_ in ("[NOME/CPF ou CNPJ]", "[FORNECEDOR DE IA — A CONFIRMAR]", "LGPD"):
+        for trecho_ in ("LGPD", "Quem é o responsável", "Os seus direitos"):
             self.assertIn(trecho_, texto)
         self.assertIn("só abre o WhatsApp", texto)
 
@@ -426,6 +429,27 @@ class TestLeiame(unittest.TestCase):
                          "[NOME/CPF ou CNPJ]", "[FORNECEDOR DE IA — A CONFIRMAR]",
                          "[A CONFIRMAR]", "[AGUARDANDO PRIMEIROS CLIENTES]"):
             self.assertIn(marcador, falta)
+
+
+# ---------------------------------------------------------------- Revisão final
+class TestSemJavaScript(unittest.TestCase):
+    """O site precisa continuar usável se o JavaScript falhar."""
+
+    def test_topo_nao_fica_fixo_sem_js_no_celular(self):
+        css = ler("css/estilo.css")
+        self.assertRegex(css, r"\.sem-js \.topo\s*{[^}]*position:\s*(static|absolute)")
+        self.assertRegex(css, r"\.sem-js \.topo__linha\s*{[^}]*flex-wrap:\s*wrap")
+
+    def test_formulario_escondido_sem_js(self):
+        self.assertRegex(ler("css/estilo.css"), r"\.sem-js \.formulario\s*{[^}]*display:\s*none")
+
+    def test_sem_js_so_sai_depois_de_tudo_iniciar(self):
+        js = ler("js/main.js")
+        corpo = js[js.index("function iniciar()"):]
+        corpo = corpo[:corpo.index(chr(10) + "}" + chr(10))]
+        self.assertGreater(corpo.index("remove('sem-js')"), corpo.index("preencherAno"),
+                           "a classe sem-js deve sair só no fim do iniciar()")
+        self.assertIn("try", corpo, "cada parte deve rodar protegida (try/catch)")
 
 
 if __name__ == "__main__":

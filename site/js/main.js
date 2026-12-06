@@ -8,15 +8,29 @@
 document.addEventListener('DOMContentLoaded', iniciar);
 
 function iniciar() {
-  // O JS está funcionando: tira a classe que mostra a versão "sem JS".
-  document.documentElement.classList.remove('sem-js');
+  // Cada parte roda protegida: se uma der erro (ex.: algo errado no
+  // config.js), as outras continuam funcionando.
+  const partes = [aplicarLinksWhatsApp, iniciarMenu, iniciarDemo,
+                  iniciarPortfolio, iniciarFormulario, preencherAno];
+  let tudoCerto = true;
+  for (const parte of partes) {
+    try {
+      parte();
+    } catch (erro) {
+      tudoCerto = false;
+      console.error('Erro em ' + parte.name + ':', erro);
+    }
+  }
 
-  aplicarLinksWhatsApp();
-  iniciarMenu();
-  iniciarDemo();
-  iniciarPortfolio();
-  iniciarFormulario();
-  preencherAno();
+  // Só sai do modo "sem JS" se tudo iniciou bem. Se algo falhou, o site
+  // fica no modo sem JS: menu sempre aberto e botão direto do WhatsApp.
+  if (tudoCerto) document.documentElement.classList.remove('sem-js');
+}
+
+/* Lê as chaves liga/desliga sem quebrar se a parte upgradeLab
+   não existir (ex.: no site de um cliente). */
+function chaves() {
+  return (typeof CONFIG !== 'undefined' && CONFIG.upgradeLab) || {};
 }
 
 /* Todo link com data-wa="nome" vira um link do WhatsApp com a mensagem
@@ -63,7 +77,7 @@ function iniciarMenu() {
    aparece inteira e parada. */
 function iniciarDemo() {
   const botao = document.querySelector('[data-demo-botao]');
-  if (botao && CONFIG.upgradeLab.demoAoVivo) botao.textContent = 'Teste você mesmo';
+  if (botao && chaves().demoAoVivo) botao.textContent = 'Teste você mesmo';
 
   const chat = document.querySelector('.demo-chat');
   if (!chat) return;
@@ -87,7 +101,7 @@ function iniciarDemo() {
    quando CONFIG.upgradeLab.mostrarPortfolio for true. */
 function iniciarPortfolio() {
   const secao = document.getElementById('resultados');
-  if (secao && CONFIG.upgradeLab.mostrarPortfolio) secao.hidden = false;
+  if (secao && chaves().mostrarPortfolio) secao.hidden = false;
 }
 
 /* Formulário de contato: monta a mensagem e abre o WhatsApp.
