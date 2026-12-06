@@ -277,5 +277,32 @@ class TestConteudo(unittest.TestCase):
         self.assertTrue(fotos[0].get("alt", "").strip())
 
 
+# ---------------------------------------------------------------- Task 5
+class TestDemoEPortfolio(unittest.TestCase):
+    def test_demo_rotulo(self):
+        self.assertIn("Exemplo de conversa", trecho("demonstracao").texto_limpo)
+
+    def test_demo_mensagens_no_html(self):
+        s = trecho("demonstracao")
+        self.assertEqual(len(s.com_classe("demo-chat")), 1)
+        msgs = [a.get("class", "") for t, a in s.tags if t == "li" and "msg" in a.get("class", "").split()]
+        self.assertGreaterEqual(len(msgs), 6)
+        lados = ["msg--cliente" in c.split() for c in msgs]
+        self.assertTrue(lados[0], "a conversa começa pelo cliente")
+        for i in range(1, len(lados)):
+            self.assertNotEqual(lados[i], lados[i - 1], "cliente e robô devem alternar")
+        self.assertIn("pintura", s.texto_limpo.lower())
+        botoes = [a for a in s.todas("a") if a.get("data-wa") == "demo"]
+        self.assertEqual(len(botoes), 1)
+        self.assertIn("data-demo-botao", botoes[0])
+
+    def test_portfolio_escondido(self):
+        s = trecho("resultados")
+        self.assertIn("hidden", s.tags[0][1], "a seção resultados deve começar escondida")
+        self.assertIn("[AGUARDANDO PRIMEIROS CLIENTES]", s.texto)
+        self.assertIsNone(re.search(r"\d\s*%|\+\s*\d", s.texto), "nada de números de resultado")
+        self.assertGreaterEqual(len(s.com_classe("case")), 1)
+
+
 if __name__ == "__main__":
     unittest.main()

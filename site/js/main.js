@@ -58,11 +58,37 @@ function iniciarMenu() {
   });
 }
 
-/* Task 5: conversa de exemplo animada. */
-function iniciarDemo() {}
+/* Conversa de exemplo: as mensagens aparecem uma a uma quando a seção
+   entra na tela. Sem JS, ou com "reduzir movimento" ligado, a conversa
+   aparece inteira e parada. */
+function iniciarDemo() {
+  const botao = document.querySelector('[data-demo-botao]');
+  if (botao && CONFIG.upgradeLab.demoAoVivo) botao.textContent = 'Teste você mesmo';
 
-/* Task 5: mostrar o portfólio quando houver case real. */
-function iniciarPortfolio() {}
+  const chat = document.querySelector('.demo-chat');
+  if (!chat) return;
+  const reduzirMovimento = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduzirMovimento || !('IntersectionObserver' in window)) return;
+
+  const mensagens = chat.querySelectorAll('.msg');
+  chat.classList.add('demo--animando'); // o CSS esconde as mensagens
+
+  const observador = new IntersectionObserver((entradas) => {
+    if (!entradas[0].isIntersecting) return;
+    observador.disconnect(); // anima uma vez só
+    mensagens.forEach((msg, i) => {
+      setTimeout(() => msg.classList.add('msg--visivel'), 400 + i * 900);
+    });
+  }, { threshold: 0.4 });
+  observador.observe(chat);
+}
+
+/* Portfólio: a seção começa escondida no HTML e só aparece
+   quando CONFIG.upgradeLab.mostrarPortfolio for true. */
+function iniciarPortfolio() {
+  const secao = document.getElementById('resultados');
+  if (secao && CONFIG.upgradeLab.mostrarPortfolio) secao.hidden = false;
+}
 
 /* Task 6: formulário que abre o WhatsApp. */
 function iniciarFormulario() {}

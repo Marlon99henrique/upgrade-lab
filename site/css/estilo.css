@@ -336,6 +336,80 @@ a { color: inherit; }
 .passo h3 { margin-bottom: 0.4rem; }
 .passo p { margin: 0; }
 
+/* ---------- Demonstração (celular com conversa) ---------- */
+.demo__grade { display: grid; gap: var(--espaco-4); align-items: center; }
+.demo__texto p { color: var(--cor-cinza); max-width: 34rem; }
+.demo__texto .botao { margin-top: var(--espaco-1); }
+.demo-celular { margin: 0; max-width: 360px; width: 100%; justify-self: center; }
+.demo-celular__rotulo {
+  margin-bottom: var(--espaco-1);
+  color: var(--cor-cinza);
+  font-size: 0.95rem;
+  text-align: center;
+}
+.demo-celular__tela {
+  overflow: hidden;
+  border: 10px solid var(--cor-azul-noite);
+  border-radius: 34px;
+  background: #ECE5DD; /* fundo de conversa, como no WhatsApp */
+}
+.demo-celular__topo {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.7rem 0.9rem;
+  background: var(--cor-azul-noite);
+  color: var(--cor-branco);
+  line-height: 1.25;
+}
+.demo-celular__topo strong { display: block; font-size: 0.95rem; }
+.demo-celular__topo small { color: var(--cor-verde); font-size: 0.8rem; }
+.demo-celular__avatar {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--cor-laranja);
+}
+.demo-chat {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  min-height: 430px;
+  margin: 0;
+  padding: 0.9rem 0.75rem 1.1rem;
+}
+.msg {
+  max-width: 85%;
+  padding: 0.5rem 0.7rem 0.35rem;
+  border-radius: 10px;
+  font-size: 0.92rem;
+  line-height: 1.4;
+  color: #111B21;
+  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.08);
+}
+.msg time { display: block; text-align: right; font-size: 0.7rem; color: #5B6770; margin-top: 0.15rem; }
+.msg--cliente { align-self: flex-start; background: var(--cor-branco); border-top-left-radius: 2px; }
+.msg--robo { align-self: flex-end; background: #D9FDD3; border-top-right-radius: 2px; }
+
+/* Animação: só quando o JS ligar a classe demo--animando */
+.demo--animando .msg { opacity: 0; transform: translateY(8px); transition: opacity 0.35s, transform 0.35s; }
+.demo--animando .msg.msg--visivel { opacity: 1; transform: none; }
+
+/* ---------- Resultados (portfólio) ---------- */
+.resultados__grade { display: grid; gap: var(--espaco-3); }
+.case {
+  padding: var(--espaco-3);
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio);
+}
+.case__ramo { color: var(--cor-cinza); }
+.case dt { font-weight: 600; }
+.case dd { margin: 0 0 var(--espaco-2); color: var(--cor-cinza); }
+.case__numeros { display: grid; grid-template-columns: 1fr 1fr; gap: var(--espaco-2); }
+.case__rotulo { display: block; color: var(--cor-cinza); font-size: 0.9rem; }
+.case__valor { font-family: var(--fonte-titulo); font-weight: 700; font-size: 1.5rem; color: #1E9E77; }
+
 /* ---------- Quem está por trás ---------- */
 .sobre__grade { display: grid; gap: var(--espaco-4); align-items: center; }
 .sobre__foto {
@@ -401,6 +475,7 @@ a { color: inherit; }
   .servicos__grade { grid-template-columns: repeat(2, 1fr); }
   .passos { grid-template-columns: repeat(2, 1fr); gap: var(--espaco-4); }
   .sobre__grade { grid-template-columns: 280px 1fr; }
+  .resultados__grade { grid-template-columns: repeat(2, 1fr); }
   .pacote { grid-template-columns: 1fr auto; align-items: center; padding: var(--espaco-3) var(--espaco-4); }
 }
 
@@ -429,6 +504,7 @@ a { color: inherit; }
   }
   .degraus { height: 340px; }
   .problema__grade { grid-template-columns: 1fr 1.1fr; align-items: start; }
+  .demo__grade { grid-template-columns: 1fr 1fr; gap: var(--espaco-5); }
   .servicos__grade { grid-template-columns: repeat(3, 1fr); }
   .passos { grid-template-columns: repeat(4, 1fr); gap: var(--espaco-3); }
   .sobre__grade { grid-template-columns: 340px 1fr; gap: var(--espaco-5); }

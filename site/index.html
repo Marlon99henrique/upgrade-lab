@@ -226,10 +226,73 @@
     </section>
     <!-- ===== FIM: COMO_FUNCIONA ===== -->
 
-    <!-- (Task 5: DEMONSTRACAO e RESULTADOS entram aqui) -->
+    <!-- ===== SEÇÃO: DEMONSTRACAO ===== -->
+    <section class="secao" id="demonstracao" aria-labelledby="titulo-demo">
+      <div class="container demo__grade">
+        <div class="demo__texto">
+          <h2 id="titulo-demo">Veja o atendente trabalhando</h2>
+          <p>Um cliente chama às 23h14 pedindo orçamento de pintura. Ninguém da equipe está acordado e, mesmo assim, ele sai da conversa com a visita marcada.</p>
+          <p>É isso que o WhatsApp com IA faz pelo seu negócio: responde na hora, anota o que importa e deixa tudo pronto para você.</p>
+          <a class="botao" data-wa="demo" data-demo-botao
+             href="https://wa.me/55[NUMERO]?text=Ol%C3%A1!%20Vi%20a%20conversa%20de%20exemplo%20no%20site%20e%20quero%20algo%20assim%20para%20o%20meu%20neg%C3%B3cio."
+             target="_blank" rel="noopener">Chamar no WhatsApp</a>
+        </div>
+
+        <figure class="demo-celular">
+          <figcaption class="demo-celular__rotulo">Exemplo de conversa</figcaption>
+          <div class="demo-celular__tela">
+            <div class="demo-celular__topo">
+              <span class="demo-celular__avatar" aria-hidden="true"></span>
+              <span>
+                <strong>Pinturas e Reformas</strong>
+                <small>atendimento automático</small>
+              </span>
+            </div>
+            <ol class="demo-chat">
+              <li class="msg msg--cliente">Boa noite! Vocês fazem pintura de apartamento? <time>23:14</time></li>
+              <li class="msg msg--robo">Boa noite! Fazemos sim. Para preparar o seu orçamento: quantos cômodos são e em qual cidade do DF? <time>23:14</time></li>
+              <li class="msg msg--cliente">3 quartos e sala, em Águas Claras. <time>23:15</time></li>
+              <li class="msg msg--robo">Anotado! A visita para medir pode ser de manhã ou à tarde? <time>23:15</time></li>
+              <li class="msg msg--cliente">Sábado de manhã. <time>23:16</time></li>
+              <li class="msg msg--robo">Combinado: visita no sábado de manhã. Já passei os seus dados para a equipe. Qualquer dúvida, é só chamar aqui. <time>23:16</time></li>
+            </ol>
+          </div>
+        </figure>
+      </div>
+    </section>
+    <!-- ===== FIM: DEMONSTRACAO ===== -->
+
+    <!-- ===== SEÇÃO: RESULTADOS ===== -->
+    <!-- Fica escondida (hidden) até ter o primeiro case real.
+         Para mostrar: em js/config.js, mude mostrarPortfolio para true.
+         NUNCA coloque números inventados aqui. -->
+    <section class="secao secao--branca" id="resultados" aria-labelledby="titulo-resultados" hidden>
+      <div class="container">
+        <div class="secao__intro">
+          <h2 id="titulo-resultados">Resultados</h2>
+          <p>Negócios de Brasília que já deram o upgrade, com os números de antes e depois.</p>
+        </div>
+        <div class="resultados__grade">
+          <!-- Modelo de case: copie este bloco para cada cliente -->
+          <article class="case">
+            <h3>[AGUARDANDO PRIMEIROS CLIENTES]</h3>
+            <p class="case__ramo">[RAMO DO NEGÓCIO]</p>
+            <dl>
+              <dt>O desafio</dt><dd>[AGUARDANDO PRIMEIROS CLIENTES]</dd>
+              <dt>O que foi feito</dt><dd>[AGUARDANDO PRIMEIROS CLIENTES]</dd>
+            </dl>
+            <div class="case__numeros">
+              <div><span class="case__rotulo">Antes</span><span class="case__valor">[AGUARDANDO]</span></div>
+              <div><span class="case__rotulo">Depois</span><span class="case__valor">[AGUARDANDO]</span></div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+    <!-- ===== FIM: RESULTADOS ===== -->
 
     <!-- ===== SEÇÃO: SOBRE ===== -->
-    <section class="secao" id="sobre" aria-labelledby="titulo-sobre">
+    <section class="secao secao--branca" id="sobre" aria-labelledby="titulo-sobre">
       <div class="container sobre__grade">
         <img class="sobre__foto" src="img/foto-placeholder.svg" width="320" height="380"
              alt="Foto de [NOME], fundador da Upgrade Lab" loading="lazy">
@@ -244,7 +307,7 @@
     <!-- ===== FIM: SOBRE ===== -->
 
     <!-- ===== SEÇÃO: PERGUNTAS ===== -->
-    <section class="secao secao--branca" id="perguntas" aria-labelledby="titulo-perguntas">
+    <section class="secao" id="perguntas" aria-labelledby="titulo-perguntas">
       <div class="container perguntas__grade">
         <h2 id="titulo-perguntas">Perguntas frequentes</h2>
         <div class="perguntas__lista">
