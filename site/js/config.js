@@ -7,7 +7,7 @@ const CONFIG = {
   // ---------- Geral: vale para qualquer site (troque para o cliente) ----------
   geral: {
     nomeEmpresa: 'Upgrade Lab',
-    whatsapp: '[NUMERO]', // DDD + número, só os dígitos. Ex.: '61999999999'
+    whatsapp: '61981788041', // DDD + número, só os dígitos. Ex.: '61999999999'
     email: '[EMAIL]',
     instagram: '[INSTAGRAM]',
   },
