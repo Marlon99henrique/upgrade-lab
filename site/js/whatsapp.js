@@ -1,0 +1,43 @@
+/* =====================================================================
+   FUNÇÕES DO WHATSAPP
+   Montam o link wa.me e a mensagem do formulário. Não mexem na página;
+   quem usa estas funções é o main.js.
+   ===================================================================== */
+
+/**
+ * Deixa o número no formato que o wa.me entende: 55 + DDD + número.
+ * '(61) 99999-9999' -> '5561999999999'
+ * Se o número não tiver dígitos (ex.: '[NUMERO]'), devolve '55[NUMERO]'
+ * para o placeholder continuar visível e fácil de achar.
+ */
+function limparNumero(numero) {
+  const digitos = String(numero).replace(/\D/g, '');
+  if (digitos === '') return '55' + numero;
+  // 12 ou 13 dígitos começando com 55: o código do Brasil já está lá.
+  if (digitos.startsWith('55') && digitos.length >= 12) return digitos;
+  return '55' + digitos;
+}
+
+/** Link que abre o WhatsApp com a mensagem já escrita. */
+function montarLinkWhatsApp(numero, mensagem) {
+  return 'https://wa.me/' + limparNumero(numero) + '?text=' + encodeURIComponent(mensagem);
+}
+
+/**
+ * Monta a mensagem do formulário de contato.
+ * Devolve null se faltar o nome ou o tipo de negócio.
+ */
+function montarMensagemFormulario({ nome = '', negocio = '', precisa = '' }) {
+  nome = nome.trim();
+  negocio = negocio.trim();
+  precisa = precisa.trim();
+  if (!nome || !negocio) return null;
+  let mensagem = `Olá! Meu nome é ${nome} e tenho ${negocio}.`;
+  if (precisa) mensagem += ` Preciso de: ${precisa}`;
+  return mensagem;
+}
+
+// Linha usada só pelos testes (no navegador ela não faz nada).
+if (typeof module !== 'undefined') {
+  module.exports = { limparNumero, montarLinkWhatsApp, montarMensagemFormulario };
+}

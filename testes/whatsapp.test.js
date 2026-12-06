@@ -1,0 +1,83 @@
+// Testes das funções do WhatsApp.
+// Rodar da raiz do projeto:  node --test testes/
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+
+const SITE = path.join(__dirname, '..', 'site');
+const {
+  limparNumero,
+  montarLinkWhatsApp,
+  montarMensagemFormulario,
+} = require(path.join(SITE, 'js', 'whatsapp.js'));
+const CONFIG = require(path.join(SITE, 'js', 'config.js'));
+
+test('limparNumero: número com parênteses e traço ganha o 55', () => {
+  assert.equal(limparNumero('(61) 99999-9999'), '5561999999999');
+});
+
+test('limparNumero: número com +55 não duplica o 55', () => {
+  assert.equal(limparNumero('+55 61 99999-9999'), '5561999999999');
+});
+
+test('limparNumero: número que já começa com 55 fica igual', () => {
+  assert.equal(limparNumero('5561999999999'), '5561999999999');
+});
+
+test('limparNumero: telefone fixo (10 dígitos) ganha o 55', () => {
+  assert.equal(limparNumero('61 3333-4444'), '556133334444');
+});
+
+test('limparNumero: placeholder sem dígitos continua visível', () => {
+  assert.equal(limparNumero('[NUMERO]'), '55[NUMERO]');
+});
+
+test('montarLinkWhatsApp: codifica acentos, &, ? e emoji', () => {
+  const texto = 'Olá & tchau? 🚀';
+  assert.equal(
+    montarLinkWhatsApp('61999999999', texto),
+    'https://wa.me/5561999999999?text=' + encodeURIComponent(texto)
+  );
+});
+
+test('montarMensagemFormulario: sem "precisa", a frase termina no negócio', () => {
+  assert.equal(
+    montarMensagemFormulario({ nome: ' Ana ', negocio: 'loja de celular', precisa: '' }),
+    'Olá! Meu nome é Ana e tenho loja de celular.'
+  );
+});
+
+test('montarMensagemFormulario: com "precisa", acrescenta o pedido', () => {
+  const msg = montarMensagemFormulario({ nome: 'Ana', negocio: 'loja', precisa: ' site ' });
+  assert.ok(msg.endsWith(' Preciso de: site'), msg);
+});
+
+test('montarMensagemFormulario: nome só com espaços é recusado', () => {
+  assert.equal(montarMensagemFormulario({ nome: '   ', negocio: 'x', precisa: '' }), null);
+});
+
+test('montarMensagemFormulario: negócio vazio é recusado', () => {
+  assert.equal(montarMensagemFormulario({ nome: 'Ana', negocio: '', precisa: '' }), null);
+});
+
+test('CONFIG tem as partes geral, mensagens e upgradeLab', () => {
+  assert.equal(CONFIG.geral.nomeEmpresa, 'Upgrade Lab');
+  assert.equal(CONFIG.geral.whatsapp, '[NUMERO]');
+  assert.equal(CONFIG.upgradeLab.demoAoVivo, false);
+  assert.equal(CONFIG.upgradeLab.mostrarPortfolio, false);
+  for (const chave of ['padrao', 'hero', 'flutuante', 'sites', 'marketing', 'whatsappIA', 'pacote', 'demo', 'final']) {
+    assert.equal(typeof CONFIG.mensagens[chave], 'string', chave);
+    assert.ok(CONFIG.mensagens[chave].length > 10, chave);
+  }
+});
+
+test('toda chave data-wa do index.html existe em CONFIG.mensagens', () => {
+  const arquivo = path.join(SITE, 'index.html');
+  if (!fs.existsSync(arquivo)) return; // index.html chega na Task 3
+  const html = fs.readFileSync(arquivo, 'utf8');
+  const chaves = [...html.matchAll(/data-wa="(\w+)"/g)].map((m) => m[1]);
+  for (const chave of chaves) {
+    assert.ok(chave in CONFIG.mensagens, `mensagem faltando no config.js: ${chave}`);
+  }
+});
