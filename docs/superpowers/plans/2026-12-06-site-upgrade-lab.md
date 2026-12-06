@@ -66,7 +66,7 @@ Comandos de teste (rodar da raiz do projeto):
 
 ---
 
-### Tarefa 1: Repositório, estrutura, cores e fontes
+### Task 1: Repositório, estrutura, cores e fontes
 
 **Arquivos:**
 - Criar: `.gitignore`, `site/css/cores-e-fontes.css`, `site/fonts/*.woff2`, `testes/test_site.py`
@@ -92,7 +92,7 @@ Comandos de teste (rodar da raiz do projeto):
 
 ---
 
-### Tarefa 2: Configuração e funções do WhatsApp
+### Task 2: Configuração e funções do WhatsApp
 
 **Arquivos:**
 - Criar: `site/js/config.js`, `site/js/whatsapp.js`, `testes/whatsapp.test.js`
@@ -144,7 +144,7 @@ Comandos de teste (rodar da raiz do projeto):
 
 ---
 
-### Tarefa 3: Página base — cabeçalho SEO, topo, hero, botão flutuante
+### Task 3: Página base — cabeçalho SEO, topo, hero, botão flutuante
 
 **Arquivos:**
 - Criar: `site/index.html`, `site/css/estilo.css`, `site/js/main.js`
@@ -182,7 +182,7 @@ Comandos de teste (rodar da raiz do projeto):
 
 ---
 
-### Tarefa 4: Seções de conteúdo — problema, serviços, como funciona, sobre, perguntas
+### Task 4: Seções de conteúdo — problema, serviços, como funciona, sobre, perguntas
 
 **Arquivos:**
 - Modificar: `site/index.html`, `site/css/estilo.css`, `site/js/config.js` (só se faltar mensagem), `testes/test_site.py`
@@ -209,7 +209,7 @@ Comandos de teste (rodar da raiz do projeto):
 
 ---
 
-### Tarefa 5: Demonstração e portfólio escondido
+### Task 5: Demonstração e portfólio escondido
 
 **Arquivos:**
 - Modificar: `site/index.html`, `site/css/estilo.css`, `site/js/main.js`, `testes/test_site.py`
@@ -239,7 +239,7 @@ Comandos de teste (rodar da raiz do projeto):
 
 ---
 
-### Tarefa 6: Contato com formulário, rodapé e páginas legais
+### Task 6: Contato com formulário, rodapé e páginas legais
 
 **Arquivos:**
 - Modificar: `site/index.html`, `site/css/estilo.css`, `site/js/main.js`, `testes/test_site.py`
@@ -273,7 +273,7 @@ Comandos de teste (rodar da raiz do projeto):
 
 ---
 
-### Tarefa 7: Imagens, robots e sitemap
+### Task 7: Imagens, robots e sitemap
 
 **Arquivos:**
 - Criar: `site/img/logo.svg`, `site/img/favicon.svg`, `site/img/foto-placeholder.svg`, `scripts/gerar_imagens.py`, `site/img/og-image.png`, `site/img/apple-touch-icon.png`, `site/robots.txt`, `site/sitemap.xml`
@@ -303,7 +303,7 @@ Comandos de teste (rodar da raiz do projeto):
 
 ---
 
-### Tarefa 8: LEIAME do dono e verificação final
+### Task 8: LEIAME do dono e verificação final
 
 **Arquivos:**
 - Criar: `LEIAME.md`
