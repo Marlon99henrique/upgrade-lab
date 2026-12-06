@@ -1,0 +1,67 @@
+/* =====================================================================
+   CORES E FONTES — a "identidade" do site.
+   Para fazer o site de um cliente, troque os valores DAQUI e o resto
+   do site muda junto (o estilo.css só usa estas variáveis).
+   ===================================================================== */
+
+/* ---------- Fontes (arquivos ficam em site/fonts/) ----------
+   font-display: swap = mostra o texto na hora com uma fonte do sistema
+   e troca quando a fonte carregar. Assim ninguém fica olhando tela vazia. */
+@font-face {
+  font-family: "Sora";
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+  src: url("../fonts/sora-600.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Sora";
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+  src: url("../fonts/sora-700.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Inter";
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  src: url("../fonts/inter-400.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Inter";
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+  src: url("../fonts/inter-600.woff2") format("woff2");
+}
+
+:root {
+  /* ---------- Cores (troque aqui para o cliente) ---------- */
+  --cor-azul-noite: #0B1B33;  /* fundo das partes escuras e títulos */
+  --cor-laranja: #FF8A2B;     /* botões; texto em cima dele: SEMPRE azul-noite */
+  --cor-verde: #2ED3A0;       /* números e resultados ("medido") */
+  --cor-fundo: #F7F8FB;       /* fundo das partes claras */
+  --cor-texto: #1A2233;       /* texto corrido */
+  --cor-cinza: #55607A;       /* texto secundário */
+  --cor-whatsapp: #25D366;    /* só o botão flutuante do WhatsApp */
+  --cor-branco: #FFFFFF;
+  --cor-borda: #E3E7EF;       /* linhas finas no fundo claro */
+  --cor-azul-claro: #16294A;  /* cartões dentro das partes escuras */
+  --cor-texto-claro: #C9D3E3; /* texto secundário nas partes escuras */
+
+  /* ---------- Fontes ---------- */
+  --fonte-titulo: "Sora", system-ui, sans-serif;
+  --fonte-texto: "Inter", system-ui, sans-serif;
+
+  /* ---------- Espaçamentos (de pequeno a grande) ---------- */
+  --espaco-1: 0.5rem;
+  --espaco-2: 1rem;
+  --espaco-3: 1.5rem;
+  --espaco-4: 2.5rem;
+  --espaco-5: 4rem;
+  --espaco-6: 6rem;
+
+  --raio: 14px;          /* arredondamento dos cantos */
+  --largura-max: 1120px; /* largura máxima do conteúdo em telas grandes */
+}
