@@ -176,5 +176,106 @@ class TestIndexBase(unittest.TestCase):
             self.assertNotIn("fonts.googleapis", pagina.read_text(encoding="utf-8"))
 
 
+class Trecho(HTMLParser):
+    """Pega só o pedaço do HTML dentro do elemento com um certo id."""
+
+    VAZIAS = {"area", "base", "br", "col", "embed", "hr", "img", "input",
+              "link", "meta", "source", "track", "wbr"}
+
+    def __init__(self, id_alvo):
+        super().__init__(convert_charrefs=True)
+        self.id_alvo = id_alvo
+        self.nivel = 0
+        self.tags = []
+        self.texto = ""
+
+    def handle_starttag(self, tag, attrs):
+        a = dict(attrs)
+        if self.nivel == 0 and a.get("id") == self.id_alvo:
+            self.nivel = 1
+            self.tags.append((tag, a))
+            return
+        if self.nivel:
+            self.tags.append((tag, a))
+            if tag not in self.VAZIAS:
+                self.nivel += 1
+
+    def handle_endtag(self, tag):
+        if self.nivel and tag not in self.VAZIAS:
+            self.nivel -= 1
+
+    def handle_data(self, data):
+        if self.nivel:
+            self.texto += data
+
+    @property
+    def texto_limpo(self):
+        return " ".join(self.texto.split())
+
+    def todas(self, tag):
+        return [a for t, a in self.tags if t == tag]
+
+    def com_classe(self, classe):
+        return [a for t, a in self.tags if classe in a.get("class", "").split()]
+
+
+def trecho(id_alvo, pagina="index.html"):
+    t = Trecho(id_alvo)
+    t.feed(ler(pagina))
+    return t
+
+
+def arquivos_do_site():
+    """Todos os HTML e JS publicados."""
+    return list(SITE.rglob("*.html")) + list((SITE / "js").glob("*.js"))
+
+
+# ---------------------------------------------------------------- Task 4
+class TestConteudo(unittest.TestCase):
+    def test_ids_secoes(self):
+        html = ler("index.html")
+        for id_ in ("problema", "servicos", "como-funciona", "sobre", "perguntas"):
+            self.assertIn(f'id="{id_}"', html)
+            self.assertIn(f"<!-- ===== SEÇÃO: {id_.upper().replace('-', '_')} ===== -->", html)
+
+    def test_servicos(self):
+        s = trecho("servicos")
+        self.assertEqual(len(s.com_classe("cartao")), 3)
+        chaves = [a["data-wa"] for a in s.todas("a") if "data-wa" in a]
+        for chave in ("sites", "marketing", "whatsappIA", "pacote"):
+            self.assertIn(chave, chaves)
+
+    def test_como_funciona(self):
+        s = trecho("como-funciona")
+        self.assertEqual(len(s.todas("ol")), 1)
+        self.assertEqual(len(s.todas("li")), 4)
+        self.assertIn("10 dias", analisar("index.html").texto_limpo)
+
+    def test_perguntas(self):
+        s = trecho("perguntas")
+        self.assertEqual(len(s.todas("details")), 6)
+        perguntas = re.findall(r"<summary[^>]*>(.*?)</summary>",
+                               ler("index.html"), re.S)
+        esperado = ["Quanto custa", "Quanto tempo", "oficial",
+                    "trocar meu número", "fidelidade", "só uma parte"]
+        self.assertEqual(len(perguntas), 6)
+        for pergunta, trecho_esperado in zip(perguntas, esperado):
+            self.assertIn(trecho_esperado, pergunta)
+
+    def test_sem_preco_nem_ifood(self):
+        proibidos = ["r$", "adesão", "a partir de", "ifood", "chatbot", "landing page"]
+        for arquivo in arquivos_do_site():
+            texto = arquivo.read_text(encoding="utf-8").lower()
+            for palavra in proibidos:
+                self.assertNotIn(palavra, texto, f"{palavra!r} em {arquivo.name}")
+
+    def test_sobre_placeholders(self):
+        s = trecho("sobre")
+        self.assertIn("[NOME]", s.texto)
+        fotos = [a for a in s.todas("img") if a.get("src") == "img/foto-placeholder.svg"]
+        self.assertEqual(len(fotos), 1)
+        self.assertTrue(fotos[0].get("alt", "").strip())
+
+
 if __name__ == "__main__":
     unittest.main()
