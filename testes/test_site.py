@@ -304,5 +304,60 @@ class TestDemoEPortfolio(unittest.TestCase):
         self.assertGreaterEqual(len(s.com_classe("case")), 1)
 
 
+# ---------------------------------------------------------------- Task 6
+class TestContatoELegais(unittest.TestCase):
+    def test_form_labels(self):
+        f = trecho("form-contato")
+        forms = f.todas("form")
+        self.assertEqual(len(forms), 1)
+        self.assertNotIn("action", forms[0])
+        self.assertNotEqual(forms[0].get("method", "").lower(), "post")
+        campos = f.todas("input") + f.todas("textarea")
+        rotulos = {a.get("for") for a in f.todas("label")}
+        ids = {a.get("id") for a in campos}
+        self.assertEqual(ids, {"campo-nome", "campo-negocio", "campo-precisa"})
+        for campo in campos:
+            self.assertIn(campo["id"], rotulos, f"campo sem label: {campo['id']}")
+        por_id = {a["id"]: a for a in campos}
+        self.assertIn("required", por_id["campo-nome"])
+        self.assertIn("required", por_id["campo-negocio"])
+        self.assertNotIn("required", por_id["campo-precisa"])
+        erro = f.com_classe("form-erro")
+        self.assertEqual(len(erro), 1)
+        self.assertEqual(erro[0].get("aria-live"), "polite")
+
+    def test_contato_tem_botao_final(self):
+        s = trecho("contato")
+        self.assertIn("final", [a.get("data-wa") for a in s.todas("a")])
+
+    def test_rodape(self):
+        r = trecho("rodape")
+        hrefs = [a.get("href") for a in r.todas("a")]
+        self.assertIn("privacidade.html", hrefs)
+        self.assertIn("termos.html", hrefs)
+        for texto in ("Testado, medido, melhorado.", "Brasília-DF", "[EMAIL]", "[INSTAGRAM]"):
+            self.assertIn(texto, r.texto_limpo)
+        self.assertTrue([a for a in r.todas("span") if "data-ano" in a])
+
+    def test_paginas_legais(self):
+        for nome in ("privacidade.html", "termos.html"):
+            p = analisar(nome)
+            self.assertEqual(p.todas("html")[0].get("lang"), "pt-BR", nome)
+            self.assertEqual(len(p.todas("h1")), 1, nome)
+            css = [a.get("href") for a in p.todas("link") if a.get("rel") == "stylesheet"]
+            self.assertEqual(css, ["css/cores-e-fontes.css", "css/estilo.css"], nome)
+            self.assertIn("index.html", [a.get("href") for a in p.todas("a")], nome)
+        texto = analisar("privacidade.html").texto_limpo
+        for trecho_ in ("[NOME/CPF ou CNPJ]", "[FORNECEDOR DE IA — A CONFIRMAR]", "LGPD"):
+            self.assertIn(trecho_, texto)
+        self.assertIn("só abre o WhatsApp", texto)
+
+    def test_links_externos_seguros(self):
+        for pagina in SITE.glob("*.html"):
+            for a in analisar(pagina.name).todas("a"):
+                if a.get("target") == "_blank":
+                    self.assertIn("noopener", a.get("rel", ""), f"{pagina.name}: {a}")
+
+
 if __name__ == "__main__":
     unittest.main()

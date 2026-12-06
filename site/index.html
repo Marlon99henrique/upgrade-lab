@@ -340,8 +340,67 @@
     </section>
     <!-- ===== FIM: PERGUNTAS ===== -->
 
+    <!-- ===== SEÇÃO: CONTATO ===== -->
+    <section class="secao secao--escura" id="contato" aria-labelledby="titulo-contato">
+      <div class="container contato__grade">
+        <div>
+          <h2 id="titulo-contato">Pronto para dar o upgrade?</h2>
+          <p>Conte rapidinho sobre o seu negócio. O formulário abre o WhatsApp com a mensagem já escrita, e você só aperta enviar.</p>
+          <p>Prefere ir direto? Também dá.</p>
+          <a class="botao botao--contorno" data-wa="final"
+             href="https://wa.me/55[NUMERO]?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20quero%20um%20or%C3%A7amento%20sem%20compromisso."
+             target="_blank" rel="noopener">Chamar direto no WhatsApp</a>
+        </div>
+
+        <form class="formulario" id="form-contato">
+          <div class="campo">
+            <label for="campo-nome">Seu nome</label>
+            <input id="campo-nome" name="nome" type="text" autocomplete="name" required>
+          </div>
+          <div class="campo">
+            <label for="campo-negocio">Qual é o seu negócio?</label>
+            <input id="campo-negocio" name="negocio" type="text" placeholder="Ex.: loja de celular" required>
+          </div>
+          <div class="campo">
+            <label for="campo-precisa">Do que você precisa? <span class="campo__opcional">(opcional)</span></label>
+            <textarea id="campo-precisa" name="precisa" rows="3" placeholder="Ex.: um site e responder mais rápido no WhatsApp"></textarea>
+          </div>
+          <p class="form-erro" aria-live="polite"></p>
+          <button class="botao" type="submit">Enviar pelo WhatsApp</button>
+          <p class="formulario__nota">Nada fica guardado no site: o formulário só abre o WhatsApp.</p>
+        </form>
+      </div>
+    </section>
+    <!-- ===== FIM: CONTATO ===== -->
+
 
   </main>
+
+  <!-- ===== SEÇÃO: RODAPE ===== -->
+  <footer class="rodape" id="rodape">
+    <div class="container rodape__grade">
+      <div>
+        <a class="marca" href="index.html">
+          <svg class="marca__icone" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+            <path d="M4 26h8v-7h8v-7h8" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span class="marca__nome">Upgrade Lab</span>
+        </a>
+        <p class="rodape__slogan">Testado, medido, melhorado.</p>
+        <p>Sites, anúncios e WhatsApp com IA para pequenos negócios de <span class="sem-quebra">Brasília-DF</span>.</p>
+      </div>
+      <ul class="rodape__links">
+        <li><a href="mailto:[EMAIL]">[EMAIL]</a></li>
+        <li><a href="https://instagram.com/[INSTAGRAM]" target="_blank" rel="noopener">Instagram: [INSTAGRAM]</a></li>
+        <li><a href="privacidade.html">Política de Privacidade</a></li>
+        <li><a href="termos.html">Termos de uso</a></li>
+      </ul>
+    </div>
+    <div class="container">
+      <p class="rodape__final">© <span data-ano>2026</span> Upgrade Lab</p>
+    </div>
+  </footer>
+  <!-- ===== FIM: RODAPE ===== -->
 
   <!-- Botão do WhatsApp que acompanha a rolagem -->
   <a class="whatsapp-flutuante" data-wa="flutuante"

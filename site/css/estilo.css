@@ -450,6 +450,62 @@ a { color: inherit; }
 .perguntas__lista details[open] summary::after { content: "−"; }
 .perguntas__lista details p { color: var(--cor-cinza); max-width: 40rem; }
 
+/* ---------- Contato (formulário) ---------- */
+.contato__grade { display: grid; gap: var(--espaco-4); }
+.formulario {
+  display: grid;
+  gap: var(--espaco-2);
+  padding: var(--espaco-3);
+  border-radius: var(--raio);
+  background: var(--cor-azul-claro);
+}
+.campo { display: grid; gap: 0.35rem; }
+.campo label { font-weight: 600; color: var(--cor-branco); }
+.campo__opcional { font-weight: 400; color: var(--cor-texto-claro); }
+.campo input,
+.campo textarea {
+  width: 100%;
+  min-height: 48px;
+  padding: 0.7rem 0.9rem;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 10px;
+  background: var(--cor-azul-noite);
+  color: var(--cor-branco);
+  font: inherit;
+}
+.campo input::placeholder,
+.campo textarea::placeholder { color: #8E9BB3; }
+.campo input:focus-visible,
+.campo textarea:focus-visible { border-color: var(--cor-laranja); }
+.formulario .form-erro { margin: 0; min-height: 1.6em; color: #FFB27A; font-weight: 600; }
+.formulario .botao { justify-self: start; }
+.secao--escura .formulario__nota { margin: 0; font-size: 0.9rem; color: var(--cor-texto-claro); }
+
+/* ---------- Rodapé ---------- */
+.rodape {
+  padding: var(--espaco-4) 0 calc(var(--espaco-4) + 80px); /* +80px: o botão flutuante não cobre nada */
+  background: #07142A;
+  color: var(--cor-texto-claro);
+  font-size: 0.95rem;
+}
+.rodape .marca { color: var(--cor-branco); }
+.rodape__grade { display: grid; gap: var(--espaco-3); }
+.rodape__slogan { margin: var(--espaco-1) 0; color: var(--cor-verde); font-family: var(--fonte-titulo); font-weight: 600; }
+.rodape__links { list-style: none; margin: 0; padding: 0; }
+.rodape__links a { display: inline-block; padding: 0.5rem 0; min-height: 44px; }
+.rodape__links a:hover { color: var(--cor-branco); }
+.rodape__final {
+  margin: var(--espaco-3) 0 0;
+  padding-top: var(--espaco-2);
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* ---------- Páginas de texto (privacidade e termos) ---------- */
+.texto-legal { padding-top: calc(64px + var(--espaco-4)); }
+.texto-legal .container { max-width: 46rem; }
+.texto-legal h2 { font-size: 1.35rem; margin-top: var(--espaco-4); }
+.texto-legal__data { color: var(--cor-cinza); }
+
 /* ---------- Botão flutuante do WhatsApp ---------- */
 .whatsapp-flutuante {
   position: fixed;
@@ -476,6 +532,7 @@ a { color: inherit; }
   .passos { grid-template-columns: repeat(2, 1fr); gap: var(--espaco-4); }
   .sobre__grade { grid-template-columns: 280px 1fr; }
   .resultados__grade { grid-template-columns: repeat(2, 1fr); }
+  .rodape__grade { grid-template-columns: 1fr auto; align-items: start; }
   .pacote { grid-template-columns: 1fr auto; align-items: center; padding: var(--espaco-3) var(--espaco-4); }
 }
 
@@ -505,6 +562,7 @@ a { color: inherit; }
   .degraus { height: 340px; }
   .problema__grade { grid-template-columns: 1fr 1.1fr; align-items: start; }
   .demo__grade { grid-template-columns: 1fr 1fr; gap: var(--espaco-5); }
+  .contato__grade { grid-template-columns: 1fr 1.1fr; gap: var(--espaco-5); align-items: start; }
   .servicos__grade { grid-template-columns: repeat(3, 1fr); }
   .passos { grid-template-columns: repeat(4, 1fr); gap: var(--espaco-3); }
   .sobre__grade { grid-template-columns: 340px 1fr; gap: var(--espaco-5); }

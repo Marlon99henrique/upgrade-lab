@@ -90,8 +90,39 @@ function iniciarPortfolio() {
   if (secao && CONFIG.upgradeLab.mostrarPortfolio) secao.hidden = false;
 }
 
-/* Task 6: formulário que abre o WhatsApp. */
-function iniciarFormulario() {}
+/* Formulário de contato: monta a mensagem e abre o WhatsApp.
+   Nada é enviado para servidor nenhum. */
+function iniciarFormulario() {
+  const form = document.getElementById('form-contato');
+  if (!form) return;
+  const erro = form.querySelector('.form-erro');
 
-/* Task 6: ano atual no rodapé. */
-function preencherAno() {}
+  form.addEventListener('submit', (evento) => {
+    evento.preventDefault();
+    const dados = {
+      nome: form.elements.nome.value,
+      negocio: form.elements.negocio.value,
+      precisa: form.elements.precisa.value,
+    };
+    const mensagem = montarMensagemFormulario(dados);
+
+    if (mensagem === null) {
+      erro.textContent = 'Preencha seu nome e o tipo do seu negócio.';
+      // Coloca o cursor no primeiro campo que ficou vazio.
+      const vazio = !dados.nome.trim() ? form.elements.nome : form.elements.negocio;
+      vazio.focus();
+      return;
+    }
+
+    erro.textContent = '';
+    // location.href abre o app do WhatsApp no celular sem ser bloqueado.
+    window.location.href = montarLinkWhatsApp(CONFIG.geral.whatsapp, mensagem);
+  });
+}
+
+/* Coloca o ano atual no rodapé (© 2027, 2028...). */
+function preencherAno() {
+  document.querySelectorAll('[data-ano]').forEach((el) => {
+    el.textContent = new Date().getFullYear();
+  });
+}
