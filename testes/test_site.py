@@ -234,7 +234,7 @@ def arquivos_do_site():
 class TestConteudo(unittest.TestCase):
     def test_ids_secoes(self):
         html = ler("index.html")
-        for id_ in ("problema", "servicos", "como-funciona", "sobre", "perguntas"):
+        for id_ in ("servicos", "como-funciona", "sobre", "perguntas"):
             self.assertIn(f'id="{id_}"', html)
             self.assertIn(f"<!-- ===== SEÇÃO: {id_.upper().replace('-', '_')} ===== -->", html)
 
@@ -292,7 +292,8 @@ class TestDemoEPortfolio(unittest.TestCase):
         for i in range(1, len(lados)):
             self.assertNotEqual(lados[i], lados[i - 1], "cliente e robô devem alternar")
         self.assertIn("pintura", s.texto_limpo.lower())
-        botoes = [a for a in s.todas("a") if a.get("data-wa") == "demo"]
+        # O botão fica no painel do WhatsApp, logo abaixo das conversas.
+        botoes = [a for a in trecho("painel-whatsapp").todas("a") if a.get("data-wa") == "demo"]
         self.assertEqual(len(botoes), 1)
         self.assertIn("data-demo-botao", botoes[0])
 
@@ -450,6 +451,63 @@ class TestSemJavaScript(unittest.TestCase):
         self.assertGreater(corpo.index("remove('sem-js')"), corpo.index("preencherAno"),
                            "a classe sem-js deve sair só no fim do iniciar()")
         self.assertIn("try", corpo, "cada parte deve rodar protegida (try/catch)")
+
+
+# ---------------------------------------------------------------- Painéis dos serviços
+class TestPaineis(unittest.TestCase):
+    """Clicar num cartão de serviço abre um painel no meio da tela."""
+
+    PAINEIS = {"painel-sites": "sites", "painel-marketing": "marketing", "painel-whatsapp": "demo"}
+
+    def test_tres_paineis(self):
+        dialogos = analisar("index.html").todas("dialog")
+        self.assertEqual({d.get("id") for d in dialogos}, set(self.PAINEIS))
+        for d in dialogos:
+            self.assertIn("painel", d.get("class", "").split())
+
+    def test_cada_cartao_abre_um_painel(self):
+        s = trecho("servicos")
+        botoes = [a for a in s.todas("button") if "data-painel" in a]
+        self.assertEqual(len(botoes), 3)
+        self.assertEqual({b.get("aria-controls") for b in botoes}, set(self.PAINEIS))
+        for b in botoes:
+            self.assertEqual(b.get("aria-haspopup"), "dialog")
+            self.assertEqual(b.get("type"), "button")
+
+    def test_painel_tem_titulo_fechar_e_botao_whatsapp(self):
+        for id_, chave in self.PAINEIS.items():
+            p = trecho(id_)
+            titulo = p.tags[0][1].get("aria-labelledby")
+            self.assertTrue(titulo and [a for a in p.todas("h2") if a.get("id") == titulo], id_)
+            fechar = [a for a in p.todas("button") if "data-fechar" in a]
+            self.assertEqual(len(fechar), 1, id_)
+            self.assertEqual(fechar[0].get("aria-label"), "Fechar")
+            chaves = [a["data-wa"] for a in p.todas("a") if "data-wa" in a]
+            self.assertEqual(chaves, [chave], id_)
+
+    def test_conteudo_dos_paineis(self):
+        sites = trecho("painel-sites").texto_limpo
+        self.assertIn("10 dias", sites)
+        self.assertIn("exemplo do que eu entrego", sites)
+        mkt = trecho("painel-marketing").texto_limpo
+        for palavra in ("Google", "Instagram", "separado"):
+            self.assertIn(palavra, mkt)
+        zap = trecho("painel-whatsapp")
+        self.assertEqual(len(zap.com_classe("conversa-perdida")), 1)
+        self.assertEqual(len(zap.com_classe("demo-chat")), 1)
+        self.assertIn("demonstracao", [a.get("id") for _, a in zap.tags])
+
+    def test_secoes_antigas_sairam(self):
+        html = ler("index.html")
+        self.assertNotIn('id="problema"', html)
+        self.assertNotIn("SEÇÃO: DEMONSTRACAO", html)
+        self.assertNotIn('href="#demonstracao"', html)
+
+    def test_main_inicia_paineis(self):
+        js = ler("js/main.js")
+        self.assertIn("function iniciarPaineis()", js)
+        corpo = js[js.index("function iniciar()"):]
+        self.assertIn("iniciarPaineis", corpo[:corpo.index(chr(10) + "}" + chr(10))])
 
 
 if __name__ == "__main__":

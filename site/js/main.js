@@ -10,7 +10,7 @@ document.addEventListener('DOMContentLoaded', iniciar);
 function iniciar() {
   // Cada parte roda protegida: se uma der erro (ex.: algo errado no
   // config.js), as outras continuam funcionando.
-  const partes = [aplicarLinksWhatsApp, iniciarMenu, iniciarDemo,
+  const partes = [aplicarLinksWhatsApp, iniciarMenu, iniciarPaineis, iniciarDemo,
                   iniciarPortfolio, iniciarFormulario, preencherAno];
   let tudoCerto = true;
   for (const parte of partes) {
@@ -72,6 +72,68 @@ function iniciarMenu() {
   });
 }
 
+/* Painéis dos serviços: ao clicar num cartão, ele "cresce" até o meio
+   da tela e vira um painel com os detalhes. O efeito usa a transição de
+   telas do navegador (View Transitions). Em navegador antigo, ou com
+   "reduzir movimento" ligado, o painel só aparece, sem o crescimento. */
+function iniciarPaineis() {
+  const botoes = document.querySelectorAll('[data-painel]');
+  if (!botoes.length) return;
+
+  const reduzirMovimento = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const temTransicao = typeof document.startViewTransition === 'function' && !reduzirMovimento;
+
+  // Roda a mudança com a transição, se der; devolve quando terminar.
+  function trocar(mudanca) {
+    if (!temTransicao) {
+      mudanca();
+      return Promise.resolve();
+    }
+    return document.startViewTransition(mudanca).finished;
+  }
+
+  botoes.forEach((botao) => {
+    const painel = document.getElementById(botao.getAttribute('aria-controls'));
+    const cartao = botao.closest('.cartao');
+    if (!painel || !cartao || typeof painel.showModal !== 'function') return;
+    if (!temTransicao && !reduzirMovimento) painel.classList.add('painel--esmaecer');
+
+    // O mesmo nome no cartão (antes) e no painel (depois) faz o
+    // navegador animar um virando o outro.
+    function abrir() {
+      cartao.style.viewTransitionName = 'servico';
+      trocar(() => {
+        cartao.style.viewTransitionName = '';
+        painel.style.viewTransitionName = 'servico';
+        painel.showModal();
+      });
+    }
+
+    function fechar() {
+      if (!painel.open) return;
+      trocar(() => {
+        painel.style.viewTransitionName = '';
+        painel.close(); // o foco volta sozinho para o cartão
+        cartao.style.viewTransitionName = 'servico';
+      }).finally(() => {
+        cartao.style.viewTransitionName = '';
+      });
+    }
+
+    botao.addEventListener('click', abrir);
+    painel.querySelectorAll('[data-fechar]').forEach((x) => x.addEventListener('click', fechar));
+    // Tecla Esc: fecha com a mesma animação.
+    painel.addEventListener('cancel', (evento) => {
+      evento.preventDefault();
+      fechar();
+    });
+    // Clique fora do painel (no fundo escurecido) também fecha.
+    painel.addEventListener('click', (evento) => {
+      if (evento.target === painel) fechar();
+    });
+  });
+}
+
 /* Conversa de exemplo: as mensagens aparecem uma a uma quando a seção
    entra na tela. Sem JS, ou com "reduzir movimento" ligado, a conversa
    aparece inteira e parada. */
@@ -93,7 +155,7 @@ function iniciarDemo() {
     mensagens.forEach((msg, i) => {
       setTimeout(() => msg.classList.add('msg--visivel'), 400 + i * 900);
     });
-  }, { threshold: 0.4 });
+  }, { threshold: 0.15 });
   observador.observe(chat);
 }
 

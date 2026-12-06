@@ -13,7 +13,7 @@ site/                      ← o site. SÓ ESTA PASTA vai para a internet.
   css/estilo.css           ← o resto do visual
   js/config.js             ← número do WhatsApp, mensagens, chaves liga/desliga
   js/whatsapp.js           ← monta os links do WhatsApp
-  js/main.js               ← faz o menu, a demonstração e o formulário funcionarem
+  js/main.js               ← faz o menu, as janelas dos serviços, a demonstração e o formulário funcionarem
   img/  fonts/             ← imagens e fontes
   robots.txt, sitemap.xml  ← ajudam o Google a encontrar as páginas
 testes/                    ← testes automáticos (conferem as regras do site)
@@ -101,7 +101,7 @@ Exemplo: o site da empresa de reformas do seu irmão.
 2. **Cores e fontes:** troque os valores em `site/css/cores-e-fontes.css`. Confira se o texto continua legível (pesquise "contrast checker" e teste as cores: o mínimo é 4.5).
 3. **Configuração:** em `site/js/config.js`, mude `geral` (nome, número, e-mail, Instagram) e as `mensagens`. A parte `upgradeLab` só faz sentido no seu site; no do cliente pode deixar `false`.
 4. **Imagens:** troque o que está em `site/img/` (logo, favicon, foto). Para a imagem de compartilhamento, mude as cores e os textos no começo de `scripts/gerar_imagens.py` e rode `python scripts/gerar_imagens.py`.
-5. **Textos:** edite o `index.html`. Apague seções inteiras que não servem, do `SEÇÃO:` até o `FIM:`. Por exemplo, num site de reformas, apague **DEMONSTRACAO** e **RESULTADOS** e crie uma galeria de trabalhos. O JavaScript ignora as seções que não existem.
+5. **Textos:** edite o `index.html`. Apague seções inteiras que não servem, do `SEÇÃO:` até o `FIM:`. Por exemplo, num site de reformas, apague **RESULTADOS**, troque os três cartões e janelas da seção **SERVICOS** pelos serviços do cliente (pintura, elétrica, gesso) e crie uma galeria de trabalhos. O JavaScript ignora as seções que não existem.
 6. **SEO:** no começo do `index.html`, troque título, descrição, endereço (`canonical`, `og:url`) e a ficha da empresa. Troque o domínio também em `robots.txt` e `sitemap.xml`.
 7. **Páginas legais:** troque o responsável e os contatos em `privacidade.html` e `termos.html`.
 8. **Testes:** alguns testes são específicos da Upgrade Lab (slogan, seções de demonstração e resultados, domínio). Na cópia do cliente, ajuste ou apague esses testes e mantenha os outros: eles continuam pegando links quebrados, imagens sem descrição e preço esquecido.

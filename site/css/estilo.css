@@ -267,52 +267,8 @@ a { color: inherit; }
 }
 .degrau--3 .degrau__palavra { color: var(--cor-verde); }
 
-/* ---------- O que fazemos (faixa logo abaixo da primeira tela) ---------- */
-.secao.o-que-fazemos { padding: var(--espaco-4) 0; border-bottom: 1px solid var(--cor-borda); }
-.o-que-fazemos__texto {
-  max-width: 44rem;
-  margin: 0;
-  padding-left: var(--espaco-3);
-  border-left: 4px solid var(--cor-laranja); /* o mesmo laranja dos degraus */
-  font-family: var(--fonte-titulo);
-  font-weight: 600;
-  font-size: clamp(1.2rem, 3.6vw, 1.6rem);
-  line-height: 1.4;
-  letter-spacing: -0.01em;
-  color: var(--cor-azul-noite);
-}
-
-/* ---------- O problema ---------- */
-.problema__grade {
-  display: grid;
-  gap: var(--espaco-4);
-  /* No celular: título, conversa, lista. No computador a conversa vai para a direita. */
-  grid-template-areas: "titulo" "conversa" "lista";
-}
-.problema__grade h2 { grid-area: titulo; margin: 0; }
-.problema__lista { grid-area: lista; list-style: none; margin: 0; padding: 0; }
-.problema__lista li {
-  position: relative;
-  padding: var(--espaco-2) 0 var(--espaco-2) 2rem;
-  border-top: 1px solid var(--cor-borda);
-  font-size: 1.125rem;
-}
-.problema__lista li:last-child { border-bottom: 1px solid var(--cor-borda); }
-/* Marcador: duas "bolinhas" de mensagem sem resposta */
-.problema__lista li::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  top: calc(var(--espaco-2) + 0.45em);
-  width: 14px;
-  height: 14px;
-  border-radius: 50%;
-  border: 2px solid var(--cor-laranja);
-}
-
 /* A conversa perdida: o mesmo celular da demonstração, mas a resposta
-   chega 2 horas depois. É o "antes"; a demonstração logo abaixo é o "depois". */
-.conversa-perdida { grid-area: conversa; }
+   chega 2 horas depois. É o "antes", ao lado do "depois" no painel do WhatsApp. */
 .demo-celular__avatar.conversa-perdida__avatar { background: #8696A0; } /* cinza: contato sem foto */
 .demo-celular__topo .conversa-perdida__visto { color: var(--cor-texto-claro); }
 .conversa-perdida__chat {
@@ -360,12 +316,127 @@ a { color: inherit; }
   border-top: 4px solid var(--cor-laranja);
   border-radius: 4px var(--raio) var(--raio) var(--raio);
   background: var(--cor-branco);
+  position: relative; /* o botão do título cobre o cartão inteiro */
+  cursor: pointer;
 }
-/* Anúncios: serviço extra, cartão mais discreto (sem a faixa laranja) */
-.cartao--extra { border-top: 1px solid var(--cor-borda); border-radius: var(--raio); }
-.cartao--extra h3 { font-size: 1.1rem; }
 .cartao p { color: var(--cor-cinza); }
-.cartao .botao { margin-top: auto; align-self: flex-start; }
+.cartao .botao { order: 10; margin-top: var(--espaco-2); align-self: flex-start; position: relative; z-index: 2; }
+
+/* O título é um botão: clicar em qualquer parte do cartão abre o painel */
+.cartao__abrir {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.cartao__abrir::after { content: ""; position: absolute; inset: 0; z-index: 1; }
+.cartao__abrir:focus-visible { outline: none; }
+.cartao:has(.cartao__abrir:focus-visible) { outline: 3px solid var(--cor-laranja); outline-offset: 3px; }
+/* "Ver detalhes" com um + : mostra que o cartão abre */
+.cartao__dica {
+  order: 9;
+  margin-top: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--fonte-titulo);
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: var(--cor-azul-noite);
+}
+.cartao__dica::before {
+  content: "+";
+  display: grid;
+  place-items: center;
+  width: 1.6rem;
+  height: 1.6rem;
+  border-radius: 50%;
+  background: var(--cor-laranja);
+  color: var(--cor-azul-noite);
+  font-size: 1.1rem;
+  line-height: 1;
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .cartao { transition: transform 0.2s, box-shadow 0.2s; }
+  .cartao:hover { transform: translateY(-4px); box-shadow: 0 14px 30px rgba(11, 27, 51, 0.12); }
+}
+/* Sem JS o painel não abre: o cartão deixa de parecer clicável */
+.sem-js .cartao { cursor: default; }
+.sem-js .cartao__dica { display: none; }
+
+/* ---------- Painéis dos serviços (abrem no meio da tela) ---------- */
+/* Enquanto um painel está aberto, a página de trás não rola */
+html:has(.painel[open]) { overflow: hidden; }
+.painel {
+  width: min(920px, calc(100% - 1.5rem));
+  max-height: calc(100dvh - 1.5rem);
+  padding: 0;
+  border: 0;
+  border-top: 4px solid var(--cor-laranja);
+  border-radius: 4px var(--raio) var(--raio) var(--raio);
+  background: var(--cor-branco);
+  color: var(--cor-texto);
+  box-shadow: 0 30px 80px rgba(11, 27, 51, 0.45);
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.painel--largo { width: min(1040px, calc(100% - 1.5rem)); }
+.painel::backdrop { background: rgba(11, 27, 51, 0.75); }
+.painel__topo {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--espaco-2);
+  padding: var(--espaco-3) var(--espaco-3) var(--espaco-2);
+  background: var(--cor-branco);
+}
+.painel__topo h2 { margin: 0; font-size: clamp(1.5rem, 4.5vw, 2.1rem); }
+.painel__fechar {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--cor-borda);
+  border-radius: 50%;
+  background: var(--cor-fundo);
+  color: var(--cor-azul-noite);
+  cursor: pointer;
+}
+.painel__fechar svg { width: 20px; height: 20px; }
+.painel__fechar:hover { border-color: var(--cor-azul-noite); }
+.painel__corpo { padding: 0 var(--espaco-3) var(--espaco-3); }
+.painel__lead { max-width: 42rem; font-size: 1.125rem; color: var(--cor-cinza); }
+.painel h3 { margin: var(--espaco-3) 0 var(--espaco-1); font-size: 1.1rem; }
+.painel__colunas { display: grid; gap: 0 var(--espaco-4); margin-bottom: var(--espaco-3); }
+.painel__colunas p { color: var(--cor-cinza); }
+.painel__destaque {
+  padding: var(--espaco-2);
+  border-left: 4px solid #1E9E77;
+  border-radius: 0 10px 10px 0;
+  background: var(--cor-fundo);
+  font-weight: 600;
+  color: var(--cor-azul-noite) !important;
+}
+.painel__conversas { display: grid; gap: var(--espaco-3); margin: var(--espaco-3) 0; }
+.painel__conversa h3 { margin-top: 0; text-align: center; }
+
+/* O cartão "crescendo" até virar o painel (View Transitions) */
+::view-transition-group(servico) {
+  animation-duration: 0.4s;
+  animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+/* Navegador sem View Transitions: o painel só aparece esmaecendo */
+.painel--esmaecer[open] { animation: painel-entra 0.25s ease-out; }
+@keyframes painel-entra {
+  from { opacity: 0; transform: scale(0.96); }
+}
 .lista-check { list-style: none; margin: 0 0 var(--espaco-3); padding: 0; }
 .lista-check li {
   position: relative;
@@ -429,9 +500,6 @@ a { color: inherit; }
 .passo p { margin: 0; }
 
 /* ---------- Demonstração (celular com conversa) ---------- */
-.demo__grade { display: grid; gap: var(--espaco-4); align-items: center; }
-.demo__texto p { color: var(--cor-cinza); max-width: 34rem; }
-.demo__texto .botao { margin-top: var(--espaco-1); }
 .demo-celular { margin: 0; max-width: 360px; width: 100%; justify-self: center; }
 .demo-celular__rotulo {
   margin-bottom: var(--espaco-1);
@@ -631,17 +699,13 @@ a { color: inherit; }
   .secao { padding: var(--espaco-6) 0; }
   .degraus { height: 260px; }
   .servicos__grade { grid-template-columns: repeat(2, 1fr); }
-  /* WhatsApp e site lado a lado; anúncios numa faixa embaixo, mais baixa */
-  .cartao--extra {
-    grid-column: 1 / -1;
-    display: grid;
-    grid-template-columns: 1fr auto;
-    column-gap: var(--espaco-4);
-    align-items: center;
-  }
-  .cartao--extra > * { grid-column: 1; }
-  .cartao--extra .botao { grid-column: 2; grid-row: 1 / span 3; margin: 0; align-self: center; }
-  .cartao--extra .lista-check { display: flex; flex-wrap: wrap; column-gap: var(--espaco-3); margin-bottom: 0; }
+  /* No tablet, o 3º cartão ocupa a linha inteira em vez de ficar sozinho */
+  .servicos__grade .cartao:last-child:nth-child(odd) { grid-column: 1 / -1; }
+  .painel__colunas { grid-template-columns: 1fr 1fr; }
+  .painel__conversas { grid-template-columns: 1fr 1fr; align-items: start; }
+  .painel__lista-linha { display: grid; grid-template-columns: 1fr 1fr; column-gap: var(--espaco-4); }
+  .painel__topo { padding: var(--espaco-4) var(--espaco-4) var(--espaco-2); }
+  .painel__corpo { padding: 0 var(--espaco-4) var(--espaco-4); }
   .passos { grid-template-columns: repeat(2, 1fr); gap: var(--espaco-4); }
   .sobre__grade { grid-template-columns: 280px 1fr; }
   .resultados__grade { grid-template-columns: repeat(2, 1fr); }
@@ -677,15 +741,8 @@ a { color: inherit; }
     gap: var(--espaco-5);
   }
   .degraus { height: 340px; }
-  .problema__grade {
-    grid-template-columns: 1fr 1fr;
-    grid-template-areas: "titulo conversa" "lista conversa";
-    align-content: center;
-    column-gap: var(--espaco-5);
-  }
-  /* o celular fica centralizado na altura do texto ao lado */
-  .conversa-perdida { align-self: center; justify-self: center; }
-  .demo__grade { grid-template-columns: 1fr 1fr; gap: var(--espaco-5); }
+  .servicos__grade { grid-template-columns: repeat(3, 1fr); }
+  .servicos__grade .cartao:last-child:nth-child(odd) { grid-column: auto; }
   .contato__grade { grid-template-columns: 1fr 1.1fr; gap: var(--espaco-5); align-items: start; }
   .passos { grid-template-columns: repeat(4, 1fr); gap: var(--espaco-3); }
   .sobre__grade { grid-template-columns: 340px 1fr; gap: var(--espaco-5); }
