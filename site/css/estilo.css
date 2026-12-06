@@ -102,15 +102,39 @@ a { color: inherit; }
   font-weight: 600;
   font-size: 1rem;
   text-decoration: none;
-  transition: background-color 0.15s, color 0.15s;
+  transition: background-color 0.15s, color 0.15s, border-color 0.15s, transform 0.15s, box-shadow 0.15s;
 }
-.botao:hover { background: #FFA155; border-color: #FFA155; }
+/* Mouse em cima: o botão clareia e sobe um pouquinho, com sombra.
+   Ao clicar (:active), ele "afunda" de volta. */
+.botao:hover {
+  background: #FFA155;
+  border-color: #FFA155;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(11, 27, 51, 0.18);
+}
+.botao:active { transform: translateY(0); box-shadow: none; }
 .botao--contorno {
   background: transparent;
   color: inherit;
   border-color: currentColor;
 }
-.botao--contorno:hover { background: rgba(255, 255, 255, 0.08); border-color: currentColor; }
+/* Botão de contorno: ao passar o mouse, ele se preenche.
+   No fundo claro preenche de azul-noite; no fundo escuro, de branco. */
+.botao--contorno:hover {
+  background: var(--cor-azul-noite);
+  border-color: var(--cor-azul-noite);
+  color: var(--cor-branco);
+}
+.secao--escura .botao--contorno:hover {
+  background: var(--cor-branco);
+  border-color: var(--cor-branco);
+  color: var(--cor-azul-noite);
+}
+/* Quem pediu "reduzir movimento" no aparelho vê só a troca de cor */
+@media (prefers-reduced-motion: reduce) {
+  .botao:hover,
+  .whatsapp-flutuante:hover { transform: none; }
+}
 .botao--pequeno { min-height: 44px; padding: 0.5rem 1.1rem; font-size: 0.95rem; }
 
 /* ---------- Topo ---------- */
@@ -244,8 +268,14 @@ a { color: inherit; }
 .degrau--3 .degrau__palavra { color: var(--cor-verde); }
 
 /* ---------- O problema ---------- */
-.problema__grade { display: grid; gap: var(--espaco-4); }
-.problema__lista { list-style: none; margin: 0; padding: 0; }
+.problema__grade {
+  display: grid;
+  gap: var(--espaco-4);
+  /* No celular: título, conversa, lista. No computador a conversa vai para a direita. */
+  grid-template-areas: "titulo" "conversa" "lista";
+}
+.problema__grade h2 { grid-area: titulo; margin: 0; }
+.problema__lista { grid-area: lista; list-style: none; margin: 0; padding: 0; }
 .problema__lista li {
   position: relative;
   padding: var(--espaco-2) 0 var(--espaco-2) 2rem;
@@ -265,6 +295,37 @@ a { color: inherit; }
   border: 2px solid var(--cor-laranja);
 }
 
+/* A conversa perdida: mesmos balões da demonstração, mas a resposta
+   chega 2 horas depois. É o "antes" da demonstração logo abaixo. */
+.conversa-perdida { grid-area: conversa; margin: 0; width: 100%; max-width: 440px; justify-self: center; }
+.conversa-perdida__tela {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin: 0;
+  padding: var(--espaco-3) var(--espaco-2);
+  border-radius: var(--raio);
+  background: #ECE5DD; /* fundo de conversa, como no WhatsApp */
+}
+/* O aviso do meio, no formato das datas do WhatsApp */
+.conversa-perdida__pausa {
+  align-self: center;
+  margin: var(--espaco-2) 0;
+  padding: 0.3rem 0.8rem;
+  border-radius: 8px;
+  background: var(--cor-azul-noite);
+  color: var(--cor-branco);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+.conversa-perdida__rotulo {
+  margin-top: var(--espaco-1);
+  color: var(--cor-cinza);
+  font-size: 0.95rem;
+  text-align: center;
+}
+
 /* ---------- Serviços ---------- */
 .secao--branca { background: var(--cor-branco); }
 .servicos__grade { display: grid; gap: var(--espaco-3); }
@@ -275,8 +336,11 @@ a { color: inherit; }
   border: 1px solid var(--cor-borda);
   border-top: 4px solid var(--cor-laranja);
   border-radius: 4px var(--raio) var(--raio) var(--raio);
-  background: var(--cor-fundo);
+  background: var(--cor-branco);
 }
+/* Anúncios: serviço extra, cartão mais discreto (sem a faixa laranja) */
+.cartao--extra { border-top: 1px solid var(--cor-borda); border-radius: var(--raio); }
+.cartao--extra h3 { font-size: 1.1rem; }
 .cartao p { color: var(--cor-cinza); }
 .cartao .botao { margin-top: auto; align-self: flex-start; }
 .lista-check { list-style: none; margin: 0 0 var(--espaco-3); padding: 0; }
@@ -395,7 +459,8 @@ a { color: inherit; }
 }
 .msg time { display: block; text-align: right; font-size: 0.7rem; color: #5B6770; margin-top: 0.15rem; }
 .msg--cliente { align-self: flex-start; background: var(--cor-branco); border-top-left-radius: 2px; }
-.msg--robo { align-self: flex-end; background: #D9FDD3; border-top-right-radius: 2px; }
+.msg--robo,
+.msg--voce { align-self: flex-end; background: #D9FDD3; border-top-right-radius: 2px; }
 
 /* Animação: só quando o JS ligar a classe demo--animando */
 .demo--animando .msg { opacity: 0; transform: translateY(8px); transition: opacity 0.35s, transform 0.35s; }
@@ -407,6 +472,7 @@ a { color: inherit; }
   padding: var(--espaco-3);
   border: 1px solid var(--cor-borda);
   border-radius: var(--raio);
+  background: var(--cor-branco);
 }
 .case__ramo { color: var(--cor-cinza); }
 .case dt { font-weight: 600; }
@@ -529,6 +595,11 @@ a { color: inherit; }
   color: var(--cor-azul-noite);
   border: 2px solid var(--cor-azul-noite);
   box-shadow: 0 6px 18px rgba(11, 27, 51, 0.3);
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+.whatsapp-flutuante:hover {
+  transform: scale(1.08);
+  box-shadow: 0 10px 24px rgba(11, 27, 51, 0.35);
 }
 .whatsapp-flutuante svg { width: 30px; height: 30px; }
 
@@ -537,8 +608,17 @@ a { color: inherit; }
   .secao { padding: var(--espaco-6) 0; }
   .degraus { height: 260px; }
   .servicos__grade { grid-template-columns: repeat(2, 1fr); }
-  /* No tablet, o 3º cartão ocupa a linha inteira em vez de ficar sozinho */
-  .servicos__grade .cartao:last-child:nth-child(odd) { grid-column: 1 / -1; }
+  /* WhatsApp e site lado a lado; anúncios numa faixa embaixo, mais baixa */
+  .cartao--extra {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    column-gap: var(--espaco-4);
+    align-items: center;
+  }
+  .cartao--extra > * { grid-column: 1; }
+  .cartao--extra .botao { grid-column: 2; grid-row: 1 / span 3; margin: 0; align-self: center; }
+  .cartao--extra .lista-check { display: flex; flex-wrap: wrap; column-gap: var(--espaco-3); margin-bottom: 0; }
   .passos { grid-template-columns: repeat(2, 1fr); gap: var(--espaco-4); }
   .sobre__grade { grid-template-columns: 280px 1fr; }
   .resultados__grade { grid-template-columns: repeat(2, 1fr); }
@@ -574,11 +654,16 @@ a { color: inherit; }
     gap: var(--espaco-5);
   }
   .degraus { height: 340px; }
-  .problema__grade { grid-template-columns: 1fr 1.1fr; align-items: start; }
+  .problema__grade {
+    grid-template-columns: 1fr 1fr;
+    grid-template-areas: "titulo conversa" "lista conversa";
+    grid-template-rows: auto 1fr;
+    column-gap: var(--espaco-5);
+    align-items: start;
+  }
+  .conversa-perdida { justify-self: end; }
   .demo__grade { grid-template-columns: 1fr 1fr; gap: var(--espaco-5); }
   .contato__grade { grid-template-columns: 1fr 1.1fr; gap: var(--espaco-5); align-items: start; }
-  .servicos__grade { grid-template-columns: repeat(3, 1fr); }
-  .servicos__grade .cartao:last-child:nth-child(odd) { grid-column: auto; }
   .passos { grid-template-columns: repeat(4, 1fr); gap: var(--espaco-3); }
   .sobre__grade { grid-template-columns: 340px 1fr; gap: var(--espaco-5); }
   .perguntas__grade { grid-template-columns: 1fr 2fr; align-items: start; }

@@ -78,9 +78,9 @@
 
       <nav class="topo__nav" id="menu-principal" aria-label="Principal">
         <ul>
+          <li><a href="#demonstracao">Demonstração</a></li>
           <li><a href="#servicos">Serviços</a></li>
           <li><a href="#como-funciona">Como funciona</a></li>
-          <li><a href="#demonstracao">Demonstração</a></li>
           <li><a href="#perguntas">Perguntas</a></li>
         </ul>
         <a class="botao botao--pequeno" data-wa="padrao"
@@ -97,7 +97,7 @@
     <section class="hero secao--escura" id="inicio" aria-labelledby="titulo-inicio">
       <div class="container hero__grade">
         <div class="hero__texto">
-          <p class="hero__local">Para pequenos negócios de <span class="sem-quebra">Brasília-DF</span></p>
+          <p class="hero__local">Para negócios que vendem pelo WhatsApp</p>
           <h1 id="titulo-inicio">Mais clientes chegando. Menos tempo respondendo a mesma pergunta.</h1>
           <p class="hero__sub">
             A Upgrade Lab faz o site do seu negócio, cuida dos anúncios que levam
@@ -126,6 +126,19 @@
     <section class="secao" id="problema" aria-labelledby="titulo-problema">
       <div class="container problema__grade">
         <h2 id="titulo-problema">O cliente mandou mensagem. Você viu duas horas depois.</h2>
+
+        <!-- A conversa que todo dono de negócio já viveu: a resposta
+             chega tarde e o cliente já foi embora. -->
+        <figure class="conversa-perdida">
+          <ol class="conversa-perdida__tela">
+            <li class="msg msg--cliente">Oi! Vocês têm horário hoje à tarde? <time>14:02</time></li>
+            <li class="conversa-perdida__pausa">2 horas depois</li>
+            <li class="msg msg--voce">Oi, tudo bem? Temos sim! Pode ser às 17h? <time>16:10</time></li>
+            <li class="msg msg--cliente">Obrigado, mas já resolvi com outro lugar. <time>16:12</time></li>
+          </ol>
+          <figcaption class="conversa-perdida__rotulo">Exemplo de conversa</figcaption>
+        </figure>
+
         <ul class="problema__lista">
           <li>Cliente que espera resposta vai embora e fecha com o concorrente.</li>
           <li>O dia passa respondendo as mesmas perguntas: preço, horário, endereço.</li>
@@ -136,42 +149,51 @@
     </section>
     <!-- ===== FIM: PROBLEMA ===== -->
 
+    <!-- ===== SEÇÃO: DEMONSTRACAO ===== -->
+    <section class="secao secao--branca" id="demonstracao" aria-labelledby="titulo-demo">
+      <div class="container demo__grade">
+        <div class="demo__texto">
+          <h2 id="titulo-demo">Agora com o atendente com IA</h2>
+          <p>Um cliente chama às 23h14 pedindo orçamento de pintura. Ninguém da equipe está acordado e, mesmo assim, ele sai da conversa com a visita marcada.</p>
+          <p>É isso que o WhatsApp com IA faz pelo seu negócio: responde na hora, anota o que importa e deixa tudo pronto para você.</p>
+          <a class="botao" data-wa="demo" data-demo-botao
+             href="https://wa.me/5561981788041?text=Ol%C3%A1!%20Vi%20a%20conversa%20de%20exemplo%20no%20site%20e%20quero%20algo%20assim%20para%20o%20meu%20neg%C3%B3cio."
+             target="_blank" rel="noopener">Chamar no WhatsApp</a>
+        </div>
+
+        <figure class="demo-celular">
+          <figcaption class="demo-celular__rotulo">Exemplo de conversa</figcaption>
+          <div class="demo-celular__tela">
+            <div class="demo-celular__topo">
+              <span class="demo-celular__avatar" aria-hidden="true"></span>
+              <span>
+                <strong>Pinturas e Reformas</strong>
+                <small>atendimento automático</small>
+              </span>
+            </div>
+            <ol class="demo-chat">
+              <li class="msg msg--cliente">Boa noite! Vocês fazem pintura de apartamento? <time>23:14</time></li>
+              <li class="msg msg--robo">Boa noite! Fazemos sim. Para preparar o seu orçamento: quantos cômodos são e em qual cidade do DF? <time>23:14</time></li>
+              <li class="msg msg--cliente">3 quartos e sala, em Águas Claras. <time>23:15</time></li>
+              <li class="msg msg--robo">Anotado! A visita para medir pode ser de manhã ou à tarde? <time>23:15</time></li>
+              <li class="msg msg--cliente">Sábado de manhã. <time>23:16</time></li>
+              <li class="msg msg--robo">Combinado: visita no sábado de manhã. Já passei os seus dados para a equipe. Qualquer dúvida, é só chamar aqui. <time>23:16</time></li>
+            </ol>
+          </div>
+        </figure>
+      </div>
+    </section>
+    <!-- ===== FIM: DEMONSTRACAO ===== -->
+
     <!-- ===== SEÇÃO: SERVICOS ===== -->
-    <section class="secao secao--branca" id="servicos" aria-labelledby="titulo-servicos">
+    <section class="secao" id="servicos" aria-labelledby="titulo-servicos">
       <div class="container">
         <div class="secao__intro">
-          <h2 id="titulo-servicos">Três serviços. Contrate um ou todos.</h2>
-          <p>Cada um resolve uma parte do problema. Juntos, cuidam do caminho inteiro: da pessoa que ainda não te conhece até o pedido de orçamento.</p>
+          <h2 id="titulo-servicos">WhatsApp com IA e site. Contrate um ou os dois.</h2>
+          <p>O atendente responde quem chama no WhatsApp. O site faz o seu negócio ser encontrado e passar confiança para quem ainda não te conhece.</p>
         </div>
 
         <div class="servicos__grade">
-          <article class="cartao">
-            <h3>Site que passa confiança</h3>
-            <p>Quem te encontra no Google ou no Instagram vê um negócio sério e chama no WhatsApp.</p>
-            <ul class="lista-check">
-              <li>Feito para abrir rápido no celular</li>
-              <li>Botão de WhatsApp em todas as partes</li>
-              <li>Aparece para quem busca em Brasília</li>
-              <li>No ar em até 10 dias</li>
-            </ul>
-            <a class="botao botao--contorno" data-wa="sites"
-               href="https://wa.me/5561981788041?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20quero%20saber%20sobre%20um%20site%20para%20o%20meu%20neg%C3%B3cio."
-               target="_blank" rel="noopener">Quero um site</a>
-          </article>
-
-          <article class="cartao">
-            <h3>Anúncios que trazem gente</h3>
-            <p>Anúncios no Google e no Instagram para quem está perto e precisa do que você vende.</p>
-            <ul class="lista-check">
-              <li>Mostrados para pessoas da sua região</li>
-              <li>Você vê quanto gastou e quantos chamaram</li>
-              <li>Ajustes todo mês para render mais</li>
-            </ul>
-            <a class="botao botao--contorno" data-wa="marketing"
-               href="https://wa.me/5561981788041?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20quero%20saber%20sobre%20an%C3%BAncios%20para%20o%20meu%20neg%C3%B3cio."
-               target="_blank" rel="noopener">Quero anunciar</a>
-          </article>
-
           <article class="cartao">
             <h3>WhatsApp que atende sozinho</h3>
             <p>Um atendente com IA que conversa com o seu cliente na hora, até de madrugada e no fim de semana.</p>
@@ -184,6 +206,33 @@
             <a class="botao botao--contorno" data-wa="whatsappIA"
                href="https://wa.me/5561981788041?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20quero%20saber%20sobre%20o%20atendimento%20autom%C3%A1tico%20no%20WhatsApp."
                target="_blank" rel="noopener">Quero no meu WhatsApp</a>
+          </article>
+
+          <article class="cartao">
+            <h3>Site que passa confiança</h3>
+            <p>Quem te encontra no Google ou no Instagram vê um negócio sério e chama no WhatsApp.</p>
+            <ul class="lista-check">
+              <li>Feito para abrir rápido no celular</li>
+              <li>Botão de WhatsApp em todas as partes</li>
+              <li>Aparece no Google para quem busca na sua cidade</li>
+              <li>No ar em até 10 dias</li>
+            </ul>
+            <a class="botao botao--contorno" data-wa="sites"
+               href="https://wa.me/5561981788041?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20quero%20saber%20sobre%20um%20site%20para%20o%20meu%20neg%C3%B3cio."
+               target="_blank" rel="noopener">Quero um site</a>
+          </article>
+
+          <article class="cartao cartao--extra">
+            <h3>Anúncios que trazem gente</h3>
+            <p>Também faço anúncios no Google e no Instagram para quem está perto e precisa do que você vende.</p>
+            <ul class="lista-check">
+              <li>Mostrados para pessoas da sua região</li>
+              <li>Você vê quanto gastou e quantos chamaram</li>
+              <li>Ajustes todo mês para render mais</li>
+            </ul>
+            <a class="botao botao--contorno" data-wa="marketing"
+               href="https://wa.me/5561981788041?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20quero%20saber%20sobre%20an%C3%BAncios%20para%20o%20meu%20neg%C3%B3cio."
+               target="_blank" rel="noopener">Quero anunciar</a>
           </article>
         </div>
 
@@ -226,47 +275,11 @@
     </section>
     <!-- ===== FIM: COMO_FUNCIONA ===== -->
 
-    <!-- ===== SEÇÃO: DEMONSTRACAO ===== -->
-    <section class="secao" id="demonstracao" aria-labelledby="titulo-demo">
-      <div class="container demo__grade">
-        <div class="demo__texto">
-          <h2 id="titulo-demo">Veja o atendente trabalhando</h2>
-          <p>Um cliente chama às 23h14 pedindo orçamento de pintura. Ninguém da equipe está acordado e, mesmo assim, ele sai da conversa com a visita marcada.</p>
-          <p>É isso que o WhatsApp com IA faz pelo seu negócio: responde na hora, anota o que importa e deixa tudo pronto para você.</p>
-          <a class="botao" data-wa="demo" data-demo-botao
-             href="https://wa.me/5561981788041?text=Ol%C3%A1!%20Vi%20a%20conversa%20de%20exemplo%20no%20site%20e%20quero%20algo%20assim%20para%20o%20meu%20neg%C3%B3cio."
-             target="_blank" rel="noopener">Chamar no WhatsApp</a>
-        </div>
-
-        <figure class="demo-celular">
-          <figcaption class="demo-celular__rotulo">Exemplo de conversa</figcaption>
-          <div class="demo-celular__tela">
-            <div class="demo-celular__topo">
-              <span class="demo-celular__avatar" aria-hidden="true"></span>
-              <span>
-                <strong>Pinturas e Reformas</strong>
-                <small>atendimento automático</small>
-              </span>
-            </div>
-            <ol class="demo-chat">
-              <li class="msg msg--cliente">Boa noite! Vocês fazem pintura de apartamento? <time>23:14</time></li>
-              <li class="msg msg--robo">Boa noite! Fazemos sim. Para preparar o seu orçamento: quantos cômodos são e em qual cidade do DF? <time>23:14</time></li>
-              <li class="msg msg--cliente">3 quartos e sala, em Águas Claras. <time>23:15</time></li>
-              <li class="msg msg--robo">Anotado! A visita para medir pode ser de manhã ou à tarde? <time>23:15</time></li>
-              <li class="msg msg--cliente">Sábado de manhã. <time>23:16</time></li>
-              <li class="msg msg--robo">Combinado: visita no sábado de manhã. Já passei os seus dados para a equipe. Qualquer dúvida, é só chamar aqui. <time>23:16</time></li>
-            </ol>
-          </div>
-        </figure>
-      </div>
-    </section>
-    <!-- ===== FIM: DEMONSTRACAO ===== -->
-
     <!-- ===== SEÇÃO: RESULTADOS ===== -->
     <!-- Fica escondida (hidden) até ter o primeiro case real.
          Para mostrar: em js/config.js, mude mostrarPortfolio para true.
          NUNCA coloque números inventados aqui. -->
-    <section class="secao secao--branca" id="resultados" aria-labelledby="titulo-resultados" hidden>
+    <section class="secao" id="resultados" aria-labelledby="titulo-resultados" hidden>
       <div class="container">
         <div class="secao__intro">
           <h2 id="titulo-resultados">Resultados</h2>
