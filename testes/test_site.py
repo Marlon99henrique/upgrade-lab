@@ -48,6 +48,11 @@ class Pagina(HTMLParser):
     def handle_comment(self, data):
         self.comentarios.append(data)
 
+    @property
+    def texto_limpo(self):
+        """Texto com espaços e quebras de linha juntados num espaço só."""
+        return " ".join(self.texto.split())
+
     def todas(self, tag):
         return [a for t, a in self.tags if t == tag]
 
@@ -91,6 +96,84 @@ class TestCoresEFontes(unittest.TestCase):
                 self.assertEqual(arquivo.parent, (SITE / "fonts").resolve())
                 usadas.add(arquivo.name)
         self.assertEqual(usadas, self.FONTES)
+
+
+# ---------------------------------------------------------------- Task 3
+class TestIndexBase(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.html = ler("index.html")
+        cls.p = analisar("index.html")
+
+    def meta(self, **filtro):
+        for a in self.p.todas("meta"):
+            if all(a.get(k) == v for k, v in filtro.items()):
+                return a.get("content", "")
+        return None
+
+    def test_lang(self):
+        self.assertEqual(self.p.todas("html")[0].get("lang"), "pt-BR")
+
+    def test_um_h1(self):
+        self.assertEqual(len(self.p.todas("h1")), 1)
+
+    def test_head_seo(self):
+        titulo = re.search(r"<title>(.*?)</title>", self.html, re.S).group(1)
+        self.assertIn("Brasília", titulo)
+        self.assertIn("Brasília", self.meta(name="description"))
+        for prop in ("og:title", "og:description", "og:url"):
+            self.assertTrue(self.meta(property=prop), prop)
+        self.assertTrue(self.meta(property="og:image").endswith("og-image.png"))
+        self.assertTrue(self.meta(name="twitter:card"))
+        self.assertTrue(self.meta(name="viewport"))
+        canon = [a for a in self.p.todas("link") if a.get("rel") == "canonical"]
+        self.assertEqual(canon[0]["href"], "https://upgradelabdf.com.br/")
+
+    def test_jsonld(self):
+        bruto = re.search(
+            r'<script type="application/ld\+json">(.*?)</script>', self.html, re.S
+        ).group(1)
+        dados = json.loads(bruto)
+        self.assertEqual(dados["@type"], "ProfessionalService")
+        self.assertEqual(dados["name"], "Upgrade Lab")
+        self.assertIn("Brasília", json.dumps(dados["areaServed"], ensure_ascii=False))
+        self.assertIn("url", dados)
+        self.assertIn("telephone", dados)
+
+    def test_slogan(self):
+        self.assertIn("Testado, medido, melhorado.", self.p.texto_limpo)
+
+    def test_links_whatsapp_tem_reserva(self):
+        links = [a for a in self.p.todas("a") if "data-wa" in a]
+        self.assertTrue(links)
+        for a in links:
+            self.assertTrue(a.get("href", "").startswith("https://wa.me/55"), a)
+            self.assertEqual(a.get("target"), "_blank", a)
+            self.assertIn("noopener", a.get("rel", ""), a)
+        chaves = {a["data-wa"] for a in links}
+        self.assertIn("flutuante", chaves)
+        self.assertIn("hero", chaves)
+
+    def test_scripts_classicos(self):
+        scripts = [a for a in self.p.todas("script") if "src" in a]
+        self.assertFalse([a for a in self.p.todas("script") if a.get("type") == "module"])
+        self.assertEqual(
+            [a["src"] for a in scripts], ["js/config.js", "js/whatsapp.js", "js/main.js"]
+        )
+        for a in scripts:
+            self.assertIn("defer", a)
+
+    def test_marcadores_de_secao(self):
+        for pos, nome in [(m.start(), m.group(1)) for m in
+                          re.finditer(r"<!-- ===== SEÇÃO: ([\w-]+) ===== -->", self.html)]:
+            fim = self.html.find(f"<!-- ===== FIM: {nome} ===== -->", pos)
+            self.assertGreater(fim, pos, f"falta o FIM da seção {nome}")
+        self.assertIn("SEÇÃO: TOPO", self.html)
+        self.assertIn("SEÇÃO: INICIO", self.html)
+
+    def test_sem_google_fonts(self):
+        for pagina in SITE.glob("*.html"):
+            self.assertNotIn("fonts.googleapis", pagina.read_text(encoding="utf-8"))
 
 
 if __name__ == "__main__":

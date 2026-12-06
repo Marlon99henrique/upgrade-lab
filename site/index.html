@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="sem-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- ===== SEO: o que o Google e o WhatsApp mostram quando alguém busca ou compartilha o link ===== -->
+  <title>Upgrade Lab | Sites, anúncios e WhatsApp com IA em Brasília</title>
+  <meta name="description" content="Site profissional, anúncios e atendimento automático no WhatsApp para pequenos negócios de Brasília-DF. Testado, medido, melhorado.">
+  <link rel="canonical" href="https://upgradelabdf.com.br/">
+  <meta name="theme-color" content="#0B1B33">
+
+  <!-- Prévia ao compartilhar no WhatsApp, Instagram e Facebook -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:site_name" content="Upgrade Lab">
+  <meta property="og:title" content="Upgrade Lab | Sites, anúncios e WhatsApp com IA em Brasília">
+  <meta property="og:description" content="Mais clientes chegando, menos tempo respondendo a mesma pergunta. Site, anúncios e WhatsApp que atende sozinho para pequenos negócios do DF.">
+  <meta property="og:url" content="https://upgradelabdf.com.br/">
+  <meta property="og:image" content="https://upgradelabdf.com.br/img/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <!-- Ícones da aba e da tela inicial do celular -->
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+
+  <!-- Ficha da empresa para o Google (schema.org) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ProfessionalService",
+    "name": "Upgrade Lab",
+    "slogan": "Testado, medido, melhorado.",
+    "description": "Sites, anúncios e atendimento automático no WhatsApp para pequenos negócios de Brasília-DF.",
+    "url": "https://upgradelabdf.com.br/",
+    "image": "https://upgradelabdf.com.br/img/og-image.png",
+    "telephone": "+55[NUMERO]",
+    "email": "[EMAIL]",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Brasília",
+      "addressRegion": "DF",
+      "addressCountry": "BR"
+    },
+    "areaServed": { "@type": "City", "name": "Brasília" }
+  }
+  </script>
+
+  <!-- Fonte do título carrega primeiro, para a primeira tela aparecer certa -->
+  <link rel="preload" href="fonts/sora-700.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/cores-e-fontes.css">
+  <link rel="stylesheet" href="css/estilo.css">
+
+  <!-- defer = o navegador baixa os scripts sem travar a página e roda na ordem -->
+  <script src="js/config.js" defer></script>
+  <script src="js/whatsapp.js" defer></script>
+  <script src="js/main.js" defer></script>
+</head>
+<body>
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+
+  <!-- ===== SEÇÃO: TOPO ===== -->
+  <header class="topo" id="topo">
+    <div class="container topo__linha">
+      <a class="marca" href="#inicio" aria-label="Upgrade Lab, voltar ao início">
+        <svg class="marca__icone" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+          <path d="M4 26h8v-7h8v-7h8" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span class="marca__nome">Upgrade Lab</span>
+      </a>
+
+      <button class="topo__menu-botao" type="button" aria-expanded="false" aria-controls="menu-principal">
+        <span class="topo__menu-icone" aria-hidden="true"></span>
+        Menu
+      </button>
+
+      <nav class="topo__nav" id="menu-principal" aria-label="Principal">
+        <ul>
+          <li><a href="#servicos">Serviços</a></li>
+          <li><a href="#como-funciona">Como funciona</a></li>
+          <li><a href="#demonstracao">Demonstração</a></li>
+          <li><a href="#perguntas">Perguntas</a></li>
+        </ul>
+        <a class="botao botao--pequeno" data-wa="padrao"
+           href="https://wa.me/55[NUMERO]?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Upgrade%20Lab%20e%20quero%20saber%20mais."
+           target="_blank" rel="noopener">Chamar no WhatsApp</a>
+      </nav>
+    </div>
+  </header>
+  <!-- ===== FIM: TOPO ===== -->
+
+  <main id="conteudo">
+
+    <!-- ===== SEÇÃO: INICIO ===== -->
+    <section class="hero secao--escura" id="inicio" aria-labelledby="titulo-inicio">
+      <div class="container hero__grade">
+        <div class="hero__texto">
+          <p class="hero__local">Para pequenos negócios de <span class="sem-quebra">Brasília-DF</span></p>
+          <h1 id="titulo-inicio">Mais clientes chegando. Menos tempo respondendo a mesma pergunta.</h1>
+          <p class="hero__sub">
+            A Upgrade Lab faz o site do seu negócio, cuida dos anúncios que levam
+            gente até ele e coloca no seu WhatsApp um atendente com IA que responde
+            na hora, até de madrugada.
+          </p>
+          <div class="hero__acoes">
+            <a class="botao" data-wa="hero"
+               href="https://wa.me/55[NUMERO]?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20quero%20levar%20o%20meu%20neg%C3%B3cio%20para%20o%20pr%C3%B3ximo%20n%C3%ADvel."
+               target="_blank" rel="noopener">Chamar no WhatsApp</a>
+            <a class="botao botao--contorno" href="#como-funciona">Ver como funciona</a>
+          </div>
+        </div>
+
+        <!-- O slogan sobe em degraus: é o "upgrade" desenhado -->
+        <p class="degraus">
+          <span class="degrau degrau--1"><span class="degrau__palavra">Testado,</span></span>
+          <span class="degrau degrau--2"><span class="degrau__palavra">medido,</span></span>
+          <span class="degrau degrau--3"><span class="degrau__palavra">melhorado.</span></span>
+        </p>
+      </div>
+    </section>
+    <!-- ===== FIM: INICIO ===== -->
+
+  </main>
+
+  <!-- Botão do WhatsApp que acompanha a rolagem -->
+  <a class="whatsapp-flutuante" data-wa="flutuante"
+     href="https://wa.me/55[NUMERO]?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Upgrade%20Lab%20e%20tenho%20uma%20d%C3%BAvida."
+     target="_blank" rel="noopener" aria-label="Conversar no WhatsApp">
+    <svg viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+      <path fill="currentColor" d="M16 3.2A12.7 12.7 0 0 0 5.1 22.4L3.3 28.8l6.6-1.7A12.7 12.7 0 1 0 16 3.2Zm0 23.2c-1.9 0-3.8-.5-5.4-1.5l-.4-.2-3.9 1 1-3.8-.3-.4A10.5 10.5 0 1 1 16 26.4Zm5.8-7.9c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2l-1 1.2c-.2.2-.4.2-.7.1a8.6 8.6 0 0 1-4.3-3.7c-.3-.6.3-.5.9-1.7.1-.2 0-.4 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.2.2 2.1 3.2 5.1 4.5 1.9.8 2.6.9 3.6.7.6-.1 1.9-.8 2.1-1.5.3-.7.3-1.4.2-1.5-.1-.1-.3-.2-.6-.4Z"/>
+    </svg>
+  </a>
+</body>
+</html>

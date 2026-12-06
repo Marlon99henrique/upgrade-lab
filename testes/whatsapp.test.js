@@ -81,3 +81,15 @@ test('toda chave data-wa do index.html existe em CONFIG.mensagens', () => {
     assert.ok(chave in CONFIG.mensagens, `mensagem faltando no config.js: ${chave}`);
   }
 });
+
+test('o href de reserva de cada data-wa é igual ao link que o JS monta', () => {
+  const arquivo = path.join(SITE, 'index.html');
+  if (!fs.existsSync(arquivo)) return;
+  const html = fs.readFileSync(arquivo, 'utf8');
+  const tags = [...html.matchAll(/<a\b[^>]*data-wa="(\w+)"[^>]*>/g)];
+  assert.ok(tags.length > 0);
+  for (const [tag, chave] of tags) {
+    const href = tag.match(/href="([^"]*)"/)[1].replace(/&amp;/g, '&');
+    assert.equal(href, montarLinkWhatsApp(CONFIG.geral.whatsapp, CONFIG.mensagens[chave]), chave);
+  }
+});

@@ -1,0 +1,289 @@
+/* =====================================================================
+   ESTILO DO SITE
+   Feito "celular primeiro": as regras sem @media valem para o celular;
+   os blocos @media (min-width: ...) ajustam para telas maiores.
+   As cores e fontes vêm de cores-e-fontes.css (var(--...)).
+   ===================================================================== */
+
+/* ---------- Base ---------- */
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+/* Rolagem suave só para quem não pediu "reduzir movimento" */
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}
+
+body {
+  margin: 0;
+  font-family: var(--fonte-texto);
+  font-size: 1.0625rem; /* 17px: confortável no celular */
+  line-height: 1.6;
+  color: var(--cor-texto);
+  background: var(--cor-fundo);
+}
+
+img, svg { display: block; max-width: 100%; }
+
+/* Mantém junto o que não pode quebrar de linha (ex.: Brasília-DF) */
+.sem-quebra { white-space: nowrap; }
+
+h1, h2, h3 {
+  font-family: var(--fonte-titulo);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  margin: 0 0 var(--espaco-2);
+  text-wrap: balance;
+}
+h1 { font-size: clamp(2.1rem, 7.2vw, 4rem); }
+h2 { font-size: clamp(1.75rem, 4.6vw, 2.75rem); }
+h3 { font-size: 1.25rem; font-weight: 600; letter-spacing: -0.01em; }
+p { margin: 0 0 var(--espaco-2); }
+
+a { color: inherit; }
+
+/* Contorno de foco bem visível para quem navega pelo teclado */
+:focus-visible {
+  outline: 3px solid var(--cor-laranja);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* Link "Pular para o conteúdo": só aparece ao usar Tab */
+.pular {
+  position: absolute;
+  left: var(--espaco-2);
+  top: -100px;
+  z-index: 100;
+  padding: var(--espaco-1) var(--espaco-2);
+  background: var(--cor-laranja);
+  color: var(--cor-azul-noite);
+  font-weight: 600;
+}
+.pular:focus { top: var(--espaco-1); }
+
+.container {
+  width: 100%;
+  max-width: var(--largura-max);
+  margin: 0 auto;
+  padding: 0 var(--espaco-3);
+}
+
+/* ---------- Seções ---------- */
+.secao {
+  padding: var(--espaco-5) 0;
+  scroll-margin-top: 72px; /* o topo fixo não cobre o título ao clicar no menu */
+}
+.secao--escura {
+  background: var(--cor-azul-noite);
+  color: var(--cor-branco);
+}
+.secao--escura p { color: var(--cor-texto-claro); }
+.secao__intro { max-width: 40rem; margin-bottom: var(--espaco-4); }
+.secao__intro p { color: var(--cor-cinza); font-size: 1.125rem; }
+.secao--escura .secao__intro p { color: var(--cor-texto-claro); }
+
+/* ---------- Botões ---------- */
+.botao {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px; /* área de toque confortável */
+  padding: 0.75rem 1.5rem;
+  border: 2px solid var(--cor-laranja);
+  border-radius: 999px;
+  background: var(--cor-laranja);
+  color: var(--cor-azul-noite); /* nunca branco sobre laranja: fica ilegível */
+  font-family: var(--fonte-titulo);
+  font-weight: 600;
+  font-size: 1rem;
+  text-decoration: none;
+  transition: background-color 0.15s, color 0.15s;
+}
+.botao:hover { background: #FFA155; border-color: #FFA155; }
+.botao--contorno {
+  background: transparent;
+  color: inherit;
+  border-color: currentColor;
+}
+.botao--contorno:hover { background: rgba(255, 255, 255, 0.08); border-color: currentColor; }
+.botao--pequeno { min-height: 44px; padding: 0.5rem 1.1rem; font-size: 0.95rem; }
+
+/* ---------- Topo ---------- */
+.topo {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 50;
+  background: rgba(11, 27, 51, 0.94);
+  color: var(--cor-branco);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+.topo__linha {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 64px;
+  gap: var(--espaco-2);
+}
+.marca {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  min-height: 44px;
+  text-decoration: none;
+  font-family: var(--fonte-titulo);
+  font-weight: 700;
+  font-size: 1.15rem;
+  letter-spacing: -0.02em;
+}
+.marca__icone { width: 28px; height: 28px; color: var(--cor-laranja); }
+
+.topo__menu-botao {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  padding: 0 0.9rem;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 999px;
+  background: transparent;
+  color: inherit;
+  font: 600 0.95rem var(--fonte-texto);
+  cursor: pointer;
+}
+.topo__menu-icone,
+.topo__menu-icone::before {
+  display: block;
+  width: 16px;
+  height: 2px;
+  background: currentColor;
+  position: relative;
+}
+.topo__menu-icone::before { content: ""; position: absolute; top: 5px; }
+.topo__menu-icone { top: -2px; }
+
+/* Celular: o menu fica escondido e abre embaixo do topo */
+.topo__nav {
+  display: none;
+  position: absolute;
+  inset: 100% 0 auto 0;
+  padding: var(--espaco-2) var(--espaco-3) var(--espaco-3);
+  background: var(--cor-azul-noite);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+.topo__nav.aberto { display: block; }
+/* Sem JS o botão não funciona, então o menu fica sempre visível */
+.sem-js .topo__nav { display: block; position: static; padding: 0 0 var(--espaco-2); }
+.sem-js .topo__menu-botao { display: none; }
+.topo__nav ul { list-style: none; margin: 0 0 var(--espaco-2); padding: 0; }
+.topo__nav li a {
+  display: block;
+  padding: 0.75rem 0;
+  text-decoration: none;
+  font-weight: 600;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* ---------- Primeira tela (hero) ---------- */
+.hero {
+  padding: calc(64px + var(--espaco-5)) 0 var(--espaco-5);
+  overflow: hidden;
+}
+.hero__grade { display: grid; gap: var(--espaco-5); }
+.hero .hero__local {
+  color: var(--cor-verde);
+  font-weight: 600;
+  margin-bottom: var(--espaco-3);
+}
+.hero h1 { max-width: 15ch; margin-bottom: var(--espaco-3); }
+.hero__sub { font-size: 1.125rem; max-width: 34rem; margin-bottom: var(--espaco-4); }
+.hero__acoes { display: flex; flex-wrap: wrap; gap: var(--espaco-2); }
+
+/* O slogan em degraus: cada palavra fica num degrau mais alto.
+   É o desenho do "upgrade". A régua embaixo é o "lab" (medir). */
+.degraus {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  align-items: end;
+  height: 210px;
+  margin: 0;
+  padding-bottom: 18px;
+  /* régua: tracinhos a cada 12px */
+  background:
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.35) 0 1px, transparent 1px 12px)
+    bottom left / 100% 10px no-repeat;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.35);
+}
+.degrau {
+  display: flex;
+  align-items: flex-start;
+  border-top: 4px solid var(--cor-laranja);
+  border-right: 4px solid var(--cor-laranja);
+  padding: 0.6rem 0.5rem 0 0;
+}
+.degrau--1 { height: 34%; }
+.degrau--2 { height: 64%; }
+.degrau--3 { height: 94%; border-right: 0; border-top-color: var(--cor-verde); }
+.degrau__palavra {
+  font-family: var(--fonte-titulo);
+  font-weight: 600;
+  font-size: clamp(0.95rem, 4.2vw, 1.5rem);
+  letter-spacing: -0.01em;
+  color: var(--cor-branco);
+}
+.degrau--3 .degrau__palavra { color: var(--cor-verde); }
+
+/* ---------- Botão flutuante do WhatsApp ---------- */
+.whatsapp-flutuante {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 40;
+  display: grid;
+  place-items: center;
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  background: var(--cor-whatsapp);
+  color: var(--cor-azul-noite);
+  border: 2px solid var(--cor-azul-noite);
+  box-shadow: 0 6px 18px rgba(11, 27, 51, 0.3);
+}
+.whatsapp-flutuante svg { width: 30px; height: 30px; }
+
+/* ---------- Tablet ---------- */
+@media (min-width: 768px) {
+  .secao { padding: var(--espaco-6) 0; }
+  .degraus { height: 260px; }
+}
+
+/* ---------- Computador ---------- */
+@media (min-width: 1024px) {
+  .topo__menu-botao { display: none; }
+  .topo__nav,
+  .sem-js .topo__nav {
+    display: flex;
+    align-items: center;
+    gap: var(--espaco-3);
+    position: static;
+    padding: 0;
+    background: none;
+    border: 0;
+  }
+  .topo__nav ul { display: flex; gap: var(--espaco-3); margin: 0; }
+  .topo__nav li a { border: 0; padding: 0.5rem 0; font-weight: 400; }
+  .topo__nav li a:hover { color: var(--cor-laranja); }
+
+  .hero { padding: calc(64px + var(--espaco-6)) 0 var(--espaco-6); }
+  .hero__grade {
+    grid-template-columns: 1.25fr 1fr;
+    align-items: end;
+    gap: var(--espaco-5);
+  }
+  .degraus { height: 340px; }
+}
