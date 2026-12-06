@@ -81,7 +81,7 @@ Para atualizar depois, entre no projeto e faça um novo envio da pasta `site`.
 2. No Cloudflare, clique em **Adicionar um domínio**, digite `upgradelabdf.com.br` e escolha o plano **Free**. O Cloudflare mostra dois **servidores DNS** (algo como `xxx.ns.cloudflare.com`).
 3. No registro.br, abra o domínio → **DNS** → **Alterar servidores DNS** e cole os dois servidores do Cloudflare. Pode levar algumas horas para valer.
 4. No Cloudflare, abra o projeto do Pages → **Domínios personalizados** → adicione `upgradelabdf.com.br` (e `www.upgradelabdf.com.br`).
-5. Teste: compartilhe o link no WhatsApp. Deve aparecer a imagem com "Upgrade Lab, testado, medido, melhorado".
+5. Teste: compartilhe o link no WhatsApp. Deve aparecer a imagem com "Upgrade Lab, testado, validado, melhorado".
 
 ## Como reaproveitar para um cliente
 

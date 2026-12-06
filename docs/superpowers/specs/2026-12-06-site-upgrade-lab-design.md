@@ -20,7 +20,7 @@ O site é a **vitrine** da empresa. Ele precisa:
 
 Meta de negócio: 15 clientes com mensalidade, depois 25.
 
-**Nome e slogan (decididos):** Upgrade Lab — *"Testado, medido, melhorado."*
+**Nome e slogan (decididos):** Upgrade Lab — *"Testado, validado, melhorado."* (trocado em 2026-12-06: o dono não gostou de "medido"; "validado" mantém o tom de laboratório e o slogan continua terminando no resultado)
 O nome é parte do marketing: quando alguém elogia a mudança de um cliente, a resposta é "claro que mudou, deu um upgrade". "Lab" conecta com a história do dono (Ciência de Dados, iniciação científica) e com a promessa de **medir resultado**, que será a base do portfólio.
 
 ## 2. Público e tom
@@ -77,7 +77,7 @@ Tom: português do Brasil simples, direto, próximo. Falar de resultado ("mais c
 |---|---|---|
 | Azul-noite | `#0B1B33` | Fundo das seções escuras, títulos |
 | Laranja-amanhecer | `#FF8A2B` | Botões e destaques. **Texto sobre ele sempre azul-noite** (7,3:1). Branco sobre laranja é proibido (2,3:1) |
-| Verde-resultado | `#2ED3A0` | Números, resultados, ícones de "medido" (sobre azul-noite: 9:1) |
+| Verde-resultado | `#2ED3A0` | Números, resultados, destaque do "melhorado" (sobre azul-noite: 9:1) |
 | Fundo claro | `#F7F8FB` | Fundo das seções claras |
 | Texto | `#1A2233` | Texto corrido (15:1 no fundo claro) |
 | Cinza | `#55607A` | Texto secundário (5,9:1 no fundo claro) |
@@ -114,7 +114,7 @@ Regra do modelo: **para fazer o site de um cliente, o dono mexe em `cores-e-font
 ## 8. Seções da página (ordem)
 
 1. **Topo fixo:** logo, menu simples (Serviços, Como funciona, Demonstração, Perguntas), botão "Chamar no WhatsApp". No celular, o menu vira um botão de abrir/fechar.
-2. **Hero:** frase de impacto sobre levar o negócio para o próximo nível + subtítulo dizendo concretamente o que é feito (site, anúncios e WhatsApp que atende sozinho) + botão de WhatsApp + slogan "Testado, medido, melhorado." visível.
+2. **Hero:** frase de impacto sobre levar o negócio para o próximo nível + subtítulo dizendo concretamente o que é feito (site, anúncios e WhatsApp que atende sozinho) + botão de WhatsApp + slogan "Testado, validado, melhorado." visível.
 3. **O problema:** perde cliente por demorar a responder; repete as mesmas respostas o dia todo; não tem site que passa confiança; ninguém encontra o negócio no Google.
 4. **Serviços (3 cartões, contratáveis separados ou juntos):** Sites · Marketing digital · Agente de IA no WhatsApp. Cada cartão: frase de resultado, 3–4 itens do que entrega, botão de WhatsApp com mensagem pré-preenchida citando o serviço. Abaixo dos cartões, uma faixa: "Juntos funcionam melhor: o site atrai, os anúncios trazem gente, o WhatsApp atende na hora." com botão "Quero o pacote completo".
 5. **Como funciona (4 passos):** conversa → montagem → no ar em até 10 dias → acompanhamento mensal (medir e melhorar).

@@ -141,7 +141,7 @@ class TestIndexBase(unittest.TestCase):
         self.assertIn("telephone", dados)
 
     def test_slogan(self):
-        self.assertIn("Testado, medido, melhorado.", self.p.texto_limpo)
+        self.assertIn("Testado, validado, melhorado.", self.p.texto_limpo)
 
     def test_links_whatsapp_tem_reserva(self):
         links = [a for a in self.p.todas("a") if "data-wa" in a]
@@ -336,7 +336,7 @@ class TestContatoELegais(unittest.TestCase):
         hrefs = [a.get("href") for a in r.todas("a")]
         self.assertIn("privacidade.html", hrefs)
         self.assertIn("termos.html", hrefs)
-        for texto in ("Testado, medido, melhorado.", "Brasília-DF"):
+        for texto in ("Testado, validado, melhorado.", "Brasília-DF"):
             self.assertIn(texto, r.texto_limpo)
         self.assertTrue([h for h in hrefs if h and h.startswith("mailto:")], "falta o e-mail")
         self.assertTrue([h for h in hrefs if h and "instagram.com/" in h], "falta o Instagram")

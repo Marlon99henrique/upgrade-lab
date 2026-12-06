@@ -16,7 +16,7 @@
 - **Nenhum preço** no site: proibido `R$`, "adesão", "a partir de" em `site/**`.
 - **Nada inventado:** nenhum depoimento, cliente, número ou resultado. Placeholders entre colchetes: `[NUMERO]`, `[NOME]`, `[EMAIL]`, `[INSTAGRAM]`, `[NOME/CPF ou CNPJ]`, `[FORNECEDOR DE IA — A CONFIRMAR]`, `[A CONFIRMAR]`, `[AGUARDANDO PRIMEIROS CLIENTES]`.
 - Não citar iFood.
-- Slogan exato: `Testado, medido, melhorado.`
+- Slogan exato: `Testado, validado, melhorado.`
 - Cores exatas: azul-noite `#0B1B33`, laranja `#FF8A2B`, verde `#2ED3A0`, fundo `#F7F8FB`, texto `#1A2233`, cinza `#55607A`, WhatsApp `#25D366`. Texto sobre laranja sempre azul-noite.
 - Fontes locais: Sora 600/700 (títulos), Inter 400/600 (texto), `.woff2`, `font-display: swap`. Proibido `fonts.googleapis.com`.
 - Mobile-first a partir de 360px; texto ≥ 16px; áreas de toque ≥ 44px; foco visível; um único `<h1>`.
@@ -164,7 +164,7 @@ Comandos de teste (rodar da raiz do projeto):
   - `test_um_h1`: exatamente 1 `<h1>`.
   - `test_head_seo`: `<title>` e `meta[name=description]` contêm "Brasília"; existem `og:title`, `og:description`, `og:image` (termina em `og-image.png`), `og:url`, `twitter:card`; `link[rel=canonical]` = `https://upgradelabdf.com.br/`; `meta[name=viewport]`.
   - `test_jsonld`: `script[type="application/ld+json"]` faz `json.loads`, `@type` = `ProfessionalService`, tem `name` = `Upgrade Lab`, `areaServed` contendo "Brasília", `url`, `telephone`.
-  - `test_slogan`: texto contém `Testado, medido, melhorado.`
+  - `test_slogan`: texto contém `Testado, validado, melhorado.`
   - `test_links_whatsapp_tem_reserva`: todo `a[data-wa]` tem `href` começando com `https://wa.me/55`, `target="_blank"` e `rel` contendo `noopener`; existe pelo menos um com `data-wa="flutuante"` e um com `data-wa="hero"`.
   - `test_scripts_classicos`: nenhum `<script type="module">`; `config.js`, `whatsapp.js`, `main.js` nessa ordem, todos com `defer`.
   - `test_marcadores_de_secao`: para cada `SEÇÃO: X` existe `FIM: X` depois dele.
