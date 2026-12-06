@@ -359,5 +359,57 @@ class TestContatoELegais(unittest.TestCase):
                     self.assertIn("noopener", a.get("rel", ""), f"{pagina.name}: {a}")
 
 
+# ---------------------------------------------------------------- Task 7
+def tamanho_png(caminho):
+    """Largura e altura de um PNG, lidas do cabeçalho do arquivo."""
+    with open(caminho, "rb") as f:
+        cabecalho = f.read(24)
+    assert cabecalho[:8] == bytes.fromhex("89504e470d0a1a0a"), "não é PNG"
+    return struct.unpack(">II", cabecalho[16:24])
+
+
+class TestArquivos(unittest.TestCase):
+    def test_referencias_locais_existem(self):
+        externos = ("http:", "https:", "#", "mailto:", "tel:")
+        for pagina in SITE.glob("*.html"):
+            for _, a in analisar(pagina.name).tags:
+                for attr in ("href", "src"):
+                    valor = a.get(attr)
+                    if not valor or valor.startswith(externos):
+                        continue
+                    alvo = SITE / valor.split("#")[0].split("?")[0]
+                    self.assertTrue(alvo.is_file(), f"{pagina.name}: {valor} não existe")
+        for css in (SITE / "css").glob("*.css"):
+            for url in re.findall(r"url\(['\"]?([^'\")]+)['\"]?\)", css.read_text(encoding="utf-8")):
+                if url.startswith(("data:", "http")):
+                    continue
+                self.assertTrue((css.parent / url).resolve().is_file(), f"{css.name}: {url}")
+
+    def test_imagens_com_alt(self):
+        for pagina in SITE.glob("*.html"):
+            for img in analisar(pagina.name).todas("img"):
+                self.assertIn("alt", img, f"{pagina.name}: {img}")
+
+    def test_og_image(self):
+        self.assertEqual(tamanho_png(SITE / "img" / "og-image.png"), (1200, 630))
+        self.assertEqual(tamanho_png(SITE / "img" / "apple-touch-icon.png"), (180, 180))
+
+    def test_logo_e_favicon(self):
+        for nome in ("logo.svg", "favicon.svg", "foto-placeholder.svg"):
+            raiz = ET.parse(SITE / "img" / nome).getroot()
+            self.assertTrue(raiz.tag.endswith("svg"), nome)
+
+    def test_robots_sitemap(self):
+        self.assertIn("Sitemap: https://upgradelabdf.com.br/sitemap.xml", ler("robots.txt"))
+        raiz = ET.parse(SITE / "sitemap.xml").getroot()
+        ns = {"s": "http://www.sitemaps.org/schemas/sitemap/0.9"}
+        urls = {u.text for u in raiz.findall("s:url/s:loc", ns)}
+        self.assertEqual(urls, {
+            "https://upgradelabdf.com.br/",
+            "https://upgradelabdf.com.br/privacidade.html",
+            "https://upgradelabdf.com.br/termos.html",
+        })
+
+
 if __name__ == "__main__":
     unittest.main()
