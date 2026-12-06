@@ -18,7 +18,8 @@ site/                      ← o site. SÓ ESTA PASTA vai para a internet.
   robots.txt, sitemap.xml  ← ajudam o Google a encontrar as páginas
 testes/                    ← testes automáticos (conferem as regras do site)
 scripts/                   ← ferramentas: gerar imagens, mostrar links
-docs/                      ← design e plano. TEM PREÇOS INTERNOS: nunca publique.
+docs/                      ← design e plano do site (não vão para o site, mas ficam visíveis no GitHub)
+.github/workflows/         ← automação que testa e publica a pasta site/ no GitHub Pages
 ```
 
 Cada seção do `index.html` começa com `<!-- ===== SEÇÃO: NOME ===== -->` e termina com `<!-- ===== FIM: NOME ===== -->`. Assim fica fácil achar, mudar ou apagar uma parte inteira.
@@ -62,32 +63,41 @@ Se tudo estiver certo, aparece `OK` e `fail 0`. Se algo falhar, a mensagem diz o
 - `demoAoVivo: true`: quando o robô do WhatsApp estiver pronto, o botão da demonstração vira **"Teste você mesmo"**.
 - `mostrarPortfolio: true`: mostra a seção **Resultados**. Antes, preencha os cartões (`<article class="case">`) no `index.html` com dados **reais** do cliente. Nunca coloque números inventados.
 
-## Como publicar no Cloudflare Pages
+## Como publicar no GitHub Pages
 
-É grátis.
+É grátis. O repositório precisa ser **público**: qualquer pessoa pode ver os arquivos do projeto, mas só a pasta `site` vira o site.
 
-1. Crie uma conta em `dash.cloudflare.com`.
-2. Vá em **Workers e Pages** → **Criar** → **Pages** → **Enviar arquivos** (*Upload assets*).
-3. Dê um nome ao projeto (ex.: `upgradelab`) e **envie a pasta `site`**. Atenção: a pasta `site`, nunca a pasta do projeto inteiro, porque a pasta `docs` tem os seus preços internos.
-4. Pronto: o site fica no ar num endereço tipo `upgradelab.pages.dev`.
+**Uma vez só, para ligar:**
 
-Para atualizar depois, entre no projeto e faça um novo envio da pasta `site`.
+1. No repositório no GitHub, vá em **Settings → Pages**.
+2. Em **Source**, escolha **GitHub Actions**.
 
-(Mais para frente, dá para ligar o Cloudflare ao GitHub e publicar sozinho a cada mudança. Nesse caso, configure o **diretório de saída** como `site`.)
+**Para publicar:** é só enviar as mudanças (`git push`). A automação em `.github/workflows/publicar.yml` faz o resto:
+
+1. Roda os testes. **Se algum falhar, nada é publicado** (o site antigo continua no ar).
+2. Publica só a pasta `site`.
+
+Acompanhe na aba **Actions** do repositório: bolinha verde é sucesso, vermelha é erro (clique para ver qual teste falhou). Em 1 ou 2 minutos o site fica em `https://SEU-USUARIO.github.io/NOME-DO-REPOSITORIO/`.
+
+Enquanto o domínio não estiver ligado, a prévia com imagem não aparece quando você compartilha o link no WhatsApp, porque ela aponta para `upgradelabdf.com.br`. O site funciona normalmente.
 
 ## Como ligar o domínio
 
 1. Registre `upgradelabdf.com.br` em `registro.br` (cerca de R$ 40 por ano).
-2. No Cloudflare, clique em **Adicionar um domínio**, digite `upgradelabdf.com.br` e escolha o plano **Free**. O Cloudflare mostra dois **servidores DNS** (algo como `xxx.ns.cloudflare.com`).
-3. No registro.br, abra o domínio → **DNS** → **Alterar servidores DNS** e cole os dois servidores do Cloudflare. Pode levar algumas horas para valer.
-4. No Cloudflare, abra o projeto do Pages → **Domínios personalizados** → adicione `upgradelabdf.com.br` (e `www.upgradelabdf.com.br`).
+2. No registro.br, abra o domínio → **DNS** → **Configurar zona DNS** e crie:
+   - 4 entradas do tipo **A** para o domínio (deixe o nome em branco), uma para cada IP do GitHub: `185.199.108.153`, `185.199.109.153`, `185.199.110.153` e `185.199.111.153`.
+   - 1 entrada do tipo **CNAME** com o nome `www` apontando para `SEU-USUARIO.github.io`.
+3. No GitHub, **Settings → Pages → Custom domain**: digite `upgradelabdf.com.br` e salve. Pode levar algumas horas para valer.
+4. Quando aparecer a opção, marque **Enforce HTTPS** (o cadeado do navegador).
 5. Teste: compartilhe o link no WhatsApp. Deve aparecer a imagem com "Upgrade Lab, testado, validado, melhorado".
+
+(Outra opção grátis é o Cloudflare Pages, que aceita repositório **privado**: crie um projeto ligado ao GitHub e configure o **diretório de saída** como `site`.)
 
 ## Como reaproveitar para um cliente
 
 Exemplo: o site da empresa de reformas do seu irmão.
 
-1. Copie a pasta inteira do projeto para uma pasta nova (ex.: `site-reformas`). Apague a pasta `docs` da cópia.
+1. Copie a pasta inteira do projeto para uma pasta nova (ex.: `site-reformas`). Apague as pastas `docs` e `.git` da cópia e crie um repositório novo para o cliente.
 2. **Cores e fontes:** troque os valores em `site/css/cores-e-fontes.css`. Confira se o texto continua legível (pesquise "contrast checker" e teste as cores: o mínimo é 4.5).
 3. **Configuração:** em `site/js/config.js`, mude `geral` (nome, número, e-mail, Instagram) e as `mensagens`. A parte `upgradeLab` só faz sentido no seu site; no do cliente pode deixar `false`.
 4. **Imagens:** troque o que está em `site/img/` (logo, favicon, foto). Para a imagem de compartilhamento, mude as cores e os textos no começo de `scripts/gerar_imagens.py` e rode `python scripts/gerar_imagens.py`.
@@ -95,7 +105,7 @@ Exemplo: o site da empresa de reformas do seu irmão.
 6. **SEO:** no começo do `index.html`, troque título, descrição, endereço (`canonical`, `og:url`) e a ficha da empresa. Troque o domínio também em `robots.txt` e `sitemap.xml`.
 7. **Páginas legais:** troque o responsável e os contatos em `privacidade.html` e `termos.html`.
 8. **Testes:** alguns testes são específicos da Upgrade Lab (slogan, seções de demonstração e resultados, domínio). Na cópia do cliente, ajuste ou apague esses testes e mantenha os outros: eles continuam pegando links quebrados, imagens sem descrição e preço esquecido.
-9. Rode os testes, veja no celular e publique (outro projeto no Cloudflare Pages).
+9. Rode os testes, veja no celular e publique (outro repositório no GitHub, com a mesma automação).
 
 ## O que ainda falta preencher
 

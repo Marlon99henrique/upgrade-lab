@@ -419,7 +419,7 @@ class TestLeiame(unittest.TestCase):
     def test_leiame(self):
         texto = (RAIZ / "LEIAME.md").read_text(encoding="utf-8")
         for secao in ("## Como ver o site no seu computador",
-                      "## Como publicar no Cloudflare Pages",
+                      "## Como publicar no GitHub Pages",
                       "## Como ligar o domínio",
                       "## Como reaproveitar para um cliente",
                       "## O que ainda falta preencher"):
