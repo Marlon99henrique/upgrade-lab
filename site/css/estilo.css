@@ -267,6 +267,21 @@ a { color: inherit; }
 }
 .degrau--3 .degrau__palavra { color: var(--cor-verde); }
 
+/* ---------- O que fazemos (faixa logo abaixo da primeira tela) ---------- */
+.secao.o-que-fazemos { padding: var(--espaco-4) 0; border-bottom: 1px solid var(--cor-borda); }
+.o-que-fazemos__texto {
+  max-width: 44rem;
+  margin: 0;
+  padding-left: var(--espaco-3);
+  border-left: 4px solid var(--cor-laranja); /* o mesmo laranja dos degraus */
+  font-family: var(--fonte-titulo);
+  font-weight: 600;
+  font-size: clamp(1.2rem, 3.6vw, 1.6rem);
+  line-height: 1.4;
+  letter-spacing: -0.01em;
+  color: var(--cor-azul-noite);
+}
+
 /* ---------- O problema ---------- */
 .problema__grade {
   display: grid;
@@ -295,23 +310,36 @@ a { color: inherit; }
   border: 2px solid var(--cor-laranja);
 }
 
-/* A conversa perdida: mesmos balões da demonstração, mas a resposta
-   chega 2 horas depois. É o "antes" da demonstração logo abaixo. */
-.conversa-perdida { grid-area: conversa; margin: 0; width: 100%; max-width: 440px; justify-self: center; }
-.conversa-perdida__tela {
+/* A conversa perdida: o mesmo celular da demonstração, mas a resposta
+   chega 2 horas depois. É o "antes"; a demonstração logo abaixo é o "depois". */
+.conversa-perdida { grid-area: conversa; }
+.demo-celular__avatar.conversa-perdida__avatar { background: #8696A0; } /* cinza: contato sem foto */
+.demo-celular__topo .conversa-perdida__visto { color: var(--cor-texto-claro); }
+.conversa-perdida__chat {
   list-style: none;
   display: flex;
   flex-direction: column;
   gap: 0.5rem;
+  min-height: 380px;
   margin: 0;
-  padding: var(--espaco-3) var(--espaco-2);
-  border-radius: var(--raio);
-  background: #ECE5DD; /* fundo de conversa, como no WhatsApp */
+  padding: 0.9rem 0.75rem 1.1rem;
 }
-/* O aviso do meio, no formato das datas do WhatsApp */
+/* O aviso do meio estica e ocupa o espaço vazio: é o tempo passando */
 .conversa-perdida__pausa {
-  align-self: center;
-  margin: var(--espaco-2) 0;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 120px;
+  color: var(--cor-azul-noite);
+}
+.conversa-perdida__pausa::before,
+.conversa-perdida__pausa::after {
+  content: "";
+  flex: 1;
+  border-top: 2px dashed rgba(11, 27, 51, 0.25);
+}
+.conversa-perdida__pausa span {
   padding: 0.3rem 0.8rem;
   border-radius: 8px;
   background: var(--cor-azul-noite);
@@ -319,12 +347,7 @@ a { color: inherit; }
   font-size: 0.85rem;
   font-weight: 600;
 }
-.conversa-perdida__rotulo {
-  margin-top: var(--espaco-1);
-  color: var(--cor-cinza);
-  font-size: 0.95rem;
-  text-align: center;
-}
+.msg__lida { margin-left: 0.25rem; color: #2A9FD8; font-size: 0.85rem; font-weight: 600; letter-spacing: -0.25em; } /* tracinhos azuis: mensagem lida */
 
 /* ---------- Serviços ---------- */
 .secao--branca { background: var(--cor-branco); }
@@ -657,11 +680,11 @@ a { color: inherit; }
   .problema__grade {
     grid-template-columns: 1fr 1fr;
     grid-template-areas: "titulo conversa" "lista conversa";
-    grid-template-rows: auto 1fr;
+    align-content: center;
     column-gap: var(--espaco-5);
-    align-items: start;
   }
-  .conversa-perdida { justify-self: end; }
+  /* o celular fica centralizado na altura do texto ao lado */
+  .conversa-perdida { align-self: center; justify-self: center; }
   .demo__grade { grid-template-columns: 1fr 1fr; gap: var(--espaco-5); }
   .contato__grade { grid-template-columns: 1fr 1.1fr; gap: var(--espaco-5); align-items: start; }
   .passos { grid-template-columns: repeat(4, 1fr); gap: var(--espaco-3); }

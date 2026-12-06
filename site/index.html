@@ -99,11 +99,6 @@
         <div class="hero__texto">
           <p class="hero__local">Para negócios que vendem pelo WhatsApp</p>
           <h1 id="titulo-inicio">Mais clientes chegando. Menos tempo respondendo a mesma pergunta.</h1>
-          <p class="hero__sub">
-            A Upgrade Lab faz o site do seu negócio, cuida dos anúncios que levam
-            gente até ele e coloca no seu WhatsApp um atendente com IA que responde
-            na hora, até de madrugada.
-          </p>
           <div class="hero__acoes">
             <a class="botao" data-wa="hero"
                href="https://wa.me/5561981788041?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20quero%20levar%20o%20meu%20neg%C3%B3cio%20para%20o%20pr%C3%B3ximo%20n%C3%ADvel."
@@ -122,6 +117,19 @@
     </section>
     <!-- ===== FIM: INICIO ===== -->
 
+    <!-- ===== SEÇÃO: O_QUE_FAZEMOS ===== -->
+    <!-- Logo abaixo da primeira tela: em uma frase, o que a Upgrade Lab faz. -->
+    <section class="secao secao--branca o-que-fazemos" id="o-que-fazemos" aria-label="O que a Upgrade Lab faz">
+      <div class="container">
+        <p class="o-que-fazemos__texto">
+          A Upgrade Lab faz o site do seu negócio, cuida dos anúncios que levam
+          gente até ele e coloca no seu WhatsApp um atendente com IA que responde
+          na hora, até de madrugada.
+        </p>
+      </div>
+    </section>
+    <!-- ===== FIM: O_QUE_FAZEMOS ===== -->
+
     <!-- ===== SEÇÃO: PROBLEMA ===== -->
     <section class="secao" id="problema" aria-labelledby="titulo-problema">
       <div class="container problema__grade">
@@ -129,14 +137,23 @@
 
         <!-- A conversa que todo dono de negócio já viveu: a resposta
              chega tarde e o cliente já foi embora. -->
-        <figure class="conversa-perdida">
-          <ol class="conversa-perdida__tela">
-            <li class="msg msg--cliente">Oi! Vocês têm horário hoje à tarde? <time>14:02</time></li>
-            <li class="conversa-perdida__pausa">2 horas depois</li>
-            <li class="msg msg--voce">Oi, tudo bem? Temos sim! Pode ser às 17h? <time>16:10</time></li>
-            <li class="msg msg--cliente">Obrigado, mas já resolvi com outro lugar. <time>16:12</time></li>
-          </ol>
-          <figcaption class="conversa-perdida__rotulo">Exemplo de conversa</figcaption>
+        <figure class="demo-celular conversa-perdida">
+          <figcaption class="demo-celular__rotulo">Exemplo de conversa</figcaption>
+          <div class="demo-celular__tela">
+            <div class="demo-celular__topo">
+              <span class="demo-celular__avatar conversa-perdida__avatar" aria-hidden="true"></span>
+              <span>
+                <strong>Cliente novo</strong>
+                <small class="conversa-perdida__visto">visto por último às 16:12</small>
+              </span>
+            </div>
+            <ol class="conversa-perdida__chat">
+              <li class="msg msg--cliente">Oi! Vocês têm horário hoje à tarde? <time>14:02</time></li>
+              <li class="conversa-perdida__pausa"><span>2 horas depois</span></li>
+              <li class="msg msg--voce">Oi, tudo bem? Temos sim! Pode ser às 17h? <time>16:10 <span class="msg__lida" aria-label="lida">✓✓</span></time></li>
+              <li class="msg msg--cliente">Obrigado, mas já resolvi com outro lugar. <time>16:12</time></li>
+            </ol>
+          </div>
         </figure>
 
         <ul class="problema__lista">
