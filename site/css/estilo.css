@@ -529,6 +529,8 @@ a { color: inherit; }
   .secao { padding: var(--espaco-6) 0; }
   .degraus { height: 260px; }
   .servicos__grade { grid-template-columns: repeat(2, 1fr); }
+  /* No tablet, o 3º cartão ocupa a linha inteira em vez de ficar sozinho */
+  .servicos__grade .cartao:last-child:nth-child(odd) { grid-column: 1 / -1; }
   .passos { grid-template-columns: repeat(2, 1fr); gap: var(--espaco-4); }
   .sobre__grade { grid-template-columns: 280px 1fr; }
   .resultados__grade { grid-template-columns: repeat(2, 1fr); }
@@ -564,6 +566,7 @@ a { color: inherit; }
   .demo__grade { grid-template-columns: 1fr 1fr; gap: var(--espaco-5); }
   .contato__grade { grid-template-columns: 1fr 1.1fr; gap: var(--espaco-5); align-items: start; }
   .servicos__grade { grid-template-columns: repeat(3, 1fr); }
+  .servicos__grade .cartao:last-child:nth-child(odd) { grid-column: auto; }
   .passos { grid-template-columns: repeat(4, 1fr); gap: var(--espaco-3); }
   .sobre__grade { grid-template-columns: 340px 1fr; gap: var(--espaco-5); }
   .perguntas__grade { grid-template-columns: 1fr 2fr; align-items: start; }

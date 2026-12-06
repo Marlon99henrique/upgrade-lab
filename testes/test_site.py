@@ -411,5 +411,22 @@ class TestArquivos(unittest.TestCase):
         })
 
 
+# ---------------------------------------------------------------- Task 8
+class TestLeiame(unittest.TestCase):
+    def test_leiame(self):
+        texto = (RAIZ / "LEIAME.md").read_text(encoding="utf-8")
+        for secao in ("## Como ver o site no seu computador",
+                      "## Como publicar no Cloudflare Pages",
+                      "## Como ligar o domínio",
+                      "## Como reaproveitar para um cliente",
+                      "## O que ainda falta preencher"):
+            self.assertIn(secao, texto)
+        falta = texto.split("## O que ainda falta preencher", 1)[1]
+        for marcador in ("[NUMERO]", "[NOME]", "[EMAIL]", "[INSTAGRAM]",
+                         "[NOME/CPF ou CNPJ]", "[FORNECEDOR DE IA — A CONFIRMAR]",
+                         "[A CONFIRMAR]", "[AGUARDANDO PRIMEIROS CLIENTES]"):
+            self.assertIn(marcador, falta)
+
+
 if __name__ == "__main__":
     unittest.main()
