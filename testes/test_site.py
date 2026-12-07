@@ -254,15 +254,20 @@ class TestConteudo(unittest.TestCase):
 
     def test_perguntas(self):
         s = trecho("perguntas")
-        self.assertEqual(len(s.todas("details")), 7)
+        self.assertEqual(len(s.todas("details")), 9)
         perguntas = re.findall(r"<summary[^>]*>(.*?)</summary>",
                                ler("index.html"), re.S)
-        esperado = ["Quanto custa", "Quanto tempo", "oficial",
-                    "trocar meu número", "fidelidade", "só uma parte",
-                    "automatizar"]
-        self.assertEqual(len(perguntas), 7)
+        esperado = ["Quanto custa", "Quanto tempo", "entender de tecnologia",
+                    "fora de Brasília", "automatizar", "oficial",
+                    "trocar meu número", "fidelidade", "dados"]
+        self.assertEqual(len(perguntas), 9)
         for pergunta, trecho_esperado in zip(perguntas, esperado):
             self.assertIn(trecho_esperado, pergunta)
+        texto = s.texto_limpo
+        # só o atendente é mensal (decisão do Marlon em 2026-12-07)
+        self.assertIn("O atendente de IA é mensal", texto)
+        self.assertNotIn("É mensal, sem fidelidade", texto)
+        self.assertIn('href="privacidade.html"', ler("index.html")[ler("index.html").index('id="perguntas"'):])
 
     def test_sem_preco(self):
         # O iFood pode aparecer: o Marlon pediu para citar que trabalha lá (2026-12-07)
