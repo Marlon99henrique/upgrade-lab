@@ -274,9 +274,13 @@ class TestConteudo(unittest.TestCase):
     def test_sobre_tem_foto_com_alt(self):
         s = trecho("sobre")
         self.assertTrue(s.texto_limpo, "a seção sobre está vazia")
-        fotos = [a for a in s.todas("img") if a.get("src") == "img/foto-placeholder.svg"]
+        fotos = [a for a in s.todas("img") if a.get("src") == "img/foto.webp"]
         self.assertEqual(len(fotos), 1)
-        self.assertTrue(fotos[0].get("alt", "").strip())
+        self.assertIn("Marlon", fotos[0].get("alt", ""))
+        self.assertIn("Sou Marlon", s.texto_limpo)
+        foto = SITE / "img" / "foto.webp"
+        self.assertEqual(foto.read_bytes()[8:12], b"WEBP")
+        self.assertLess(foto.stat().st_size, 80_000, "foto pesada demais para o celular")
 
 
 # ---------------------------------------------------------------- Task 5
@@ -401,7 +405,7 @@ class TestArquivos(unittest.TestCase):
         self.assertEqual(tamanho_png(SITE / "img" / "apple-touch-icon.png"), (180, 180))
 
     def test_logo_e_favicon(self):
-        for nome in ("logo.svg", "favicon.svg", "foto-placeholder.svg"):
+        for nome in ("logo.svg", "favicon.svg"):
             raiz = ET.parse(SITE / "img" / nome).getroot()
             self.assertTrue(raiz.tag.endswith("svg"), nome)
 
@@ -428,7 +432,7 @@ class TestLeiame(unittest.TestCase):
                       "## O que ainda falta preencher"):
             self.assertIn(secao, texto)
         falta = texto.split("## O que ainda falta preencher", 1)[1]
-        for marcador in ("[NUMERO]", "[NOME]", "[EMAIL]", "[INSTAGRAM]",
+        for marcador in ("[NUMERO]", "[EMAIL]", "[INSTAGRAM]",
                          "[NOME/CPF ou CNPJ]", "[FORNECEDOR DE IA — A CONFIRMAR]",
                          "[A CONFIRMAR]", "[AGUARDANDO PRIMEIROS CLIENTES]"):
             self.assertIn(marcador, falta)

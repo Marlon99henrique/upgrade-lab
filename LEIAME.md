@@ -100,7 +100,7 @@ Exemplo: o site da empresa de reformas do seu irmão.
 1. Copie a pasta inteira do projeto para uma pasta nova (ex.: `site-reformas`). Apague as pastas `docs` e `.git` da cópia e crie um repositório novo para o cliente.
 2. **Cores e fontes:** troque os valores em `site/css/cores-e-fontes.css`. Confira se o texto continua legível (pesquise "contrast checker" e teste as cores: o mínimo é 4.5).
 3. **Configuração:** em `site/js/config.js`, mude `geral` (nome, número, e-mail, Instagram) e as `mensagens`. A parte `upgradeLab` só faz sentido no seu site; no do cliente pode deixar `false`.
-4. **Imagens:** troque o que está em `site/img/` (logo, favicon, foto). Para a imagem de compartilhamento, mude as cores e os textos no começo de `scripts/gerar_imagens.py` e rode `python scripts/gerar_imagens.py`.
+4. **Imagens:** troque o que está em `site/img/` (logo, favicon, foto). A foto do "Quem está por trás" é `foto.webp`: recorte no formato 320x380, salve com o dobro do tamanho (640x760) em WebP e deixe com menos de 80 KB. Para a imagem de compartilhamento, mude as cores e os textos no começo de `scripts/gerar_imagens.py` e rode `python scripts/gerar_imagens.py`.
 5. **Textos:** edite o `index.html`. Apague seções inteiras que não servem, do `SEÇÃO:` até o `FIM:`. Por exemplo, num site de reformas, apague **RESULTADOS**, troque os três cartões e janelas da seção **SERVICOS** pelos serviços do cliente (pintura, elétrica, gesso) e crie uma galeria de trabalhos. O JavaScript ignora as seções que não existem.
 6. **SEO:** no começo do `index.html`, troque título, descrição, endereço (`canonical`, `og:url`) e a ficha da empresa. Troque o domínio também em `robots.txt` e `sitemap.xml`.
 7. **Páginas legais:** troque o responsável e os contatos em `privacidade.html` e `termos.html`.
@@ -112,8 +112,6 @@ Exemplo: o site da empresa de reformas do seu irmão.
 Use a busca do VS Code (**Ctrl+Shift+F**) procurando `[` para achar tudo:
 
 - `[NUMERO]`: seu WhatsApp (em `config.js`, nos `href` dos botões e no `telephone` do `index.html`)
-- `[NOME]`: seu nome, na seção "Quem está por trás"
-- Foto: troque `img/foto-placeholder.svg` por uma foto sua (`img/foto.webp`, 320x380) e mude o `src`
 - `[EMAIL]` e `[INSTAGRAM]`: rodapé, privacidade, termos e ficha do Google
 - `[NOME/CPF ou CNPJ]`: responsável na Política de Privacidade (converse com um contador sobre MEI ou CNPJ)
 - `[FORNECEDOR DE IA — A CONFIRMAR]` e `[A CONFIRMAR]` (tempo de guarda dos dados): na Política de Privacidade, quando o robô do WhatsApp estiver pronto
