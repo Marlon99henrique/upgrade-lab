@@ -364,6 +364,10 @@ class TestContatoELegais(unittest.TestCase):
         self.assertIn("required", por_id["campo-nome"])
         self.assertIn("required", por_id["campo-negocio"])
         self.assertNotIn("required", por_id["campo-precisa"])
+        texto = trecho("contato").texto_limpo
+        self.assertIn("Qual é a sua empresa?", texto)
+        self.assertIn("O que está tomando o seu tempo?", texto)
+        self.assertNotIn("loja de celular", ler("index.html"))
         erro = f.com_classe("form-erro")
         self.assertEqual(len(erro), 1)
         self.assertEqual(erro[0].get("aria-live"), "polite")

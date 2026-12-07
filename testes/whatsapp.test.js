@@ -45,16 +45,25 @@ test('montarLinkWhatsApp: codifica acentos, &, ? e emoji', () => {
   );
 });
 
-test('montarMensagemFormulario: sem "precisa", a frase termina no negócio', () => {
+test('montarMensagemFormulario: sem "precisa", termina na empresa', () => {
   assert.equal(
-    montarMensagemFormulario({ nome: ' Ana ', negocio: 'loja de celular', precisa: '' }),
-    'Olá! Meu nome é Ana e tenho loja de celular.'
+    montarMensagemFormulario({ nome: ' Ana ', negocio: 'clínica odontológica', precisa: '' }),
+    'Olá! Meu nome é Ana. Minha empresa: clínica odontológica.'
   );
 });
 
-test('montarMensagemFormulario: com "precisa", acrescenta o pedido', () => {
-  const msg = montarMensagemFormulario({ nome: 'Ana', negocio: 'loja', precisa: ' site ' });
-  assert.ok(msg.endsWith(' Preciso de: site'), msg);
+test('montarMensagemFormulario: com "precisa", conta o que toma o tempo', () => {
+  assert.equal(
+    montarMensagemFormulario({ nome: 'Ana', negocio: 'clínica odontológica', precisa: ' demoro para confirmar consultas no WhatsApp ' }),
+    'Olá! Meu nome é Ana. Minha empresa: clínica odontológica. O que está tomando o meu tempo: demoro para confirmar consultas no WhatsApp'
+  );
+});
+
+test('montarMensagemFormulario: não repete o ponto se a pessoa já digitou', () => {
+  assert.equal(
+    montarMensagemFormulario({ nome: 'Ana', negocio: 'Reforlar.', precisa: '' }),
+    'Olá! Meu nome é Ana. Minha empresa: Reforlar.'
+  );
 });
 
 test('montarMensagemFormulario: nome só com espaços é recusado', () => {

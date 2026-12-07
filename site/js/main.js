@@ -231,7 +231,7 @@ function iniciarFormulario() {
     const mensagem = montarMensagemFormulario(dados);
 
     if (mensagem === null) {
-      erro.textContent = 'Preencha seu nome e o tipo do seu negócio.';
+      erro.textContent = 'Preencha seu nome e qual é a sua empresa.';
       // Coloca o cursor no primeiro campo que ficou vazio.
       const vazio = !dados.nome.trim() ? form.elements.nome : form.elements.negocio;
       vazio.focus();

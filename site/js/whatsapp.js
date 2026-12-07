@@ -34,8 +34,10 @@ function montarMensagemFormulario({ nome = '', negocio = '', precisa = '' }) {
   negocio = negocio.trim();
   precisa = precisa.trim();
   if (!nome || !negocio) return null;
-  let mensagem = `Olá! Meu nome é ${nome} e tenho ${negocio}.`;
-  if (precisa) mensagem += ` Preciso de: ${precisa}`;
+  // Se a pessoa já terminou com ponto, não repete o ponto.
+  const fimEmpresa = /[.!?]$/.test(negocio) ? '' : '.';
+  let mensagem = `Olá! Meu nome é ${nome}. Minha empresa: ${negocio}${fimEmpresa}`;
+  if (precisa) mensagem += ` O que está tomando o meu tempo: ${precisa}`;
   return mensagem;
 }
 
