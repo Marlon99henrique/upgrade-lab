@@ -264,8 +264,9 @@ class TestConteudo(unittest.TestCase):
         for pergunta, trecho_esperado in zip(perguntas, esperado):
             self.assertIn(trecho_esperado, pergunta)
 
-    def test_sem_preco_nem_ifood(self):
-        proibidos = ["r$", "adesão", "a partir de", "ifood", "chatbot", "landing page"]
+    def test_sem_preco(self):
+        # O iFood pode aparecer: o Marlon pediu para citar que trabalha lá (2026-12-07)
+        proibidos = ["r$", "adesão", "a partir de", "chatbot", "landing page"]
         for arquivo in arquivos_do_site():
             texto = arquivo.read_text(encoding="utf-8").lower()
             for palavra in proibidos:
@@ -278,6 +279,8 @@ class TestConteudo(unittest.TestCase):
         self.assertEqual(len(fotos), 1)
         self.assertIn("Marlon", fotos[0].get("alt", ""))
         self.assertIn("Sou Marlon", s.texto_limpo)
+        self.assertIn("iFood", s.texto_limpo)
+        self.assertNotIn("bike", s.texto_limpo)
         foto = SITE / "img" / "foto.webp"
         self.assertEqual(foto.read_bytes()[8:12], b"WEBP")
         self.assertLess(foto.stat().st_size, 80_000, "foto pesada demais para o celular")
