@@ -502,10 +502,29 @@ html:has(.painel[open]) { overflow: hidden; }
 }
 /* Abaixo dos cartões: para quem ainda não sabe qual serviço precisa */
 .servicos__ajuda {
-  max-width: 46rem;
-  margin: var(--espaco-4) 0 0;
-  font-size: 1.0625rem;
-  color: var(--cor-cinza);
+  display: flex;
+  gap: var(--espaco-2);
+  align-items: flex-start;
+  margin-top: var(--espaco-3);
+  padding: var(--espaco-3);
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio);
+  background: var(--cor-fundo);
+}
+.servicos__ajuda p { margin: 0; max-width: 60rem; font-size: 1.0625rem; color: var(--cor-cinza); }
+.servicos__ajuda strong { color: var(--cor-azul-noite); }
+.servicos__ajuda-icone {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 50%;
+  background: var(--cor-azul-noite);
+  color: var(--cor-verde);
+  font-family: var(--fonte-titulo);
+  font-weight: 700;
+  font-size: 1.15rem;
 }
 .servicos__ajuda a { font-weight: 600; color: var(--cor-azul-noite); text-decoration-color: var(--cor-laranja); text-decoration-thickness: 2px; text-underline-offset: 3px; }
 .servicos__ajuda a:hover { text-decoration-color: var(--cor-azul-noite); }
