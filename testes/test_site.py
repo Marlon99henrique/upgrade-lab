@@ -692,6 +692,39 @@ class TestPaineisDeVidro(unittest.TestCase):
     def test_janelas_dos_servicos_continuam_brancas(self):
         self.assertNotIn(".fundo-continuo .painel", self.css)
 
+    def test_texto_claro_dentro_do_vidro(self):
+        claros = {
+            ".fundo-continuo .cartao p": "var(--cor-texto-claro)",
+            ".fundo-continuo .case dd": "var(--cor-texto-claro)",
+            ".fundo-continuo .case__ramo": "var(--cor-texto-claro)",
+            ".fundo-continuo .perguntas__lista details p": "var(--cor-texto-claro)",
+            ".fundo-continuo .servicos__ajuda p": "var(--cor-texto-claro)",
+            ".fundo-continuo .cartao .cartao__dor": "var(--cor-branco)",
+            ".fundo-continuo .cartao__dica": "var(--cor-branco)",
+            ".fundo-continuo .servicos__ajuda strong": "var(--cor-branco)",
+        }
+        for seletor, cor in claros.items():
+            self.assertIn("color: " + cor, self.regra(seletor), seletor)
+        for caixa in self.CAIXAS:
+            self.assertIn("color: var(--cor-branco)", self.regra(caixa), caixa)
+
+    def test_vistos_e_divisorias_no_vidro(self):
+        self.assertIn("var(--cor-verde)", self.regra(".fundo-continuo .lista-check li::before"))
+        self.assertIn("rgba(255, 255, 255, 0.12)", self.regra(".fundo-continuo .perguntas__lista details"))
+        # a primeira pergunta tem regra própria de borda: precisa da mesma cor
+        self.assertIn("rgba(255, 255, 255, 0.12)",
+                      self.regra(".fundo-continuo .perguntas__lista details:first-child"))
+        icone = self.regra(".fundo-continuo .servicos__ajuda-icone")
+        self.assertIn("rgba(255, 255, 255, 0.1)", icone)
+        self.assertIn("var(--cor-verde)", icone)
+
+    def test_botao_de_contorno_no_vidro(self):
+        for seletor in (".fundo-continuo .cartao .botao--contorno:hover",
+                        ".fundo-continuo .case .botao--contorno:hover"):
+            hover = self.regra(seletor)
+            self.assertIn("var(--cor-branco)", hover, seletor)          # preenche de branco
+            self.assertIn("color: var(--cor-azul-noite)", hover, seletor)  # texto não some
+
 
 if __name__ == "__main__":
     unittest.main()

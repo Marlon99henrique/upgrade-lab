@@ -322,6 +322,28 @@ a { color: inherit; }
   border-top: 4px solid var(--cor-laranja);
   border-radius: var(--raio);
   box-shadow: none;
+  color: var(--cor-branco);
+}
+/* Dentro do vidro: títulos em branco, texto de apoio em cinza-claro */
+.fundo-continuo .cartao p,
+.fundo-continuo .case dd,
+.fundo-continuo .case__ramo,
+.fundo-continuo .perguntas__lista details p,
+.fundo-continuo .servicos__ajuda p { color: var(--cor-texto-claro); }
+.fundo-continuo .cartao .cartao__dor,
+.fundo-continuo .cartao__dica,
+.fundo-continuo .servicos__ajuda strong { color: var(--cor-branco); }
+/* Vistos das listas em verde claro; linhas entre as perguntas bem finas */
+.fundo-continuo .lista-check li::before { border-color: var(--cor-verde); }
+.fundo-continuo .perguntas__lista details,
+.fundo-continuo .perguntas__lista details:first-child { border-color: rgba(255, 255, 255, 0.12); }
+.fundo-continuo .servicos__ajuda-icone { background: rgba(255, 255, 255, 0.1); color: var(--cor-verde); }
+/* Botão de contorno no vidro: ao passar o mouse, preenche de branco com texto azul-noite */
+.fundo-continuo .cartao .botao--contorno:hover,
+.fundo-continuo .case .botao--contorno:hover {
+  background: var(--cor-branco);
+  border-color: var(--cor-branco);
+  color: var(--cor-azul-noite);
 }
 /* Navegador sem desfoque: a caixa fica quase sólida, para o texto continuar legível */
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
