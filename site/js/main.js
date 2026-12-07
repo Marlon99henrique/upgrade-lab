@@ -10,8 +10,8 @@ document.addEventListener('DOMContentLoaded', iniciar);
 function iniciar() {
   // Cada parte roda protegida: se uma der erro (ex.: algo errado no
   // config.js), as outras continuam funcionando.
-  const partes = [aplicarLinksWhatsApp, iniciarMenu, iniciarPaineis, iniciarDemo,
-                  iniciarPortfolio, iniciarFormulario, preencherAno];
+  const partes = [aplicarLinksWhatsApp, iniciarMenu, iniciarPaineis, iniciarAbas,
+                  iniciarDemo, iniciarPortfolio, iniciarFormulario, preencherAno];
   let tudoCerto = true;
   for (const parte of partes) {
     try {
@@ -157,6 +157,51 @@ function iniciarDemo() {
     });
   }, { threshold: 0.15 });
   observador.observe(chat);
+}
+
+/* Abas de "Como funciona": mostra os passos de um serviço por vez.
+   Sem JavaScript, os três aparecem um embaixo do outro.
+   Teclado: setas esquerda/direita trocam de aba; Home e End vão às pontas. */
+function iniciarAbas() {
+  const lista = document.querySelector('[role="tablist"]');
+  if (!lista) return;
+  const abas = [...lista.querySelectorAll('[role="tab"]')];
+
+  function mostrar(abaEscolhida, darFoco) {
+    for (const aba of abas) {
+      const escolhida = aba === abaEscolhida;
+      const painel = document.getElementById(aba.getAttribute('aria-controls'));
+      aba.setAttribute('aria-selected', String(escolhida));
+      aba.tabIndex = escolhida ? 0 : -1;
+      painel.hidden = !escolhida;
+      if (escolhida) {
+        painel.classList.remove('como__painel--entrando');
+        void painel.offsetWidth; // reinicia a animação de entrada
+        painel.classList.add('como__painel--entrando');
+      }
+    }
+    if (darFoco) abaEscolhida.focus();
+  }
+
+  abas.forEach((aba, i) => {
+    aba.addEventListener('click', () => mostrar(aba, false));
+    aba.addEventListener('keydown', (evento) => {
+      const destino = {
+        ArrowRight: abas[(i + 1) % abas.length],
+        ArrowLeft: abas[(i - 1 + abas.length) % abas.length],
+        Home: abas[0],
+        End: abas[abas.length - 1],
+      }[evento.key];
+      if (!destino) return;
+      evento.preventDefault();
+      mostrar(destino, true);
+    });
+  });
+
+  // Começa com a aba marcada no HTML (a primeira), sem animar
+  const inicial = abas.find((a) => a.getAttribute('aria-selected') === 'true') || abas[0];
+  mostrar(inicial, false);
+  document.getElementById(inicial.getAttribute('aria-controls')).classList.remove('como__painel--entrando');
 }
 
 /* Portfólio: a seção começa escondida no HTML e só aparece

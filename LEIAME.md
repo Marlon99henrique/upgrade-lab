@@ -13,7 +13,7 @@ site/                      ← o site. SÓ ESTA PASTA vai para a internet.
   css/estilo.css           ← o resto do visual
   js/config.js             ← número do WhatsApp, mensagens, chaves liga/desliga
   js/whatsapp.js           ← monta os links do WhatsApp
-  js/main.js               ← faz o menu, as janelas dos serviços, a demonstração e o formulário funcionarem
+  js/main.js               ← faz o menu, as janelas dos serviços, as abas do "Como funciona", a demonstração e o formulário funcionarem
   img/  fonts/             ← imagens e fontes
   robots.txt, sitemap.xml  ← ajudam o Google a encontrar as páginas
 testes/                    ← testes automáticos (conferem as regras do site)

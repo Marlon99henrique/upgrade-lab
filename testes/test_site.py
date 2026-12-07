@@ -246,10 +246,11 @@ class TestConteudo(unittest.TestCase):
             self.assertIn(chave, chaves)
 
     def test_como_funciona(self):
+        """Uma aba por serviço, cada uma com os 4 passos do método."""
         s = trecho("como-funciona")
-        self.assertEqual(len(s.todas("ol")), 1)
-        self.assertEqual(len(s.todas("li")), 4)
-        self.assertIn("10 dias", analisar("index.html").texto_limpo)
+        self.assertEqual(len(s.todas("ol")), 3)
+        self.assertEqual(len(s.todas("li")), 12)
+        self.assertIn("10 dias", trecho("como-site").texto_limpo)
 
     def test_perguntas(self):
         s = trecho("perguntas")
@@ -553,13 +554,32 @@ class TestPaineis(unittest.TestCase):
         self.assertNotIn("<a ", ajuda)
 
     def test_como_funciona_conta_o_slogan(self):
-        """Os passos são o método do slogan: conversa, testado, validado, melhorado."""
+        """Em cada serviço os passos são o método do slogan."""
         html = ler("index.html")
         secao = html[html.index('id="como-funciona"'):html.index("FIM: COMO_FUNCIONA")]
-        titulos = re.findall(r"<h3>(.*?)</h3>", secao)
-        self.assertEqual(titulos, ["Conversa", "Testado", "Validado", "Melhorado"])
+        titulos = re.findall(r"<h4>(.*?)</h4>", secao)
+        self.assertEqual(titulos, ["Conversa", "Testado", "Validado", "Melhorado"] * 3)
         self.assertNotIn("Todo mês", secao, "não prometer acompanhamento mensal ainda")
-        self.assertIn("10 dias", secao)
+
+    def test_como_funciona_tem_abas_acessiveis(self):
+        s = trecho("como-funciona")
+        listas = [a for a in s.todas("div") if a.get("role") == "tablist"]
+        self.assertEqual(len(listas), 1)
+        abas = [a for a in s.todas("button") if a.get("role") == "tab"]
+        self.assertEqual([a.get("aria-controls") for a in abas],
+                         ["como-site", "como-atendente", "como-automacoes"])
+        self.assertEqual([a.get("aria-selected") for a in abas], ["true", "false", "false"])
+        for aba in abas:
+            self.assertEqual(aba.get("type"), "button")
+            painel = trecho(aba["aria-controls"])
+            self.assertEqual(painel.tags[0][1].get("role"), "tabpanel")
+            self.assertEqual(painel.tags[0][1].get("aria-labelledby"), aba.get("id"))
+            # sem JavaScript os três aparecem: nenhum começa escondido no HTML
+            self.assertNotIn("hidden", painel.tags[0][1])
+        js = ler("js/main.js")
+        self.assertIn("function iniciarAbas()", js)
+        corpo = js[js.index("function iniciar()"):]
+        self.assertIn("iniciarAbas", corpo[:corpo.index(chr(10) + "}" + chr(10))])
 
     def test_main_inicia_paineis(self):
         js = ler("js/main.js")
