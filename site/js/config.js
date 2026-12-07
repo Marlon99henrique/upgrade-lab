@@ -16,12 +16,12 @@ const CONFIG = {
   // O nome de cada mensagem é o valor de data-wa="..." no index.html.
   mensagens: {
     padrao: 'Olá! Vim pelo site da Upgrade Lab e quero saber mais.',
-    hero: 'Olá! Vim pelo site e quero levar o meu negócio para o próximo nível.',
+    hero: 'Olá! Vim pelo site e quero levar a minha empresa para o próximo nível.',
     flutuante: 'Olá! Vim pelo site da Upgrade Lab e tenho uma dúvida.',
     sites: 'Olá! Vim pelo site e quero saber sobre um site para o meu negócio.',
-    marketing: 'Olá! Vim pelo site e quero saber sobre anúncios para o meu negócio.',
+    automacoes: 'Olá! Vim pelo site e quero automatizar uma tarefa da minha empresa.',
     whatsappIA: 'Olá! Vim pelo site e quero saber sobre o atendimento automático no WhatsApp.',
-    pacote: 'Olá! Vim pelo site e quero saber sobre o pacote completo: site, anúncios e WhatsApp.',
+    pacote: 'Olá! Vim pelo site e quero saber sobre os três serviços: site, atendente de IA e automações.',
     demo: 'Olá! Vi a conversa de exemplo no site e quero algo assim para o meu negócio.',
     final: 'Olá! Vim pelo site e quero um orçamento sem compromisso.',
   },

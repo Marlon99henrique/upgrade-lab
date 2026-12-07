@@ -119,7 +119,7 @@ class TestIndexBase(unittest.TestCase):
 
     def test_head_seo(self):
         titulo = re.search(r"<title>(.*?)</title>", self.html, re.S).group(1)
-        self.assertIn("Brasília", titulo)
+        self.assertIn("automações", titulo)
         self.assertIn("Brasília", self.meta(name="description"))
         for prop in ("og:title", "og:description", "og:url"):
             self.assertTrue(self.meta(property=prop), prop)
@@ -242,7 +242,7 @@ class TestConteudo(unittest.TestCase):
         s = trecho("servicos")
         self.assertEqual(len(s.com_classe("cartao")), 3)
         chaves = [a["data-wa"] for a in s.todas("a") if "data-wa" in a]
-        for chave in ("sites", "marketing", "whatsappIA", "pacote"):
+        for chave in ("sites", "automacoes", "whatsappIA", "pacote"):
             self.assertIn(chave, chaves)
 
     def test_como_funciona(self):
@@ -253,12 +253,13 @@ class TestConteudo(unittest.TestCase):
 
     def test_perguntas(self):
         s = trecho("perguntas")
-        self.assertEqual(len(s.todas("details")), 6)
+        self.assertEqual(len(s.todas("details")), 7)
         perguntas = re.findall(r"<summary[^>]*>(.*?)</summary>",
                                ler("index.html"), re.S)
         esperado = ["Quanto custa", "Quanto tempo", "oficial",
-                    "trocar meu número", "fidelidade", "só uma parte"]
-        self.assertEqual(len(perguntas), 6)
+                    "trocar meu número", "fidelidade", "só uma parte",
+                    "automatizar"]
+        self.assertEqual(len(perguntas), 7)
         for pergunta, trecho_esperado in zip(perguntas, esperado):
             self.assertIn(trecho_esperado, pergunta)
 
@@ -457,7 +458,7 @@ class TestSemJavaScript(unittest.TestCase):
 class TestPaineis(unittest.TestCase):
     """Clicar num cartão de serviço abre um painel no meio da tela."""
 
-    PAINEIS = {"painel-sites": "sites", "painel-marketing": "marketing", "painel-whatsapp": "demo"}
+    PAINEIS = {"painel-sites": "sites", "painel-automacoes": "automacoes", "painel-whatsapp": "demo"}
 
     def test_tres_paineis(self):
         dialogos = analisar("index.html").todas("dialog")
@@ -489,9 +490,9 @@ class TestPaineis(unittest.TestCase):
         sites = trecho("painel-sites").texto_limpo
         self.assertIn("10 dias", sites)
         self.assertIn("exemplo do que eu entrego", sites)
-        mkt = trecho("painel-marketing").texto_limpo
-        for palavra in ("Google", "Instagram", "separado"):
-            self.assertIn(palavra, mkt)
+        auto = trecho("painel-automacoes").texto_limpo
+        for palavra in ("PDF", "planilha", "boletos", "testo"):
+            self.assertIn(palavra, auto)
         zap = trecho("painel-whatsapp")
         self.assertEqual(len(zap.com_classe("conversa-perdida")), 1)
         self.assertEqual(len(zap.com_classe("demo-chat")), 1)
@@ -502,6 +503,17 @@ class TestPaineis(unittest.TestCase):
         self.assertNotIn('id="problema"', html)
         self.assertNotIn("SEÇÃO: DEMONSTRACAO", html)
         self.assertNotIn('href="#demonstracao"', html)
+
+    def test_sem_marketing(self):
+        """O marketing digital saiu: o foco é site, atendente de IA e automações."""
+        for pagina in ("index.html", "privacidade.html", "termos.html"):
+            texto = analisar(pagina).texto_limpo.lower()
+            for palavra in ("anúncio", "marketing"):
+                self.assertNotIn(palavra, texto, f"{pagina} ainda fala de {palavra}")
+        self.assertIn("Tecnologia para pequenas empresas", trecho("inicio").texto_limpo)
+        index = analisar("index.html").texto_limpo
+        self.assertIn("Automações sob medida", index)
+        self.assertIn("Que tipo de tarefa dá para automatizar?", index)
 
     def test_main_inicia_paineis(self):
         js = ler("js/main.js")

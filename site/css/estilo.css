@@ -424,6 +424,9 @@ html:has(.painel[open]) { overflow: hidden; }
   font-weight: 600;
   color: var(--cor-azul-noite) !important;
 }
+.painel__passos { margin: 0 0 var(--espaco-2); padding-left: 1.4rem; color: var(--cor-cinza); }
+.painel__passos li { margin-bottom: 0.4rem; padding-left: 0.2rem; }
+.painel__passos li::marker { font-weight: 700; color: var(--cor-azul-noite); }
 .painel__conversas { display: grid; gap: var(--espaco-3); margin: var(--espaco-3) 0; }
 .painel__conversa h3 { margin-top: 0; text-align: center; }
 
@@ -735,6 +738,7 @@ html:has(.painel[open]) { overflow: hidden; }
   .topo__nav li a:hover { color: var(--cor-laranja); }
 
   .hero { padding: calc(64px + var(--espaco-6)) 0 var(--espaco-6); }
+  .hero h1 { max-width: 19ch; font-size: clamp(2.6rem, 4.4vw, 3.6rem); }
   .hero__grade {
     grid-template-columns: 1.25fr 1fr;
     align-items: end;
