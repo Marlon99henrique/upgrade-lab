@@ -115,7 +115,7 @@ Use a busca do VS Code (**Ctrl+Shift+F**) procurando `[` para achar tudo:
 - `[EMAIL]` e `[INSTAGRAM]`: rodapé, privacidade, termos e ficha do Google
 - `[NOME/CPF ou CNPJ]`: responsável na Política de Privacidade (converse com um contador sobre MEI ou CNPJ)
 - `[FORNECEDOR DE IA — A CONFIRMAR]` e `[A CONFIRMAR]` (tempo de guarda dos dados): na Política de Privacidade, quando o robô do WhatsApp estiver pronto
-- `[AGUARDANDO]`: cartão da Reforlar na seção Projetos (imagem do site, desafio, o que foi feito e o link). A seção fica escondida até lá
+- Seção **Projetos**: hoje mostra o seu portfólio. Quando o site da Reforlar estiver no ar, troque o cartão (ou acrescente outro): imagem `img/projeto-reforlar.webp` (960x600), desafio, o que foi feito e o link
 - Logo final: hoje o logo é provisório (o degrau laranja + o nome)
 - Domínio: registrar `upgradelabdf.com.br`
 

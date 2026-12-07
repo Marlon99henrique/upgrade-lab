@@ -318,14 +318,19 @@ class TestDemoEPortfolio(unittest.TestCase):
         self.assertEqual(len(s.com_classe("case__numeros")), 0)
         self.assertIsNone(re.search(r"\d\s*%|\+\s*\d", s.texto), "nada de números inventados")
 
-    def test_cartao_da_reforlar(self):
+    def test_cartao_do_projeto(self):
+        """Por enquanto o projeto é o portfólio do Marlon; amanhã entra a Reforlar."""
         s = trecho("projetos")
-        cases = s.com_classe("case")
-        self.assertEqual(len(cases), 1)
-        self.assertIn("Reforlar", s.texto_limpo)
-        self.assertIn("Reformas de casa", s.texto_limpo)
+        self.assertEqual(len(s.com_classe("case")), 1)
         self.assertEqual(len(s.com_classe("case__servicos")), 1)
-        self.assertIn("Site profissional", s.texto_limpo)
+        imagens = [a for a in s.todas("img") if "case__imagem" in a.get("class", "")]
+        self.assertEqual(len(imagens), 1)
+        self.assertTrue(imagens[0].get("alt", "").strip())
+        self.assertTrue((SITE / imagens[0]["src"]).exists())
+        links = [a for a in s.todas("a") if a.get("href", "").startswith("https://")]
+        self.assertEqual(len(links), 1, "o cartão precisa do botão para ver o site no ar")
+        self.assertEqual(links[0].get("rel"), "noopener")
+        self.assertNotIn("[AGUARDANDO]", s.texto_limpo)
 
     def test_link_do_menu_some_junto_com_a_secao(self):
         links = [a for a in analisar("index.html").todas("a") if a.get("href") == "#projetos"]
@@ -458,7 +463,7 @@ class TestLeiame(unittest.TestCase):
         falta = texto.split("## O que ainda falta preencher", 1)[1]
         for marcador in ("[NUMERO]", "[EMAIL]", "[INSTAGRAM]",
                          "[NOME/CPF ou CNPJ]", "[FORNECEDOR DE IA — A CONFIRMAR]",
-                         "[A CONFIRMAR]", "[AGUARDANDO]"):
+                         "[A CONFIRMAR]"):
             self.assertIn(marcador, falta)
 
 

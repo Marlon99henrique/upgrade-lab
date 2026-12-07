@@ -28,7 +28,7 @@ const CONFIG = {
   // ---------- Só para o site da Upgrade Lab ----------
   upgradeLab: {
     demoAoVivo: false,       // true quando o robô do WhatsApp estiver pronto
-    mostrarPortfolio: false, // true quando tiver o primeiro case real
+    mostrarPortfolio: true, // true quando tiver o primeiro case real
   },
 };
 
