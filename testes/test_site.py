@@ -697,6 +697,7 @@ class TestPaineisDeVidro(unittest.TestCase):
             ".fundo-continuo .cartao p": "var(--cor-texto-claro)",
             ".fundo-continuo .case dd": "var(--cor-texto-claro)",
             ".fundo-continuo .case__ramo": "var(--cor-texto-claro)",
+            ".fundo-continuo .case__rotulo": "var(--cor-texto-claro)",  # "Antes"/"Depois" do modelo
             ".fundo-continuo .perguntas__lista details p": "var(--cor-texto-claro)",
             ".fundo-continuo .servicos__ajuda p": "var(--cor-texto-claro)",
             ".fundo-continuo .cartao .cartao__dor": "var(--cor-branco)",
@@ -709,7 +710,9 @@ class TestPaineisDeVidro(unittest.TestCase):
             self.assertIn("color: var(--cor-branco)", self.regra(caixa), caixa)
 
     def test_vistos_e_divisorias_no_vidro(self):
-        self.assertIn("var(--cor-verde)", self.regra(".fundo-continuo .lista-check li::before"))
+        # o visto verde-claro é só para os cartões: nas janelas brancas ele sumiria
+        self.assertIn("var(--cor-verde)", self.regra(".fundo-continuo .cartao .lista-check li::before"))
+        self.assertNotIn(".fundo-continuo .lista-check li::before", self.css)
         self.assertIn("rgba(255, 255, 255, 0.12)", self.regra(".fundo-continuo .perguntas__lista details"))
         # a primeira pergunta tem regra própria de borda: precisa da mesma cor
         self.assertIn("rgba(255, 255, 255, 0.12)",

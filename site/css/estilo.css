@@ -328,13 +328,15 @@ a { color: inherit; }
 .fundo-continuo .cartao p,
 .fundo-continuo .case dd,
 .fundo-continuo .case__ramo,
+.fundo-continuo .case__rotulo,
 .fundo-continuo .perguntas__lista details p,
 .fundo-continuo .servicos__ajuda p { color: var(--cor-texto-claro); }
 .fundo-continuo .cartao .cartao__dor,
 .fundo-continuo .cartao__dica,
 .fundo-continuo .servicos__ajuda strong { color: var(--cor-branco); }
-/* Vistos das listas em verde claro; linhas entre as perguntas bem finas */
-.fundo-continuo .lista-check li::before { border-color: var(--cor-verde); }
+/* Vistos das listas em verde claro (só nos cartões: as janelas brancas dos
+   serviços mantêm o verde escuro); linhas entre as perguntas bem finas */
+.fundo-continuo .cartao .lista-check li::before { border-color: var(--cor-verde); }
 .fundo-continuo .perguntas__lista details,
 .fundo-continuo .perguntas__lista details:first-child { border-color: rgba(255, 255, 255, 0.12); }
 .fundo-continuo .servicos__ajuda-icone { background: rgba(255, 255, 255, 0.1); color: var(--cor-verde); }
