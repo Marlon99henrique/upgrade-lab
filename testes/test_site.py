@@ -383,8 +383,9 @@ class TestContatoELegais(unittest.TestCase):
         self.assertIn("termos.html", hrefs)
         for texto in ("Testado, validado, melhorado.", "Brasília-DF"):
             self.assertIn(texto, r.texto_limpo)
-        self.assertTrue([h for h in hrefs if h and h.startswith("mailto:")], "falta o e-mail")
-        self.assertTrue([h for h in hrefs if h and "instagram.com/" in h], "falta o Instagram")
+        # E-mail e Instagram só entram quando existirem (o Marlon ainda não tem)
+        for h in hrefs:
+            self.assertNotIn("[", h or "", f"link com espaço vazio: {h}")
         self.assertTrue([a for a in r.todas("span") if "data-ano" in a])
 
     def test_paginas_legais(self):
@@ -470,10 +471,19 @@ class TestLeiame(unittest.TestCase):
                       "## O que ainda falta preencher"):
             self.assertIn(secao, texto)
         falta = texto.split("## O que ainda falta preencher", 1)[1]
-        for marcador in ("[NUMERO]", "[EMAIL]", "[INSTAGRAM]",
-                         "[NOME/CPF ou CNPJ]", "[FORNECEDOR DE IA — A CONFIRMAR]",
-                         "[A CONFIRMAR]"):
-            self.assertIn(marcador, falta)
+        for item in ("E-mail", "Instagram", "CNPJ", "inteligência artificial"):
+            self.assertIn(item, falta)
+
+    def test_site_sem_espacos_vazios(self):
+        """Nada de [EMAIL], [INSTAGRAM] etc. aparecendo para o visitante."""
+        for pagina in ("index.html", "privacidade.html", "termos.html"):
+            texto = analisar(pagina).texto_limpo
+            for marcador in ("[EMAIL]", "[INSTAGRAM]", "[NOME", "[FORNECEDOR", "[A CONFIRMAR]", "[NUMERO]"):
+                self.assertNotIn(marcador, texto, f"{marcador} visível em {pagina}")
+        self.assertNotIn("[EMAIL]", ler("index.html"), "ficha do Google com e-mail vazio")
+        privacidade = analisar("privacidade.html").texto_limpo
+        self.assertIn("GitHub", privacidade)
+        self.assertNotIn("Cloudflare", privacidade)
 
 
 # ---------------------------------------------------------------- Revisão final

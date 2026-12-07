@@ -8,8 +8,8 @@ const CONFIG = {
   geral: {
     nomeEmpresa: 'Upgrade Lab',
     whatsapp: '61981788041', // DDD + número, só os dígitos. Ex.: '61999999999'
-    email: '[EMAIL]',
-    instagram: '[INSTAGRAM]',
+    email: '',      // ainda não tem: quando tiver, coloque aqui e no rodapé
+    instagram: '',  // ainda não tem
   },
 
   // ---------- Mensagens que já chegam escritas no WhatsApp ----------

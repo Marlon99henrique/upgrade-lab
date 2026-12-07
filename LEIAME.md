@@ -109,15 +109,16 @@ Exemplo: o site da empresa de reformas do seu irmão.
 
 ## O que ainda falta preencher
 
-Use a busca do VS Code (**Ctrl+Shift+F**) procurando `[` para achar tudo:
+Hoje nada aparece vazio para o visitante: o que ainda não existe foi tirado do site ou trocado por um texto neutro. Quando você tiver:
 
-- `[NUMERO]`: seu WhatsApp (em `config.js`, nos `href` dos botões e no `telephone` do `index.html`)
-- `[EMAIL]` e `[INSTAGRAM]`: rodapé, privacidade, termos e ficha do Google
-- `[NOME/CPF ou CNPJ]`: responsável na Política de Privacidade (converse com um contador sobre MEI ou CNPJ)
-- `[FORNECEDOR DE IA — A CONFIRMAR]` e `[A CONFIRMAR]` (tempo de guarda dos dados): na Política de Privacidade, quando o robô do WhatsApp estiver pronto
-- Seção **Projetos**: hoje mostra o seu portfólio. Quando o site da Reforlar estiver no ar, troque o cartão (ou acrescente outro): imagem `img/projeto-reforlar.webp` (960x600), desafio, o que foi feito e o link
-- Logo final: hoje o logo é provisório (o degrau laranja + o nome)
-- Domínio: registrar `upgradelabdf.com.br`
+- **Número definitivo do WhatsApp:** em `config.js`, nos `href` dos botões (`node scripts/mostrar_links.js`) e no `telephone` do `index.html`
+- **E-mail da empresa:** volte a colocar no rodapé das três páginas (`<li><a href="mailto:SEU-EMAIL">SEU-EMAIL</a></li>`), na ficha do Google do `index.html` (`"email": "SEU-EMAIL",`), em `config.js` e como contato na Política de Privacidade e nos Termos
+- **Instagram:** no rodapé das três páginas (`<li><a href="https://instagram.com/SEU-PERFIL" target="_blank" rel="noopener">Instagram: @SEU-PERFIL</a></li>`) e em `config.js`
+- **CNPJ ou nome completo do responsável:** na Política de Privacidade, em "Quem é o responsável pelos dados" (converse com um contador sobre MEI ou CNPJ)
+- **Serviço de inteligência artificial do atendente:** quando o robô do WhatsApp estiver pronto, diga na Política de Privacidade qual serviço de IA ele usa e por quanto tempo as conversas ficam guardadas
+- **Projetos:** troque ou acrescente o cartão da Reforlar quando o site dela estiver no ar
+- **Logo final:** hoje o logo é provisório (o degrau laranja + o nome)
+- **Domínio:** registrar `upgradelabdf.com.br`
 
 ## Avisos importantes
 
