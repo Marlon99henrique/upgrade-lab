@@ -510,7 +510,11 @@ class TestPaineis(unittest.TestCase):
             texto = analisar(pagina).texto_limpo.lower()
             for palavra in ("anúncio", "marketing"):
                 self.assertNotIn(palavra, texto, f"{pagina} ainda fala de {palavra}")
-        self.assertIn("Tecnologia para pequenas empresas", trecho("inicio").texto_limpo)
+        self.assertIn("Tecnologia para pequenas e médias empresas", trecho("inicio").texto_limpo)
+        # "pequenas e médias empresas" é como muita gente pesquisa no Google
+        titulo = re.search(r"<title>(.*?)</title>", ler("index.html"), re.S).group(1)
+        self.assertIn("pequenas e médias empresas", titulo)
+        self.assertIn("pequenas e médias empresas", trecho("como-funciona").texto_limpo.lower())
         index = analisar("index.html").texto_limpo
         self.assertIn("Automações sob medida", index)
         self.assertIn("Que tipo de tarefa dá para automatizar?", index)

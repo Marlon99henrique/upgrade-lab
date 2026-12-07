@@ -20,7 +20,7 @@ from PIL import Image, ImageDraw, ImageFont
 # ---------- Troque aqui para o cliente ----------
 NOME = "Upgrade Lab"
 SLOGAN = "Testado, validado, melhorado."
-LINHA = "Sites, atendente de IA e automações para empresas"
+LINHA = "Tecnologia para pequenas e médias empresas"
 AZUL_NOITE = "#0B1B33"
 LARANJA = "#FF8A2B"
 VERDE = "#2ED3A0"
