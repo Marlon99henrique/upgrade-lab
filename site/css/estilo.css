@@ -246,7 +246,10 @@ a { color: inherit; }
 .fundo-vivo__rede { position: absolute; inset: 0; width: 100%; height: 100%; }
 /* Seções claras ("bancada de laboratório"): fundo azul bem claro, só a rede
    em azul-noite, e a régua de tracinhos na borda de cima */
-.secao.vivo--claro { background: #E9EFF8; color: var(--cor-texto); }
+.secao.vivo--claro {
+  background: linear-gradient(160deg, #EEF3FB 0%, #E8EEF9 55%, #F4EFEA 100%);
+  color: var(--cor-texto);
+}
 .vivo--claro::before {
   content: "";
   position: absolute;
@@ -254,7 +257,57 @@ a { color: inherit; }
   height: 10px;
   background: repeating-linear-gradient(90deg, rgba(11, 27, 51, 0.35) 0 1px, transparent 1px 12px) bottom left / 100% 10px no-repeat;
 }
-.fundo-vivo--claro .fundo-vivo__luz { display: none; }
+/* No fundo claro, as mesmas luzes em tons suaves: azul clarinho, pêssego e menta */
+.fundo-vivo--claro .fundo-vivo__luz--azul { background: radial-gradient(circle, #A9C2F7 0%, transparent 62%); opacity: 0.8; }
+.fundo-vivo--claro .fundo-vivo__luz--laranja { background: radial-gradient(circle, #FFCB9E 0%, transparent 60%); opacity: 0.75; }
+.fundo-vivo--claro .fundo-vivo__luz--verde { background: radial-gradient(circle, #9FEAD1 0%, transparent 60%); opacity: 0.65; }
+
+/* ---------- TESTE: fundo contínuo (liga com class="fundo-continuo" no <body>) ----------
+   Um fundo azul só, preso na tela, atrás da página inteira. As seções ficam
+   sem fundo próprio; as que eram claras passam a ter texto branco. */
+.fundo-pagina { position: fixed; display: none; }
+.fundo-continuo .fundo-pagina { display: block; }
+.fundo-continuo { background: linear-gradient(180deg, #061024 0%, #0B1B33 35%, #0E2347 65%, #061024 100%); }
+.fundo-continuo main > section[id] { background: transparent; }
+.fundo-continuo section > .fundo-vivo,
+.fundo-continuo .vivo--claro::before { display: none; }
+.fundo-continuo .secao--branca { color: var(--cor-branco); }
+.fundo-continuo .secao--branca .secao__intro p { color: var(--cor-texto-claro); }
+/* Cartões e painéis continuam brancos, com texto escuro */
+.fundo-continuo .cartao,
+.fundo-continuo .case,
+.fundo-continuo .perguntas__lista,
+.fundo-continuo .servicos__ajuda { color: var(--cor-texto); }
+.fundo-continuo .rodape { background: transparent; border-top: 1px solid rgba(255, 255, 255, 0.08); }
+
+/* Régua no começo de cada seção: marca onde um bloco termina e outro começa */
+.fundo-continuo main > .secao > .container::before {
+  content: "";
+  display: block;
+  grid-column: 1 / -1;
+  height: 10px;
+  margin-bottom: var(--espaco-4);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+  background: repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.3) 0 1px, transparent 1px 12px) bottom left / 100% 10px no-repeat;
+}
+/* Nas seções em grade, o espaço entre as linhas da grade já separa a régua do título */
+.fundo-continuo .perguntas__grade::before,
+.fundo-continuo .contato__grade::before { margin-bottom: 0; }
+/* Perguntas: a lista fica num painel branco, para a rede não passar atrás do texto.
+   A borda laranja de cima é a mesma dos cartões de serviço. */
+.vivo--claro .perguntas__lista {
+  padding: var(--espaco-1) var(--espaco-3);
+  border: 1px solid var(--cor-borda);
+  border-top: 4px solid var(--cor-laranja);
+  border-radius: 4px var(--raio) var(--raio) var(--raio);
+  background: rgba(255, 255, 255, 0.96);
+  box-shadow: 0 20px 40px rgba(11, 27, 51, 0.08);
+}
+.vivo--claro .perguntas__lista summary { font-size: 1.1rem; min-height: 64px; }
+/* Título em cima, alinhado à esquerda como nas outras seções (no computador
+   ele não fica mais numa coluna do lado da lista) */
+#perguntas .perguntas__grade { grid-template-columns: 1fr; gap: var(--espaco-4); }
+#perguntas .perguntas__lista { max-width: 52rem; }
 .hero__grade { position: relative; }
 @media (prefers-reduced-motion: no-preference) {
   .fundo-vivo__luz--azul { animation: luz-azul 24s ease-in-out infinite alternate; }
@@ -850,16 +903,70 @@ html:has(.painel[open]) { overflow: hidden; }
 .case__valor { font-family: var(--fonte-titulo); font-weight: 700; font-size: 1.5rem; color: #1E9E77; }
 
 /* ---------- Quem está por trás ---------- */
-.sobre__grade { display: grid; gap: var(--espaco-4); align-items: center; }
+.sobre__grade { display: grid; gap: var(--espaco-4); align-items: start; }
+/* Foto limpa, sem moldura saindo, com nome e cargo embaixo */
+.sobre__retrato { width: 100%; max-width: 300px; margin: 0; }
 .sobre__foto {
   width: 100%;
-  max-width: 320px;
   height: auto;
   border-radius: var(--raio);
   background: var(--cor-borda);
+  box-shadow: 0 24px 50px rgba(0, 0, 0, 0.45);
 }
+.sobre__retrato figcaption { display: grid; gap: 0.1rem; margin-top: var(--espaco-2); line-height: 1.3; }
+.sobre__retrato strong { font-family: var(--fonte-titulo); font-size: 1.1rem; color: var(--cor-branco); }
+.sobre__retrato span { font-size: 0.95rem; color: var(--cor-texto-claro); }
 .sobre__grade p { max-width: 38rem; }
-
+/* A frase de abertura, um pouco maior e em branco: é o que a pessoa lê primeiro */
+.sobre__grade .sobre__lead {
+  font-size: clamp(1.1rem, 1.8vw, 1.25rem);
+  line-height: 1.55;
+  color: var(--cor-branco);
+}
+/* Trajetória: linha do tempo que sobe de laranja para verde */
+.trajetoria { position: relative; display: grid; gap: var(--espaco-3); margin: var(--espaco-5) 0 0; padding: 0; list-style: none; }
+.trajetoria::before {
+  content: "";
+  position: absolute;
+  top: 10px;
+  bottom: 10px;
+  left: 7px;
+  width: 2px;
+  background: linear-gradient(var(--cor-laranja), var(--cor-verde));
+}
+.trajetoria li { position: relative; padding-left: 2.25rem; }
+.trajetoria li::before {
+  content: "";
+  position: absolute;
+  top: 0.3rem;
+  left: 0;
+  width: 16px;
+  height: 16px;
+  border: 3px solid var(--cor-laranja);
+  border-radius: 50%;
+  background: #061024;
+}
+.trajetoria li:last-child::before { border-color: var(--cor-verde); background: var(--cor-verde); }
+.trajetoria__quando { display: block; font-family: var(--fonte-titulo); font-weight: 600; font-size: 0.9rem; color: var(--cor-laranja); }
+.trajetoria li:last-child .trajetoria__quando { color: var(--cor-verde); }
+.trajetoria h3 { margin: 0 0 0.25rem; font-size: 1.15rem; color: var(--cor-branco); }
+.secao--escura .trajetoria p { margin: 0; max-width: 34rem; }
+/* Do tablet para cima, a linha do tempo deita: três etapas lado a lado,
+   com a linha correndo por cima, do laranja ao verde */
+@media (min-width: 768px) {
+  .trajetoria { grid-template-columns: repeat(3, 1fr); gap: var(--espaco-4); }
+  .trajetoria::before {
+    top: 7px;
+    bottom: auto;
+    left: 8px;
+    right: 8px;
+    width: auto;
+    height: 2px;
+    background: linear-gradient(90deg, var(--cor-laranja), var(--cor-verde));
+  }
+  .trajetoria li { padding: 2.25rem 0 0; }
+  .trajetoria li::before { top: 0; }
+}
 /* ---------- Perguntas frequentes ---------- */
 .perguntas__grade { display: grid; gap: var(--espaco-3); }
 .perguntas__lista details { border-bottom: 1px solid var(--cor-borda); }
@@ -878,13 +985,21 @@ html:has(.painel[open]) { overflow: hidden; }
   list-style: none;
 }
 .perguntas__lista summary::-webkit-details-marker { display: none; }
-/* Sinal de + que vira − quando a pergunta está aberta */
+/* Sinal de + que vira − quando a pergunta está aberta.
+   Fica num botão redondo laranja, igual ao "Ver detalhes" dos serviços. */
 .perguntas__lista summary::after {
   content: "+";
   flex: none;
-  font-size: 1.5rem;
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  background: var(--cor-laranja);
+  color: var(--cor-azul-noite);
+  font-size: 1.25rem;
+  font-weight: 700;
   line-height: 1;
-  color: var(--cor-laranja);
 }
 .perguntas__lista details[open] summary::after { content: "−"; }
 .perguntas__lista details p { color: var(--cor-cinza); max-width: 40rem; }
@@ -925,15 +1040,15 @@ html:has(.painel[open]) { overflow: hidden; }
 
 /* ---------- Rodapé ---------- */
 .rodape {
-  padding: var(--espaco-4) 0 calc(var(--espaco-4) + 80px); /* +80px: o botão flutuante não cobre nada */
+  padding: var(--espaco-3) 0 calc(var(--espaco-3) + 80px); /* +80px: o botão flutuante não cobre nada */
   background: #07142A;
   color: var(--cor-texto-claro);
-  font-size: 0.95rem;
+  font-size: 0.875rem;
 }
-.rodape .marca { color: var(--cor-branco); }
-.rodape__grade { display: grid; gap: var(--espaco-3); }
-.rodape__slogan { margin: var(--espaco-1) 0; color: var(--cor-verde); font-family: var(--fonte-titulo); font-weight: 600; }
-.rodape__links { list-style: none; margin: 0; padding: 0; }
+.rodape .marca { color: var(--cor-branco); font-size: 1rem; }
+.rodape__grade { display: grid; gap: var(--espaco-2); }
+.rodape__slogan { margin: 0; color: var(--cor-verde); font-family: var(--fonte-titulo); font-weight: 600; }
+.rodape__links { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0 var(--espaco-3); }
 .rodape__links a { display: inline-block; padding: 0.5rem 0; min-height: 44px; }
 .rodape__links a:hover { color: var(--cor-branco); }
 .rodape__final {
@@ -984,12 +1099,12 @@ html:has(.painel[open]) { overflow: hidden; }
   .painel__topo { padding: var(--espaco-4) var(--espaco-4) var(--espaco-2); }
   .painel__corpo { padding: 0 var(--espaco-4) var(--espaco-4); }
   .passos { grid-template-columns: repeat(2, 1fr); gap: var(--espaco-4); }
-  .sobre__grade { grid-template-columns: 280px 1fr; }
+  .sobre__grade { grid-template-columns: 240px 1fr; }
   .projetos__grade { grid-template-columns: repeat(2, 1fr); }
   /* Com um projeto só, o cartão fica deitado: imagem à esquerda, texto à direita */
   .projetos__grade .case:only-child { grid-column: 1 / -1; display: grid; grid-template-columns: 1.15fr 1fr; }
   .projetos__grade .case:only-child .case__imagem { height: 100%; min-height: 320px; aspect-ratio: auto; object-fit: contain; }
-  .rodape__grade { grid-template-columns: 1fr auto; align-items: start; }
+  .rodape__grade { grid-template-columns: 1fr; }
 }
 
 /* ---------- Computador ---------- */
@@ -1027,6 +1142,6 @@ html:has(.painel[open]) { overflow: hidden; }
   .cartao h3 { min-height: 2lh; }
   .contato__grade { grid-template-columns: 1fr 1.1fr; gap: var(--espaco-5); align-items: start; }
   .passos { grid-template-columns: repeat(4, 1fr); gap: var(--espaco-3); }
-  .sobre__grade { grid-template-columns: 340px 1fr; gap: var(--espaco-5); }
+  .sobre__grade { grid-template-columns: 300px 1fr; gap: var(--espaco-5); }
   .perguntas__grade { grid-template-columns: 1fr 2fr; align-items: start; }
 }

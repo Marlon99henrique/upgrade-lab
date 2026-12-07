@@ -256,6 +256,7 @@ function iniciarFundoVivo() {
 // Liga a rede de um canvas (cada seção tem o seu).
 function montarFundoVivo(canvas) {
   if (!canvas.getContext) return;
+  if (!canvas.getClientRects().length) return; // escondido (ex.: com o fundo contínuo ligado)
 
   const ctx = canvas.getContext('2d');
   const area = canvas.parentElement;
@@ -367,7 +368,8 @@ function montarFundoVivo(canvas) {
   });
 
   // O fundo não recebe o mouse (pointer-events: none), então o mouse é lido na seção inteira
-  const secao = canvas.closest('section') || area;
+  // (no fundo contínuo não há seção: o mouse é lido na página toda)
+  const secao = canvas.closest('section') || document.documentElement;
   secao.addEventListener('pointermove', (evento) => {
     const caixa = canvas.getBoundingClientRect();
     mouse = { x: evento.clientX - caixa.left, y: evento.clientY - caixa.top };
