@@ -361,6 +361,8 @@ a { color: inherit; }
   cursor: pointer;
 }
 .cartao p { color: var(--cor-cinza); }
+/* A dor vem primeiro: quem não conhece o serviço se reconhece nela */
+.cartao .cartao__dor { margin-bottom: var(--espaco-1); font-weight: 600; color: var(--cor-azul-noite); }
 .cartao .botao { order: 10; margin-top: var(--espaco-2); align-self: flex-start; position: relative; z-index: 2; }
 
 /* O título é um botão: clicar em qualquer parte do cartão abre o painel */
@@ -788,6 +790,8 @@ html:has(.painel[open]) { overflow: hidden; }
   .degraus { height: 340px; }
   .servicos__grade { grid-template-columns: repeat(3, 1fr); }
   .servicos__grade .cartao:last-child:nth-child(odd) { grid-column: auto; }
+  /* Títulos com a mesma altura: o texto dos três cartões começa alinhado */
+  .cartao h3 { min-height: 2lh; }
   .contato__grade { grid-template-columns: 1fr 1.1fr; gap: var(--espaco-5); align-items: start; }
   .passos { grid-template-columns: repeat(4, 1fr); gap: var(--espaco-3); }
   .sobre__grade { grid-template-columns: 340px 1fr; gap: var(--espaco-5); }

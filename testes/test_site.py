@@ -531,6 +531,18 @@ class TestPaineis(unittest.TestCase):
                         "a animação dos degraus deve ficar dentro do bloco no-preference")
         self.assertNotIn("infinite", bloco[:2000], "a animação roda uma vez só")
 
+    def test_cartoes_explicam_para_quem_nao_conhece(self):
+        """Cada cartão começa pela dor e diz o que o serviço é, sem jargão."""
+        s = trecho("servicos")
+        self.assertEqual(len(s.com_classe("cartao__dor")), 3)
+        self.assertEqual(len(s.com_classe("cartao__oque")), 3)
+        texto = s.texto_limpo
+        self.assertIn("Três jeitos de a tecnologia trabalhar pela sua empresa", texto)
+        self.assertIn("Você contrata só o que a sua empresa precisa.", texto)
+        self.assertNotIn("Escolha um, dois", texto)
+        self.assertNotIn("Contrate um serviço ou os três", texto)
+        self.assertIn("Quero automatizar<", ler("index.html"))
+
     def test_main_inicia_paineis(self):
         js = ler("js/main.js")
         self.assertIn("function iniciarPaineis()", js)
