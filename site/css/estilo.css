@@ -500,17 +500,15 @@ html:has(.painel[open]) { overflow: hidden; }
   border-width: 0 3px 3px 0;
   transform: rotate(45deg);
 }
-.pacote {
-  display: grid;
-  gap: var(--espaco-2);
-  margin-top: var(--espaco-4);
-  padding: var(--espaco-3);
-  border-radius: var(--raio);
-  background: var(--cor-azul-noite);
-  color: var(--cor-branco);
+/* Abaixo dos cartões: para quem ainda não sabe qual serviço precisa */
+.servicos__ajuda {
+  max-width: 46rem;
+  margin: var(--espaco-4) 0 0;
+  font-size: 1.0625rem;
+  color: var(--cor-cinza);
 }
-.pacote p { margin: 0; font-size: 1.125rem; }
-.pacote .botao { justify-self: start; }
+.servicos__ajuda a { font-weight: 600; color: var(--cor-azul-noite); text-decoration-color: var(--cor-laranja); text-decoration-thickness: 2px; text-underline-offset: 3px; }
+.servicos__ajuda a:hover { text-decoration-color: var(--cor-azul-noite); }
 
 /* ---------- Como funciona (passos numerados, porque é uma sequência) ---------- */
 .passos {
@@ -756,7 +754,6 @@ html:has(.painel[open]) { overflow: hidden; }
   .sobre__grade { grid-template-columns: 280px 1fr; }
   .resultados__grade { grid-template-columns: repeat(2, 1fr); }
   .rodape__grade { grid-template-columns: 1fr auto; align-items: start; }
-  .pacote { grid-template-columns: 1fr auto; align-items: center; padding: var(--espaco-3) var(--espaco-4); }
 }
 
 /* ---------- Computador ---------- */

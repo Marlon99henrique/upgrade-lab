@@ -242,7 +242,7 @@ class TestConteudo(unittest.TestCase):
         s = trecho("servicos")
         self.assertEqual(len(s.com_classe("cartao")), 3)
         chaves = [a["data-wa"] for a in s.todas("a") if "data-wa" in a]
-        for chave in ("sites", "automacoes", "whatsappIA", "pacote"):
+        for chave in ("sites", "automacoes", "whatsappIA", "diagnostico"):
             self.assertIn(chave, chaves)
 
     def test_como_funciona(self):
@@ -542,6 +542,10 @@ class TestPaineis(unittest.TestCase):
         self.assertNotIn("Escolha um, dois", texto)
         self.assertNotIn("Contrate um serviço ou os três", texto)
         self.assertIn("Quero automatizar<", ler("index.html"))
+        # sem faixa de pacote: cada serviço resolve uma dor, não é venda casada
+        self.assertNotIn('class="pacote"', ler("index.html"))
+        self.assertNotIn("Quero os três", texto)
+        self.assertIn("Não sabe qual serviço resolve o seu problema?", texto)
 
     def test_main_inicia_paineis(self):
         js = ler("js/main.js")
