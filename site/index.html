@@ -93,7 +93,16 @@
   <main id="conteudo">
 
     <!-- ===== SEÇÃO: INICIO ===== -->
-    <section class="hero secao--escura" id="inicio" aria-labelledby="titulo-inicio">
+    <section class="hero secao--escura vivo" id="inicio" aria-labelledby="titulo-inicio">
+      <!-- Fundo que se mexe: luzes que deslizam devagar e uma rede de pontos
+           ligados por linhas (a rede reage ao mouse). Enfeite: fica escondido
+           para leitor de tela. Com "reduzir movimento", fica só parado. -->
+      <div class="fundo-vivo" aria-hidden="true">
+        <span class="fundo-vivo__luz fundo-vivo__luz--azul"></span>
+        <span class="fundo-vivo__luz fundo-vivo__luz--laranja"></span>
+        <span class="fundo-vivo__luz fundo-vivo__luz--verde"></span>
+        <canvas class="fundo-vivo__rede" data-rede></canvas>
+      </div>
       <div class="container hero__grade">
         <div class="hero__texto">
           <p class="hero__local">Tecnologia para pequenas e médias empresas</p>
@@ -117,7 +126,10 @@
     <!-- ===== FIM: INICIO ===== -->
 
     <!-- ===== SEÇÃO: SERVICOS ===== -->
-    <section class="secao secao--branca" id="servicos" aria-labelledby="titulo-servicos">
+    <section class="secao secao--branca vivo vivo--claro" id="servicos" aria-labelledby="titulo-servicos">
+      <div class="fundo-vivo fundo-vivo--claro" aria-hidden="true">
+        <canvas class="fundo-vivo__rede" data-rede data-tema="claro"></canvas>
+      </div>
       <div class="container">
         <div class="secao__intro">
           <h2 id="titulo-servicos">O que a Upgrade Lab faz</h2>
@@ -128,6 +140,17 @@
 
         <div class="servicos__grade">
           <article class="cartao">
+            <div class="cartao__arte cartao__arte--site" aria-hidden="true">
+              <div class="arte-navegador">
+                <div class="arte-navegador__barra"><span></span><span></span><span></span></div>
+                <div class="arte-navegador__tela">
+                  <i class="arte-linha"></i>
+                  <i class="arte-bloco"></i>
+                  <i class="arte-botao"></i>
+                  <div class="arte-grade"><b></b><b></b><b></b></div>
+                </div>
+              </div>
+            </div>
             <h3><button class="cartao__abrir" type="button" data-painel aria-haspopup="dialog" aria-controls="painel-sites">Site profissional</button></h3>
             <span class="cartao__dica" aria-hidden="true">Ver detalhes</span>
             <p class="cartao__dor">Seu cliente te procura no Google e não te acha?</p>
@@ -145,6 +168,12 @@
 
 
           <article class="cartao">
+            <div class="cartao__arte cartao__arte--whats" aria-hidden="true">
+              <div class="arte-chat">
+                <span class="arte-bolha arte-bolha--cliente">Vocês fazem orçamento hoje?</span>
+                <span class="arte-bolha arte-bolha--robo">Fazemos sim! Em qual cidade?<em>✓✓</em></span>
+              </div>
+            </div>
             <h3><button class="cartao__abrir" type="button" data-painel aria-haspopup="dialog" aria-controls="painel-whatsapp">Atendente de IA 24h no WhatsApp</button></h3>
             <span class="cartao__dica" aria-hidden="true">Ver detalhes</span>
             <p class="cartao__dor">Perde cliente porque demorou para responder?</p>
@@ -160,6 +189,11 @@
                target="_blank" rel="noopener">Quero no meu WhatsApp</a>
           </article>
           <article class="cartao">
+            <div class="cartao__arte cartao__arte--auto" aria-hidden="true">
+              <div class="arte-pdf">PDF</div>
+              <span class="arte-seta"></span>
+              <div class="arte-planilha"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+            </div>
             <h3><button class="cartao__abrir" type="button" data-painel aria-haspopup="dialog" aria-controls="painel-automacoes">Automações sob medida</button></h3>
             <span class="cartao__dica" aria-hidden="true">Ver detalhes</span>
             <p class="cartao__dor">Passa horas fazendo a mesma tarefa no computador?</p>
@@ -326,7 +360,13 @@
 
 
     <!-- ===== SEÇÃO: COMO_FUNCIONA ===== -->
-    <section class="secao secao--escura" id="como-funciona" aria-labelledby="titulo-como">
+    <section class="secao secao--escura vivo" id="como-funciona" aria-labelledby="titulo-como">
+      <div class="fundo-vivo" aria-hidden="true">
+        <span class="fundo-vivo__luz fundo-vivo__luz--azul"></span>
+        <span class="fundo-vivo__luz fundo-vivo__luz--laranja"></span>
+        <span class="fundo-vivo__luz fundo-vivo__luz--verde"></span>
+        <canvas class="fundo-vivo__rede" data-rede></canvas>
+      </div>
       <div class="container">
         <div class="secao__intro">
           <h2 id="titulo-como">Como funciona</h2>
@@ -409,7 +449,10 @@
          Para mostrar: em js/config.js, mude mostrarPortfolio para true
          (o link "Projetos" do menu aparece junto).
          NUNCA coloque números inventados aqui. -->
-    <section class="secao secao--branca" id="projetos" aria-labelledby="titulo-projetos" hidden>
+    <section class="secao secao--branca vivo vivo--claro" id="projetos" aria-labelledby="titulo-projetos" hidden>
+      <div class="fundo-vivo fundo-vivo--claro" aria-hidden="true">
+        <canvas class="fundo-vivo__rede" data-rede data-tema="claro"></canvas>
+      </div>
       <div class="container">
         <div class="secao__intro">
           <h2 id="titulo-projetos">Projetos entregues</h2>
@@ -461,7 +504,10 @@
     <!-- ===== FIM: SOBRE ===== -->
 
     <!-- ===== SEÇÃO: PERGUNTAS ===== -->
-    <section class="secao secao--branca" id="perguntas" aria-labelledby="titulo-perguntas">
+    <section class="secao secao--branca vivo vivo--claro" id="perguntas" aria-labelledby="titulo-perguntas">
+      <div class="fundo-vivo fundo-vivo--claro" aria-hidden="true">
+        <canvas class="fundo-vivo__rede" data-rede data-tema="claro"></canvas>
+      </div>
       <div class="container perguntas__grade">
         <h2 id="titulo-perguntas">Perguntas frequentes</h2>
         <div class="perguntas__lista">
@@ -507,7 +553,13 @@
     <!-- ===== FIM: PERGUNTAS ===== -->
 
     <!-- ===== SEÇÃO: CONTATO ===== -->
-    <section class="secao secao--escura" id="contato" aria-labelledby="titulo-contato">
+    <section class="secao secao--escura vivo" id="contato" aria-labelledby="titulo-contato">
+      <div class="fundo-vivo fundo-vivo--contato" aria-hidden="true">
+        <span class="fundo-vivo__luz fundo-vivo__luz--azul"></span>
+        <span class="fundo-vivo__luz fundo-vivo__luz--laranja"></span>
+        <span class="fundo-vivo__luz fundo-vivo__luz--verde"></span>
+        <canvas class="fundo-vivo__rede" data-rede></canvas>
+      </div>
       <div class="container contato__grade">
         <div>
           <h2 id="titulo-contato">Pronto para dar o upgrade?</h2>

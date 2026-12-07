@@ -11,7 +11,7 @@ function iniciar() {
   // Cada parte roda protegida: se uma der erro (ex.: algo errado no
   // config.js), as outras continuam funcionando.
   const partes = [aplicarLinksWhatsApp, iniciarMenu, iniciarPaineis, iniciarAbas,
-                  iniciarDemo, iniciarPortfolio, iniciarFormulario, preencherAno];
+                  iniciarDemo, iniciarPortfolio, iniciarFormulario, iniciarFundoVivo, preencherAno];
   let tudoCerto = true;
   for (const parte of partes) {
     try {
@@ -242,6 +242,145 @@ function iniciarFormulario() {
     // location.href abre o app do WhatsApp no celular sem ser bloqueado.
     window.location.href = montarLinkWhatsApp(CONFIG.geral.whatsapp, mensagem);
   });
+}
+
+/* Fundo vivo da primeira tela: pontos que flutuam e se ligam por linhas,
+   nas cores da marca. Perto do mouse, os pontos são puxados de leve.
+   Para quando a primeira tela sai da tela (não gasta bateria à toa) e
+   não roda com "reduzir movimento" ligado. */
+function iniciarFundoVivo() {
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  document.querySelectorAll('canvas[data-rede]').forEach(montarFundoVivo);
+}
+
+// Liga a rede de um canvas (cada seção tem o seu).
+function montarFundoVivo(canvas) {
+  if (!canvas.getContext) return;
+
+  const ctx = canvas.getContext('2d');
+  const area = canvas.parentElement;
+  // Fundo escuro: verde, laranja e branco. Fundo claro (data-tema="claro"): azul-noite.
+  const claro = canvas.dataset.tema === 'claro';
+  const cores = claro ? ['11, 27, 51'] : ['46, 211, 160', '255, 138, 43', '255, 255, 255'];
+  const forca = claro ? 0.6 : 1; // no fundo claro, linhas e pontos ficam mais discretos
+  const distanciaLigacao = 140;
+  let largura = 0;
+  let altura = 0;
+  let pontos = [];
+  let mouse = null;
+  let quadro = 0;
+  let emTela = true;
+
+  function medir() {
+    const caixa = area.getBoundingClientRect();
+    const escala = Math.min(window.devicePixelRatio || 1, 2);
+    largura = caixa.width;
+    altura = caixa.height;
+    canvas.width = largura * escala;
+    canvas.height = altura * escala;
+    ctx.setTransform(escala, 0, 0, escala, 0, 0);
+    // Menos pontos em telas pequenas: o celular continua leve
+    const quantidade = Math.max(24, Math.min(90, Math.round((largura * altura) / 16000)));
+    pontos = Array.from({ length: quantidade }, () => ({
+      x: Math.random() * largura,
+      y: Math.random() * altura,
+      vx: (Math.random() - 0.5) * 0.4,
+      vy: (Math.random() - 0.5) * 0.4,
+      raio: 1 + Math.random() * 1.8,
+      cor: cores[Math.floor(Math.random() * cores.length)],
+    }));
+  }
+
+  function desenhar() {
+    quadro = requestAnimationFrame(desenhar);
+    ctx.clearRect(0, 0, largura, altura);
+
+    for (const p of pontos) {
+      p.x += p.vx;
+      p.y += p.vy;
+      if (p.x < 0 || p.x > largura) p.vx *= -1;
+      if (p.y < 0 || p.y > altura) p.vy *= -1;
+      if (mouse) {
+        const dx = mouse.x - p.x;
+        const dy = mouse.y - p.y;
+        const d = Math.hypot(dx, dy);
+        if (d < 200 && d > 1) {
+          p.x += (dx / d) * 0.6;
+          p.y += (dy / d) * 0.6;
+        }
+      }
+    }
+
+    // Linhas entre pontos próximos
+    ctx.lineWidth = 1;
+    for (let i = 0; i < pontos.length; i++) {
+      const a = pontos[i];
+      for (let j = i + 1; j < pontos.length; j++) {
+        const b = pontos[j];
+        const d = Math.hypot(a.x - b.x, a.y - b.y);
+        if (d < distanciaLigacao) {
+          ctx.strokeStyle = `rgba(${a.cor}, ${((1 - d / distanciaLigacao) * 0.28 * forca).toFixed(3)})`;
+          ctx.beginPath();
+          ctx.moveTo(a.x, a.y);
+          ctx.lineTo(b.x, b.y);
+          ctx.stroke();
+        }
+      }
+    }
+
+    // Linhas do mouse até os pontos perto dele
+    if (mouse) {
+      for (const p of pontos) {
+        const d = Math.hypot(mouse.x - p.x, mouse.y - p.y);
+        if (d < 180) {
+          ctx.strokeStyle = `rgba(255, 138, 43, ${((1 - d / 180) * 0.5).toFixed(3)})`;
+          ctx.beginPath();
+          ctx.moveTo(mouse.x, mouse.y);
+          ctx.lineTo(p.x, p.y);
+          ctx.stroke();
+        }
+      }
+    }
+
+    // Os pontos
+    for (const p of pontos) {
+      ctx.fillStyle = `rgba(${p.cor}, ${(0.85 * forca).toFixed(3)})`;
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.raio, 0, Math.PI * 2);
+      ctx.fill();
+    }
+  }
+
+  function ligar() {
+    if (!quadro && emTela) quadro = requestAnimationFrame(desenhar);
+  }
+  function parar() {
+    cancelAnimationFrame(quadro);
+    quadro = 0;
+  }
+
+  medir();
+  let ajustando = 0;
+  window.addEventListener('resize', () => {
+    clearTimeout(ajustando);
+    ajustando = setTimeout(medir, 200);
+  });
+
+  // O fundo não recebe o mouse (pointer-events: none), então o mouse é lido na seção inteira
+  const secao = canvas.closest('section') || area;
+  secao.addEventListener('pointermove', (evento) => {
+    const caixa = canvas.getBoundingClientRect();
+    mouse = { x: evento.clientX - caixa.left, y: evento.clientY - caixa.top };
+  });
+  secao.addEventListener('pointerleave', () => { mouse = null; });
+
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver((entradas) => {
+      emTela = entradas[0].isIntersecting;
+      if (emTela) ligar(); else parar();
+    }).observe(area);
+  }
+  ligar();
 }
 
 /* Coloca o ano atual no rodapé (© 2027, 2028...). */

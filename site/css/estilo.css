@@ -223,6 +223,48 @@ a { color: inherit; }
   padding: calc(64px + var(--espaco-5)) 0 var(--espaco-5);
   overflow: hidden;
 }
+/* Fundo vivo: fica atrás do texto. Só as luzes e a rede se mexem.
+   Usado na primeira tela, em "Como funciona" e no contato. */
+.vivo { position: relative; isolation: isolate; overflow: hidden; }
+.vivo > .container { position: relative; }
+.hero.vivo { background: #061024; }
+.fundo-vivo { position: absolute; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
+.fundo-vivo__luz {
+  position: absolute;
+  width: 62vmax;
+  height: 62vmax;
+  border-radius: 50%;
+  filter: blur(70px);
+  will-change: transform;
+}
+.fundo-vivo__luz--azul { top: -25%; left: -18%; background: radial-gradient(circle, #2456D6 0%, transparent 62%); opacity: 0.75; }
+.fundo-vivo__luz--laranja { bottom: -30%; right: -16%; background: radial-gradient(circle, #FF8A2B 0%, transparent 60%); opacity: 0.4; }
+.fundo-vivo__luz--verde { top: 28%; left: 38%; width: 42vmax; height: 42vmax; background: radial-gradient(circle, #2ED3A0 0%, transparent 60%); opacity: 0.22; }
+/* No contato, as luzes ficam em outros cantos, para a seção não repetir a primeira tela */
+.fundo-vivo--contato .fundo-vivo__luz--azul { top: auto; bottom: -30%; left: auto; right: -20%; }
+.fundo-vivo--contato .fundo-vivo__luz--laranja { bottom: auto; top: -25%; right: auto; left: -14%; }
+.fundo-vivo__rede { position: absolute; inset: 0; width: 100%; height: 100%; }
+/* Seções claras ("bancada de laboratório"): fundo azul bem claro, só a rede
+   em azul-noite, e a régua de tracinhos na borda de cima */
+.secao.vivo--claro { background: #E9EFF8; color: var(--cor-texto); }
+.vivo--claro::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 10px;
+  background: repeating-linear-gradient(90deg, rgba(11, 27, 51, 0.35) 0 1px, transparent 1px 12px) bottom left / 100% 10px no-repeat;
+}
+.fundo-vivo--claro .fundo-vivo__luz { display: none; }
+.hero__grade { position: relative; }
+@media (prefers-reduced-motion: no-preference) {
+  .fundo-vivo__luz--azul { animation: luz-azul 24s ease-in-out infinite alternate; }
+  .fundo-vivo__luz--laranja { animation: luz-laranja 30s ease-in-out infinite alternate; }
+  .fundo-vivo__luz--verde { animation: luz-verde 36s ease-in-out infinite alternate; }
+}
+@keyframes luz-azul { to { transform: translate(18vw, 10vh) scale(1.2); } }
+@keyframes luz-laranja { to { transform: translate(-14vw, -12vh) scale(1.15); } }
+@keyframes luz-verde { to { transform: translate(-10vw, 14vh) scale(0.85); } }
+
 .hero__grade { display: grid; gap: var(--espaco-5); }
 .hero .hero__local {
   color: var(--cor-verde);
@@ -409,6 +451,101 @@ a { color: inherit; }
 /* Sem JS o painel não abre: o cartão deixa de parecer clicável */
 .sem-js .cartao { cursor: default; }
 .sem-js .cartao__dica { display: none; }
+
+/* ---------- Arte de cada serviço (desenho simples, sem foto) ---------- */
+.cartao__arte {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 150px;
+  margin: 0 0 var(--espaco-2);
+  border-radius: 10px;
+  background: linear-gradient(155deg, #16294A 0%, #0B1B33 75%);
+  overflow: hidden;
+}
+/* Um brilho laranja no canto: a mesma luz do fundo da primeira tela */
+.cartao__arte::after {
+  content: "";
+  position: absolute;
+  top: -4rem;
+  right: -4rem;
+  width: 12rem;
+  height: 12rem;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 138, 43, 0.35), transparent 65%);
+}
+/* Site: uma janela de navegador com a sua página */
+.arte-navegador {
+  position: relative;
+  z-index: 1;
+  width: 78%;
+  max-width: 280px;
+  overflow: hidden;
+  border-radius: 8px;
+  background: var(--cor-fundo);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
+}
+.arte-navegador__barra { display: flex; gap: 4px; padding: 6px 8px; background: #DCE1EA; }
+.arte-navegador__barra span { width: 7px; height: 7px; border-radius: 50%; background: #8E9BB3; }
+.arte-navegador__tela { display: grid; gap: 7px; padding: 10px; }
+.arte-linha { display: block; width: 60%; height: 8px; border-radius: 4px; background: var(--cor-azul-noite); }
+.arte-bloco { display: block; height: 34px; border-radius: 5px; background: linear-gradient(90deg, #16294A, #2456D6); }
+.arte-botao { display: block; width: 42%; height: 12px; border-radius: 999px; background: var(--cor-laranja); }
+.arte-grade { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; }
+.arte-grade b { height: 16px; border-radius: 3px; background: #D5DCE8; }
+/* WhatsApp: duas mensagens, como na conversa de exemplo */
+.arte-chat { position: relative; z-index: 1; display: grid; gap: 8px; width: 84%; max-width: 280px; }
+.arte-bolha {
+  display: block;
+  padding: 7px 10px;
+  border-radius: 10px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25);
+  color: #111B21;
+  font-size: 0.8rem;
+  line-height: 1.3;
+}
+.arte-bolha--cliente { justify-self: start; border-top-left-radius: 2px; background: var(--cor-branco); }
+.arte-bolha--robo { justify-self: end; border-top-right-radius: 2px; background: #D9FDD3; }
+.arte-bolha em { margin-left: 4px; font-style: normal; color: #2A9FD8; }
+/* Automações: um PDF vira linhas de planilha */
+.cartao__arte--auto { gap: 0.8rem; }
+.arte-pdf {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 80px;
+  border-radius: 6px;
+  background: var(--cor-branco);
+  color: #B3261E;
+  font-family: var(--fonte-titulo);
+  font-weight: 700;
+  font-size: 0.85rem;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
+}
+.arte-seta { position: relative; z-index: 1; width: 36px; height: 3px; background: var(--cor-verde); }
+.arte-seta::after {
+  content: "";
+  position: absolute;
+  top: -5px;
+  right: -2px;
+  border: 6px solid transparent;
+  border-right: 0;
+  border-left: 9px solid var(--cor-verde);
+}
+.arte-planilha {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(3, 22px);
+  gap: 3px;
+  padding: 4px;
+  border-radius: 6px;
+  background: var(--cor-verde);
+}
+.arte-planilha i { display: block; height: 16px; border-radius: 2px; background: var(--cor-branco); }
 
 /* ---------- Painéis dos serviços (abrem no meio da tela) ---------- */
 /* Enquanto um painel está aberto, a página de trás não rola */
