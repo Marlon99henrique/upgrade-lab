@@ -273,11 +273,6 @@ a { color: inherit; }
 .fundo-continuo .vivo--claro::before { display: none; }
 .fundo-continuo .secao--branca { color: var(--cor-branco); }
 .fundo-continuo .secao--branca .secao__intro p { color: var(--cor-texto-claro); }
-/* Cartões e painéis continuam brancos, com texto escuro */
-.fundo-continuo .cartao,
-.fundo-continuo .case,
-.fundo-continuo .perguntas__lista,
-.fundo-continuo .servicos__ajuda { color: var(--cor-texto); }
 .fundo-continuo .rodape { background: transparent; border-top: 1px solid rgba(255, 255, 255, 0.08); }
 
 /* Régua no começo de cada seção: marca onde um bloco termina e outro começa */
@@ -308,6 +303,34 @@ a { color: inherit; }
    ele não fica mais numa coluna do lado da lista) */
 #perguntas .perguntas__grade { grid-template-columns: 1fr; gap: var(--espaco-4); }
 #perguntas .perguntas__lista { max-width: 52rem; }
+
+/* ---------- Caixas de vidro (com o fundo contínuo) ----------
+   Regra do site: o que a pessoa lê em grupo ou clica fica numa caixa de vidro
+   escuro (cartões dos serviços, "Não sabe qual serviço…", projeto, perguntas
+   e formulário). O resto (títulos, textos, passos) fica direto no fundo.
+   O desfoque esconde a rede de pontos atrás do texto.
+   Fica depois das regras das perguntas para vencer o painel branco delas. */
+.fundo-continuo .cartao,
+.fundo-continuo .servicos__ajuda,
+.fundo-continuo .case,
+.fundo-continuo .perguntas__lista,
+.fundo-continuo .formulario {
+  background: rgba(11, 27, 51, 0.55);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-top: 4px solid var(--cor-laranja);
+  border-radius: var(--raio);
+  box-shadow: none;
+}
+/* Navegador sem desfoque: a caixa fica quase sólida, para o texto continuar legível */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .fundo-continuo .cartao,
+  .fundo-continuo .servicos__ajuda,
+  .fundo-continuo .case,
+  .fundo-continuo .perguntas__lista,
+  .fundo-continuo .formulario { background: rgba(11, 27, 51, 0.88); }
+}
 .hero__grade { position: relative; }
 @media (prefers-reduced-motion: no-preference) {
   .fundo-vivo__luz--azul { animation: luz-azul 24s ease-in-out infinite alternate; }

@@ -640,5 +640,58 @@ class TestPaineis(unittest.TestCase):
         self.assertIn("iniciarPaineis", corpo[:corpo.index(chr(10) + "}" + chr(10))])
 
 
+# ---------------------------------------------------------------- Painéis de vidro
+class TestPaineisDeVidro(unittest.TestCase):
+    """Com o fundo contínuo, toda caixa do site é de vidro escuro (um padrão só)."""
+
+    CAIXAS = (
+        ".fundo-continuo .cartao",
+        ".fundo-continuo .servicos__ajuda",
+        ".fundo-continuo .case",
+        ".fundo-continuo .perguntas__lista",
+        ".fundo-continuo .formulario",
+    )
+
+    def setUp(self):
+        self.css = ler("css/estilo.css")
+
+    def regra(self, seletor):
+        """Texto entre { e } do primeiro bloco cuja lista de seletores tem `seletor`."""
+        for m in re.finditer(r"([^{}]+)\{([^{}]*)\}", self.css):
+            seletores = [s.strip() for s in m.group(1).split(",")]
+            seletores = [s.split("*/")[-1].strip() for s in seletores]  # tira comentário antes
+            if seletor in seletores:
+                return m.group(2)
+        self.fail(f"nenhuma regra para {seletor!r} no estilo.css")
+
+    def test_todas_as_caixas_sao_vidro(self):
+        for caixa in self.CAIXAS:
+            corpo = self.regra(caixa)
+            self.assertIn("rgba(11, 27, 51, 0.55)", corpo, caixa)
+            self.assertIn("backdrop-filter: blur(14px)", corpo, caixa)
+            self.assertIn("-webkit-backdrop-filter: blur(14px)", corpo, caixa)
+            self.assertIn("1px solid rgba(255, 255, 255, 0.12)", corpo, caixa)
+            self.assertIn("border-top: 4px solid var(--cor-laranja)", corpo, caixa)
+            self.assertIn("var(--raio)", corpo, caixa)
+
+    def test_vidro_tem_reserva_sem_desfoque(self):
+        i = self.css.index("@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)))")
+        bloco = self.css[i:i + 600]
+        self.assertIn("rgba(11, 27, 51, 0.88)", bloco)
+        for caixa in self.CAIXAS:
+            self.assertIn(caixa, bloco)
+
+    def test_vidro_so_com_fundo_continuo(self):
+        # o vidro só existe com .fundo-continuo na frente: sem a classe, nada muda
+        sem_classe = re.findall(
+            r"(?m)^\.(cartao|case|perguntas__lista|formulario|servicos__ajuda)\s*\{[^}]*backdrop-filter", self.css)
+        self.assertEqual(sem_classe, [])
+        # a regra antiga que deixava o texto das caixas escuro saiu
+        self.assertNotIn("var(--cor-texto)", self.regra(".fundo-continuo .servicos__ajuda"))
+
+    def test_janelas_dos_servicos_continuam_brancas(self):
+        self.assertNotIn(".fundo-continuo .painel", self.css)
+
+
 if __name__ == "__main__":
     unittest.main()
