@@ -515,6 +515,18 @@ class TestPaineis(unittest.TestCase):
         self.assertIn("Automações sob medida", index)
         self.assertIn("Que tipo de tarefa dá para automatizar?", index)
 
+    def test_degraus_sobem_em_sequencia(self):
+        """Cada degrau aparece depois que o anterior "deu certo" (✓), uma vez só,
+        e só para quem não pediu para reduzir movimento."""
+        css = ler("css/estilo.css")
+        self.assertIn("@keyframes degrau-sobe", css)
+        self.assertIn("@keyframes check-entra", css)
+        bloco = css[css.index("/* Degraus em sequência"):]
+        self.assertTrue(bloco.startswith("/* Degraus em sequência") and
+                        "@media (prefers-reduced-motion: no-preference)" in bloco[:400],
+                        "a animação dos degraus deve ficar dentro do bloco no-preference")
+        self.assertNotIn("infinite", bloco[:2000], "a animação roda uma vez só")
+
     def test_main_inicia_paineis(self):
         js = ler("js/main.js")
         self.assertIn("function iniciarPaineis()", js)

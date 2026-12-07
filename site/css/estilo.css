@@ -261,11 +261,52 @@ a { color: inherit; }
 .degrau__palavra {
   font-family: var(--fonte-titulo);
   font-weight: 600;
-  font-size: clamp(0.95rem, 4.2vw, 1.5rem);
+  font-size: clamp(0.95rem, 4.2vw, 1.4rem);
   letter-spacing: -0.01em;
+  white-space: nowrap; /* o ✓ fica sempre ao lado da palavra */
   color: var(--cor-branco);
 }
 .degrau--3 .degrau__palavra { color: var(--cor-verde); }
+/* O ✓ verde depois de "Testado," e "validado,": a etapa passou.
+   O "/ ''" diz ao leitor de tela para não ler o símbolo. */
+.degrau--1 .degrau__palavra::after,
+.degrau--2 .degrau__palavra::after {
+  content: "✓" / "";
+  display: inline-grid;
+  place-items: center;
+  width: 1.35em;
+  height: 1.35em;
+  margin-left: 0.3em;
+  border-radius: 50%;
+  background: var(--cor-verde);
+  color: var(--cor-azul-noite);
+  font-size: 0.72em;
+  font-weight: 700;
+  vertical-align: 0.15em;
+}
+
+/* Degraus em sequência: cada degrau sobe só depois que o anterior
+   ganhou o ✓, como um processo automático rodando. Roda uma vez,
+   quando a página abre (cerca de 2 segundos), e depois fica parado. */
+@media (prefers-reduced-motion: no-preference) {
+  .degrau { animation: degrau-sobe 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+  .degrau--1 { animation-delay: 0.3s; }
+  .degrau--2 { animation-delay: 1s; }
+  .degrau--3 { animation-delay: 1.7s; }
+  .degrau--1 .degrau__palavra::after,
+  .degrau--2 .degrau__palavra::after { animation: check-entra 0.35s ease-out both; }
+  .degrau--1 .degrau__palavra::after { animation-delay: 0.8s; }
+  .degrau--2 .degrau__palavra::after { animation-delay: 1.5s; }
+}
+@keyframes degrau-sobe {
+  from { clip-path: inset(100% 0 0 0); opacity: 0; }
+  to   { clip-path: inset(0); opacity: 1; }
+}
+@keyframes check-entra {
+  from { transform: scale(0); opacity: 0; }
+  60%  { transform: scale(1.25); opacity: 1; }
+  to   { transform: scale(1); opacity: 1; }
+}
 
 /* A conversa perdida: o mesmo celular da demonstração, mas a resposta
    chega 2 horas depois. É o "antes", ao lado do "depois" no painel do WhatsApp. */
