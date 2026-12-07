@@ -552,6 +552,15 @@ class TestPaineis(unittest.TestCase):
         ajuda = ajuda[:ajuda.index("</div>")]
         self.assertNotIn("<a ", ajuda)
 
+    def test_como_funciona_conta_o_slogan(self):
+        """Os passos são o método do slogan: conversa, testado, validado, melhorado."""
+        html = ler("index.html")
+        secao = html[html.index('id="como-funciona"'):html.index("FIM: COMO_FUNCIONA")]
+        titulos = re.findall(r"<h3>(.*?)</h3>", secao)
+        self.assertEqual(titulos, ["Conversa", "Testado", "Validado", "Melhorado"])
+        self.assertNotIn("Todo mês", secao, "não prometer acompanhamento mensal ainda")
+        self.assertIn("10 dias", secao)
+
     def test_main_inicia_paineis(self):
         js = ler("js/main.js")
         self.assertIn("function iniciarPaineis()", js)
