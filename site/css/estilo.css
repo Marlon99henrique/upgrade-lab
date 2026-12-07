@@ -526,8 +526,6 @@ html:has(.painel[open]) { overflow: hidden; }
   font-weight: 700;
   font-size: 1.15rem;
 }
-.servicos__ajuda a { font-weight: 600; color: var(--cor-azul-noite); text-decoration-color: var(--cor-laranja); text-decoration-thickness: 2px; text-underline-offset: 3px; }
-.servicos__ajuda a:hover { text-decoration-color: var(--cor-azul-noite); }
 
 /* ---------- Como funciona (passos numerados, porque é uma sequência) ---------- */
 .passos {

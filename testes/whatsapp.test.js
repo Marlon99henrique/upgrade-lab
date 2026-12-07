@@ -72,7 +72,7 @@ test('CONFIG tem as partes geral, mensagens e upgradeLab', () => {
   assert.ok(String(CONFIG.geral.whatsapp).trim().length > 0, 'número do WhatsApp vazio');
   assert.equal(typeof CONFIG.upgradeLab.demoAoVivo, 'boolean');
   assert.equal(typeof CONFIG.upgradeLab.mostrarPortfolio, 'boolean');
-  for (const chave of ['padrao', 'hero', 'flutuante', 'sites', 'automacoes', 'whatsappIA', 'diagnostico', 'demo', 'final']) {
+  for (const chave of ['padrao', 'hero', 'flutuante', 'sites', 'automacoes', 'whatsappIA', 'demo', 'final']) {
     assert.equal(typeof CONFIG.mensagens[chave], 'string', chave);
     assert.ok(CONFIG.mensagens[chave].length > 10, chave);
   }

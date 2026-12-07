@@ -21,7 +21,6 @@ const CONFIG = {
     sites: 'Olá! Vim pelo site e quero saber sobre um site para o meu negócio.',
     automacoes: 'Olá! Vim pelo site e quero automatizar uma tarefa da minha empresa.',
     whatsappIA: 'Olá! Vim pelo site e quero saber sobre o atendimento automático no WhatsApp.',
-    diagnostico: 'Olá! Vim pelo site e queria entender qual serviço resolve o meu problema.',
     demo: 'Olá! Vi a conversa de exemplo no site e quero algo assim para o meu negócio.',
     final: 'Olá! Vim pelo site e quero um orçamento sem compromisso.',
   },

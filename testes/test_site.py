@@ -242,7 +242,7 @@ class TestConteudo(unittest.TestCase):
         s = trecho("servicos")
         self.assertEqual(len(s.com_classe("cartao")), 3)
         chaves = [a["data-wa"] for a in s.todas("a") if "data-wa" in a]
-        for chave in ("sites", "automacoes", "whatsappIA", "diagnostico"):
+        for chave in ("sites", "automacoes", "whatsappIA"):
             self.assertIn(chave, chaves)
 
     def test_como_funciona(self):
@@ -546,6 +546,11 @@ class TestPaineis(unittest.TestCase):
         self.assertNotIn('class="pacote"', ler("index.html"))
         self.assertNotIn("Quero os três", texto)
         self.assertIn("Não sabe qual serviço resolve o seu problema?", texto)
+        # é só uma observação para o cliente: nada clicável dentro dela
+        html = ler("index.html")
+        ajuda = html[html.index('class="servicos__ajuda"'):]
+        ajuda = ajuda[:ajuda.index("</div>")]
+        self.assertNotIn("<a ", ajuda)
 
     def test_main_inicia_paineis(self):
         js = ler("js/main.js")
