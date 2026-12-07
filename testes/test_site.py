@@ -664,22 +664,93 @@ class TestPaineisDeVidro(unittest.TestCase):
                 return m.group(2)
         self.fail(f"nenhuma regra para {seletor!r} no estilo.css")
 
-    def test_todas_as_caixas_sao_vidro(self):
+    def test_caixas_transparentes_como_os_passos(self):
+        # sem fundo, sem embaçado e sem borda em volta: o texto fica direto no fundo
+        # que se mexe, só com a linha fina em cima, igual aos passos de "Como funciona"
         for caixa in self.CAIXAS:
             corpo = self.regra(caixa)
-            self.assertIn("rgba(11, 27, 51, 0.55)", corpo, caixa)
-            self.assertIn("backdrop-filter: blur(14px)", corpo, caixa)
-            self.assertIn("-webkit-backdrop-filter: blur(14px)", corpo, caixa)
-            self.assertIn("1px solid rgba(255, 255, 255, 0.12)", corpo, caixa)
-            self.assertIn("border-top: 4px solid var(--cor-laranja)", corpo, caixa)
-            self.assertIn("var(--raio)", corpo, caixa)
+            self.assertIn("background: transparent", corpo, caixa)
+            self.assertIn("backdrop-filter: none", corpo, caixa)
+            self.assertIn("border: 0", corpo, caixa)
+            self.assertIn("border-top: 1px solid rgba(255, 255, 255, 0.15)", corpo, caixa)
+            self.assertIn("border-radius: 0", corpo, caixa)
+            self.assertIn("box-shadow: none", corpo, caixa)
+            self.assertIn("padding: var(--espaco-2) 0 0", corpo, caixa)
+        self.assertIn("rgba(255, 255, 255, 0.15)", self.regra(".passo"))  # mesma linha dos passos
+        self.assertNotIn("@supports not ((backdrop-filter", self.css)  # sem vidro, sem reserva
 
-    def test_vidro_tem_reserva_sem_desfoque(self):
-        i = self.css.index("@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)))")
-        bloco = self.css[i:i + 600]
-        self.assertIn("rgba(11, 27, 51, 0.88)", bloco)
-        for caixa in self.CAIXAS:
-            self.assertIn(caixa, bloco)
+    def test_servicos_um_abaixo_do_outro(self):
+        # do tablet para cima: um serviço por linha, arte à esquerda e texto à direita
+        self.assertIn("grid-template-columns: 1fr", self.regra(".fundo-continuo .servicos__grade"))
+        cartao = self.regra(".fundo-continuo .servicos__grade .cartao")
+        self.assertIn("display: grid", cartao)
+        self.assertIn("grid-template-columns: 320px 1fr", cartao)
+        self.assertIn("grid-column: 2", self.regra(".fundo-continuo .servicos__grade .cartao > *"))
+        arte = self.regra(".fundo-continuo .servicos__grade .cartao__arte")
+        self.assertIn("grid-column: 1", arte)
+        self.assertIn("grid-row: 1 / span 8", arte)
+        # o botão fica do tamanho do texto, não estica na linha toda
+        self.assertIn("justify-self: start", self.regra(".fundo-continuo .servicos__grade .cartao .botao"))
+        # deitado, o título não precisa mais da altura de duas linhas
+        self.assertIn("min-height: 0", self.regra(".fundo-continuo .servicos__grade .cartao h3"))
+        # a regra fica dentro do bloco do tablet (no celular já é um abaixo do outro)
+        i = self.css.index("@media (min-width: 768px)")
+        self.assertGreater(self.css.index(".fundo-continuo .servicos__grade {"), i)
+
+    def test_titulo_do_servico_parece_titulo(self):
+        # bem maior que a pergunta logo abaixo, e mais forte
+        corpo = self.regra(".fundo-continuo .cartao h3")
+        self.assertIn("font-size: clamp(1.6rem, 2.8vw, 2.1rem)", corpo)
+        self.assertIn("font-weight: 700", corpo)
+        self.assertIn("margin-bottom: var(--espaco-2)", corpo)
+
+    def test_como_funciona_no_mesmo_padrao(self):
+        # título da etapa do mesmo tamanho do nome do serviço
+        titulo = self.regra(".fundo-continuo .passo h4")
+        self.assertIn("font-size: clamp(1.6rem, 2.8vw, 2.1rem)", titulo)
+        self.assertIn("font-weight: 700", titulo)
+        # do tablet para cima: uma etapa abaixo da outra, título à esquerda e texto à direita
+        i = self.css.index("@media (min-width: 768px)")
+        no_tablet = re.search(r"\.fundo-continuo \.passos \{([^}]*)\}", self.css[i:])
+        self.assertIsNotNone(no_tablet)
+        self.assertIn("grid-template-columns: 1fr", no_tablet.group(1))
+        passo = self.regra(".fundo-continuo .passos .passo")
+        self.assertIn("display: grid", passo)
+        self.assertIn("grid-template-columns: 320px 1fr", passo)  # mesma coluna das artes
+        self.assertIn("grid-column: 1", self.regra(".fundo-continuo .passos .passo h4"))
+        texto = self.regra(".fundo-continuo .passos .passo p")
+        self.assertIn("grid-column: 2", texto)
+        self.assertIn("padding-top: calc((var(--bola) - 1.6em) / 2)", texto)  # alinhado com o título
+
+    def test_como_funciona_e_um_caminho(self):
+        # sem linhas cortando a lista: as bolinhas são ligadas por um caminho
+        self.assertIn("border-top: 0", self.regra(".fundo-continuo .passo"))
+        # bolinha maior, do tamanho da linha do título
+        self.assertIn("width: var(--bola)", self.regra(".fundo-continuo .passo::before"))
+        self.assertIn("min-height: var(--bola)", self.regra(".fundo-continuo .passo h4"))
+        # o caminho liga uma etapa à outra (a última não tem)
+        trilho = self.regra(".fundo-continuo .passo:not(:last-child)::after")
+        self.assertIn("width: 2px", trilho)
+        # do laranja ao verde, como a linha do tempo de "Quem está por trás"
+        self.assertIn("var(--cor-laranja)", self.regra(".fundo-continuo .passo:nth-child(1)::after"))
+        self.assertIn("var(--cor-verde)", self.regra(".fundo-continuo .passo:nth-child(3)::after"))
+        # a última etapa ("Melhorado") tem a bolinha verde
+        self.assertIn("var(--cor-verde)", self.regra(".fundo-continuo .passo--verde::before"))
+
+    def test_perguntas_sem_linha_dupla(self):
+        # as perguntas já têm linha entre elas: a lista não ganha outra em cima
+        corpo = self.regra(".fundo-continuo #perguntas .perguntas__lista")
+        self.assertIn("border-top: 0", corpo)
+        self.assertIn("padding: 0", corpo)
+
+    def test_projeto_sem_caixa(self):
+        # o texto do projeto encosta na esquerda, alinhado com a imagem
+        self.assertIn("padding: var(--espaco-2) 0 0", self.regra(".fundo-continuo .case__corpo"))
+        # deitado (imagem ao lado do texto): espaço entre a imagem e o texto
+        self.assertIn("padding: 0 0 0 var(--espaco-4)",
+                      self.regra(".fundo-continuo .projetos__grade .case:only-child .case__corpo"))
+        # a pílula "Site profissional" era azul-noite e sumiria no fundo
+        self.assertIn("rgba(255, 255, 255, 0.1)", self.regra(".fundo-continuo .case__servicos li"))
 
     def test_vidro_so_com_fundo_continuo(self):
         # o vidro só existe com .fundo-continuo na frente: sem a classe, nada muda

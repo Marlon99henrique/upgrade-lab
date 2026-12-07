@@ -304,26 +304,79 @@ a { color: inherit; }
 #perguntas .perguntas__grade { grid-template-columns: 1fr; gap: var(--espaco-4); }
 #perguntas .perguntas__lista { max-width: 52rem; }
 
-/* ---------- Caixas de vidro (com o fundo contínuo) ----------
-   Regra do site: o que a pessoa lê em grupo ou clica fica numa caixa de vidro
-   escuro (cartões dos serviços, "Não sabe qual serviço…", projeto, perguntas
-   e formulário). O resto (títulos, textos, passos) fica direto no fundo.
-   O desfoque esconde a rede de pontos atrás do texto.
+/* ---------- Caixas transparentes (com o fundo contínuo) ----------
+   Regra do site: nada de caixa. Cartões dos serviços, "Não sabe qual serviço…",
+   projeto, perguntas e formulário ficam direto no fundo que se mexe, só com
+   uma linha fina em cima, igual aos passos de "Como funciona".
    Fica depois das regras das perguntas para vencer o painel branco delas. */
 .fundo-continuo .cartao,
 .fundo-continuo .servicos__ajuda,
 .fundo-continuo .case,
 .fundo-continuo .perguntas__lista,
 .fundo-continuo .formulario {
-  background: rgba(11, 27, 51, 0.55);
-  -webkit-backdrop-filter: blur(14px);
-  backdrop-filter: blur(14px);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  border-top: 4px solid var(--cor-laranja);
-  border-radius: var(--raio);
+  background: transparent;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  border: 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 0;
   box-shadow: none;
+  padding: var(--espaco-2) 0 0;
   color: var(--cor-branco);
 }
+/* As perguntas já têm uma linha entre cada uma: a lista não ganha outra em cima */
+.fundo-continuo #perguntas .perguntas__lista { border-top: 0; padding: 0; }
+/* Sem caixa, o nome do serviço precisa se destacar sozinho: bem maior que a pergunta abaixo */
+.fundo-continuo .cartao h3 {
+  font-size: clamp(1.6rem, 2.8vw, 2.1rem);
+  font-weight: 700;
+  line-height: 1.15;
+  margin-bottom: var(--espaco-2);
+}
+/* Etapas de "Como funciona": um caminho. As bolinhas ficam ligadas por uma
+   linha que vai do laranja ao verde, como a linha do tempo de "Quem está por
+   trás" e os degraus do topo. --bola: tamanho da bolinha; --passo-folga:
+   espaço em cima e embaixo de cada etapa (a linha atravessa esse espaço). */
+.fundo-continuo .passos { --bola: 2.5rem; --passo-folga: var(--espaco-2); gap: 0; }
+.fundo-continuo .passo {
+  border-top: 0;
+  padding: var(--passo-folga) 0 var(--passo-folga) calc(var(--bola) + 1rem);
+}
+.fundo-continuo .passo::before {
+  top: var(--passo-folga);
+  width: var(--bola);
+  height: var(--bola);
+  font-size: 1.1rem;
+}
+.fundo-continuo .passo--verde::before { background: var(--cor-verde); }
+/* O caminho: sai de baixo de uma bolinha e chega em cima da próxima */
+.fundo-continuo .passo:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  left: calc(var(--bola) / 2 - 1px);
+  top: calc(var(--passo-folga) + var(--bola) + 0.4rem);
+  bottom: calc(0.4rem - var(--passo-folga));
+  width: 2px;
+  border-radius: 2px;
+}
+.fundo-continuo .passo:nth-child(1)::after { background: linear-gradient(var(--cor-laranja), #B9A252); }
+.fundo-continuo .passo:nth-child(2)::after { background: linear-gradient(#B9A252, #74BB79); }
+.fundo-continuo .passo:nth-child(3)::after { background: linear-gradient(#74BB79, var(--cor-verde)); }
+/* Título do mesmo tamanho do nome do serviço, centrado na altura da bolinha */
+.fundo-continuo .passo h4 {
+  display: flex;
+  align-items: center;
+  min-height: var(--bola);
+  margin: 0 0 0.4rem;
+  font-family: var(--fonte-titulo);
+  font-size: clamp(1.6rem, 2.8vw, 2.1rem);
+  font-weight: 700;
+  line-height: 1.15;
+}
+/* Projeto: o texto encosta na esquerda, alinhado com a imagem */
+.fundo-continuo .case__corpo { padding: var(--espaco-2) 0 0; }
+.fundo-continuo .case__imagem { border-radius: var(--raio); }
+.fundo-continuo .case__servicos li { background: rgba(255, 255, 255, 0.1); }
 /* Dentro do vidro: títulos em branco, texto de apoio em cinza-claro */
 .fundo-continuo .cartao p,
 .fundo-continuo .case dd,
@@ -346,14 +399,6 @@ a { color: inherit; }
   background: var(--cor-branco);
   border-color: var(--cor-branco);
   color: var(--cor-azul-noite);
-}
-/* Navegador sem desfoque: a caixa fica quase sólida, para o texto continuar legível */
-@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-  .fundo-continuo .cartao,
-  .fundo-continuo .servicos__ajuda,
-  .fundo-continuo .case,
-  .fundo-continuo .perguntas__lista,
-  .fundo-continuo .formulario { background: rgba(11, 27, 51, 0.88); }
 }
 .hero__grade { position: relative; }
 @media (prefers-reduced-motion: no-preference) {
@@ -1151,6 +1196,42 @@ html:has(.painel[open]) { overflow: hidden; }
   /* Com um projeto só, o cartão fica deitado: imagem à esquerda, texto à direita */
   .projetos__grade .case:only-child { grid-column: 1 / -1; display: grid; grid-template-columns: 1.15fr 1fr; }
   .projetos__grade .case:only-child .case__imagem { height: 100%; min-height: 320px; aspect-ratio: auto; object-fit: contain; }
+  /* Sem caixa (fundo contínuo): espaço entre a imagem e o texto */
+  .fundo-continuo .projetos__grade .case:only-child .case__corpo { padding: 0 0 0 var(--espaco-4); }
+  /* Sem caixa (fundo contínuo): os serviços ficam um abaixo do outro,
+     arte à esquerda e texto à direita, como o projeto */
+  .fundo-continuo .servicos__grade { grid-template-columns: 1fr; gap: var(--espaco-4); }
+  .fundo-continuo .servicos__grade .cartao {
+    display: grid;
+    grid-template-columns: 320px 1fr;
+    column-gap: var(--espaco-4);
+    align-content: start;
+    grid-column: auto;
+    padding-top: var(--espaco-3);
+  }
+  .fundo-continuo .servicos__grade .cartao > * { grid-column: 2; }
+  .fundo-continuo .servicos__grade .cartao__arte { grid-column: 1; grid-row: 1 / span 8; height: 200px; margin: 0; }
+  .fundo-continuo .servicos__grade .cartao h3 { min-height: 0; margin-top: 0; }
+  .fundo-continuo .servicos__grade .cartao__dica { margin-top: 0; }
+  .fundo-continuo .servicos__grade .cartao .botao { justify-self: start; }
+  /* "Como funciona" no mesmo padrão: uma etapa abaixo da outra,
+     número e título à esquerda (na coluna das artes), texto à direita */
+  .fundo-continuo .passos { --bola: 3rem; --passo-folga: var(--espaco-3); grid-template-columns: 1fr; gap: 0; }
+  .fundo-continuo .passos .passo {
+    display: grid;
+    grid-template-columns: 320px 1fr;
+    column-gap: var(--espaco-4);
+    align-items: start;
+    padding: var(--passo-folga) 0;
+  }
+  .fundo-continuo .passos .passo h4 { grid-column: 1; margin: 0; padding-left: calc(var(--bola) + 1.25rem); }
+  /* o texto começa na altura do título */
+  .fundo-continuo .passos .passo p {
+    grid-column: 2;
+    max-width: 60ch;
+    padding-top: calc((var(--bola) - 1.6em) / 2);
+    font-size: 1.0625rem;
+  }
   .rodape__grade { grid-template-columns: 1fr; }
 }
 
