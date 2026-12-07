@@ -61,7 +61,7 @@ Se tudo estiver certo, aparece `OK` e `fail 0`. Se algo falhar, a mensagem diz o
 ## Chaves liga/desliga (em `site/js/config.js`)
 
 - `demoAoVivo: true`: quando o robô do WhatsApp estiver pronto, o botão da demonstração vira **"Teste você mesmo"**.
-- `mostrarPortfolio: true`: mostra a seção **Resultados**. Antes, preencha os cartões (`<article class="case">`) no `index.html` com dados **reais** do cliente. Nunca coloque números inventados.
+- `mostrarPortfolio: true`: mostra a seção **Projetos** e o link "Projetos" do menu. Antes, preencha os cartões (`<article class="case">`) no `index.html` com dados **reais** do cliente: imagem do site, desafio, o que foi feito e o link. Nunca coloque números inventados; o bloco de antes e depois (está comentado no HTML) só entra com números medidos.
 
 ## Como publicar no GitHub Pages
 
@@ -101,10 +101,10 @@ Exemplo: o site da empresa de reformas do seu irmão.
 2. **Cores e fontes:** troque os valores em `site/css/cores-e-fontes.css`. Confira se o texto continua legível (pesquise "contrast checker" e teste as cores: o mínimo é 4.5).
 3. **Configuração:** em `site/js/config.js`, mude `geral` (nome, número, e-mail, Instagram) e as `mensagens`. A parte `upgradeLab` só faz sentido no seu site; no do cliente pode deixar `false`.
 4. **Imagens:** troque o que está em `site/img/` (logo, favicon, foto). A foto do "Quem está por trás" é `foto.webp`: recorte no formato 320x380, salve com o dobro do tamanho (640x760) em WebP e deixe com menos de 80 KB. Para a imagem de compartilhamento, mude as cores e os textos no começo de `scripts/gerar_imagens.py` e rode `python scripts/gerar_imagens.py`.
-5. **Textos:** edite o `index.html`. Apague seções inteiras que não servem, do `SEÇÃO:` até o `FIM:`. Por exemplo, num site de reformas, apague **RESULTADOS**, troque os três cartões e janelas da seção **SERVICOS** pelos serviços do cliente (pintura, elétrica, gesso) e crie uma galeria de trabalhos. O JavaScript ignora as seções que não existem.
+5. **Textos:** edite o `index.html`. Apague seções inteiras que não servem, do `SEÇÃO:` até o `FIM:`. Por exemplo, num site de reformas, apague **PROJETOS**, troque os três cartões e janelas da seção **SERVICOS** pelos serviços do cliente (pintura, elétrica, gesso) e crie uma galeria de trabalhos. O JavaScript ignora as seções que não existem.
 6. **SEO:** no começo do `index.html`, troque título, descrição, endereço (`canonical`, `og:url`) e a ficha da empresa. Troque o domínio também em `robots.txt` e `sitemap.xml`.
 7. **Páginas legais:** troque o responsável e os contatos em `privacidade.html` e `termos.html`.
-8. **Testes:** alguns testes são específicos da Upgrade Lab (slogan, seções de demonstração e resultados, domínio). Na cópia do cliente, ajuste ou apague esses testes e mantenha os outros: eles continuam pegando links quebrados, imagens sem descrição e preço esquecido.
+8. **Testes:** alguns testes são específicos da Upgrade Lab (slogan, seções de demonstração e projetos, domínio). Na cópia do cliente, ajuste ou apague esses testes e mantenha os outros: eles continuam pegando links quebrados, imagens sem descrição e preço esquecido.
 9. Rode os testes, veja no celular e publique (outro repositório no GitHub, com a mesma automação).
 
 ## O que ainda falta preencher
@@ -115,7 +115,7 @@ Use a busca do VS Code (**Ctrl+Shift+F**) procurando `[` para achar tudo:
 - `[EMAIL]` e `[INSTAGRAM]`: rodapé, privacidade, termos e ficha do Google
 - `[NOME/CPF ou CNPJ]`: responsável na Política de Privacidade (converse com um contador sobre MEI ou CNPJ)
 - `[FORNECEDOR DE IA — A CONFIRMAR]` e `[A CONFIRMAR]` (tempo de guarda dos dados): na Política de Privacidade, quando o robô do WhatsApp estiver pronto
-- `[AGUARDANDO PRIMEIROS CLIENTES]`: cartões de resultados (a seção fica escondida até lá)
+- `[AGUARDANDO]`: cartão da Reforlar na seção Projetos (imagem do site, desafio, o que foi feito e o link). A seção fica escondida até lá
 - Logo final: hoje o logo é provisório (o degrau laranja + o nome)
 - Domínio: registrar `upgradelabdf.com.br`
 

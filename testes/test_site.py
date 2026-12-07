@@ -306,13 +306,34 @@ class TestDemoEPortfolio(unittest.TestCase):
         self.assertEqual(len(botoes), 1)
         self.assertIn("data-demo-botao", botoes[0])
 
-    def test_portfolio_escondido(self):
-        s = trecho("resultados")
-        self.assertIn("hidden", s.tags[0][1], "a seção resultados deve começar escondida")
-        # Enquanto for o modelo (sem case real), não pode ter número de resultado.
-        if "[AGUARDANDO PRIMEIROS CLIENTES]" in s.texto:
-            self.assertIsNone(re.search(r"\d\s*%|\+\s*\d", s.texto), "nada de números inventados")
-        self.assertGreaterEqual(len(s.com_classe("case")), 1)
+    def test_projetos_escondido(self):
+        """A seção Projetos começa escondida e só aparece com o primeiro projeto no ar."""
+        s = trecho("projetos")
+        self.assertIn("hidden", s.tags[0][1], "a seção projetos deve começar escondida")
+        self.assertIn("Projetos entregues", s.texto_limpo)
+        html = ler("index.html")
+        self.assertIn("<!-- ===== SEÇÃO: PROJETOS ===== -->", html)
+        self.assertNotIn('id="resultados"', html)
+        # nada de números inventados: o bloco de antes e depois só entra com dados reais
+        self.assertEqual(len(s.com_classe("case__numeros")), 0)
+        self.assertIsNone(re.search(r"\d\s*%|\+\s*\d", s.texto), "nada de números inventados")
+
+    def test_cartao_da_reforlar(self):
+        s = trecho("projetos")
+        cases = s.com_classe("case")
+        self.assertEqual(len(cases), 1)
+        self.assertIn("Reforlar", s.texto_limpo)
+        self.assertIn("Reformas de casa", s.texto_limpo)
+        self.assertEqual(len(s.com_classe("case__servicos")), 1)
+        self.assertIn("Site profissional", s.texto_limpo)
+
+    def test_link_do_menu_some_junto_com_a_secao(self):
+        links = [a for a in analisar("index.html").todas("a") if a.get("href") == "#projetos"]
+        self.assertEqual(len(links), 1)
+        self.assertIn("data-link-projetos", links[0])
+        js = ler("js/main.js")
+        self.assertIn("getElementById('projetos')", js)
+        self.assertIn("data-link-projetos", js)
 
 
 # ---------------------------------------------------------------- Task 6
@@ -437,7 +458,7 @@ class TestLeiame(unittest.TestCase):
         falta = texto.split("## O que ainda falta preencher", 1)[1]
         for marcador in ("[NUMERO]", "[EMAIL]", "[INSTAGRAM]",
                          "[NOME/CPF ou CNPJ]", "[FORNECEDOR DE IA — A CONFIRMAR]",
-                         "[A CONFIRMAR]", "[AGUARDANDO PRIMEIROS CLIENTES]"):
+                         "[A CONFIRMAR]", "[AGUARDANDO]"):
             self.assertIn(marcador, falta)
 
 

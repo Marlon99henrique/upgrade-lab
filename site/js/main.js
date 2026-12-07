@@ -204,11 +204,14 @@ function iniciarAbas() {
   document.getElementById(inicial.getAttribute('aria-controls')).classList.remove('como__painel--entrando');
 }
 
-/* Portfólio: a seção começa escondida no HTML e só aparece
-   quando CONFIG.upgradeLab.mostrarPortfolio for true. */
+/* Projetos (portfólio): a seção e o link "Projetos" do menu começam
+   escondidos no HTML e só aparecem quando CONFIG.upgradeLab.mostrarPortfolio
+   for true. */
 function iniciarPortfolio() {
-  const secao = document.getElementById('resultados');
-  if (secao && chaves().mostrarPortfolio) secao.hidden = false;
+  const secao = document.getElementById('projetos');
+  if (!secao || !chaves().mostrarPortfolio) return;
+  secao.hidden = false;
+  document.querySelectorAll('li[data-link-projetos]').forEach((item) => { item.hidden = false; });
 }
 
 /* Formulário de contato: monta a mensagem e abre o WhatsApp.

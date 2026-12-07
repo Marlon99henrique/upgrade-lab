@@ -80,6 +80,7 @@
         <ul>
           <li><a href="#servicos">Serviços</a></li>
           <li><a href="#como-funciona">Como funciona</a></li>
+          <li data-link-projetos hidden><a href="#projetos" data-link-projetos>Projetos</a></li>
           <li><a href="#perguntas">Perguntas</a></li>
         </ul>
         <a class="botao botao--pequeno" data-wa="padrao"
@@ -404,34 +405,49 @@
     </section>
     <!-- ===== FIM: COMO_FUNCIONA ===== -->
 
-    <!-- ===== SEÇÃO: RESULTADOS ===== -->
-    <!-- Fica escondida (hidden) até ter o primeiro case real.
-         Para mostrar: em js/config.js, mude mostrarPortfolio para true.
+    <!-- ===== SEÇÃO: PROJETOS ===== -->
+    <!-- Fica escondida (hidden) até o primeiro projeto estar no ar.
+         Para mostrar: em js/config.js, mude mostrarPortfolio para true
+         (o link "Projetos" do menu aparece junto).
          NUNCA coloque números inventados aqui. -->
-    <section class="secao" id="resultados" aria-labelledby="titulo-resultados" hidden>
+    <section class="secao" id="projetos" aria-labelledby="titulo-projetos" hidden>
       <div class="container">
         <div class="secao__intro">
-          <h2 id="titulo-resultados">Resultados</h2>
-          <p>Negócios de Brasília que já deram o upgrade, com os números de antes e depois.</p>
+          <h2 id="titulo-projetos">Projetos entregues</h2>
+          <p>Empresas que já estão usando o que a Upgrade Lab construiu.</p>
         </div>
-        <div class="resultados__grade">
-          <!-- Modelo de case: copie este bloco para cada cliente -->
+        <div class="projetos__grade">
+          <!-- Modelo de projeto: copie este bloco (do <article> ao </article>) para cada cliente -->
           <article class="case">
-            <h3>[AGUARDANDO PRIMEIROS CLIENTES]</h3>
-            <p class="case__ramo">[RAMO DO NEGÓCIO]</p>
-            <dl>
-              <dt>O desafio</dt><dd>[AGUARDANDO PRIMEIROS CLIENTES]</dd>
-              <dt>O que foi feito</dt><dd>[AGUARDANDO PRIMEIROS CLIENTES]</dd>
-            </dl>
-            <div class="case__numeros">
-              <div><span class="case__rotulo">Antes</span><span class="case__valor">[AGUARDANDO]</span></div>
-              <div><span class="case__rotulo">Depois</span><span class="case__valor">[AGUARDANDO]</span></div>
+            <!-- Quando o site estiver no ar: troque esta div por
+                 <img class="case__imagem" src="img/projeto-reforlar.webp" width="640" height="400"
+                      alt="Site da Reforlar aberto no celular" loading="lazy"> -->
+            <div class="case__imagem case__imagem--vazia">[AGUARDANDO] imagem do site</div>
+            <div class="case__corpo">
+              <h3>Reforlar</h3>
+              <p class="case__ramo">Reformas de casa, Brasília-DF</p>
+              <!-- Uma etiqueta para cada serviço entregue. Quando o atendente ficar
+                   pronto, acrescente: <li>Atendente de IA</li> -->
+              <ul class="case__servicos" aria-label="Serviços entregues">
+                <li>Site profissional</li>
+              </ul>
+              <dl>
+                <dt>O desafio</dt><dd>[AGUARDANDO]</dd>
+                <dt>O que foi feito</dt><dd>[AGUARDANDO]</dd>
+              </dl>
+              <!-- Antes e depois: só com números REAIS medidos no cliente. Modelo:
+              <div class="case__numeros">
+                <div><span class="case__rotulo">Antes</span><span class="case__valor">...</span></div>
+                <div><span class="case__rotulo">Depois</span><span class="case__valor">...</span></div>
+              </div> -->
+              <!-- [AGUARDANDO] Quando o site estiver no ar, tire este comentário e ponha o endereço:
+              <a class="botao botao--contorno" href="https://ENDERECO-DO-SITE" target="_blank" rel="noopener">Ver o site no ar</a> -->
             </div>
           </article>
         </div>
       </div>
     </section>
-    <!-- ===== FIM: RESULTADOS ===== -->
+    <!-- ===== FIM: PROJETOS ===== -->
 
     <!-- ===== SEÇÃO: SOBRE ===== -->
     <section class="secao secao--branca" id="sobre" aria-labelledby="titulo-sobre">

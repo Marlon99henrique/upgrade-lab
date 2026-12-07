@@ -680,12 +680,29 @@ html:has(.painel[open]) { overflow: hidden; }
 .demo--animando .msg.msg--visivel { opacity: 1; transform: none; }
 
 /* ---------- Resultados (portfólio) ---------- */
-.resultados__grade { display: grid; gap: var(--espaco-3); }
+.projetos__grade { display: grid; gap: var(--espaco-3); }
 .case {
-  padding: var(--espaco-3);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
   border: 1px solid var(--cor-borda);
-  border-radius: var(--raio);
+  border-top: 4px solid var(--cor-laranja);
+  border-radius: 4px var(--raio) var(--raio) var(--raio);
   background: var(--cor-branco);
+}
+.case__imagem { display: block; width: 100%; height: auto; aspect-ratio: 8 / 5; object-fit: cover; background: var(--cor-fundo); }
+.case__imagem--vazia { display: grid; place-items: center; color: var(--cor-cinza); }
+.case__corpo { display: flex; flex-direction: column; flex: 1; padding: var(--espaco-3); }
+.case__corpo h3 { margin: 0; }
+.case__corpo .botao { align-self: flex-start; margin-top: auto; }
+.case__servicos { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0 0 var(--espaco-2); padding: 0; list-style: none; }
+.case__servicos li {
+  padding: 0.2rem 0.7rem;
+  border-radius: 999px;
+  background: var(--cor-azul-noite);
+  color: var(--cor-branco);
+  font-size: 0.85rem;
+  font-weight: 600;
 }
 .case__ramo { color: var(--cor-cinza); }
 .case dt { font-weight: 600; }
@@ -830,7 +847,10 @@ html:has(.painel[open]) { overflow: hidden; }
   .painel__corpo { padding: 0 var(--espaco-4) var(--espaco-4); }
   .passos { grid-template-columns: repeat(2, 1fr); gap: var(--espaco-4); }
   .sobre__grade { grid-template-columns: 280px 1fr; }
-  .resultados__grade { grid-template-columns: repeat(2, 1fr); }
+  .projetos__grade { grid-template-columns: repeat(2, 1fr); }
+  /* Com um projeto só, o cartão fica deitado: imagem à esquerda, texto à direita */
+  .projetos__grade .case:only-child { grid-column: 1 / -1; display: grid; grid-template-columns: 1.15fr 1fr; }
+  .projetos__grade .case:only-child .case__imagem { height: 100%; min-height: 320px; aspect-ratio: auto; }
   .rodape__grade { grid-template-columns: 1fr auto; align-items: start; }
 }
 
