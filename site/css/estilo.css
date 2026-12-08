@@ -1523,34 +1523,8 @@ html:has(.painel[open]) { overflow: hidden; }
   line-height: 1.55;
   color: var(--cor-gelo);
 }
-/* Trajetória: linha do tempo do laranja ao verde */
-.trajetoria { position: relative; display: grid; gap: var(--espaco-3); margin: var(--espaco-5) 0 0; padding: 0; list-style: none; }
-.trajetoria::before {
-  content: "";
-  position: absolute;
-  top: 10px;
-  bottom: 10px;
-  left: 7px;
-  width: 2px;
-  background: linear-gradient(var(--cor-laranja), var(--cor-verde));
-}
-.trajetoria li { position: relative; padding-left: 2.25rem; }
-.trajetoria li::before {
-  content: "";
-  position: absolute;
-  top: 0.3rem;
-  left: 0;
-  width: 16px;
-  height: 16px;
-  border: 3px solid var(--cor-laranja);
-  border-radius: 50%;
-  background: var(--cor-tinta);
-}
-.trajetoria li:last-child::before { border-color: var(--cor-verde); background: var(--cor-verde); }
-.trajetoria__quando { display: block; font-family: var(--fonte-titulo); font-weight: 600; font-size: 0.9rem; color: var(--cor-laranja); }
-.trajetoria li:last-child .trajetoria__quando { color: var(--cor-verde); }
-.trajetoria h3 { margin: 0 0 0.25rem; font-size: 1.2rem; letter-spacing: -0.01em; }
-.trajetoria p { margin: 0; max-width: 34rem; }
+/* Os parágrafos da história, com os destaques em branco */
+.sobre__texto strong { color: var(--cor-gelo); }
 
 /* ---------- Perguntas frequentes ---------- */
 .perguntas__lista { max-width: 56rem; margin-top: var(--espaco-3); }
@@ -1766,19 +1740,6 @@ html:has(.painel[open]) { overflow: hidden; }
   .painel__topo { padding: var(--espaco-4) var(--espaco-4) var(--espaco-2); }
   .painel__corpo { padding: var(--espaco-3) var(--espaco-4) var(--espaco-4); }
   .sobre__grade { grid-template-columns: 240px 1fr; }
-  /* A linha do tempo deita: três etapas lado a lado */
-  .trajetoria { grid-template-columns: repeat(3, 1fr); gap: var(--espaco-4); }
-  .trajetoria::before {
-    top: 7px;
-    bottom: auto;
-    left: 8px;
-    right: 8px;
-    width: auto;
-    height: 2px;
-    background: linear-gradient(90deg, var(--cor-laranja), var(--cor-verde));
-  }
-  .trajetoria li { padding: 2.25rem 0 0; }
-  .trajetoria li::before { top: 0; }
   .maquina { max-width: 46rem; margin-inline: auto; }
 }
 

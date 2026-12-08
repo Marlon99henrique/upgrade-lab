@@ -314,6 +314,20 @@ class TestConteudo(unittest.TestCase):
         self.assertEqual(foto.read_bytes()[8:12], b"WEBP")
         self.assertLess(foto.stat().st_size, 80_000, "foto pesada demais para o celular")
 
+    def test_sobre_em_paragrafos_com_o_laboratorio(self):
+        """Quem está por trás é contado em parágrafos (sem linha do tempo) e cita a
+        iniciação científica júnior na Católica, que explica o "Lab" do nome."""
+        s = trecho("sobre")
+        self.assertEqual(len(s.com_classe("trajetoria")), 0)
+        self.assertNotIn(".trajetoria", ler("css/estilo.css"))
+        self.assertIn("Universidade Católica de Brasília", s.texto_limpo)
+        self.assertIn("iniciação científica júnior", s.texto_limpo)
+        for trecho_ in ("2010", "2016", "Ciência de Dados", "machine learning"):
+            self.assertIn(trecho_, s.texto_limpo)
+        self.assertNotIn("melhora", s.texto_limpo.lower(), "o Marlon não gosta de melhorado/melhora")
+        for palavra in ("formado", "semestre"):
+            self.assertNotIn(palavra, s.texto_limpo.lower())
+
 
 # ---------------------------------------------------------------- Task 5
 class TestDemoEPortfolio(unittest.TestCase):
