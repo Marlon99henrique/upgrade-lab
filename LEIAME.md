@@ -82,6 +82,16 @@ O site mostra o trabalho funcionando, em vez de só falar dele. Quem ligou "redu
 - **Automações:** cada nota é um `<li class="nota">` com `data-fornecedor`, `data-vencimento` e `data-valor`. A tabela "Contas a pagar" já vem preenchida no HTML (é o que aparece sem JavaScript): se mudar uma nota, mude a linha dela na tabela também.
 - O atendente e as automações tocam sozinhos uma vez, quando aparecem na tela. Depois, quem quiser aperta os botões.
 
+**Os tipos em "Como funciona"** (seção COMO_FUNCIONA do `index.html`):
+
+- Cada aba (`#como-site`, `#como-atendente`, `#como-automacoes`) tem uma fileira de botões (`data-tipo`) e um bloco `<div class="tipo" id="...">` para cada tipo. O `aria-controls` do botão é o `id` do bloco.
+- **Para criar um tipo:** copie um botão e um bloco, troque o `id` nos dois e mude os textos. O primeiro botão fica com `aria-pressed="true"`, os outros com `"false"`.
+- **Site institucional:** os botões do menu têm `data-pagina="nome"` e cada página tem `data-pagina-conteudo="nome"` com o mesmo nome.
+- **Catálogo:** cada botão tem `data-produto="nome do produto"`. É esse nome que entra na mensagem pronta.
+- **Chatbot e agente de IA:** funcionam igual ao atendente dos serviços (botão com `data-resposta`).
+- **Automações novas (relatório, cobrança, formulário):** cada parte do desenho com `data-etapa="frase"` acende na ordem em que está no HTML, e a frase vai para o registro. Para criar outra automação, é só escrever o desenho com `data-etapa`; não precisa mexer no JavaScript.
+- Sem JavaScript, os botões somem e todos os tipos aparecem um embaixo do outro, já prontos.
+
 **O fundo:** uma malha de pontos com sinais que sobem em degraus, do laranja ao verde. Os sinais desviam sozinhos de textos, botões e imagens, então você pode mudar os textos à vontade.
 
 ## Como publicar no GitHub Pages

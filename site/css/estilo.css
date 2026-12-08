@@ -1501,6 +1501,44 @@ html:has(.painel[open]) { overflow: hidden; }
 }
 .exemplo__msg:empty::before { content: "A mensagem pronta aparece aqui."; color: var(--cor-cinza); }
 
+/* Automações de exemplo (relatório, cobrança, formulário).
+   Antes de rodar, as partes com data-etapa ficam apagadas; cada uma
+   acende quando a automação chega nela (iniciarDemoEtapas). */
+.demo-etapas { display: grid; gap: var(--espaco-3); }
+.demo-etapas__mesa { display: grid; gap: 0.9rem; }
+.demo-etapas--esperando [data-etapa]:not(.etapa--feita) { opacity: 0.12; }
+.demo-etapas [data-etapa] { transition: opacity 0.4s, background-color 0.4s; }
+.resumo-semana, .cobranca__lista, .ficha-site, .agenda {
+  display: grid;
+  gap: 0.35rem;
+  padding: 0.9rem 1rem;
+  border-radius: 12px;
+  background: #FFFFFF;
+  color: #1A2233;
+  font-size: 0.88rem;
+  box-shadow: 0 0 0 1px rgba(148, 178, 230, 0.25), 0 30px 60px -24px rgba(0, 0, 0, 0.9);
+}
+.resumo-semana__titulo, .cobranca__titulo, .ficha-site__titulo, .agenda__titulo { font-family: var(--fonte-titulo); color: #17324D; }
+.resumo-semana__total { font-size: 1.15rem; font-weight: 700; color: #0E7A55; }
+.resumo-semana__barras { display: flex; align-items: flex-end; gap: 0.4rem; height: 5rem; margin-top: 0.3rem; }
+.resumo-semana__barras i {
+  flex: 1;
+  position: relative;
+  height: var(--altura);
+  border-radius: 4px 4px 0 0;
+  background: linear-gradient(#2ED3A0, #1D9E78);
+}
+.resumo-semana__barras span { position: absolute; bottom: -1.25rem; left: 0; right: 0; text-align: center; font-size: 0.68rem; font-style: normal; color: var(--cor-cinza); }
+.resumo-semana { padding-bottom: 1.6rem; }
+.cobranca__lista ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.3rem; }
+.cobranca__lista li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.2rem 0.6rem; padding: 0.35rem 0; border-bottom: 1px solid var(--cor-borda); }
+.cobranca__lista li span { color: var(--cor-cinza); }
+.cobranca__msgs { height: auto; overflow: visible; }
+.ficha-site span { display: grid; grid-template-columns: 6.5rem 1fr; }
+.ficha-site small { color: var(--cor-cinza); }
+.agenda { border-left: 4px solid var(--cor-laranja); }
+.agenda__item time { font-weight: 700; margin-right: 0.4rem; }
+
 /* Os passos: Conversa, Testado, Validado, Melhorado. No celular, uma
    linha descendo; no computador, uma escada subindo do laranja ao verde.
    Cada passo tem a sua cor (--cor-passo) e a do próximo (--cor-proximo). */
@@ -1825,6 +1863,7 @@ html:has(.painel[open]) { overflow: hidden; }
 .sem-js .navegador--tipo { height: auto; }
 .sem-js .exemplo { height: auto; }
 .sem-js .exemplo__rolo { transform: none; }
+.sem-js .demo-etapas .demo-auto__comandos { display: none; }
 .sem-js .como__painel[hidden] { display: block; }
 .sem-js .como__titulo {
   position: static;

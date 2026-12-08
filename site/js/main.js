@@ -19,7 +19,7 @@ function iniciar() {
                   iniciarDemo, iniciarPortfolio, iniciarFormulario, iniciarFundo,
                   iniciarMaquina, iniciarDemoSite, iniciarDemoInstitucional,
                   iniciarDemoCatalogo, iniciarDemoAtendente,
-                  iniciarDemoAutomacao, iniciarEscada, iniciarPrevia, preencherAno];
+                  iniciarDemoAutomacao, iniciarDemoEtapas, iniciarEscada, iniciarPrevia, preencherAno];
   let tudoCerto = true;
   for (const parte of partes) {
     try {
@@ -966,6 +966,57 @@ function iniciarDemoAutomacao() {
 
     if (!reduzirMovimento) {
       planilhaVazia();
+      quandoAparecer(demo, () => {
+        setTimeout(() => {
+          if (!jaUsou) rodar();
+        }, 700);
+      }, 0.5);
+    }
+  });
+}
+
+/* Automações de exemplo em "Como funciona" (relatório, cobrança, formulário).
+   Os passos ficam no HTML: cada parte com data-etapa="frase" aparece na
+   ordem em que está escrita, e a frase vai para o registro.
+   Para criar outra, basta escrever o desenho com data-etapa: não precisa
+   mexer aqui. Roda sozinha uma vez quando aparece; o botão roda de novo.
+   Com "reduzir movimento", tudo já aparece pronto e o botão só refaz o registro. */
+function iniciarDemoEtapas() {
+  document.querySelectorAll('[data-demo-etapas]').forEach((demo) => {
+    const botao = demo.querySelector('[data-rodar]');
+    const registro = demo.querySelector('[data-registro]');
+    const etapas = [...demo.querySelectorAll('[data-etapa]')];
+    if (!botao || !registro || !etapas.length) return;
+    const reduzirMovimento = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const ritmo = reduzirMovimento ? 0 : 1;
+    let rodando = false;
+    let jaUsou = false;
+
+    async function rodar() {
+      if (rodando) return;
+      rodando = true;
+      botao.setAttribute('aria-disabled', 'true');
+      registro.replaceChildren();
+      etapas.forEach((etapa) => etapa.classList.remove('etapa--feita'));
+      if (!reduzirMovimento) demo.classList.add('demo-etapas--esperando');
+      await esperar(400 * ritmo);
+      for (const etapa of etapas) {
+        await esperar(700 * ritmo);
+        etapa.classList.add('etapa--feita');
+        registro.append(criar('li', 'registro--feito', etapa.dataset.etapa));
+      }
+      botao.textContent = 'Rodar de novo';
+      botao.removeAttribute('aria-disabled');
+      rodando = false;
+    }
+
+    botao.addEventListener('click', () => {
+      jaUsou = true;
+      rodar();
+    });
+
+    if (!reduzirMovimento) {
+      demo.classList.add('demo-etapas--esperando');
       quandoAparecer(demo, () => {
         setTimeout(() => {
           if (!jaUsou) rodar();

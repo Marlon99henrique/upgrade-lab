@@ -815,6 +815,7 @@ class TestRepaginada(unittest.TestCase):
 TIPOS = {
     "como-site": ["tipo-pagina-unica", "tipo-institucional", "tipo-catalogo"],
     "como-atendente": ["tipo-chatbot", "tipo-agente"],
+    "como-automacoes": ["tipo-notas", "tipo-relatorio", "tipo-cobranca", "tipo-formulario"],
 }
 
 
@@ -884,6 +885,24 @@ class TestTiposComoFunciona(unittest.TestCase):
             self.assertNotIn("textarea", [tag for tag, _ in t.tags], "sem caixa de texto livre")
             respostas = " ".join(a["data-resposta"] for a in t.todas("button") if "data-resposta" in a)
             self.assertIn("responsável", respostas, "os dois passam a conversa para o dono")
+
+    def test_automacoes_tem_quatro_exemplos_e_a_frase_final(self):
+        p = trecho("como-automacoes")
+        self.assertEqual(len(trecho("tipo-notas").com_classe("demo-auto")), 1)
+        for id_ in ("tipo-relatorio", "tipo-cobranca", "tipo-formulario"):
+            t = trecho(id_)
+            self.assertEqual(len(t.com_classe("demo-etapas")), 1, id_)
+            self.assertGreaterEqual(len([a for _, a in t.tags if "data-etapa" in a]), 3, id_)
+            self.assertEqual(len([a for a in t.todas("button") if "data-rodar" in a]), 1, id_)
+        self.assertIn("E qualquer outra tarefa repetida da sua empresa", p.texto_limpo)
+
+    def test_executor_de_etapas(self):
+        js = ler("js/main.js")
+        self.assertIn("iniciarDemoEtapas", corpo_da_funcao(js, "iniciar"))
+        corpo = corpo_da_funcao(js, "iniciarDemoEtapas")
+        for trecho_js in ("prefers-reduced-motion", "aria-disabled", "quandoAparecer", "etapa--feita"):
+            self.assertIn(trecho_js, corpo)
+        self.assertRegex(ler("css/estilo.css"), r"\.demo-etapas--esperando \[data-etapa\]")
 
 
 if __name__ == "__main__":
