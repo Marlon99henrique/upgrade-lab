@@ -932,6 +932,21 @@ class TestTiposComoFunciona(unittest.TestCase):
         for negocio in ("Barbearia", "Lanchonete", "Academia", "Pet"):
             self.assertIn(negocio, tudo)
 
+    def test_botoes_de_tipo_grudam_no_celular(self):
+        # pedido do Marlon (2026-12-08): no celular a pessoa troca de tipo sem voltar
+        html = ler("index.html")
+        for painel in TIPOS:
+            area = html[html.index(f'id="{painel}"'):]
+            area = area[area.index('class="tipos__area"'):area.index('class="passos escada"')]
+            self.assertIn("data-tipos", area, "os botões ficam dentro da área")
+            self.assertIn('class="tipo"', area)
+        css = ler("css/estilo.css")
+        trechos = blocos_media(css, "@media (max-width: 1023px)")
+        self.assertTrue(any("position: sticky" in css[a:b] and ".tipos" in css[a:b] for a, b in trechos),
+                        "no celular os botões grudam (position: sticky)")
+        self.assertIn("scrollTo", corpo_da_funcao(ler("js/main.js"), "iniciarTipos"),
+                      "ao trocar de tipo com os botões grudados, a página vai para o começo do tipo")
+
 
 if __name__ == "__main__":
     unittest.main()

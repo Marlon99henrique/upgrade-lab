@@ -296,7 +296,19 @@ function iniciarTipos() {
       });
     }
 
-    botoes.forEach((botao) => botao.addEventListener('click', () => mostrar(botao)));
+    // No celular os botões ficam grudados no topo. Se a pessoa já desceu
+    // pelo tipo anterior, leva a página para o começo do tipo novo.
+    function irParaOComeco(bloco) {
+      const distancia = bloco.getBoundingClientRect().top - grupo.getBoundingClientRect().bottom - 12;
+      if (distancia >= 0) return;
+      const reduzir = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      window.scrollTo({ top: window.scrollY + distancia, behavior: reduzir ? 'auto' : 'smooth' });
+    }
+
+    botoes.forEach((botao, i) => botao.addEventListener('click', () => {
+      mostrar(botao);
+      irParaOComeco(blocos[i]);
+    }));
     mostrar(botoes.find((b) => b.getAttribute('aria-pressed') === 'true') || botoes[0]);
   });
 }

@@ -1887,6 +1887,27 @@ html:has(.painel[open]) { overflow: hidden; }
   color: var(--cor-laranja);
 }
 
+/* ---------- Celular e tablet: botões de tipo grudados ----------
+   Enquanto a pessoa rola pelos tipos, os botões ficam presos logo abaixo
+   do menu do site (68px), então dá para trocar de tipo sem voltar. O limite
+   é a .tipos__area: quando a escada começa, os botões soltam. */
+@media (max-width: 1023px) {
+  .tipos {
+    position: sticky;
+    top: calc(68px + 0.5rem);
+    z-index: 5;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: 100%;
+    border-radius: 18px;
+    background: rgba(5, 12, 24, 0.92);
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+    box-shadow: 0 12px 28px -14px rgba(0, 0, 0, 0.9);
+  }
+  .tipos button { padding: 0.45rem 0.7rem; border-radius: 14px; font-size: 0.85rem; line-height: 1.25; }
+}
+
 /* ---------- Tablet ---------- */
 @media (min-width: 640px) {
   .demo-zap { grid-template-columns: minmax(0, 1fr) minmax(10rem, 13rem); align-items: end; }
