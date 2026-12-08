@@ -73,6 +73,10 @@ class TestCoresEFontes(unittest.TestCase):
         "--cor-texto": "#1a2233",
         "--cor-cinza": "#55607a",
         "--cor-whatsapp": "#25d366",
+        "--cor-tinta": "#050c18",
+        "--cor-gelo": "#eef3fa",
+        "--cor-texto-claro": "#b8c5da",
+        "--cor-nevoa": "#8d9bb5",
     }
     FONTES = {"sora-600.woff2", "sora-700.woff2", "inter-400.woff2", "inter-600.woff2"}
 
@@ -640,164 +644,169 @@ class TestPaineis(unittest.TestCase):
         self.assertIn("iniciarPaineis", corpo[:corpo.index(chr(10) + "}" + chr(10))])
 
 
-# ---------------------------------------------------------------- Painéis de vidro
-class TestPaineisDeVidro(unittest.TestCase):
-    """Com o fundo contínuo, toda caixa do site é de vidro escuro (um padrão só)."""
+# ---------------------------------------------------------------- Repaginada (2026-12-07)
+def blocos_media(css, condicao):
+    """Trechos (início, fim) de cada bloco @media com a condição dada."""
+    trechos = []
+    inicio = 0
+    while True:
+        i = css.find(condicao, inicio)
+        if i < 0:
+            return trechos
+        abre = css.index("{", i)
+        nivel = 0
+        for j in range(abre, len(css)):
+            if css[j] == "{":
+                nivel += 1
+            elif css[j] == "}":
+                nivel -= 1
+                if nivel == 0:
+                    trechos.append((abre, j))
+                    break
+        inicio = abre + 1
 
-    CAIXAS = (
-        ".fundo-continuo .cartao",
-        ".fundo-continuo .servicos__ajuda",
-        ".fundo-continuo .case",
-        ".fundo-continuo .perguntas__lista",
-        ".fundo-continuo .formulario",
-    )
 
-    def setUp(self):
-        self.css = ler("css/estilo.css")
+def regra(css, seletor):
+    """Texto entre { e } da primeira regra cuja lista de seletores tem `seletor`."""
+    for m in re.finditer(r"([^{}]+)\{([^{}]*)\}", css):
+        seletores = [s.split("*/")[-1].strip() for s in m.group(1).split(",")]
+        if seletor in seletores:
+            return m.group(2)
+    return None
 
-    def regra(self, seletor):
-        """Texto entre { e } do primeiro bloco cuja lista de seletores tem `seletor`."""
-        for m in re.finditer(r"([^{}]+)\{([^{}]*)\}", self.css):
-            seletores = [s.strip() for s in m.group(1).split(",")]
-            seletores = [s.split("*/")[-1].strip() for s in seletores]  # tira comentário antes
-            if seletor in seletores:
-                return m.group(2)
-        self.fail(f"nenhuma regra para {seletor!r} no estilo.css")
 
-    def test_caixas_transparentes_como_os_passos(self):
-        # sem fundo, sem embaçado e sem borda em volta: o texto fica direto no fundo
-        # que se mexe, só com a linha fina em cima, igual aos passos de "Como funciona"
-        for caixa in self.CAIXAS:
-            corpo = self.regra(caixa)
-            self.assertIn("background: transparent", corpo, caixa)
-            self.assertIn("backdrop-filter: none", corpo, caixa)
-            self.assertIn("border: 0", corpo, caixa)
-            self.assertIn("border-top: 1px solid rgba(255, 255, 255, 0.15)", corpo, caixa)
-            self.assertIn("border-radius: 0", corpo, caixa)
-            self.assertIn("box-shadow: none", corpo, caixa)
-            self.assertIn("padding: var(--espaco-2) 0 0", corpo, caixa)
-        self.assertIn("rgba(255, 255, 255, 0.15)", self.regra(".passo"))  # mesma linha dos passos
-        self.assertNotIn("@supports not ((backdrop-filter", self.css)  # sem vidro, sem reserva
+def corpo_da_funcao(js, nome):
+    """O texto de uma função do main.js, do nome até a chave que fecha."""
+    corpo = js[js.index(f"function {nome}()"):]
+    return corpo[:corpo.index(chr(10) + "}" + chr(10))]
 
-    def test_servicos_um_abaixo_do_outro(self):
-        # do tablet para cima: um serviço por linha, arte à esquerda e texto à direita
-        self.assertIn("grid-template-columns: 1fr", self.regra(".fundo-continuo .servicos__grade"))
-        cartao = self.regra(".fundo-continuo .servicos__grade .cartao")
-        self.assertIn("display: grid", cartao)
-        self.assertIn("grid-template-columns: 320px 1fr", cartao)
-        self.assertIn("grid-column: 2", self.regra(".fundo-continuo .servicos__grade .cartao > *"))
-        arte = self.regra(".fundo-continuo .servicos__grade .cartao__arte")
-        self.assertIn("grid-column: 1", arte)
-        self.assertIn("grid-row: 1 / span 8", arte)
-        # o botão fica do tamanho do texto, não estica na linha toda
-        self.assertIn("justify-self: start", self.regra(".fundo-continuo .servicos__grade .cartao .botao"))
-        # deitado, o título não precisa mais da altura de duas linhas
-        self.assertIn("min-height: 0", self.regra(".fundo-continuo .servicos__grade .cartao h3"))
-        # a regra fica dentro do bloco do tablet (no celular já é um abaixo do outro)
-        i = self.css.index("@media (min-width: 768px)")
-        self.assertGreater(self.css.index(".fundo-continuo .servicos__grade {"), i)
 
-    def test_titulo_do_servico_parece_titulo(self):
-        # bem maior que a pergunta logo abaixo, e mais forte
-        corpo = self.regra(".fundo-continuo .cartao h3")
-        self.assertIn("font-size: clamp(1.6rem, 2.8vw, 2.1rem)", corpo)
-        self.assertIn("font-weight: 700", corpo)
-        self.assertIn("margin-bottom: var(--espaco-2)", corpo)
+class TestRepaginada(unittest.TestCase):
+    """O site vira uma vitrine de automações funcionando (pedido do Marlon em 2026-12-07)."""
 
-    def test_como_funciona_no_mesmo_padrao(self):
-        # título da etapa do mesmo tamanho do nome do serviço
-        titulo = self.regra(".fundo-continuo .passo h4")
-        self.assertIn("font-size: clamp(1.6rem, 2.8vw, 2.1rem)", titulo)
-        self.assertIn("font-weight: 700", titulo)
-        # do tablet para cima: uma etapa abaixo da outra, título à esquerda e texto à direita
-        i = self.css.index("@media (min-width: 768px)")
-        no_tablet = re.search(r"\.fundo-continuo \.passos \{([^}]*)\}", self.css[i:])
-        self.assertIsNotNone(no_tablet)
-        self.assertIn("grid-template-columns: 1fr", no_tablet.group(1))
-        passo = self.regra(".fundo-continuo .passos .passo")
-        self.assertIn("display: grid", passo)
-        self.assertIn("grid-template-columns: 320px 1fr", passo)  # mesma coluna das artes
-        self.assertIn("grid-column: 1", self.regra(".fundo-continuo .passos .passo h4"))
-        texto = self.regra(".fundo-continuo .passos .passo p")
-        self.assertIn("grid-column: 2", texto)
-        self.assertIn("padding-top: calc((var(--bola) - 1.6em) / 2)", texto)  # alinhado com o título
+    @classmethod
+    def setUpClass(cls):
+        cls.html = ler("index.html")
+        cls.css = ler("css/estilo.css")
+        cls.js = ler("js/main.js")
+        cls.iniciar = corpo_da_funcao(cls.js, "iniciar")
 
-    def test_como_funciona_e_um_caminho(self):
-        # sem linhas cortando a lista: as bolinhas são ligadas por um caminho
-        self.assertIn("border-top: 0", self.regra(".fundo-continuo .passo"))
-        # bolinha maior, do tamanho da linha do título
-        self.assertIn("width: var(--bola)", self.regra(".fundo-continuo .passo::before"))
-        self.assertIn("min-height: var(--bola)", self.regra(".fundo-continuo .passo h4"))
-        # o caminho liga uma etapa à outra (a última não tem)
-        trilho = self.regra(".fundo-continuo .passo:not(:last-child)::after")
-        self.assertIn("width: 2px", trilho)
-        # do laranja ao verde, como a linha do tempo de "Quem está por trás"
-        self.assertIn("var(--cor-laranja)", self.regra(".fundo-continuo .passo:nth-child(1)::after"))
-        self.assertIn("var(--cor-verde)", self.regra(".fundo-continuo .passo:nth-child(3)::after"))
-        # a última etapa ("Melhorado") tem a bolinha verde
-        self.assertIn("var(--cor-verde)", self.regra(".fundo-continuo .passo--verde::before"))
+    def test_fundo_e_uma_malha_de_sinais(self):
+        # a rede de pontinhos (cara de modelo pronto) saiu; entra a malha com sinais em degraus
+        canvas = analisar("index.html").todas("canvas")
+        self.assertEqual(len(canvas), 1, "um fundo só, para a página inteira")
+        self.assertIn("data-sinais", canvas[0])
+        self.assertNotIn("distanciaLigacao", self.js)
+        self.assertNotIn("data-rede", self.html)
+        self.assertIn("iniciarFundo", self.iniciar)
+        self.assertIn("prefers-reduced-motion", corpo_da_funcao(self.js, "iniciarFundo"))
+        self.assertIn("visibilitychange", self.js, "o fundo para quando a aba fica escondida")
 
-    def test_perguntas_sem_linha_dupla(self):
-        # as perguntas já têm linha entre elas: a lista não ganha outra em cima
-        corpo = self.regra(".fundo-continuo #perguntas .perguntas__lista")
-        self.assertIn("border-top: 0", corpo)
-        self.assertIn("padding: 0", corpo)
+    def test_maquina_do_topo_mostra_os_tres_servicos(self):
+        s = trecho("inicio")
+        self.assertEqual(len(s.com_classe("maquina")), 1)
+        for classe in ("estacao--whats", "estacao--planilha", "estacao--resumo"):
+            self.assertEqual(len(s.com_classe(classe)), 1, classe)
+        palco = s.com_classe("maquina__palco")
+        self.assertEqual(palco[0].get("aria-hidden"), "true", "o desenho não é lido; a legenda explica")
+        inicio = self.html[self.html.index('id="inicio"'):]
+        legenda = re.search(r"<figcaption[^>]*>(.*?)</figcaption>", inicio, re.S).group(1)
+        self.assertIn("Exemplo", legenda)
+        self.assertIn("iniciarMaquina", self.iniciar)
+        self.assertIn("prefers-reduced-motion", corpo_da_funcao(self.js, "iniciarMaquina"))
 
-    def test_projeto_sem_caixa(self):
-        # o texto do projeto encosta na esquerda, alinhado com a imagem
-        self.assertIn("padding: var(--espaco-2) 0 0", self.regra(".fundo-continuo .case__corpo"))
-        # deitado (imagem ao lado do texto): espaço entre a imagem e o texto
-        self.assertIn("padding: 0 0 0 var(--espaco-4)",
-                      self.regra(".fundo-continuo .projetos__grade .case:only-child .case__corpo"))
-        # a pílula "Site profissional" era azul-noite e sumiria no fundo
-        self.assertIn("rgba(255, 255, 255, 0.1)", self.regra(".fundo-continuo .case__servicos li"))
+    def test_topo_tem_titulo_slogan_e_chamada(self):
+        s = trecho("inicio")
+        self.assertIn("Sua empresa funcionando sozinha enquanto você cuida do que importa.", s.texto_limpo)
+        self.assertEqual(len(s.com_classe("degraus")), 1)
+        self.assertIn("hero", [a.get("data-wa") for a in s.todas("a")])
 
-    def test_vidro_so_com_fundo_continuo(self):
-        # o vidro só existe com .fundo-continuo na frente: sem a classe, nada muda
-        sem_classe = re.findall(
-            r"(?m)^\.(cartao|case|perguntas__lista|formulario|servicos__ajuda)\s*\{[^}]*backdrop-filter", self.css)
-        self.assertEqual(sem_classe, [])
-        # a regra antiga que deixava o texto das caixas escuro saiu
-        self.assertNotIn("var(--cor-texto)", self.regra(".fundo-continuo .servicos__ajuda"))
+    def test_demo_do_site_troca_computador_e_celular(self):
+        s = trecho("servicos")
+        self.assertEqual(len(s.com_classe("demo-site")), 1)
+        botoes = [a for a in s.todas("button") if "data-tela" in a]
+        self.assertEqual([b["data-tela"] for b in botoes], ["computador", "celular"])
+        self.assertEqual([b.get("aria-pressed") for b in botoes], ["true", "false"])
+        self.assertIn("iniciarDemoSite", self.iniciar)
 
-    def test_janelas_dos_servicos_continuam_brancas(self):
-        self.assertNotIn(".fundo-continuo .painel", self.css)
+    def test_demo_do_atendente_responde_perguntas(self):
+        s = trecho("servicos")
+        self.assertEqual(len(s.com_classe("demo-zap")), 1)
+        perguntas = [a for a in s.todas("button") if "data-resposta" in a]
+        self.assertGreaterEqual(len(perguntas), 3)
+        respostas = " ".join(p["data-resposta"] for p in perguntas)
+        self.assertIn("responsável", respostas, "mostrar que ele passa a conversa para o dono")
+        logs = [a for a in s.todas("ol") if a.get("role") == "log"]
+        self.assertTrue(logs)
+        for log in logs:
+            self.assertEqual(log.get("aria-live"), "polite")
+        self.assertIn("Simulação", s.texto_limpo)
+        self.assertIn("iniciarDemoAtendente", self.iniciar)
 
-    def test_texto_claro_dentro_do_vidro(self):
-        claros = {
-            ".fundo-continuo .cartao p": "var(--cor-texto-claro)",
-            ".fundo-continuo .case dd": "var(--cor-texto-claro)",
-            ".fundo-continuo .case__ramo": "var(--cor-texto-claro)",
-            ".fundo-continuo .case__rotulo": "var(--cor-texto-claro)",  # "Antes"/"Depois" do modelo
-            ".fundo-continuo .perguntas__lista details p": "var(--cor-texto-claro)",
-            ".fundo-continuo .servicos__ajuda p": "var(--cor-texto-claro)",
-            ".fundo-continuo .cartao .cartao__dor": "var(--cor-branco)",
-            ".fundo-continuo .cartao__dica": "var(--cor-branco)",
-            ".fundo-continuo .servicos__ajuda strong": "var(--cor-branco)",
-        }
-        for seletor, cor in claros.items():
-            self.assertIn("color: " + cor, self.regra(seletor), seletor)
-        for caixa in self.CAIXAS:
-            self.assertIn("color: var(--cor-branco)", self.regra(caixa), caixa)
+    def test_demo_da_automacao_roda_as_notas(self):
+        s = trecho("servicos")
+        self.assertEqual(len(s.com_classe("demo-auto")), 1)
+        self.assertEqual(len([a for a in s.todas("button") if "data-rodar" in a]), 1)
+        notas = s.com_classe("nota")
+        self.assertEqual(len(notas), 3)
+        for nota in notas:
+            for campo in ("data-fornecedor", "data-vencimento", "data-valor"):
+                self.assertIn(campo, nota)
+        self.assertEqual(len(s.todas("table")), 1, "a planilha é uma tabela de verdade")
+        self.assertIn("iniciarDemoAutomacao", self.iniciar)
 
-    def test_vistos_e_divisorias_no_vidro(self):
-        # o visto verde-claro é só para os cartões: nas janelas brancas ele sumiria
-        self.assertIn("var(--cor-verde)", self.regra(".fundo-continuo .cartao .lista-check li::before"))
-        self.assertNotIn(".fundo-continuo .lista-check li::before", self.css)
-        self.assertIn("rgba(255, 255, 255, 0.12)", self.regra(".fundo-continuo .perguntas__lista details"))
-        # a primeira pergunta tem regra própria de borda: precisa da mesma cor
-        self.assertIn("rgba(255, 255, 255, 0.12)",
-                      self.regra(".fundo-continuo .perguntas__lista details:first-child"))
-        icone = self.regra(".fundo-continuo .servicos__ajuda-icone")
-        self.assertIn("rgba(255, 255, 255, 0.1)", icone)
-        self.assertIn("var(--cor-verde)", icone)
+    def test_ver_detalhes_abre_a_janela(self):
+        # o cartão inteiro deixou de ser um botão: agora ele tem demonstrações para clicar
+        textos = re.findall(r"<button[^>]*data-painel[^>]*>(.*?)</button>", self.html, re.S)
+        self.assertEqual(len(textos), 3)
+        for texto in textos:
+            self.assertEqual(" ".join(texto.split()), "Ver detalhes")
+        self.assertNotIn(".cartao__abrir::after", self.css)
 
-    def test_botao_de_contorno_no_vidro(self):
-        for seletor in (".fundo-continuo .cartao .botao--contorno:hover",
-                        ".fundo-continuo .case .botao--contorno:hover"):
-            hover = self.regra(seletor)
-            self.assertIn("var(--cor-branco)", hover, seletor)          # preenche de branco
-            self.assertIn("color: var(--cor-azul-noite)", hover, seletor)  # texto não some
+    def test_como_funciona_e_uma_escada(self):
+        self.assertEqual(len(trecho("como-funciona").com_classe("escada")), 3, "uma escada por aba")
+        self.assertIn("iniciarEscada", self.iniciar)
+        self.assertIn("prefers-reduced-motion", corpo_da_funcao(self.js, "iniciarEscada"))
+
+    def test_cada_secao_comeca_com_o_marco(self):
+        for id_ in ("servicos", "como-funciona", "projetos", "sobre", "perguntas", "contato"):
+            marcos = trecho(id_).com_classe("marco")
+            self.assertEqual(len(marcos), 1, id_)
+            self.assertEqual(marcos[0].get("aria-hidden"), "true", id_)
+
+    def test_contato_mostra_a_previa_da_mensagem(self):
+        c = trecho("contato")
+        previas = c.com_classe("previa")
+        self.assertEqual(len(previas), 1)
+        self.assertEqual(previas[0].get("aria-hidden"), "true")
+        self.assertTrue([a for _, a in c.tags if "data-previa" in a])
+        self.assertIn("iniciarPrevia", self.iniciar)
+        self.assertIn("partesDaPrevia", corpo_da_funcao(self.js, "iniciarPrevia"))
+
+    def test_o_que_a_pessoa_digita_nunca_vira_html(self):
+        self.assertNotIn("innerHTML", self.js)
+        self.assertNotIn("insertAdjacentHTML", self.js)
+
+    def test_movimento_sem_fim_so_para_quem_nao_pediu_para_reduzir(self):
+        trechos = blocos_media(self.css, "@media (prefers-reduced-motion: no-preference)")
+        for m in re.finditer(r"infinite", self.css):
+            self.assertTrue(any(a < m.start() < b for a, b in trechos),
+                            "animação sem fim fora do bloco no-preference: "
+                            + self.css[max(0, m.start() - 120):m.start()])
+
+    def test_sem_js_mostra_o_resultado_parado(self):
+        for seletor in (".sem-js .demo-site__trocar", ".sem-js .demo-zap__perguntas",
+                        ".sem-js .demo-auto__rodar", ".sem-js .previa"):
+            self.assertRegex(self.css, re.escape(seletor) + r"[^{]*\{[^}]*display:\s*none", seletor)
+
+    def test_rodape_tem_fundo_proprio(self):
+        corpo = regra(self.css, ".rodape")
+        self.assertIsNotNone(corpo)
+        self.assertIn("background: var(--cor-tinta)", corpo)
+
+    def test_letra_das_telas_vem_do_aparelho(self):
+        # a letra "de máquina" das telas de exemplo é a do sistema: nada a mais para baixar
+        self.assertRegex(ler("css/cores-e-fontes.css"), r"--fonte-maquina:\s*ui-monospace")
 
 
 if __name__ == "__main__":

@@ -3,6 +3,11 @@
    Feito "celular primeiro": as regras sem @media valem para o celular;
    os blocos @media (min-width: ...) ajustam para telas maiores.
    As cores e fontes vêm de cores-e-fontes.css (var(--...)).
+
+   A ideia do visual: o site é uma vitrine de automações funcionando.
+   Fundo escuro com uma malha de pontos (como uma placa de circuito),
+   telas de exemplo que trabalham sozinhas e cores com função:
+   laranja = esperando, verde = feito.
    ===================================================================== */
 
 /* ---------- Base ---------- */
@@ -10,7 +15,11 @@
 *::before,
 *::after { box-sizing: border-box; }
 
-html { -webkit-text-size-adjust: 100%; }
+html {
+  -webkit-text-size-adjust: 100%;
+  background: var(--cor-tinta);
+  color-scheme: dark;
+}
 
 /* Rolagem suave só para quem não pediu "reduzir movimento" */
 @media (prefers-reduced-motion: no-preference) {
@@ -21,36 +30,40 @@ body {
   margin: 0;
   font-family: var(--fonte-texto);
   font-size: 1.0625rem; /* 17px: confortável no celular */
-  line-height: 1.6;
-  color: var(--cor-texto);
-  background: var(--cor-fundo);
+  line-height: 1.65;
+  color: var(--cor-texto-claro);
+  -webkit-font-smoothing: antialiased;
 }
 
 img, svg { display: block; max-width: 100%; }
 
+::selection { background: rgba(255, 138, 43, 0.35); color: var(--cor-gelo); }
+
 /* Mantém junto o que não pode quebrar de linha (ex.: Brasília-DF) */
 .sem-quebra { white-space: nowrap; }
 
-h1, h2, h3 {
+h1, h2, h3, h4 {
   font-family: var(--fonte-titulo);
   font-weight: 700;
   line-height: 1.1;
   letter-spacing: -0.02em;
+  color: var(--cor-gelo);
   margin: 0 0 var(--espaco-2);
   text-wrap: balance;
 }
-h1 { font-size: clamp(2.1rem, 7.2vw, 4rem); }
-h2 { font-size: clamp(1.75rem, 4.6vw, 2.75rem); }
-h3 { font-size: 1.25rem; font-weight: 600; letter-spacing: -0.01em; }
+h1 { font-size: clamp(2.45rem, 1.35rem + 3.6vw, 3.6rem); line-height: 1.04; letter-spacing: -0.035em; }
+h2 { font-size: clamp(2.05rem, 1.45rem + 2.2vw, 3.15rem); line-height: 1.06; letter-spacing: -0.03em; }
+h3 { font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem); letter-spacing: -0.025em; }
+h4 { font-size: 1.25rem; }
 p { margin: 0 0 var(--espaco-2); }
-
 a { color: inherit; }
+strong { color: var(--cor-gelo); font-weight: 600; }
 
 /* Contorno de foco bem visível para quem navega pelo teclado */
 :focus-visible {
   outline: 3px solid var(--cor-laranja);
   outline-offset: 3px;
-  border-radius: 4px;
+  border-radius: 6px;
 }
 
 /* Link "Pular para o conteúdo": só aparece ao usar Tab */
@@ -60,11 +73,22 @@ a { color: inherit; }
   top: -100px;
   z-index: 100;
   padding: var(--espaco-1) var(--espaco-2);
+  border-radius: 8px;
   background: var(--cor-laranja);
-  color: var(--cor-azul-noite);
+  color: var(--cor-tinta);
   font-weight: 600;
 }
 .pular:focus { top: var(--espaco-1); }
+
+/* Texto só para leitor de tela */
+.visualmente-escondido {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
 
 .container {
   width: 100%;
@@ -76,104 +100,166 @@ a { color: inherit; }
 /* ---------- Seções ---------- */
 .secao {
   padding: var(--espaco-5) 0;
-  scroll-margin-top: 72px; /* o topo fixo não cobre o título ao clicar no menu */
+  scroll-margin-top: 84px; /* o topo fixo não cobre o título ao clicar no menu */
 }
-.secao--escura {
-  background: var(--cor-azul-noite);
-  color: var(--cor-branco);
+.secao__intro { max-width: 44rem; margin-bottom: var(--espaco-4); }
+.secao__intro p { font-size: 1.125rem; }
+
+/* ---------- Fundo da página ----------
+   Preso na tela, atrás de tudo: uma malha de pontos a cada 32px (o "circuito"),
+   três luzes que andam bem devagar e o canvas onde o JavaScript desenha os
+   sinais subindo em degraus. A malha e as luzes são só CSS: aparecem mesmo
+   sem JavaScript. */
+.fundo-pagina {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 2px 2px, rgba(148, 178, 230, 0.14) 1px, transparent 1.7px) 0 0 / 32px 32px,
+    linear-gradient(180deg, #071327 0%, var(--cor-tinta) 55%);
 }
-.secao--escura p { color: var(--cor-texto-claro); }
-.secao__intro { max-width: 40rem; margin-bottom: var(--espaco-4); }
-.secao__intro p { color: var(--cor-cinza); font-size: 1.125rem; }
-.secao--escura .secao__intro p { color: var(--cor-texto-claro); }
+.fundo-pagina__luz {
+  position: absolute;
+  border-radius: 50%;
+  will-change: transform;
+}
+.fundo-pagina__luz--azul {
+  top: -24vmax;
+  left: -16vmax;
+  width: 60vmax;
+  height: 60vmax;
+  background: radial-gradient(circle, rgba(36, 86, 214, 0.42), transparent 65%);
+}
+.fundo-pagina__luz--laranja {
+  right: -14vmax;
+  bottom: -20vmax;
+  width: 46vmax;
+  height: 46vmax;
+  background: radial-gradient(circle, rgba(255, 138, 43, 0.16), transparent 65%);
+}
+.fundo-pagina__luz--verde {
+  top: 28%;
+  right: 4%;
+  width: 36vmax;
+  height: 36vmax;
+  background: radial-gradient(circle, rgba(46, 211, 160, 0.08), transparent 65%);
+}
+.fundo-pagina__sinais { position: absolute; inset: 0; width: 100%; height: 100%; }
+
+/* ---------- O marco: o começo de cada seção ----------
+   Um degrau laranja, igual ao do logo, que vira uma linha até o verde.
+   Mostra onde um bloco termina e o outro começa. */
+.marco {
+  display: flex;
+  align-items: flex-start;
+  height: 14px;
+  margin-bottom: var(--espaco-4);
+}
+.marco::before {
+  content: "";
+  flex: none;
+  width: 48px;
+  height: 14px;
+  border-bottom: 2px solid var(--cor-laranja);
+  border-right: 2px solid var(--cor-laranja);
+}
+.marco::after {
+  content: "";
+  flex: 1;
+  height: 2px;
+  margin-left: -2px;
+  background: linear-gradient(90deg, var(--cor-laranja), var(--cor-verde) 22%, rgba(148, 178, 230, 0.16) 55%, transparent);
+}
 
 /* ---------- Botões ---------- */
 .botao {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-height: 48px; /* área de toque confortável */
-  padding: 0.75rem 1.5rem;
-  border: 2px solid var(--cor-laranja);
+  gap: 0.55rem;
+  min-height: 50px; /* área de toque confortável */
+  padding: 0.8rem 1.6rem;
+  border: 1px solid var(--cor-laranja);
   border-radius: 999px;
   background: var(--cor-laranja);
-  color: var(--cor-azul-noite); /* nunca branco sobre laranja: fica ilegível */
-  font-family: var(--fonte-titulo);
-  font-weight: 600;
-  font-size: 1rem;
+  color: var(--cor-tinta); /* nunca branco sobre laranja: fica ilegível */
+  font: 600 1rem/1.2 var(--fonte-titulo);
   text-decoration: none;
-  transition: background-color 0.15s, color 0.15s, border-color 0.15s, transform 0.15s, box-shadow 0.15s;
+  cursor: pointer;
+  box-shadow: 0 12px 30px -12px rgba(255, 138, 43, 0.65);
+  transition: background-color 0.15s, border-color 0.15s, color 0.15s, transform 0.15s, box-shadow 0.15s;
 }
-/* Mouse em cima: o botão clareia e sobe um pouquinho, com sombra.
-   Ao clicar (:active), ele "afunda" de volta. */
+/* Mouse em cima: o botão clareia e sobe um pouquinho. Ao clicar, afunda. */
 .botao:hover {
   background: #FFA155;
   border-color: #FFA155;
   transform: translateY(-2px);
-  box-shadow: 0 6px 16px rgba(11, 27, 51, 0.18);
+  box-shadow: 0 18px 36px -14px rgba(255, 138, 43, 0.8);
 }
-.botao:active { transform: translateY(0); box-shadow: none; }
+.botao:active { transform: translateY(0); }
 .botao--contorno {
-  background: transparent;
-  color: inherit;
-  border-color: currentColor;
+  background: rgba(5, 12, 24, 0.45);
+  border-color: var(--cor-linha-forte);
+  color: var(--cor-gelo);
+  box-shadow: none;
 }
-/* Botão de contorno: ao passar o mouse, ele se preenche.
-   No fundo claro preenche de azul-noite; no fundo escuro, de branco. */
 .botao--contorno:hover {
-  background: var(--cor-azul-noite);
-  border-color: var(--cor-azul-noite);
-  color: var(--cor-branco);
+  background: var(--cor-gelo);
+  border-color: var(--cor-gelo);
+  color: var(--cor-tinta);
+  box-shadow: none;
 }
-.secao--escura .botao--contorno:hover {
-  background: var(--cor-branco);
-  border-color: var(--cor-branco);
-  color: var(--cor-azul-noite);
-}
+.botao--pequeno { min-height: 44px; padding: 0.5rem 1.15rem; font-size: 0.95rem; }
+.botao[aria-disabled="true"] { opacity: 0.55; cursor: progress; transform: none; }
 /* Quem pediu "reduzir movimento" no aparelho vê só a troca de cor */
 @media (prefers-reduced-motion: reduce) {
   .botao:hover,
-  .whatsapp-flutuante:hover { transform: none; }
+  .whatsapp-flutuante:hover,
+  .whatsapp-flutuante--escondido { transform: none; }
 }
-.botao--pequeno { min-height: 44px; padding: 0.5rem 1.1rem; font-size: 0.95rem; }
 
 /* ---------- Topo ---------- */
 .topo {
   position: fixed;
   inset: 0 0 auto 0;
   z-index: 50;
-  background: rgba(11, 27, 51, 0.94);
-  color: var(--cor-branco);
-  backdrop-filter: blur(8px);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(5, 12, 24, 0.74);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+  backdrop-filter: blur(14px) saturate(140%);
+  border-bottom: 1px solid var(--cor-linha);
+  color: var(--cor-gelo);
 }
 .topo__linha {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  min-height: 64px;
+  min-height: 68px;
   gap: var(--espaco-2);
 }
 .marca {
   display: inline-flex;
   align-items: center;
-  gap: 0.55rem;
+  gap: 0.6rem;
+  flex: none; /* o nome nunca quebra em duas linhas */
   min-height: 44px;
   text-decoration: none;
   font-family: var(--fonte-titulo);
   font-weight: 700;
   font-size: 1.15rem;
   letter-spacing: -0.02em;
+  color: var(--cor-gelo);
 }
-.marca__icone { width: 28px; height: 28px; color: var(--cor-laranja); }
+.marca__icone { width: 30px; height: 30px; color: var(--cor-laranja); }
 
 .topo__menu-botao {
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
   min-height: 44px;
-  padding: 0 0.9rem;
-  border: 1px solid rgba(255, 255, 255, 0.25);
+  padding: 0 0.95rem;
+  border: 1px solid var(--cor-linha-forte);
   border-radius: 999px;
   background: transparent;
   color: inherit;
@@ -197,279 +283,117 @@ a { color: inherit; }
   position: absolute;
   inset: 100% 0 auto 0;
   padding: var(--espaco-2) var(--espaco-3) var(--espaco-3);
-  background: var(--cor-azul-noite);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(5, 12, 24, 0.97);
+  border-bottom: 1px solid var(--cor-linha);
 }
 .topo__nav.aberto { display: block; }
-/* Sem JS o botão não funciona, então o menu fica sempre visível,
-   numa linha própria, e o topo deixa de ser fixo para não cobrir a tela. */
-.sem-js .topo { position: static; }
-.sem-js .topo__linha { flex-wrap: wrap; }
-.sem-js .topo__nav { display: block; position: static; flex-basis: 100%; padding: 0 0 var(--espaco-2); }
-.sem-js .topo__menu-botao { display: none; }
-.sem-js .hero { padding-top: var(--espaco-5); }
-.sem-js .secao { scroll-margin-top: 0; }
 .topo__nav ul { list-style: none; margin: 0 0 var(--espaco-2); padding: 0; }
 .topo__nav li a {
   display: block;
   padding: 0.75rem 0;
   text-decoration: none;
   font-weight: 600;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  border-bottom: 1px solid var(--cor-linha);
 }
 
 /* ---------- Primeira tela (hero) ---------- */
-.hero {
-  padding: calc(64px + var(--espaco-5)) 0 var(--espaco-5);
-  overflow: hidden;
-}
-/* Fundo vivo: fica atrás do texto. Só as luzes e a rede se mexem.
-   Usado na primeira tela, em "Como funciona" e no contato. */
-.vivo { position: relative; isolation: isolate; overflow: hidden; }
-.vivo > .container { position: relative; }
-.hero.vivo { background: #061024; }
-.fundo-vivo { position: absolute; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
-.fundo-vivo__luz {
-  position: absolute;
-  width: 62vmax;
-  height: 62vmax;
-  border-radius: 50%;
-  filter: blur(70px);
-  will-change: transform;
-}
-.fundo-vivo__luz--azul { top: -25%; left: -18%; background: radial-gradient(circle, #2456D6 0%, transparent 62%); opacity: 0.75; }
-.fundo-vivo__luz--laranja { bottom: -30%; right: -16%; background: radial-gradient(circle, #FF8A2B 0%, transparent 60%); opacity: 0.4; }
-.fundo-vivo__luz--verde { top: 28%; left: 38%; width: 42vmax; height: 42vmax; background: radial-gradient(circle, #2ED3A0 0%, transparent 60%); opacity: 0.22; }
-/* No contato, as luzes ficam em outros cantos, para a seção não repetir a primeira tela */
-.fundo-vivo--contato .fundo-vivo__luz--azul { top: auto; bottom: -30%; left: auto; right: -20%; }
-.fundo-vivo--contato .fundo-vivo__luz--laranja { bottom: auto; top: -25%; right: auto; left: -14%; }
-.fundo-vivo__rede { position: absolute; inset: 0; width: 100%; height: 100%; }
-/* Seções claras ("bancada de laboratório"): fundo azul bem claro, só a rede
-   em azul-noite, e a régua de tracinhos na borda de cima */
-.secao.vivo--claro {
-  background: linear-gradient(160deg, #EEF3FB 0%, #E8EEF9 55%, #F4EFEA 100%);
-  color: var(--cor-texto);
-}
-.vivo--claro::before {
-  content: "";
-  position: absolute;
-  inset: 0 0 auto 0;
-  height: 10px;
-  background: repeating-linear-gradient(90deg, rgba(11, 27, 51, 0.35) 0 1px, transparent 1px 12px) bottom left / 100% 10px no-repeat;
-}
-/* No fundo claro, as mesmas luzes em tons suaves: azul clarinho, pêssego e menta */
-.fundo-vivo--claro .fundo-vivo__luz--azul { background: radial-gradient(circle, #A9C2F7 0%, transparent 62%); opacity: 0.8; }
-.fundo-vivo--claro .fundo-vivo__luz--laranja { background: radial-gradient(circle, #FFCB9E 0%, transparent 60%); opacity: 0.75; }
-.fundo-vivo--claro .fundo-vivo__luz--verde { background: radial-gradient(circle, #9FEAD1 0%, transparent 60%); opacity: 0.65; }
+.hero { padding: calc(68px + var(--espaco-4)) 0 var(--espaco-5); }
+.hero__grade { display: grid; gap: var(--espaco-5); align-items: center; }
+.hero__grade > * { min-width: 0; }
 
-/* ---------- TESTE: fundo contínuo (liga com class="fundo-continuo" no <body>) ----------
-   Um fundo azul só, preso na tela, atrás da página inteira. As seções ficam
-   sem fundo próprio; as que eram claras passam a ter texto branco. */
-.fundo-pagina { position: fixed; display: none; }
-.fundo-continuo .fundo-pagina { display: block; }
-.fundo-continuo { background: linear-gradient(180deg, #061024 0%, #0B1B33 35%, #0E2347 65%, #061024 100%); }
-.fundo-continuo main > section[id] { background: transparent; }
-.fundo-continuo section > .fundo-vivo,
-.fundo-continuo .vivo--claro::before { display: none; }
-.fundo-continuo .secao--branca { color: var(--cor-branco); }
-.fundo-continuo .secao--branca .secao__intro p { color: var(--cor-texto-claro); }
-.fundo-continuo .rodape { background: transparent; border-top: 1px solid rgba(255, 255, 255, 0.08); }
-
-/* Régua no começo de cada seção: marca onde um bloco termina e outro começa */
-.fundo-continuo main > .secao > .container::before {
-  content: "";
-  display: block;
-  grid-column: 1 / -1;
-  height: 10px;
-  margin-bottom: var(--espaco-4);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.3);
-  background: repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.3) 0 1px, transparent 1px 12px) bottom left / 100% 10px no-repeat;
-}
-/* Nas seções em grade, o espaço entre as linhas da grade já separa a régua do título */
-.fundo-continuo .perguntas__grade::before,
-.fundo-continuo .contato__grade::before { margin-bottom: 0; }
-/* Perguntas: a lista fica num painel branco, para a rede não passar atrás do texto.
-   A borda laranja de cima é a mesma dos cartões de serviço. */
-.vivo--claro .perguntas__lista {
-  padding: var(--espaco-1) var(--espaco-3);
-  border: 1px solid var(--cor-borda);
-  border-top: 4px solid var(--cor-laranja);
-  border-radius: 4px var(--raio) var(--raio) var(--raio);
-  background: rgba(255, 255, 255, 0.96);
-  box-shadow: 0 20px 40px rgba(11, 27, 51, 0.08);
-}
-.vivo--claro .perguntas__lista summary { font-size: 1.1rem; min-height: 64px; }
-/* Título em cima, alinhado à esquerda como nas outras seções (no computador
-   ele não fica mais numa coluna do lado da lista) */
-#perguntas .perguntas__grade { grid-template-columns: 1fr; gap: var(--espaco-4); }
-#perguntas .perguntas__lista { max-width: 52rem; }
-
-/* ---------- Caixas transparentes (com o fundo contínuo) ----------
-   Regra do site: nada de caixa. Cartões dos serviços, "Não sabe qual serviço…",
-   projeto, perguntas e formulário ficam direto no fundo que se mexe, só com
-   uma linha fina em cima, igual aos passos de "Como funciona".
-   Fica depois das regras das perguntas para vencer o painel branco delas. */
-.fundo-continuo .cartao,
-.fundo-continuo .servicos__ajuda,
-.fundo-continuo .case,
-.fundo-continuo .perguntas__lista,
-.fundo-continuo .formulario {
-  background: transparent;
-  -webkit-backdrop-filter: none;
-  backdrop-filter: none;
-  border: 0;
-  border-top: 1px solid rgba(255, 255, 255, 0.15);
-  border-radius: 0;
-  box-shadow: none;
-  padding: var(--espaco-2) 0 0;
-  color: var(--cor-branco);
-}
-/* As perguntas já têm uma linha entre cada uma: a lista não ganha outra em cima */
-.fundo-continuo #perguntas .perguntas__lista { border-top: 0; padding: 0; }
-/* Sem caixa, o nome do serviço precisa se destacar sozinho: bem maior que a pergunta abaixo */
-.fundo-continuo .cartao h3 {
-  font-size: clamp(1.6rem, 2.8vw, 2.1rem);
-  font-weight: 700;
-  line-height: 1.15;
-  margin-bottom: var(--espaco-2);
-}
-/* Etapas de "Como funciona": um caminho. As bolinhas ficam ligadas por uma
-   linha que vai do laranja ao verde, como a linha do tempo de "Quem está por
-   trás" e os degraus do topo. --bola: tamanho da bolinha; --passo-folga:
-   espaço em cima e embaixo de cada etapa (a linha atravessa esse espaço). */
-.fundo-continuo .passos { --bola: 2.5rem; --passo-folga: var(--espaco-2); gap: 0; }
-.fundo-continuo .passo {
-  border-top: 0;
-  padding: var(--passo-folga) 0 var(--passo-folga) calc(var(--bola) + 1rem);
-}
-.fundo-continuo .passo::before {
-  top: var(--passo-folga);
-  width: var(--bola);
-  height: var(--bola);
-  font-size: 1.1rem;
-}
-.fundo-continuo .passo--verde::before { background: var(--cor-verde); }
-/* O caminho: sai de baixo de uma bolinha e chega em cima da próxima */
-.fundo-continuo .passo:not(:last-child)::after {
-  content: "";
-  position: absolute;
-  left: calc(var(--bola) / 2 - 1px);
-  top: calc(var(--passo-folga) + var(--bola) + 0.4rem);
-  bottom: calc(0.4rem - var(--passo-folga));
-  width: 2px;
-  border-radius: 2px;
-}
-.fundo-continuo .passo:nth-child(1)::after { background: linear-gradient(var(--cor-laranja), #B9A252); }
-.fundo-continuo .passo:nth-child(2)::after { background: linear-gradient(#B9A252, #74BB79); }
-.fundo-continuo .passo:nth-child(3)::after { background: linear-gradient(#74BB79, var(--cor-verde)); }
-/* Título do mesmo tamanho do nome do serviço, centrado na altura da bolinha */
-.fundo-continuo .passo h4 {
+/* A frase verde com a luzinha: como o "online" de um sistema funcionando */
+.hero__local {
   display: flex;
   align-items: center;
-  min-height: var(--bola);
-  margin: 0 0 0.4rem;
-  font-family: var(--fonte-titulo);
-  font-size: clamp(1.6rem, 2.8vw, 2.1rem);
-  font-weight: 700;
-  line-height: 1.15;
-}
-/* Projeto: o texto encosta na esquerda, alinhado com a imagem */
-.fundo-continuo .case__corpo { padding: var(--espaco-2) 0 0; }
-.fundo-continuo .case__imagem { border-radius: var(--raio); }
-.fundo-continuo .case__servicos li { background: rgba(255, 255, 255, 0.1); }
-/* Dentro do vidro: títulos em branco, texto de apoio em cinza-claro */
-.fundo-continuo .cartao p,
-.fundo-continuo .case dd,
-.fundo-continuo .case__ramo,
-.fundo-continuo .case__rotulo,
-.fundo-continuo .perguntas__lista details p,
-.fundo-continuo .servicos__ajuda p { color: var(--cor-texto-claro); }
-.fundo-continuo .cartao .cartao__dor,
-.fundo-continuo .cartao__dica,
-.fundo-continuo .servicos__ajuda strong { color: var(--cor-branco); }
-/* Vistos das listas em verde claro (só nos cartões: as janelas brancas dos
-   serviços mantêm o verde escuro); linhas entre as perguntas bem finas */
-.fundo-continuo .cartao .lista-check li::before { border-color: var(--cor-verde); }
-.fundo-continuo .perguntas__lista details,
-.fundo-continuo .perguntas__lista details:first-child { border-color: rgba(255, 255, 255, 0.12); }
-.fundo-continuo .servicos__ajuda-icone { background: rgba(255, 255, 255, 0.1); color: var(--cor-verde); }
-/* Botão de contorno no vidro: ao passar o mouse, preenche de branco com texto azul-noite */
-.fundo-continuo .cartao .botao--contorno:hover,
-.fundo-continuo .case .botao--contorno:hover {
-  background: var(--cor-branco);
-  border-color: var(--cor-branco);
-  color: var(--cor-azul-noite);
-}
-.hero__grade { position: relative; }
-@media (prefers-reduced-motion: no-preference) {
-  .fundo-vivo__luz--azul { animation: luz-azul 24s ease-in-out infinite alternate; }
-  .fundo-vivo__luz--laranja { animation: luz-laranja 30s ease-in-out infinite alternate; }
-  .fundo-vivo__luz--verde { animation: luz-verde 36s ease-in-out infinite alternate; }
-}
-@keyframes luz-azul { to { transform: translate(18vw, 10vh) scale(1.2); } }
-@keyframes luz-laranja { to { transform: translate(-14vw, -12vh) scale(1.15); } }
-@keyframes luz-verde { to { transform: translate(-10vw, 14vh) scale(0.85); } }
-
-.hero__grade { display: grid; gap: var(--espaco-5); }
-.hero .hero__local {
+  gap: 0.7rem;
+  margin-bottom: var(--espaco-3);
   color: var(--cor-verde);
   font-weight: 600;
-  margin-bottom: var(--espaco-3);
+  font-size: 1rem;
 }
-.hero h1 { max-width: 15ch; margin-bottom: var(--espaco-3); }
-.hero__sub { font-size: 1.125rem; max-width: 34rem; margin-bottom: var(--espaco-4); }
-.hero__acoes { display: flex; flex-wrap: wrap; gap: var(--espaco-2); }
+.hero__luz {
+  position: relative;
+  flex: none;
+  width: 0.6rem;
+  height: 0.6rem;
+  border-radius: 50%;
+  background: var(--cor-verde);
+  box-shadow: 0 0 0 4px rgba(46, 211, 160, 0.18);
+}
+.hero h1 { max-width: 16ch; margin-bottom: var(--espaco-3); }
+.hero__sub {
+  max-width: 34rem;
+  margin-bottom: var(--espaco-4);
+  font-size: clamp(1.1rem, 1rem + 0.35vw, 1.25rem);
+  line-height: 1.6;
+}
+.hero__acoes { display: flex; flex-wrap: wrap; gap: 0.75rem 1rem; margin-bottom: var(--espaco-4); }
 
-/* O slogan em degraus: cada palavra fica num degrau mais alto.
-   É o desenho do "upgrade". A régua embaixo é o "lab" (medir). */
+/* O slogan em degraus: cada palavra num degrau mais alto, com o ✓ da
+   etapa cumprida. É o desenho do "upgrade", igual ao logo.
+   --subida: quanto cada degrau sobe em relação ao anterior. */
 .degraus {
+  --subida: 2.1rem;
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(3, max-content);
   align-items: end;
-  height: 210px;
+  height: calc(var(--subida) * 3 + 0.3rem);
   margin: 0;
-  padding-bottom: 18px;
-  /* régua: tracinhos a cada 12px */
-  background:
-    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.35) 0 1px, transparent 1px 12px)
-    bottom left / 100% 10px no-repeat;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.35);
 }
 .degrau {
-  display: flex;
-  align-items: flex-start;
-  border-top: 4px solid var(--cor-laranja);
-  border-right: 4px solid var(--cor-laranja);
-  padding: 0.6rem 0.5rem 0 0;
+  --cor-degrau: var(--cor-laranja);
+  position: relative;
+  padding: 0.55rem 0.8rem 0 0;
+  border-top: 3px solid var(--cor-degrau);
 }
-.degrau--1 { height: 34%; }
-.degrau--2 { height: 64%; }
-.degrau--3 { height: 94%; border-right: 0; border-top-color: var(--cor-verde); }
+.degrau--1 { height: var(--subida); }
+.degrau--2 { --cor-degrau: #B9A252; height: calc(var(--subida) * 2); }
+.degrau--3 { --cor-degrau: var(--cor-verde); height: calc(var(--subida) * 3); }
+/* O espelho do degrau: a linha que sobe do degrau anterior até este */
+.degrau--2::before,
+.degrau--3::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: -3px;
+  height: calc(var(--subida) + 3px);
+  border-left: 3px solid var(--cor-degrau);
+}
 .degrau__palavra {
+  display: inline-flex;
+  align-items: center;
   font-family: var(--fonte-titulo);
   font-weight: 600;
-  font-size: clamp(0.95rem, 4.2vw, 1.4rem);
+  font-size: 0.95rem;
   letter-spacing: -0.01em;
   white-space: nowrap; /* o ✓ fica sempre ao lado da palavra */
-  color: var(--cor-branco);
+  color: var(--cor-gelo);
+}
+.degrau--2 .degrau__palavra,
+.degrau--3 .degrau__palavra { padding-left: 0.6rem; }
+@media (min-width: 480px) {
+  .degrau { min-width: 7.5rem; padding-right: 1.4rem; }
+  .degrau__palavra { font-size: 1.05rem; }
+  .degrau--2 .degrau__palavra,
+  .degrau--3 .degrau__palavra { padding-left: 0.75rem; }
 }
 .degrau--3 .degrau__palavra { color: var(--cor-verde); }
 /* O ✓ verde depois de "Testado," e "validado,": a etapa passou.
    O "/ ''" diz ao leitor de tela para não ler o símbolo. */
 .degrau--1 .degrau__palavra::after,
 .degrau--2 .degrau__palavra::after {
+  content: "✓";
   content: "✓" / "";
   display: inline-grid;
   place-items: center;
-  width: 1.35em;
-  height: 1.35em;
-  margin-left: 0.3em;
+  width: 1.3em;
+  height: 1.3em;
+  margin-left: 0.35em;
   border-radius: 50%;
   background: var(--cor-verde);
-  color: var(--cor-azul-noite);
+  color: var(--cor-tinta);
   font-size: 0.72em;
   font-weight: 700;
-  vertical-align: 0.15em;
 }
 
 /* Degraus em sequência: cada degrau sobe só depois que o anterior
@@ -487,7 +411,7 @@ a { color: inherit; }
 }
 @keyframes degrau-sobe {
   from { clip-path: inset(100% 0 0 0); opacity: 0; }
-  to   { clip-path: inset(0); opacity: 1; }
+  to   { clip-path: inset(-10px 0 0 0); opacity: 1; }
 }
 @keyframes check-entra {
   from { transform: scale(0); opacity: 0; }
@@ -495,221 +419,792 @@ a { color: inherit; }
   to   { transform: scale(1); opacity: 1; }
 }
 
-/* A conversa perdida: o mesmo celular da demonstração, mas a resposta
-   chega 2 horas depois. É o "antes", ao lado do "depois" no painel do WhatsApp. */
-.demo-celular__avatar.conversa-perdida__avatar { background: #8696A0; } /* cinza: contato sem foto */
-.demo-celular__topo .conversa-perdida__visto { color: var(--cor-texto-claro); }
-.conversa-perdida__chat {
-  list-style: none;
+/* ---------- A máquina do topo ----------
+   Três telas (WhatsApp, planilha e resumo) ligadas por trilhas.
+   No celular, ficam uma embaixo da outra. Com espaço (540px ou mais),
+   viram uma escada subindo, como o logo. Dentro da máquina as medidas
+   são em "em": com espaço, 1em = 1/62 da largura dela, então o desenho
+   inteiro cresce e diminui junto. */
+.maquina {
+  position: relative;
+  width: 100%;
+  margin: 0;
+  container: maquina / inline-size;
+}
+.maquina__palco {
+  position: relative;
+  display: grid;
+  gap: 2.8em;
+  font-size: 10px;
+  /* No celular, uma linha vertical liga as telas (aparece só nos vãos) */
+  background: linear-gradient(var(--cor-linha-forte), var(--cor-linha-forte)) calc(2.8em - 1px) 0 / 2px 100% no-repeat;
+}
+.maquina__trilhas { display: none; }
+.maquina__legenda {
+  margin: var(--espaco-2) 0 0;
+  max-width: 34rem;
+  color: var(--cor-nevoa);
+  font-size: 0.92rem;
+  line-height: 1.55;
+}
+
+/* Cada tela da máquina */
+.estacao {
+  position: relative;
   display: flex;
   flex-direction: column;
-  gap: 0.5rem;
-  min-height: 380px;
-  margin: 0;
-  padding: 0.9rem 0.75rem 1.1rem;
+  overflow: hidden;
+  border-radius: 1.4em;
+  background: #0A1526;
+  box-shadow: 0 0 0 1px rgba(148, 178, 230, 0.2), 0 2.4em 5em -1.6em rgba(0, 0, 0, 0.75);
+  transition: box-shadow 0.35s;
 }
-/* O aviso do meio estica e ocupa o espaço vazio: é o tempo passando */
-.conversa-perdida__pausa {
+/* A tela que está trabalhando agora ganha um brilho laranja */
+.estacao--trabalhando {
+  box-shadow: 0 0 0 1px rgba(255, 138, 43, 0.65), 0 0 3em -0.6em rgba(255, 138, 43, 0.4), 0 2.4em 5em -1.6em rgba(0, 0, 0, 0.75);
+}
+.estacao__topo {
+  display: flex;
+  align-items: center;
+  gap: 0.9em;
+  padding: 1em 1.2em;
+  border-bottom: 1px solid rgba(148, 178, 230, 0.12);
+}
+.estacao__nome { display: grid; justify-items: start; gap: 0.4em; min-width: 0; line-height: 1.25; }
+.estacao__nome b {
+  overflow: hidden;
+  font-size: 1.35em;
+  font-weight: 600;
+  color: var(--cor-gelo);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+/* O estado de cada tela: cinza = parado, laranja = trabalhando, verde = feito */
+.estado {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5em;
+  padding: 0.25em 0.75em;
+  border-radius: 999px;
+  font-size: 1.05em;
+  font-weight: 600;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+.estado::before {
+  content: "";
+  width: 0.6em;
+  height: 0.6em;
+  border-radius: 50%;
+  background: currentColor;
+}
+.estado--parado { color: var(--cor-nevoa); background: rgba(141, 155, 181, 0.12); }
+.estado--esperando { color: #FFB27A; background: rgba(255, 138, 43, 0.15); }
+.estado--feito { color: var(--cor-verde); background: rgba(46, 211, 160, 0.13); }
+.estado--feito::before {
+  content: "✓";
+  content: "✓" / "";
+  width: auto;
+  height: auto;
+  background: none;
+}
+
+/* Ícones das telas (desenhados só com CSS) */
+.zap__avatar,
+.icone-planilha,
+.icone-resumo {
+  flex: none;
+  width: 3.2em;
+  height: 3.2em;
+}
+.zap__avatar {
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #2A9D8F, #145A63);
+  color: #FFFFFF;
+  font-family: var(--fonte-titulo);
+  font-weight: 700;
+  font-size: 1.15em;
+  line-height: 1;
+}
+.estacao .zap__avatar { width: 2.8em; height: 2.8em; } /* 2.8em da letra dele = 3.2em da tela */
+.icone-planilha {
+  border-radius: 0.7em;
+  background:
+    linear-gradient(#FFFFFF, #FFFFFF) 50% 30% / 58% 2px no-repeat,
+    linear-gradient(#FFFFFF, #FFFFFF) 50% 50% / 58% 2px no-repeat,
+    linear-gradient(#FFFFFF, #FFFFFF) 50% 70% / 58% 2px no-repeat,
+    linear-gradient(#FFFFFF, #FFFFFF) 42% 50% / 2px 56% no-repeat,
+    #1E9E62;
+}
+.icone-resumo {
+  border-radius: 0.7em;
+  background:
+    linear-gradient(var(--cor-tinta), var(--cor-tinta)) 50% 32% / 54% 2px no-repeat,
+    linear-gradient(var(--cor-tinta), var(--cor-tinta)) 50% 50% / 54% 2px no-repeat,
+    linear-gradient(var(--cor-tinta), var(--cor-tinta)) 36% 68% / 26% 2px no-repeat,
+    linear-gradient(135deg, var(--cor-laranja), var(--cor-verde));
+}
+
+/* Tela 1: WhatsApp (cores do WhatsApp no modo escuro) */
+.estacao--whats { height: 31em; background: #0B141A; }
+.estacao--planilha { height: 17em; }
+.estacao--resumo { height: 14em; }
+.estacao--whats .estacao__topo { background: #1F2C34; border-bottom: 0; }
+.estacao__chat {
   flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end; /* as mensagens novas entram embaixo e empurram as velhas */
+  gap: 0.5em;
+  margin: 0;
+  padding: 0.8em 1.1em 1em;
+  list-style: none;
+  overflow: hidden;
+  /* Se a conversa for maior que a tela, a mensagem mais velha some
+     aos poucos no alto, como quando a conversa rola */
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 1.4em);
+  mask-image: linear-gradient(to bottom, transparent 0, #000 1.4em);
+}
+.bolha {
+  max-width: 86%;
+  padding: 0.55em 0.8em 0.45em;
+  border-radius: 0.9em;
+  font-size: 1.18em;
+  line-height: 1.32;
+  color: #E9EDEF;
+}
+.bolha--cliente { align-self: flex-start; background: #1F2C34; border-top-left-radius: 0.2em; }
+.bolha--ia { align-self: flex-end; background: #005C4B; border-top-right-radius: 0.2em; }
+/* Horário no canto da bolha, como no WhatsApp */
+.bolha time,
+.zap__msg time {
+  float: right;
+  margin: 0.5em 0 -0.2em 0.8em;
+  font-size: 0.72em;
+  line-height: 1;
+  color: rgba(233, 237, 239, 0.62);
+  font-variant-numeric: tabular-nums;
+}
+.vistos { margin-left: 0.15em; padding-right: 0.2em; color: #53BDEB; letter-spacing: -0.25em; }
+/* "Digitando": três pontinhos */
+.bolha--digitando,
+.zap__digitando { display: flex; gap: 0.3em; padding: 0.85em 1em; }
+.bolha--digitando i,
+.zap__digitando i { width: 0.45em; height: 0.45em; border-radius: 50%; background: #8696A0; }
+.zap__digitando { font-size: 1rem; }
+
+/* Tela 2: a planilha */
+.estacao--planilha { background: #0C1829; }
+.mini-planilha {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 1.2em;
+  line-height: 1.35;
+}
+.mini-planilha th,
+.mini-planilha td {
+  height: 2.35em;
+  padding: 0 0.9em;
+  text-align: left;
+  white-space: nowrap;
+  border-bottom: 1px solid rgba(148, 178, 230, 0.1);
+}
+.mini-planilha th { color: var(--cor-nevoa); font-weight: 600; background: rgba(148, 178, 230, 0.05); }
+.mini-planilha td { color: var(--cor-texto-claro); }
+.mini-planilha tr:last-child td { border-bottom: 0; }
+/* A linha que acabou de entrar fica marcada de verde */
+.mini-planilha .linha--nova td { color: var(--cor-gelo); background: rgba(46, 211, 160, 0.11); }
+.mini-planilha .linha--nova td:first-child { box-shadow: inset 0.25em 0 0 var(--cor-verde); }
+
+/* Tela 3: o resumo para o dono */
+.estacao--resumo { background: linear-gradient(160deg, #12284A 0%, #0A1526 75%); }
+.estacao__resumo {
+  min-height: 6.4em;
+  margin: 0;
+  padding: 0.9em 1.1em 1em;
+  font-size: 1.25em;
+  line-height: 1.42;
+  color: var(--cor-gelo);
+}
+/* Enquanto o resumo não chega: duas linhas apagadas no lugar do texto */
+.estacao__resumo--vazio::before,
+.estacao__resumo--vazio::after {
+  content: "";
+  display: block;
+  height: 0.62em;
+  margin: 0.45em 0 0.9em;
+  border-radius: 0.31em;
+  background: rgba(148, 178, 230, 0.14);
+}
+.estacao__resumo--vazio::before { width: 88%; }
+.estacao__resumo--vazio::after { width: 56%; }
+
+/* As trilhas e o sinal (só no desenho em escada) */
+.trilha {
+  fill: none;
+  stroke: var(--cor-linha-forte);
+  stroke-width: 2;
+  stroke-dasharray: 2 7;
+  stroke-linecap: round;
+}
+.trilha-brilho {
+  fill: none;
+  stroke: var(--cor-verde);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1 1;
+  stroke-dashoffset: 1;
+  filter: drop-shadow(0 0 4px rgba(46, 211, 160, 0.8));
+}
+.sinal {
+  fill: var(--cor-laranja);
+  opacity: 0;
+  filter: drop-shadow(0 0 6px rgba(255, 138, 43, 0.95));
+  transition: opacity 0.2s;
+}
+.sinal--andando { opacity: 1; }
+
+/* Com espaço: o desenho em escada. A área tem 620 x 600 (62em x 60em),
+   igual ao viewBox do SVG das trilhas, então as trilhas encaixam nas telas.
+   Se mudar a posição de uma tela, mude também o "d" da trilha no HTML. */
+@container maquina (min-width: 540px) {
+  .maquina__palco {
+    display: block;
+    aspect-ratio: 620 / 600;
+    font-size: calc(100cqi / 62);
+    background: none;
+  }
+  .maquina__trilhas {
+    display: block;
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    pointer-events: none;
+  }
+  .estacao { position: absolute; }
+  .estacao--resumo { left: 34em; top: 0; width: 28em; }
+  .estacao--planilha { left: 17em; top: 15.8em; width: 36em; }
+  .estacao--whats { left: 0; top: 34.6em; width: 30em; height: 25.4em; }
+  /* A legenda ocupa o canto vazio, embaixo e à direita da escada */
+  .maquina__legenda {
+    position: absolute;
+    left: 66%;
+    right: 0;
+    bottom: 1%;
+    margin: 0;
+    padding-left: 0.9rem;
+    border-left: 2px solid var(--cor-linha-forte);
+    font-size: clamp(0.78rem, 2.1cqi, 0.9rem);
+    line-height: 1.5;
+  }
+}
+
+/* ---------- Serviços ---------- */
+.servicos__lista { display: grid; gap: var(--espaco-6); }
+.cartao { display: grid; gap: var(--espaco-4); align-items: center; }
+.cartao__texto h3 { margin-bottom: var(--espaco-2); }
+/* A dor vem primeiro, em laranja (o problema "esperando"); o que o serviço
+   faz vem em seguida, e a lista de vistos verdes é o problema resolvido. */
+.cartao__dor {
+  margin-bottom: var(--espaco-1);
+  font-family: var(--fonte-titulo);
+  font-weight: 600;
+  font-size: 1.2rem;
+  line-height: 1.35;
+  color: #FFB27A;
+}
+.cartao__oque { max-width: 34rem; }
+.cartao__acoes {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.5rem;
+  margin-top: var(--espaco-3);
+}
+/* "Ver detalhes": abre a janela com tudo o que entra no serviço */
+.cartao__detalhes {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 44px;
+  padding: 0 0.25rem;
+  border: 0;
+  background: none;
+  color: var(--cor-gelo);
+  font: 600 1rem var(--fonte-titulo);
+  cursor: pointer;
+}
+.cartao__detalhes::before {
+  content: "+";
+  content: "+" / "";
+  display: grid;
+  place-items: center;
+  width: 1.9rem;
+  height: 1.9rem;
+  border: 1px solid var(--cor-linha-forte);
+  border-radius: 50%;
+  font-size: 1.15rem;
+  line-height: 1;
+  transition: background-color 0.15s, border-color 0.15s, color 0.15s;
+}
+.cartao__detalhes:hover::before { background: var(--cor-gelo); border-color: var(--cor-gelo); color: var(--cor-tinta); }
+.demo__dica { margin: 0 0 var(--espaco-2); color: var(--cor-nevoa); font-size: 0.95rem; }
+
+.lista-check { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.3rem; }
+.lista-check li { position: relative; padding-left: 1.9rem; }
+/* Marcador: um "visto" verde desenhado com bordas */
+.lista-check li::before {
+  content: "";
+  position: absolute;
+  left: 0.3rem;
+  top: 0.4em;
+  width: 0.42rem;
+  height: 0.78rem;
+  border: solid var(--cor-verde);
+  border-width: 0 2.5px 2.5px 0;
+  transform: rotate(45deg);
+}
+
+/* Abaixo dos serviços: para quem ainda não sabe qual serviço precisa */
+.servicos__ajuda {
+  display: flex;
+  gap: var(--espaco-2);
+  align-items: flex-start;
+  max-width: 52rem;
+  margin-top: var(--espaco-6);
+  padding-top: var(--espaco-3);
+  border-top: 1px solid var(--cor-linha);
+}
+.servicos__ajuda p { margin: 0; font-size: 1.0625rem; }
+.servicos__ajuda-icone {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border: 1px solid rgba(46, 211, 160, 0.4);
+  border-radius: 50%;
+  color: var(--cor-verde);
+  font-family: var(--fonte-titulo);
+  font-weight: 700;
+  font-size: 1.1rem;
+}
+
+/* ---------- Demonstração: site no computador e no celular ---------- */
+.demo-site__trocar {
+  display: inline-flex;
+  gap: 0.25rem;
+  margin-bottom: var(--espaco-2);
+  padding: 0.3rem;
+  border: 1px solid var(--cor-linha-forte);
+  border-radius: 999px;
+  background: rgba(5, 12, 24, 0.6);
+}
+.demo-site__trocar button {
+  min-height: 40px;
+  padding: 0.4rem 1.1rem;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--cor-texto-claro);
+  font: 600 0.95rem var(--fonte-texto);
+  cursor: pointer;
+  transition: background-color 0.2s, color 0.2s;
+}
+.demo-site__trocar button:hover { color: var(--cor-gelo); }
+.demo-site__trocar button[aria-pressed="true"] { background: var(--cor-gelo); color: var(--cor-tinta); }
+.demo-site__palco {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  align-items: start;
+  height: 31rem;
+}
+/* A janela do navegador. No modo celular ela estreita e vira um telefone. */
+.navegador {
+  width: 100%;
+  max-width: 36rem;
+  height: 21.5rem;
+  overflow: hidden;
+  border-radius: 14px;
+  background: #FFFFFF;
+  box-shadow: 0 0 0 1px rgba(148, 178, 230, 0.25), 0 30px 60px -20px rgba(0, 0, 0, 0.85);
+  container: navegador / inline-size;
+  transition: max-width 0.55s cubic-bezier(0.2, 0.8, 0.2, 1), height 0.55s cubic-bezier(0.2, 0.8, 0.2, 1), border-radius 0.55s, box-shadow 0.55s;
+}
+.demo-site[data-modo="celular"] .navegador {
+  max-width: 15rem;
+  height: 28rem;
+  border-radius: 30px;
+  box-shadow: 0 0 0 7px #16243A, 0 0 0 8px rgba(148, 178, 230, 0.3), 0 30px 60px -20px rgba(0, 0, 0, 0.85);
+}
+.navegador__barra {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  height: 2.2rem;
+  padding: 0 0.8rem;
+  background: #E9EDF3;
+  border-bottom: 1px solid #DCE2EB;
+}
+.navegador__bolinhas { display: flex; gap: 5px; }
+.navegador__bolinhas i { width: 9px; height: 9px; border-radius: 50%; background: #C3CBD8; }
+.navegador__endereco {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  padding: 0.12rem 0.75rem;
+  border-radius: 999px;
+  background: #FFFFFF;
+  color: #55607A;
+  font-size: 0.72rem;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.demo-site[data-modo="celular"] .navegador__bolinhas { display: none; }
+.demo-site[data-modo="celular"] .navegador__endereco { text-align: center; }
+
+/* O site de exemplo (uma empresa inventada, com as cores dela) */
+.mini-site { color: #17324D; font-size: 0.8rem; line-height: 1.45; }
+.mini-site__topo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.7rem 1rem;
+  border-bottom: 1px solid #EEF1F5;
+}
+.mini-site__logo { font: 700 0.85rem var(--fonte-titulo); letter-spacing: -0.01em; color: #145A63; }
+.mini-site__menu { display: flex; gap: 0.5rem; }
+.mini-site__menu i { width: 2.1rem; height: 0.4rem; border-radius: 3px; background: #E3E7EF; }
+.mini-site__hero {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 1rem;
+  align-items: center;
+  padding: 1.3rem 1rem;
+}
+.mini-site__texto strong {
+  display: block;
+  font: 700 1.3rem/1.12 var(--fonte-titulo);
+  letter-spacing: -0.02em;
+  color: #17324D;
+}
+.mini-site__texto span { display: block; margin: 0.5rem 0 0.8rem; color: #55607A; font-size: 0.75rem; }
+.mini-site__botao {
+  display: inline-block;
+  padding: 0.45rem 0.85rem;
+  border-radius: 999px;
+  background: var(--cor-whatsapp);
+  color: #073B1E;
+  font-style: normal;
+  font-weight: 600;
+  font-size: 0.7rem;
+}
+/* "Foto": uma parede pintada pela metade, com rodapé */
+.mini-site__foto {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border-radius: 10px;
+  background: linear-gradient(100deg, #2A9D8F 0 52%, #F1E6D2 52% 100%);
+}
+.mini-site__foto::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 14%;
+  background: #D8CBB2;
+}
+.mini-site__servicos {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.55rem;
+  padding: 0 1rem 1rem;
+}
+.mini-site__servico {
+  padding: 0.5rem 0.65rem;
+  border: 1px solid #E3E7EF;
+  border-top: 3px solid var(--cor-servico);
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 0.72rem;
+}
+.mini-site__servico--pintura { --cor-servico: #2A9D8F; }
+.mini-site__servico--eletrica { --cor-servico: #F2B705; }
+.mini-site__servico--gesso { --cor-servico: #C2B08F; }
+/* Tela estreita (celular): tudo em uma coluna, como um site de verdade faz */
+@container navegador (max-width: 22rem) {
+  .mini-site__hero { grid-template-columns: 1fr; padding: 1rem 0.9rem; }
+  .mini-site__texto strong { font-size: 1.15rem; }
+  .mini-site__foto { aspect-ratio: 16 / 10; }
+  .mini-site__servicos { grid-template-columns: 1fr; padding: 0 0.9rem 0.9rem; }
+  .mini-site__menu i { width: 1.2rem; }
+  .mini-site__menu i:nth-child(n + 2) { display: none; }
+}
+/* O resultado no Google, para quem busca o serviço na cidade */
+.busca {
+  position: absolute;
+  right: -0.5rem;
+  bottom: 0;
+  width: min(19rem, 84%);
+  padding: 0.85rem 0.95rem 0.95rem;
+  border-radius: 14px;
+  background: #FFFFFF;
+  color: #202124;
+  font-size: 0.78rem;
+  line-height: 1.4;
+  box-shadow: 0 0 0 1px rgba(148, 178, 230, 0.25), 0 24px 50px -16px rgba(0, 0, 0, 0.9);
+}
+.busca__campo {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.65rem;
+  padding: 0.35rem 0.8rem;
+  border: 1px solid #DFE1E5;
+  border-radius: 999px;
+}
+/* lupa */
+.busca__campo::before {
+  content: "";
+  flex: none;
+  width: 0.65rem;
+  height: 0.65rem;
+  border: 2px solid #9AA0A6;
+  border-radius: 50%;
+}
+.busca__resultado small { display: block; color: #4D5156; font-size: 0.68rem; }
+.busca__resultado b { display: block; margin: 0.1rem 0 0.15rem; color: #1A0DAB; font-weight: 400; font-size: 0.9rem; line-height: 1.3; }
+.busca__resultado span { display: block; color: #4D5156; font-size: 0.72rem; }
+
+/* ---------- Demonstração: o atendente no WhatsApp ---------- */
+.demo-zap { display: grid; gap: var(--espaco-2); }
+.zap {
+  overflow: hidden;
+  border-radius: 18px;
+  background: #0B141A;
+  box-shadow: 0 0 0 1px rgba(148, 178, 230, 0.2), 0 30px 60px -20px rgba(0, 0, 0, 0.85);
+}
+.zap__topo {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.7rem 1rem;
+  background: #1F2C34;
+}
+.zap .zap__avatar { width: 2.5rem; height: 2.5rem; font-size: 0.8rem; }
+.zap__avatar--marca {
+  background: var(--cor-azul-noite);
+  box-shadow: inset 0 0 0 2px var(--cor-laranja);
+  color: var(--cor-gelo);
+}
+.zap__nome { display: grid; line-height: 1.25; }
+.zap__nome b { color: #E9EDEF; font-weight: 600; font-size: 0.95rem; }
+.zap__nome small { color: var(--cor-verde); font-size: 0.78rem; }
+.zap__conversa {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  height: 19rem;
+  margin: 0;
+  padding: 1rem;
+  overflow-y: auto;
+  list-style: none;
+  /* o fundo de pontinhos lembra o papel de parede do WhatsApp */
+  background: #0B141A radial-gradient(rgba(233, 237, 239, 0.045) 1px, transparent 1.3px) 0 0 / 16px 16px;
+  scrollbar-width: thin;
+  scrollbar-color: #2A3942 transparent;
+}
+.zap__msg {
+  max-width: 82%;
+  margin: 0;
+  padding: 0.5rem 0.7rem 0.4rem;
+  border-radius: 10px;
+  font-size: 0.93rem;
+  line-height: 1.42;
+  color: #E9EDEF;
+}
+.zap__msg--empresa { align-self: flex-start; background: #1F2C34; border-top-left-radius: 3px; }
+.zap__msg--voce { align-self: flex-end; background: #005C4B; border-top-right-radius: 3px; }
+.demo-zap__perguntas { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.demo-zap__perguntas button {
+  min-height: 44px;
+  padding: 0.5rem 1rem;
+  border: 1px solid rgba(46, 211, 160, 0.4);
+  border-radius: 999px;
+  background: rgba(46, 211, 160, 0.07);
+  color: #C5F5E5;
+  font: 600 0.92rem/1.3 var(--fonte-texto);
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 0.15s, border-color 0.15s;
+}
+.demo-zap__perguntas button:hover { background: rgba(46, 211, 160, 0.16); border-color: var(--cor-verde); }
+.demo-zap__perguntas button[aria-disabled="true"] { opacity: 0.5; cursor: progress; }
+
+/* ---------- Demonstração: notas viram planilha ---------- */
+.demo-auto { display: grid; gap: var(--espaco-3); }
+.demo-auto__mesa { display: grid; gap: 0.9rem; }
+.demo-auto__notas {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.6rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+/* Cada nota é um papel: tipo, número e os três dados que vão para a planilha */
+.nota {
+  position: relative;
+  display: grid;
+  gap: 0.2rem;
+  padding: 0.65rem 0.7rem 0.75rem;
+  border-radius: 8px;
+  background: #F6F4EF;
+  color: #2B3344;
+  font-size: 0.74rem;
+  line-height: 1.3;
+  box-shadow: 0 14px 26px -14px rgba(0, 0, 0, 0.8);
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+.nota__tipo { color: #7A8399; font-size: 0.66rem; }
+.nota__numero { margin-bottom: 0.2rem; font-family: var(--fonte-titulo); font-size: 0.86rem; color: #17324D; }
+.nota__linha { display: grid; }
+.nota__linha span { color: #7A8399; font-size: 0.64rem; }
+/* A nota que está sendo lida: contorno laranja (esperando) */
+.nota--lendo { transform: translateY(-3px); box-shadow: 0 0 0 2px var(--cor-laranja), 0 14px 30px -10px rgba(255, 138, 43, 0.6); }
+/* A nota já lida fica apagada e ganha o ✓ verde (feito) */
+.nota--lida > * { opacity: 0.5; }
+.nota--lida::after {
+  content: "✓";
+  content: "✓" / "";
+  position: absolute;
+  top: -0.5rem;
+  right: -0.5rem;
+  display: grid;
+  place-items: center;
+  width: 1.4rem;
+  height: 1.4rem;
+  border-radius: 50%;
+  background: var(--cor-verde);
+  color: var(--cor-tinta);
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+/* A seta entre as notas e a planilha */
+.demo-auto__seta {
+  position: relative;
+  justify-self: center;
+  width: 2px;
+  height: 1.6rem;
+  background: var(--cor-linha-forte);
+  transition: background-color 0.3s;
+}
+.demo-auto__seta::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -3px;
+  translate: -50% 0;
+  border: 5px solid transparent;
+  border-top: 7px solid var(--cor-linha-forte);
+  border-bottom: 0;
+}
+.demo-auto--rodando .demo-auto__seta { background: var(--cor-laranja); }
+.demo-auto--rodando .demo-auto__seta::after { border-top-color: var(--cor-laranja); }
+/* A planilha (clara, como uma planilha de verdade) */
+.planilha {
+  min-height: 11.7rem;
+  overflow: hidden;
+  border-radius: 12px;
+  background: #FFFFFF;
+  color: #1A2233;
+  box-shadow: 0 0 0 1px rgba(148, 178, 230, 0.25), 0 30px 60px -24px rgba(0, 0, 0, 0.9);
+}
+.planilha__topo {
   display: flex;
   align-items: center;
   gap: 0.6rem;
-  min-height: 120px;
-  color: var(--cor-azul-noite);
-}
-.conversa-perdida__pausa::before,
-.conversa-perdida__pausa::after {
-  content: "";
-  flex: 1;
-  border-top: 2px dashed rgba(11, 27, 51, 0.25);
-}
-.conversa-perdida__pausa span {
-  padding: 0.3rem 0.8rem;
-  border-radius: 8px;
-  background: var(--cor-azul-noite);
-  color: var(--cor-branco);
-  font-size: 0.85rem;
+  padding: 0.55rem 0.85rem;
+  background: #F2F7F4;
+  border-bottom: 1px solid #E1E8E4;
+  color: #1D6B46;
   font-weight: 600;
+  font-size: 0.85rem;
 }
-.msg__lida { margin-left: 0.25rem; color: #2A9FD8; font-size: 0.85rem; font-weight: 600; letter-spacing: -0.25em; } /* tracinhos azuis: mensagem lida */
-
-/* ---------- Serviços ---------- */
-.secao--branca { background: var(--cor-branco); }
-.servicos__grade { display: grid; gap: var(--espaco-3); }
-.cartao {
-  display: flex;
-  flex-direction: column;
-  padding: var(--espaco-3);
-  border: 1px solid var(--cor-borda);
-  border-top: 4px solid var(--cor-laranja);
-  border-radius: 4px var(--raio) var(--raio) var(--raio);
-  background: var(--cor-branco);
-  position: relative; /* o botão do título cobre o cartão inteiro */
-  cursor: pointer;
-}
-.cartao p { color: var(--cor-cinza); }
-/* A dor vem primeiro: quem não conhece o serviço se reconhece nela */
-.cartao .cartao__dor { margin-bottom: var(--espaco-1); font-weight: 600; color: var(--cor-azul-noite); }
-.cartao .botao { order: 10; margin-top: var(--espaco-2); align-self: flex-start; position: relative; z-index: 2; }
-
-/* O título é um botão: clicar em qualquer parte do cartão abre o painel */
-.cartao__abrir {
-  padding: 0;
-  border: 0;
-  background: none;
-  color: inherit;
-  font: inherit;
+.planilha__topo .icone-planilha { width: 1.35rem; height: 1.35rem; border-radius: 0.3rem; }
+.planilha table { width: 100%; border-collapse: collapse; font-size: 0.84rem; font-variant-numeric: tabular-nums; }
+.planilha th,
+.planilha td {
+  height: 2.3rem;
+  padding: 0 0.8rem;
   text-align: left;
-  cursor: pointer;
+  white-space: nowrap;
+  border-bottom: 1px solid #EDF0F4;
 }
-.cartao__abrir::after { content: ""; position: absolute; inset: 0; z-index: 1; }
-.cartao__abrir:focus-visible { outline: none; }
-.cartao:has(.cartao__abrir:focus-visible) { outline: 3px solid var(--cor-laranja); outline-offset: 3px; }
-/* "Ver detalhes" com um + : mostra que o cartão abre */
-.cartao__dica {
-  order: 9;
-  margin-top: auto;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  font-family: var(--fonte-titulo);
-  font-weight: 600;
-  font-size: 0.95rem;
-  color: var(--cor-azul-noite);
-}
-.cartao__dica::before {
-  content: "+";
-  display: grid;
-  place-items: center;
-  width: 1.6rem;
-  height: 1.6rem;
-  border-radius: 50%;
-  background: var(--cor-laranja);
-  color: var(--cor-azul-noite);
-  font-size: 1.1rem;
-  line-height: 1;
-}
-@media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .cartao { transition: transform 0.2s, box-shadow 0.2s; }
-  .cartao:hover { transform: translateY(-4px); box-shadow: 0 14px 30px rgba(11, 27, 51, 0.12); }
-}
-/* Sem JS o painel não abre: o cartão deixa de parecer clicável */
-.sem-js .cartao { cursor: default; }
-.sem-js .cartao__dica { display: none; }
-
-/* ---------- Arte de cada serviço (desenho simples, sem foto) ---------- */
-.cartao__arte {
-  position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  height: 150px;
-  margin: 0 0 var(--espaco-2);
-  border-radius: 10px;
-  background: linear-gradient(155deg, #16294A 0%, #0B1B33 75%);
-  overflow: hidden;
-}
-/* Um brilho laranja no canto: a mesma luz do fundo da primeira tela */
-.cartao__arte::after {
+.planilha th { color: #55607A; font-weight: 600; font-size: 0.78rem; background: #F8F9FB; }
+.planilha th:last-child,
+.planilha td:last-child { text-align: right; }
+.planilha tr:last-child td { border-bottom: 0; }
+.planilha .linha--nova td { background: #E4F7EE; }
+.planilha .planilha__vazia td { height: 6.9rem; text-align: center; white-space: normal; color: #8D9BB5; }
+/* O botão e o registro do que a automação fez */
+.demo-auto__comandos { display: grid; gap: 0.9rem; align-items: start; }
+.demo-auto__rodar { justify-self: start; }
+/* ícone de "rodar" (um triângulo) */
+.demo-auto__rodar::before {
   content: "";
-  position: absolute;
-  top: -4rem;
-  right: -4rem;
-  width: 12rem;
-  height: 12rem;
-  border-radius: 50%;
-  background: radial-gradient(circle, rgba(255, 138, 43, 0.35), transparent 65%);
+  border-style: solid;
+  border-width: 0.38rem 0 0.38rem 0.62rem;
+  border-color: transparent transparent transparent currentColor;
 }
-/* Site: uma janela de navegador com a sua página */
-.arte-navegador {
-  position: relative;
-  z-index: 1;
-  width: 78%;
-  max-width: 280px;
-  overflow: hidden;
-  border-radius: 8px;
-  background: var(--cor-fundo);
-  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
-}
-.arte-navegador__barra { display: flex; gap: 4px; padding: 6px 8px; background: #DCE1EA; }
-.arte-navegador__barra span { width: 7px; height: 7px; border-radius: 50%; background: #8E9BB3; }
-.arte-navegador__tela { display: grid; gap: 7px; padding: 10px; }
-.arte-linha { display: block; width: 60%; height: 8px; border-radius: 4px; background: var(--cor-azul-noite); }
-.arte-bloco { display: block; height: 34px; border-radius: 5px; background: linear-gradient(90deg, #16294A, #2456D6); }
-.arte-botao { display: block; width: 42%; height: 12px; border-radius: 999px; background: var(--cor-laranja); }
-.arte-grade { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; }
-.arte-grade b { height: 16px; border-radius: 3px; background: #D5DCE8; }
-/* WhatsApp: duas mensagens, como na conversa de exemplo */
-.arte-chat { position: relative; z-index: 1; display: grid; gap: 8px; width: 84%; max-width: 280px; }
-.arte-bolha {
-  display: block;
-  padding: 7px 10px;
-  border-radius: 10px;
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25);
-  color: #111B21;
+.demo-auto__registro {
+  min-height: 9.4rem;
+  margin: 0;
+  padding: 0.75rem 0.95rem;
+  list-style: none;
+  border: 1px solid var(--cor-linha);
+  border-radius: 12px;
+  background: rgba(3, 8, 16, 0.78);
+  color: var(--cor-texto-claro);
+  font-family: var(--fonte-maquina);
   font-size: 0.8rem;
-  line-height: 1.3;
+  line-height: 1.55;
 }
-.arte-bolha--cliente { justify-self: start; border-top-left-radius: 2px; background: var(--cor-branco); }
-.arte-bolha--robo { justify-self: end; border-top-right-radius: 2px; background: #D9FDD3; }
-.arte-bolha em { margin-left: 4px; font-style: normal; color: #2A9FD8; }
-/* Automações: um PDF vira linhas de planilha */
-.cartao__arte--auto { gap: 0.8rem; }
-.arte-pdf {
-  position: relative;
-  z-index: 1;
-  display: grid;
-  place-items: center;
-  width: 64px;
-  height: 80px;
-  border-radius: 6px;
-  background: var(--cor-branco);
-  color: #B3261E;
-  font-family: var(--fonte-titulo);
-  font-weight: 700;
-  font-size: 0.85rem;
-  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
-}
-.arte-seta { position: relative; z-index: 1; width: 36px; height: 3px; background: var(--cor-verde); }
-.arte-seta::after {
-  content: "";
-  position: absolute;
-  top: -5px;
-  right: -2px;
-  border: 6px solid transparent;
-  border-right: 0;
-  border-left: 9px solid var(--cor-verde);
-}
-.arte-planilha {
-  position: relative;
-  z-index: 1;
-  display: grid;
-  grid-template-columns: repeat(3, 22px);
-  gap: 3px;
-  padding: 4px;
-  border-radius: 6px;
-  background: var(--cor-verde);
-}
-.arte-planilha i { display: block; height: 16px; border-radius: 2px; background: var(--cor-branco); }
+.demo-auto__registro:empty::before { content: "O registro da automação aparece aqui."; color: var(--cor-nevoa); }
+.demo-auto__registro li { display: flex; gap: 0.6rem; }
+.demo-auto__registro li::before { flex: none; width: 1ch; }
+.registro--andando::before { content: "›"; content: "›" / ""; color: var(--cor-laranja); }
+.registro--feito::before { content: "✓"; content: "✓" / ""; color: var(--cor-verde); }
 
-/* ---------- Painéis dos serviços (abrem no meio da tela) ---------- */
-/* Enquanto um painel está aberto, a página de trás não rola */
+/* ---------- Janelas dos serviços (abrem no meio da tela) ---------- */
+/* Enquanto uma janela está aberta, a página de trás não rola */
 html:has(.painel[open]) { overflow: hidden; }
 .painel {
   width: min(920px, calc(100% - 1.5rem));
   max-height: calc(100dvh - 1.5rem);
   padding: 0;
-  border: 0;
-  border-top: 4px solid var(--cor-laranja);
-  border-radius: 4px var(--raio) var(--raio) var(--raio);
-  background: var(--cor-branco);
-  color: var(--cor-texto);
-  box-shadow: 0 30px 80px rgba(11, 27, 51, 0.45);
+  border: 1px solid var(--cor-linha-forte);
+  border-radius: 20px;
+  background: #0A1526;
+  color: var(--cor-texto-claro);
+  box-shadow: 0 40px 100px rgba(0, 0, 0, 0.7);
   overflow: auto;
   overscroll-behavior: contain;
 }
 .painel--largo { width: min(1040px, calc(100% - 1.5rem)); }
-.painel::backdrop { background: rgba(11, 27, 51, 0.75); }
+.painel::backdrop {
+  background: rgba(3, 7, 14, 0.78);
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
+}
 .painel__topo {
   position: sticky;
   top: 0;
@@ -719,7 +1214,8 @@ html:has(.painel[open]) { overflow: hidden; }
   justify-content: space-between;
   gap: var(--espaco-2);
   padding: var(--espaco-3) var(--espaco-3) var(--espaco-2);
-  background: var(--cor-branco);
+  background: #0A1526;
+  border-bottom: 1px solid var(--cor-linha);
 }
 .painel__topo h2 { margin: 0; font-size: clamp(1.5rem, 4.5vw, 2.1rem); }
 .painel__fechar {
@@ -728,152 +1224,149 @@ html:has(.painel[open]) { overflow: hidden; }
   place-items: center;
   width: 44px;
   height: 44px;
-  border: 1px solid var(--cor-borda);
+  border: 1px solid var(--cor-linha-forte);
   border-radius: 50%;
-  background: var(--cor-fundo);
-  color: var(--cor-azul-noite);
+  background: transparent;
+  color: var(--cor-gelo);
   cursor: pointer;
+  transition: background-color 0.15s, color 0.15s;
 }
 .painel__fechar svg { width: 20px; height: 20px; }
-.painel__fechar:hover { border-color: var(--cor-azul-noite); }
-.painel__corpo { padding: 0 var(--espaco-3) var(--espaco-3); }
-.painel__lead { max-width: 42rem; font-size: 1.125rem; color: var(--cor-cinza); }
-.painel h3 { margin: var(--espaco-3) 0 var(--espaco-1); font-size: 1.1rem; }
+.painel__fechar:hover { background: var(--cor-gelo); color: var(--cor-tinta); }
+.painel__corpo { padding: var(--espaco-3); }
+.painel__lead { max-width: 42rem; font-size: 1.125rem; }
+.painel h3 { margin: var(--espaco-3) 0 var(--espaco-1); font-size: 1.15rem; letter-spacing: -0.01em; }
 .painel__colunas { display: grid; gap: 0 var(--espaco-4); margin-bottom: var(--espaco-3); }
-.painel__colunas p { color: var(--cor-cinza); }
+.painel .lista-check { margin-bottom: var(--espaco-3); }
 .painel__destaque {
   padding: var(--espaco-2);
-  border-left: 4px solid #1E9E77;
+  border-left: 3px solid var(--cor-verde);
   border-radius: 0 10px 10px 0;
-  background: var(--cor-fundo);
+  background: rgba(46, 211, 160, 0.08);
+  color: var(--cor-gelo);
   font-weight: 600;
-  color: var(--cor-azul-noite) !important;
 }
-.painel__passos { margin: 0 0 var(--espaco-2); padding-left: 1.4rem; color: var(--cor-cinza); }
+.painel__passos { margin: 0 0 var(--espaco-2); padding-left: 1.4rem; }
 .painel__passos li { margin-bottom: 0.4rem; padding-left: 0.2rem; }
-.painel__passos li::marker { font-weight: 700; color: var(--cor-azul-noite); }
+.painel__passos li::marker { font-weight: 700; color: var(--cor-laranja); }
 .painel__conversas { display: grid; gap: var(--espaco-3); margin: var(--espaco-3) 0; }
 .painel__conversa h3 { margin-top: 0; text-align: center; }
 
-/* O cartão "crescendo" até virar o painel (View Transitions) */
+/* O texto do serviço "crescendo" até virar a janela (View Transitions) */
 ::view-transition-group(servico) {
   animation-duration: 0.4s;
   animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1);
 }
-/* Navegador sem View Transitions: o painel só aparece esmaecendo */
+/* Navegador sem View Transitions: a janela só aparece esmaecendo */
 .painel--esmaecer[open] { animation: painel-entra 0.25s ease-out; }
 @keyframes painel-entra {
   from { opacity: 0; transform: scale(0.96); }
 }
-.lista-check { list-style: none; margin: 0 0 var(--espaco-3); padding: 0; }
-.lista-check li {
-  position: relative;
-  padding: 0.35rem 0 0.35rem 1.75rem;
-}
-/* Marcador: um "visto" desenhado com bordas */
-.lista-check li::before {
-  content: "";
-  position: absolute;
-  left: 0.2rem;
-  top: 0.7rem;
-  width: 0.45rem;
-  height: 0.8rem;
-  border: solid #1E9E77; /* verde mais escuro: lê bem no fundo claro */
-  border-width: 0 3px 3px 0;
-  transform: rotate(45deg);
-}
-/* Abaixo dos cartões: para quem ainda não sabe qual serviço precisa */
-.servicos__ajuda {
-  display: flex;
-  gap: var(--espaco-2);
-  align-items: flex-start;
-  margin-top: var(--espaco-3);
-  padding: var(--espaco-3);
-  border: 1px solid var(--cor-borda);
-  border-radius: var(--raio);
-  background: var(--cor-fundo);
-}
-.servicos__ajuda p { margin: 0; max-width: 60rem; font-size: 1.0625rem; color: var(--cor-cinza); }
-.servicos__ajuda strong { color: var(--cor-azul-noite); }
-.servicos__ajuda-icone {
-  flex: none;
-  display: grid;
-  place-items: center;
-  width: 2.25rem;
-  height: 2.25rem;
-  border-radius: 50%;
-  background: var(--cor-azul-noite);
-  color: var(--cor-verde);
-  font-family: var(--fonte-titulo);
-  font-weight: 700;
-  font-size: 1.15rem;
-}
 
-/* ---------- Como funciona (passos numerados, porque é uma sequência) ---------- */
-.passos {
-  list-style: none;
-  counter-reset: passo;
-  display: grid;
-  gap: var(--espaco-3);
+/* Celulares da janela do WhatsApp: antes (sem atendente) e depois (com) */
+.demo-celular { width: 100%; max-width: 360px; margin: 0; justify-self: center; }
+.demo-celular__rotulo { margin-bottom: var(--espaco-1); color: var(--cor-nevoa); font-size: 0.95rem; text-align: center; }
+.demo-celular__tela {
+  overflow: hidden;
+  border: 8px solid #16243A;
+  border-radius: 32px;
+  background: #0B141A;
+  box-shadow: 0 0 0 1px rgba(148, 178, 230, 0.25);
+}
+.demo-celular__topo {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.7rem 0.9rem;
+  background: #1F2C34;
+  color: #E9EDEF;
+  line-height: 1.25;
+}
+.demo-celular__topo strong { display: block; font-size: 0.95rem; color: #E9EDEF; }
+.demo-celular__topo small { color: var(--cor-verde); font-size: 0.8rem; }
+.demo-celular__avatar { width: 34px; height: 34px; border-radius: 50%; background: linear-gradient(135deg, #2A9D8F, #145A63); }
+.demo-chat {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  min-height: 430px;
   margin: 0;
-  padding: 0;
+  padding: 0.9rem 0.75rem 1.1rem;
+  list-style: none;
 }
-.passo {
-  counter-increment: passo;
-  position: relative;
-  padding: var(--espaco-2) 0 0 3.25rem;
-  border-top: 1px solid rgba(255, 255, 255, 0.15);
+.msg {
+  max-width: 85%;
+  padding: 0.5rem 0.7rem 0.35rem;
+  border-radius: 10px;
+  font-size: 0.92rem;
+  line-height: 1.4;
+  color: #E9EDEF;
 }
-.passo::before {
-  content: counter(passo);
-  position: absolute;
-  left: 0;
-  top: var(--espaco-2);
-  display: grid;
-  place-items: center;
-  width: 2.25rem;
-  height: 2.25rem;
-  border-radius: 50%;
-  background: var(--cor-laranja);
-  color: var(--cor-azul-noite);
-  font-family: var(--fonte-titulo);
-  font-weight: 700;
-}
-.passo h4 { margin: 0 0 0.4rem; font-size: 1.2rem; }
-.passo p { margin: 0; }
-/* "Melhorado" em verde, como o último degrau do topo */
-.passo--verde h4 { color: var(--cor-verde); }
-
-/* Abas de "Como funciona": um serviço por vez */
-.abas {
+.msg time { display: block; margin-top: 0.15rem; text-align: right; font-size: 0.7rem; color: rgba(233, 237, 239, 0.62); }
+.msg--cliente { align-self: flex-start; background: #1F2C34; border-top-left-radius: 2px; }
+.msg--robo,
+.msg--voce { align-self: flex-end; background: #005C4B; border-top-right-radius: 2px; }
+.msg__lida { margin-left: 0.25rem; color: #53BDEB; font-size: 0.85rem; font-weight: 600; letter-spacing: -0.25em; }
+/* Animação da conversa: só quando o JS liga a classe demo--animando */
+.demo--animando .msg { opacity: 0; transform: translateY(8px); transition: opacity 0.35s, transform 0.35s; }
+.demo--animando .msg.msg--visivel { opacity: 1; transform: none; }
+/* A conversa perdida: a resposta chega 2 horas depois */
+.demo-celular__avatar.conversa-perdida__avatar { background: #6B7B88; } /* contato sem foto */
+.demo-celular__topo .conversa-perdida__visto { color: #8696A0; }
+.conversa-perdida__chat {
   display: flex;
-  flex-wrap: wrap;
-  gap: var(--espaco-1);
-  margin-bottom: var(--espaco-4);
+  flex-direction: column;
+  gap: 0.5rem;
+  min-height: 380px;
+  margin: 0;
+  padding: 0.9rem 0.75rem 1.1rem;
+  list-style: none;
 }
+/* O aviso do meio estica e ocupa o espaço vazio: é o tempo passando */
+.conversa-perdida__pausa {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 120px;
+}
+.conversa-perdida__pausa::before,
+.conversa-perdida__pausa::after {
+  content: "";
+  flex: 1;
+  border-top: 2px dashed rgba(233, 237, 239, 0.2);
+}
+.conversa-perdida__pausa span {
+  padding: 0.3rem 0.8rem;
+  border-radius: 8px;
+  background: #1F2C34;
+  color: #FFB27A;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+/* ---------- Como funciona: abas e a escada ---------- */
+.abas { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: var(--espaco-5); }
 .aba {
   min-height: 44px;
-  padding: 0.55rem 1.15rem;
-  border: 1px solid rgba(255, 255, 255, 0.35);
+  padding: 0.55rem 1.2rem;
+  border: 1px solid var(--cor-linha-forte);
   border-radius: 999px;
-  background: transparent;
-  color: var(--cor-branco);
-  font: 600 1rem var(--fonte-titulo);
+  background: rgba(5, 12, 24, 0.5);
+  color: var(--cor-texto-claro);
+  font: 600 0.98rem var(--fonte-titulo);
   cursor: pointer;
+  transition: background-color 0.15s, border-color 0.15s, color 0.15s;
 }
-.aba:hover { border-color: var(--cor-branco); }
+.aba:hover { color: var(--cor-gelo); border-color: rgba(148, 178, 230, 0.6); }
+.aba[aria-selected="true"] { background: var(--cor-laranja); border-color: var(--cor-laranja); color: var(--cor-tinta); }
+.aba:focus-visible,
+.como__painel:focus-visible { outline: 3px solid var(--cor-verde); outline-offset: 4px; }
 /* No celular, as três abas ficam empilhadas, com a mesma largura */
 @media (max-width: 767px) {
   .abas { display: grid; }
-  .aba { padding: 0.5rem 0.75rem; font-size: 0.95rem; }
+  .aba { font-size: 0.95rem; }
 }
-.aba[aria-selected="true"] {
-  border-color: var(--cor-laranja);
-  background: var(--cor-laranja);
-  color: var(--cor-azul-noite);
-}
-.aba:focus-visible,
-.como__painel:focus-visible { outline: 3px solid var(--cor-verde); outline-offset: 3px; }
 .como__painel { border-radius: 4px; }
 /* O nome do serviço: com as abas, fica só para leitor de tela.
    Sem JS, aparece como título (os três serviços ficam um embaixo do outro). */
@@ -885,137 +1378,137 @@ html:has(.painel[open]) { overflow: hidden; }
   clip-path: inset(50%);
   white-space: nowrap;
 }
-.sem-js .abas { display: none; }
-.sem-js .como__painel[hidden] { display: block; }
-.sem-js .como__titulo {
-  position: static;
-  width: auto;
-  height: auto;
-  clip-path: none;
-  margin: var(--espaco-4) 0 var(--espaco-2);
-  color: var(--cor-laranja);
-}
-@media (prefers-reduced-motion: no-preference) {
-  .como__painel--entrando { animation: como-entra 0.3s ease-out both; }
-}
-@keyframes como-entra {
-  from { opacity: 0; transform: translateY(8px); }
-  to   { opacity: 1; transform: none; }
-}
 
-/* ---------- Demonstração (celular com conversa) ---------- */
-.demo-celular { margin: 0; max-width: 360px; width: 100%; justify-self: center; }
-.demo-celular__rotulo {
-  margin-bottom: var(--espaco-1);
-  color: var(--cor-cinza);
-  font-size: 0.95rem;
-  text-align: center;
+/* Os passos: Conversa, Testado, Validado, Melhorado. No celular, uma
+   linha descendo; no computador, uma escada subindo do laranja ao verde.
+   Cada passo tem a sua cor (--cor-passo) e a do próximo (--cor-proximo). */
+.passos { list-style: none; margin: 0; padding: 0; counter-reset: passo; }
+.escada { --bola: 2.2rem; display: grid; }
+.passo {
+  --cor-passo: var(--cor-laranja);
+  --cor-proximo: #B9A252;
+  counter-increment: passo;
+  position: relative;
+  padding: 0 0 var(--espaco-4) calc(var(--bola) + 1.1rem);
+  transition: border-color 0.45s;
 }
-.demo-celular__tela {
-  overflow: hidden;
-  border: 10px solid var(--cor-azul-noite);
-  border-radius: 34px;
-  background: #ECE5DD; /* fundo de conversa, como no WhatsApp */
-}
-.demo-celular__topo {
+.passo:nth-child(2) { --cor-passo: #B9A252; --cor-proximo: #74BB79; }
+.passo:nth-child(3) { --cor-passo: #74BB79; --cor-proximo: var(--cor-verde); }
+.passo:nth-child(4) { --cor-passo: var(--cor-verde); padding-bottom: 0; }
+.passo h4 {
   display: flex;
   align-items: center;
-  gap: 0.6rem;
-  padding: 0.7rem 0.9rem;
-  background: var(--cor-azul-noite);
-  color: var(--cor-branco);
-  line-height: 1.25;
+  min-height: var(--bola);
+  margin: 0 0 0.35rem;
+  font-size: 1.35rem;
+  transition: opacity 0.45s;
 }
-.demo-celular__topo strong { display: block; font-size: 0.95rem; }
-.demo-celular__topo small { color: var(--cor-verde); font-size: 0.8rem; }
-.demo-celular__avatar {
-  width: 34px;
-  height: 34px;
+.passo--verde h4 { color: var(--cor-verde); }
+/* A bolinha de cada passo: ✓ quando a etapa está feita */
+.passo h4::before {
+  content: "✓";
+  content: "✓" / "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: grid;
+  place-items: center;
+  width: var(--bola);
+  height: var(--bola);
   border-radius: 50%;
-  background: var(--cor-laranja);
+  background: var(--cor-passo);
+  color: var(--cor-tinta);
+  font-size: 0.95rem;
+  font-weight: 700;
+  transition: background-color 0.45s, color 0.45s, box-shadow 0.45s;
 }
-.demo-chat {
-  list-style: none;
-  display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
-  min-height: 430px;
-  margin: 0;
-  padding: 0.9rem 0.75rem 1.1rem;
+/* A linha que liga uma bolinha à próxima */
+.passo::after {
+  content: "";
+  position: absolute;
+  left: calc(var(--bola) / 2 - 1.5px);
+  top: calc(var(--bola) + 0.35rem);
+  bottom: 0.35rem;
+  width: 3px;
+  border-radius: 3px;
+  background: linear-gradient(var(--cor-passo), var(--cor-proximo));
 }
-.msg {
-  max-width: 85%;
-  padding: 0.5rem 0.7rem 0.35rem;
-  border-radius: 10px;
-  font-size: 0.92rem;
-  line-height: 1.4;
-  color: #111B21;
-  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.08);
+.passo:last-child::after { display: none; }
+.passo p { margin: 0; max-width: 40rem; transition: opacity 0.45s; }
+/* Com JavaScript, a escada começa apagada e acende passo a passo.
+   Sem JavaScript, o CSS acima já mostra tudo aceso. */
+.escada--esperando .passo:not(.passo--feito) {
+  --cor-passo: rgba(148, 178, 230, 0.22);
+  --cor-proximo: rgba(148, 178, 230, 0.22);
 }
-.msg time { display: block; text-align: right; font-size: 0.7rem; color: #5B6770; margin-top: 0.15rem; }
-.msg--cliente { align-self: flex-start; background: var(--cor-branco); border-top-left-radius: 2px; }
-.msg--robo,
-.msg--voce { align-self: flex-end; background: #D9FDD3; border-top-right-radius: 2px; }
+.escada--esperando .passo:not(.passo--feito) h4,
+.escada--esperando .passo:not(.passo--feito) p { opacity: 0.4; }
+.escada--esperando .passo:not(.passo--feito) h4::before {
+  content: counter(passo);
+  background: var(--cor-tinta);
+  color: var(--cor-nevoa);
+  box-shadow: inset 0 0 0 2px rgba(148, 178, 230, 0.35);
+}
+.escada--esperando .passo:has(+ .passo:not(.passo--feito))::after { background: rgba(148, 178, 230, 0.22); }
 
-/* Animação: só quando o JS ligar a classe demo--animando */
-.demo--animando .msg { opacity: 0; transform: translateY(8px); transition: opacity 0.35s, transform 0.35s; }
-.demo--animando .msg.msg--visivel { opacity: 1; transform: none; }
-
-/* ---------- Resultados (portfólio) ---------- */
-.projetos__grade { display: grid; gap: var(--espaco-3); }
-.case {
-  display: flex;
-  flex-direction: column;
+/* ---------- Projetos ---------- */
+.projetos__grade { display: grid; gap: var(--espaco-4); }
+.case { display: grid; gap: var(--espaco-4); align-items: center; }
+.case__tela {
   overflow: hidden;
-  border: 1px solid var(--cor-borda);
-  border-top: 4px solid var(--cor-laranja);
-  border-radius: 4px var(--raio) var(--raio) var(--raio);
-  background: var(--cor-branco);
+  border-radius: 14px;
+  background: #0A1526;
+  box-shadow: 0 0 0 1px rgba(148, 178, 230, 0.22), 0 40px 80px -30px rgba(0, 0, 0, 0.9);
 }
+.case__tela .navegador__barra { background: #0E1A2B; border-bottom-color: var(--cor-linha); }
+.case__tela .navegador__bolinhas i { background: #2A3A55; }
+.case__tela .navegador__endereco { background: rgba(255, 255, 255, 0.05); color: var(--cor-nevoa); }
 /* --case-fundo: a cor do fundo da foto do site, para preencher a sobra sem emenda */
-.case__imagem { display: block; width: 100%; height: auto; aspect-ratio: 8 / 5; object-fit: cover; background: var(--case-fundo, var(--cor-fundo)); }
-.case__imagem--vazia { display: grid; place-items: center; color: var(--cor-cinza); }
-.case__corpo { display: flex; flex-direction: column; flex: 1; padding: var(--espaco-3); }
-.case__corpo h3 { margin: 0; }
-.case__corpo .botao { align-self: flex-start; margin-top: auto; }
-.case__servicos { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0 0 var(--espaco-2); padding: 0; list-style: none; }
+.case__imagem {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 8 / 5;
+  object-fit: cover;
+  background: var(--case-fundo, #0C101C);
+}
+.case__corpo h3 { margin: 0 0 0.25rem; }
+.case__ramo { color: var(--cor-nevoa); }
+.case__servicos { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0 0 var(--espaco-3); padding: 0; list-style: none; }
 .case__servicos li {
-  padding: 0.2rem 0.7rem;
+  padding: 0.2rem 0.75rem;
+  border: 1px solid rgba(46, 211, 160, 0.35);
   border-radius: 999px;
-  background: var(--cor-azul-noite);
-  color: var(--cor-branco);
+  color: #9FEBD1;
   font-size: 0.85rem;
   font-weight: 600;
 }
-.case__ramo { color: var(--cor-cinza); }
-.case dt { font-weight: 600; }
-.case dd { margin: 0 0 var(--espaco-2); color: var(--cor-cinza); }
-.case__numeros { display: grid; grid-template-columns: 1fr 1fr; gap: var(--espaco-2); }
-.case__rotulo { display: block; color: var(--cor-cinza); font-size: 0.9rem; }
-.case__valor { font-family: var(--fonte-titulo); font-weight: 700; font-size: 1.5rem; color: #1E9E77; }
+.case dl { margin: 0 0 var(--espaco-3); }
+.case dt { font-family: var(--fonte-titulo); font-weight: 600; color: var(--cor-gelo); }
+.case dd { margin: 0 0 var(--espaco-2); }
 
 /* ---------- Quem está por trás ---------- */
 .sobre__grade { display: grid; gap: var(--espaco-4); align-items: start; }
-/* Foto limpa, sem moldura saindo, com nome e cargo embaixo */
+/* Foto limpa, com nome e cargo embaixo */
 .sobre__retrato { width: 100%; max-width: 300px; margin: 0; }
 .sobre__foto {
   width: 100%;
   height: auto;
   border-radius: var(--raio);
-  background: var(--cor-borda);
-  box-shadow: 0 24px 50px rgba(0, 0, 0, 0.45);
+  background: var(--cor-azul-tela);
+  box-shadow: 0 0 0 1px rgba(148, 178, 230, 0.2), 0 30px 60px -20px rgba(0, 0, 0, 0.85);
 }
 .sobre__retrato figcaption { display: grid; gap: 0.1rem; margin-top: var(--espaco-2); line-height: 1.3; }
-.sobre__retrato strong { font-family: var(--fonte-titulo); font-size: 1.1rem; color: var(--cor-branco); }
-.sobre__retrato span { font-size: 0.95rem; color: var(--cor-texto-claro); }
-.sobre__grade p { max-width: 38rem; }
-/* A frase de abertura, um pouco maior e em branco: é o que a pessoa lê primeiro */
+.sobre__retrato strong { font-family: var(--fonte-titulo); font-size: 1.1rem; }
+.sobre__retrato span { font-size: 0.95rem; color: var(--cor-nevoa); }
+.sobre__grade p { max-width: 40rem; }
+/* A frase de abertura, um pouco maior e mais clara: é o que a pessoa lê primeiro */
 .sobre__grade .sobre__lead {
-  font-size: clamp(1.1rem, 1.8vw, 1.25rem);
+  font-size: clamp(1.15rem, 1rem + 0.5vw, 1.35rem);
   line-height: 1.55;
-  color: var(--cor-branco);
+  color: var(--cor-gelo);
 }
-/* Trajetória: linha do tempo que sobe de laranja para verde */
+/* Trajetória: linha do tempo do laranja ao verde */
 .trajetoria { position: relative; display: grid; gap: var(--espaco-3); margin: var(--espaco-5) 0 0; padding: 0; list-style: none; }
 .trajetoria::before {
   content: "";
@@ -1036,49 +1529,35 @@ html:has(.painel[open]) { overflow: hidden; }
   height: 16px;
   border: 3px solid var(--cor-laranja);
   border-radius: 50%;
-  background: #061024;
+  background: var(--cor-tinta);
 }
 .trajetoria li:last-child::before { border-color: var(--cor-verde); background: var(--cor-verde); }
 .trajetoria__quando { display: block; font-family: var(--fonte-titulo); font-weight: 600; font-size: 0.9rem; color: var(--cor-laranja); }
 .trajetoria li:last-child .trajetoria__quando { color: var(--cor-verde); }
-.trajetoria h3 { margin: 0 0 0.25rem; font-size: 1.15rem; color: var(--cor-branco); }
-.secao--escura .trajetoria p { margin: 0; max-width: 34rem; }
-/* Do tablet para cima, a linha do tempo deita: três etapas lado a lado,
-   com a linha correndo por cima, do laranja ao verde */
-@media (min-width: 768px) {
-  .trajetoria { grid-template-columns: repeat(3, 1fr); gap: var(--espaco-4); }
-  .trajetoria::before {
-    top: 7px;
-    bottom: auto;
-    left: 8px;
-    right: 8px;
-    width: auto;
-    height: 2px;
-    background: linear-gradient(90deg, var(--cor-laranja), var(--cor-verde));
-  }
-  .trajetoria li { padding: 2.25rem 0 0; }
-  .trajetoria li::before { top: 0; }
-}
+.trajetoria h3 { margin: 0 0 0.25rem; font-size: 1.2rem; letter-spacing: -0.01em; }
+.trajetoria p { margin: 0; max-width: 34rem; }
+
 /* ---------- Perguntas frequentes ---------- */
-.perguntas__grade { display: grid; gap: var(--espaco-3); }
-.perguntas__lista details { border-bottom: 1px solid var(--cor-borda); }
-.perguntas__lista details:first-child { border-top: 1px solid var(--cor-borda); }
+.perguntas__lista { max-width: 56rem; margin-top: var(--espaco-3); }
+.perguntas__lista details { border-bottom: 1px solid var(--cor-linha); }
+.perguntas__lista details:first-child { border-top: 1px solid var(--cor-linha); }
 .perguntas__lista summary {
   display: flex;
   justify-content: space-between;
   align-items: center;
   gap: var(--espaco-2);
-  min-height: 56px;
+  min-height: 64px;
   padding: var(--espaco-2) 0;
   font-family: var(--fonte-titulo);
   font-weight: 600;
-  font-size: 1.0625rem;
+  font-size: 1.1rem;
+  line-height: 1.35;
+  color: var(--cor-gelo);
   cursor: pointer;
   list-style: none;
 }
 .perguntas__lista summary::-webkit-details-marker { display: none; }
-/* Sinal de + que vira − quando a pergunta está aberta.
-   Fica num botão redondo laranja, igual ao "Ver detalhes" dos serviços. */
+/* Botão redondo laranja com "+", que vira "−" quando a pergunta abre */
 .perguntas__lista summary::after {
   content: "+";
   flex: none;
@@ -1088,72 +1567,88 @@ html:has(.painel[open]) { overflow: hidden; }
   height: 2rem;
   border-radius: 50%;
   background: var(--cor-laranja);
-  color: var(--cor-azul-noite);
+  color: var(--cor-tinta);
   font-size: 1.25rem;
   font-weight: 700;
   line-height: 1;
 }
 .perguntas__lista details[open] summary::after { content: "−"; }
-.perguntas__lista details p { color: var(--cor-cinza); max-width: 40rem; }
+.perguntas__lista details p { max-width: 46rem; padding-bottom: var(--espaco-1); }
+.perguntas__lista a { color: var(--cor-gelo); text-decoration-color: var(--cor-laranja); text-underline-offset: 3px; }
 
-/* ---------- Contato (formulário) ---------- */
+/* ---------- Contato: formulário e a prévia da mensagem ---------- */
 .contato__grade { display: grid; gap: var(--espaco-4); }
-.formulario {
-  display: grid;
-  gap: var(--espaco-2);
-  padding: var(--espaco-3);
-  border-radius: var(--raio);
-  background: var(--cor-azul-claro);
-}
-.campo { display: grid; gap: 0.35rem; }
-.campo label { font-weight: 600; color: var(--cor-branco); }
-.campo__opcional { font-weight: 400; color: var(--cor-texto-claro); }
+.contato__texto { max-width: 40rem; }
+.contato__texto p { font-size: 1.125rem; }
+.formulario { display: grid; gap: var(--espaco-2); align-content: start; }
+.campo { display: grid; gap: 0.4rem; }
+.campo label { font-weight: 600; color: var(--cor-gelo); }
+.campo__opcional { font-weight: 400; color: var(--cor-nevoa); }
 .campo input,
 .campo textarea {
   width: 100%;
-  min-height: 48px;
-  padding: 0.7rem 0.9rem;
-  border: 1px solid rgba(255, 255, 255, 0.25);
-  border-radius: 10px;
-  background: var(--cor-azul-noite);
-  color: var(--cor-branco);
+  min-height: 50px;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--cor-linha-forte);
+  border-radius: 12px;
+  background: rgba(5, 12, 24, 0.75);
+  color: var(--cor-gelo);
   font: inherit;
+  transition: border-color 0.15s;
 }
+.campo textarea { resize: vertical; }
 .campo input::placeholder,
-.campo textarea::placeholder { color: #8E9BB3; }
+.campo textarea::placeholder { color: #6E7C96; }
 .campo input:focus-visible,
-.campo textarea:focus-visible { border-color: var(--cor-laranja); }
+.campo textarea:focus-visible { border-color: var(--cor-laranja); outline-offset: 2px; }
 .formulario .form-erro { margin: 0; min-height: 1.6em; color: #FFB27A; font-weight: 600; }
 .formulario .botao { justify-self: start; }
-/* Sem JS o formulário não consegue abrir o WhatsApp: fica escondido
-   e o botão "Chamar direto no WhatsApp" ao lado faz o trabalho. */
-.sem-js .formulario { display: none; }
-.secao--escura .formulario__nota { margin: 0; font-size: 0.9rem; color: var(--cor-texto-claro); }
+.formulario__nota { margin: 0; font-size: 0.9rem; color: var(--cor-nevoa); }
+.previa { display: grid; gap: 0.75rem; align-content: start; }
+.previa__rotulo { margin: 0; color: var(--cor-nevoa); font-size: 0.95rem; }
+.zap--previa .zap__conversa { height: auto; min-height: 10rem; justify-content: flex-end; overflow: visible; }
+/* O "Hoje" que o WhatsApp mostra em cima das mensagens do dia */
+.zap__dia {
+  align-self: center;
+  margin-bottom: 0.35rem;
+  padding: 0.2rem 0.7rem;
+  border-radius: 8px;
+  background: #182229;
+  color: #8696A0;
+  font-size: 0.75rem;
+}
+/* Onde a pessoa ainda não escreveu: o lugar do nome fica apagadinho */
+.previa__vazio { color: rgba(233, 237, 239, 0.5); border-bottom: 1px dashed rgba(233, 237, 239, 0.4); }
 
 /* ---------- Rodapé ---------- */
 .rodape {
-  padding: var(--espaco-3) 0 calc(var(--espaco-3) + 80px); /* +80px: o botão flutuante não cobre nada */
-  background: #07142A;
-  color: var(--cor-texto-claro);
-  font-size: 0.875rem;
+  padding: var(--espaco-4) 0 calc(var(--espaco-3) + 80px); /* +80px: o botão flutuante não cobre nada */
+  background: var(--cor-tinta);
+  border-top: 1px solid var(--cor-linha);
+  color: var(--cor-nevoa);
+  font-size: 0.9rem;
 }
-.rodape .marca { color: var(--cor-branco); font-size: 1rem; }
+.rodape .marca { font-size: 1rem; }
 .rodape__grade { display: grid; gap: var(--espaco-2); }
-.rodape__slogan { margin: 0; color: var(--cor-verde); font-family: var(--fonte-titulo); font-weight: 600; }
+.rodape__slogan { margin: 0.25rem 0 0.5rem; color: var(--cor-verde); font-family: var(--fonte-titulo); font-weight: 600; font-size: 1rem; }
 .rodape__links { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0 var(--espaco-3); }
-.rodape__links a { display: inline-block; padding: 0.5rem 0; min-height: 44px; }
-.rodape__links a:hover { color: var(--cor-branco); }
+.rodape__links a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; }
+.rodape__links a:hover { color: var(--cor-gelo); text-decoration: underline; }
 .rodape__final {
   margin: var(--espaco-3) 0 0;
   padding-top: var(--espaco-2);
-  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  border-top: 1px solid var(--cor-linha);
 }
 
 /* ---------- Páginas de texto (privacidade e termos) ---------- */
-.texto-legal { padding-top: calc(64px + var(--espaco-4)); }
+/* ".secao.texto-legal" para valer também acima de 768px, onde a regra
+   de .secao (que vem depois no arquivo) trocaria o espaço de cima */
+.secao.texto-legal { padding-top: calc(68px + var(--espaco-4)); }
 .texto-legal .container { max-width: 46rem; }
-.texto-legal h2 { font-size: 1.35rem; margin-top: var(--espaco-4); }
-.texto-legal__data { color: var(--cor-cinza); }
+.texto-legal h1 { font-size: clamp(2.1rem, 1.6rem + 2vw, 2.8rem); }
+.texto-legal h2 { font-size: 1.35rem; margin-top: var(--espaco-4); letter-spacing: -0.01em; }
+.texto-legal__data { color: var(--cor-nevoa); }
+.texto-legal a { color: var(--cor-gelo); text-decoration-color: var(--cor-laranja); text-underline-offset: 3px; }
 
 /* ---------- Botão flutuante do WhatsApp ---------- */
 .whatsapp-flutuante {
@@ -1167,72 +1662,78 @@ html:has(.painel[open]) { overflow: hidden; }
   height: 58px;
   border-radius: 50%;
   background: var(--cor-whatsapp);
-  color: var(--cor-azul-noite);
-  border: 2px solid var(--cor-azul-noite);
-  box-shadow: 0 6px 18px rgba(11, 27, 51, 0.3);
-  transition: transform 0.15s, box-shadow 0.15s;
+  color: #062A14;
+  box-shadow: 0 0 0 4px rgba(37, 211, 102, 0.18), 0 12px 28px -8px rgba(0, 0, 0, 0.75);
+  transition: transform 0.2s, opacity 0.2s, visibility 0.2s;
 }
-.whatsapp-flutuante:hover {
-  transform: scale(1.08);
-  box-shadow: 0 10px 24px rgba(11, 27, 51, 0.35);
-}
+.whatsapp-flutuante:hover { transform: scale(1.08); }
+/* Escondido enquanto o botão grande da primeira tela está à vista
+   (o main.js põe e tira esta classe). Com "visibility", ele também
+   sai da ordem do Tab enquanto está escondido. */
+.whatsapp-flutuante--escondido { opacity: 0; visibility: hidden; transform: translateY(12px); }
 .whatsapp-flutuante svg { width: 30px; height: 30px; }
 
+/* ---------- Sem JavaScript ----------
+   O menu fica sempre visível, numa linha própria, e o topo deixa de ser
+   fixo para não cobrir a tela. As demonstrações mostram o resultado
+   parado (já pronto no HTML) e os botões que dependem do JS somem. */
+.sem-js .topo { position: static; }
+.sem-js .topo__linha { flex-wrap: wrap; }
+.sem-js .topo__nav { display: block; position: static; flex-basis: 100%; padding: 0 0 var(--espaco-2); background: none; border: 0; }
+.sem-js .topo__menu-botao { display: none; }
+.sem-js .hero { padding-top: var(--espaco-5); }
+.sem-js .secao { scroll-margin-top: 0; }
+/* O formulário não consegue abrir o WhatsApp sem JS: o botão
+   "Chamar direto no WhatsApp" faz o trabalho dele. */
+.sem-js .formulario { display: none; }
+.sem-js .demo-site__trocar,
+.sem-js .demo-zap__perguntas,
+.sem-js .demo-auto__rodar,
+.sem-js .demo-auto__comandos,
+.sem-js .previa,
+.sem-js .cartao__detalhes,
+.sem-js .demo__dica { display: none; }
+.sem-js .abas { display: none; }
+.sem-js .como__painel[hidden] { display: block; }
+.sem-js .como__titulo {
+  position: static;
+  width: auto;
+  height: auto;
+  clip-path: none;
+  margin: var(--espaco-4) 0 var(--espaco-3);
+  color: var(--cor-laranja);
+}
+
 /* ---------- Tablet ---------- */
+@media (min-width: 640px) {
+  .demo-zap { grid-template-columns: minmax(0, 1fr) minmax(10rem, 13rem); align-items: end; }
+  .demo-zap__perguntas { flex-direction: column; align-items: stretch; }
+  .demo-auto__comandos { grid-template-columns: auto minmax(0, 1fr); }
+}
+
 @media (min-width: 768px) {
   .secao { padding: var(--espaco-6) 0; }
-  .degraus { height: 260px; }
-  .servicos__grade { grid-template-columns: repeat(2, 1fr); }
-  /* No tablet, o 3º cartão ocupa a linha inteira em vez de ficar sozinho */
-  .servicos__grade .cartao:last-child:nth-child(odd) { grid-column: 1 / -1; }
+  .secao.texto-legal { padding-top: calc(68px + var(--espaco-5)); }
   .painel__colunas { grid-template-columns: 1fr 1fr; }
   .painel__conversas { grid-template-columns: 1fr 1fr; align-items: start; }
   .painel__lista-linha { display: grid; grid-template-columns: 1fr 1fr; column-gap: var(--espaco-4); }
   .painel__topo { padding: var(--espaco-4) var(--espaco-4) var(--espaco-2); }
-  .painel__corpo { padding: 0 var(--espaco-4) var(--espaco-4); }
-  .passos { grid-template-columns: repeat(2, 1fr); gap: var(--espaco-4); }
+  .painel__corpo { padding: var(--espaco-3) var(--espaco-4) var(--espaco-4); }
   .sobre__grade { grid-template-columns: 240px 1fr; }
-  .projetos__grade { grid-template-columns: repeat(2, 1fr); }
-  /* Com um projeto só, o cartão fica deitado: imagem à esquerda, texto à direita */
-  .projetos__grade .case:only-child { grid-column: 1 / -1; display: grid; grid-template-columns: 1.15fr 1fr; }
-  .projetos__grade .case:only-child .case__imagem { height: 100%; min-height: 320px; aspect-ratio: auto; object-fit: contain; }
-  /* Sem caixa (fundo contínuo): espaço entre a imagem e o texto */
-  .fundo-continuo .projetos__grade .case:only-child .case__corpo { padding: 0 0 0 var(--espaco-4); }
-  /* Sem caixa (fundo contínuo): os serviços ficam um abaixo do outro,
-     arte à esquerda e texto à direita, como o projeto */
-  .fundo-continuo .servicos__grade { grid-template-columns: 1fr; gap: var(--espaco-4); }
-  .fundo-continuo .servicos__grade .cartao {
-    display: grid;
-    grid-template-columns: 320px 1fr;
-    column-gap: var(--espaco-4);
-    align-content: start;
-    grid-column: auto;
-    padding-top: var(--espaco-3);
+  /* A linha do tempo deita: três etapas lado a lado */
+  .trajetoria { grid-template-columns: repeat(3, 1fr); gap: var(--espaco-4); }
+  .trajetoria::before {
+    top: 7px;
+    bottom: auto;
+    left: 8px;
+    right: 8px;
+    width: auto;
+    height: 2px;
+    background: linear-gradient(90deg, var(--cor-laranja), var(--cor-verde));
   }
-  .fundo-continuo .servicos__grade .cartao > * { grid-column: 2; }
-  .fundo-continuo .servicos__grade .cartao__arte { grid-column: 1; grid-row: 1 / span 8; height: 200px; margin: 0; }
-  .fundo-continuo .servicos__grade .cartao h3 { min-height: 0; margin-top: 0; }
-  .fundo-continuo .servicos__grade .cartao__dica { margin-top: 0; }
-  .fundo-continuo .servicos__grade .cartao .botao { justify-self: start; }
-  /* "Como funciona" no mesmo padrão: uma etapa abaixo da outra,
-     número e título à esquerda (na coluna das artes), texto à direita */
-  .fundo-continuo .passos { --bola: 3rem; --passo-folga: var(--espaco-3); grid-template-columns: 1fr; gap: 0; }
-  .fundo-continuo .passos .passo {
-    display: grid;
-    grid-template-columns: 320px 1fr;
-    column-gap: var(--espaco-4);
-    align-items: start;
-    padding: var(--passo-folga) 0;
-  }
-  .fundo-continuo .passos .passo h4 { grid-column: 1; margin: 0; padding-left: calc(var(--bola) + 1.25rem); }
-  /* o texto começa na altura do título */
-  .fundo-continuo .passos .passo p {
-    grid-column: 2;
-    max-width: 60ch;
-    padding-top: calc((var(--bola) - 1.6em) / 2);
-    font-size: 1.0625rem;
-  }
-  .rodape__grade { grid-template-columns: 1fr; }
+  .trajetoria li { padding: 2.25rem 0 0; }
+  .trajetoria li::before { top: 0; }
+  .maquina { max-width: 46rem; margin-inline: auto; }
 }
 
 /* ---------- Computador ---------- */
@@ -1240,36 +1741,194 @@ html:has(.painel[open]) { overflow: hidden; }
   .topo__menu-botao { display: none; }
   .sem-js .topo { position: fixed; }
   .sem-js .topo__linha { flex-wrap: nowrap; }
-  .sem-js .hero { padding-top: calc(64px + var(--espaco-6)); }
-  .sem-js .secao { scroll-margin-top: 72px; }
+  .sem-js .hero { padding-top: calc(68px + var(--espaco-5)); }
+  .sem-js .secao { scroll-margin-top: 84px; }
   .topo__nav,
   .sem-js .topo__nav {
     display: flex;
+    flex-basis: auto; /* desfaz o 100% do modo sem JS no celular */
     align-items: center;
-    gap: var(--espaco-3);
+    gap: var(--espaco-4);
     position: static;
     padding: 0;
     background: none;
     border: 0;
   }
   .topo__nav ul { display: flex; gap: var(--espaco-3); margin: 0; }
-  .topo__nav li a { border: 0; padding: 0.5rem 0; font-weight: 400; }
-  .topo__nav li a:hover { color: var(--cor-laranja); }
+  .topo__nav li a { padding: 0.5rem 0; border: 0; font-weight: 400; color: var(--cor-texto-claro); transition: color 0.15s; }
+  .topo__nav li a:hover { color: var(--cor-gelo); }
 
-  .hero { padding: calc(64px + var(--espaco-6)) 0 var(--espaco-6); }
-  .hero h1 { max-width: 19ch; font-size: clamp(2.6rem, 4.4vw, 3.6rem); }
-  .hero__grade {
-    grid-template-columns: 1.25fr 1fr;
-    align-items: end;
-    gap: var(--espaco-5);
+  .hero { padding: calc(68px + var(--espaco-5)) 0 var(--espaco-6); }
+
+  /* Serviços em zigue-zague: demonstração de um lado, texto do outro */
+  .cartao { grid-template-columns: minmax(0, 0.88fr) minmax(0, 1.12fr); gap: var(--espaco-5); }
+  .cartao:nth-child(odd) { grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr); }
+  .cartao:nth-child(odd) .cartao__demo { order: -1; }
+
+  /* A escada: cada passo um degrau acima do anterior.
+     --degrau: quanto cada passo sobe; --i: a posição do passo (0 a 3). */
+  .escada { --degrau: 3.4rem; grid-template-columns: repeat(4, minmax(0, 1fr)); align-items: start; }
+  .passo {
+    margin-top: calc((3 - var(--i)) * var(--degrau));
+    padding: calc(var(--bola) / 2 + 1rem) 1.75rem 0 0;
+    border-top: 3px solid var(--cor-passo);
   }
-  .degraus { height: 340px; }
-  .servicos__grade { grid-template-columns: repeat(3, 1fr); }
-  .servicos__grade .cartao:last-child:nth-child(odd) { grid-column: auto; }
-  /* Títulos com a mesma altura: o texto dos três cartões começa alinhado */
-  .cartao h3 { min-height: 2lh; }
-  .contato__grade { grid-template-columns: 1fr 1.1fr; gap: var(--espaco-5); align-items: start; }
-  .passos { grid-template-columns: repeat(4, 1fr); gap: var(--espaco-3); }
+  .passo:nth-child(1) { --i: 0; }
+  .passo:nth-child(2) { --i: 1; }
+  .passo:nth-child(3) { --i: 2; }
+  .passo:nth-child(4) { --i: 3; padding-bottom: 0; }
+  /* Do 2º passo em diante, o texto começa um pouco depois da linha
+     que sobe do passo anterior (sem isso, a linha encosta no título) */
+  .passo + .passo { padding-left: 1.25rem; }
+  .passo h4 { min-height: 0; margin-bottom: 0.6rem; }
+  /* a bolinha fica em cima da linha do degrau, no começo dele */
+  .passo h4::before { top: calc(var(--bola) / -2 - 1.5px); }
+  /* o espelho: a linha que sobe do fim deste degrau até o próximo */
+  .passo::after {
+    left: auto;
+    right: 0;
+    top: calc(-3px - var(--degrau));
+    bottom: auto;
+    height: calc(var(--degrau) + 3px);
+    border-radius: 0;
+    background: linear-gradient(to top, var(--cor-passo), var(--cor-proximo));
+  }
+  .passo p { font-size: 1rem; }
+
+  .projetos__grade .case:only-child { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: var(--espaco-5); }
   .sobre__grade { grid-template-columns: 300px 1fr; gap: var(--espaco-5); }
-  .perguntas__grade { grid-template-columns: 1fr 2fr; align-items: start; }
+  /* Contato: o texto em cima; embaixo, o formulário e, ao lado, a mensagem se montando */
+  .contato__grade {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-areas:
+      "texto texto"
+      "form previa";
+    gap: var(--espaco-4) var(--espaco-5);
+  }
+  .contato__texto { grid-area: texto; }
+  .formulario { grid-area: form; }
+  .previa { grid-area: previa; }
+}
+
+/* Tela larga: o texto da primeira tela ao lado da máquina */
+@media (min-width: 1180px) {
+  .hero__grade { grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); gap: var(--espaco-4); }
+  .hero h1 { font-size: clamp(2.9rem, 1.2rem + 2.4vw, 3.35rem); }
+  .maquina { max-width: none; margin-inline: 0; }
+}
+
+/* Notebook (tela larga, mas baixa): a primeira tela inteira cabe sem
+   rolar. Os espaços diminuem e a máquina acompanha a altura da tela,
+   mas nunca fica com menos de 560px de largura (abaixo de 540px ela
+   viraria a versão do celular, uma tela embaixo da outra). */
+@media (min-width: 1180px) and (max-height: 880px) {
+  .hero { padding-top: calc(68px + var(--espaco-4)); }
+  .hero__grade { align-items: start; }
+  .hero__local,
+  .hero h1 { margin-bottom: var(--espaco-2); }
+  .hero__sub,
+  .hero__acoes { margin-bottom: var(--espaco-3); }
+  .maquina {
+    max-width: max(560px, calc((100vh - 68px - var(--espaco-4) - 1rem) * 620 / 600));
+    margin-left: auto;
+  }
+}
+
+/* ---------- Movimento ----------
+   Tudo o que se mexe sozinho fica aqui dentro: só roda para quem não
+   pediu "reduzir movimento" no aparelho. */
+@media (prefers-reduced-motion: no-preference) {
+  /* luzes do fundo, bem devagar */
+  .fundo-pagina__luz--azul { animation: luz-azul 26s ease-in-out infinite alternate; }
+  .fundo-pagina__luz--laranja { animation: luz-laranja 32s ease-in-out infinite alternate; }
+  .fundo-pagina__luz--verde { animation: luz-verde 38s ease-in-out infinite alternate; }
+  /* a luzinha do "online" da primeira tela */
+  .hero__luz::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    border: 2px solid var(--cor-verde);
+    animation: luz-pulsa 2.4s ease-out infinite;
+  }
+  /* a bolinha laranja de "trabalhando" pisca */
+  .estado--esperando::before { animation: estado-pulsa 1.1s ease-in-out infinite; }
+  /* pontinhos do "digitando" */
+  .bolha--digitando i,
+  .zap__digitando i { animation: pontinho 1.1s ease-in-out infinite; }
+  .bolha--digitando i:nth-child(2),
+  .zap__digitando i:nth-child(2) { animation-delay: 0.15s; }
+  .bolha--digitando i:nth-child(3),
+  .zap__digitando i:nth-child(3) { animation-delay: 0.3s; }
+  /* o cursor piscando na célula da planilha que vai ser preenchida */
+  .mini-planilha .linha--nova td:empty:first-child::before,
+  .mini-planilha .linha--nova td:not(:empty) + td:empty::before {
+    content: "";
+    display: inline-block;
+    width: 1px;
+    height: 1.1em;
+    vertical-align: -0.2em;
+    background: var(--cor-verde);
+    animation: cursor-pisca 0.8s steps(2) infinite;
+  }
+
+  /* entradas, uma vez só */
+  .bolha--entrando,
+  .zap__msg--entrando { animation: bolha-entra 0.35s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+  .bolha--entrando.bolha--cliente,
+  .zap__msg--entrando.zap__msg--empresa { transform-origin: left bottom; }
+  .bolha--entrando.bolha--ia,
+  .zap__msg--entrando.zap__msg--voce { transform-origin: right bottom; }
+  .linha--nova { animation: linha-entra 0.4s ease-out both; }
+  .demo-auto__registro li { animation: registro-entra 0.3s ease-out both; }
+  .nota--lendo::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: 2px;
+    border-radius: 2px;
+    background: linear-gradient(90deg, transparent, var(--cor-laranja), transparent);
+    animation: nota-le 0.75s ease-in-out both;
+  }
+  .estacao__resumo:not(.estacao__resumo--vazio) { animation: resumo-chega 0.45s ease-out both; }
+  .como__painel--entrando { animation: como-entra 0.3s ease-out both; }
+  .zap__conversa { scroll-behavior: smooth; }
+}
+@keyframes luz-azul { to { transform: translate(16vw, 10vh) scale(1.15); } }
+@keyframes luz-laranja { to { transform: translate(-14vw, -12vh) scale(1.1); } }
+@keyframes luz-verde { to { transform: translate(-12vw, 14vh) scale(0.85); } }
+@keyframes luz-pulsa {
+  from { transform: scale(1); opacity: 0.8; }
+  to   { transform: scale(2.8); opacity: 0; }
+}
+@keyframes estado-pulsa { 50% { opacity: 0.25; } }
+@keyframes pontinho {
+  0%, 60%, 100% { transform: translateY(0); opacity: 0.55; }
+  30%           { transform: translateY(-0.25em); opacity: 1; }
+}
+@keyframes cursor-pisca { to { opacity: 0; } }
+@keyframes bolha-entra {
+  from { opacity: 0; transform: translateY(0.5em) scale(0.96); }
+  to   { opacity: 1; transform: none; }
+}
+@keyframes linha-entra {
+  from { opacity: 0; transform: translateY(0.4em); }
+  to   { opacity: 1; transform: none; }
+}
+@keyframes registro-entra {
+  from { opacity: 0; transform: translateX(-0.4em); }
+  to   { opacity: 1; transform: none; }
+}
+@keyframes nota-le {
+  from { top: 0; }
+  to   { top: calc(100% - 2px); }
+}
+@keyframes resumo-chega {
+  from { opacity: 0; transform: translateY(0.4em); }
+  to   { opacity: 1; transform: none; }
+}
+@keyframes como-entra {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: none; }
 }

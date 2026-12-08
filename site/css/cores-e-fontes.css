@@ -37,22 +37,34 @@
 }
 
 :root {
-  /* ---------- Cores (troque aqui para o cliente) ---------- */
-  --cor-azul-noite: #0B1B33;  /* fundo das partes escuras e títulos */
-  --cor-laranja: #FF8A2B;     /* botões; texto em cima dele: SEMPRE azul-noite */
-  --cor-verde: #2ED3A0;       /* números e resultados (o "melhorado") */
-  --cor-fundo: #F7F8FB;       /* fundo das partes claras */
-  --cor-texto: #1A2233;       /* texto corrido */
-  --cor-cinza: #55607A;       /* texto secundário */
-  --cor-whatsapp: #25D366;    /* só o botão flutuante do WhatsApp */
+  /* ---------- Cores da marca ----------
+     As cores têm função, como as luzes de uma máquina:
+     laranja = "esperando" (e o botão principal), verde = "feito". */
+  --cor-tinta: #050C18;       /* fundo mais fundo: base da página e rodapé */
+  --cor-azul-noite: #0B1B33;  /* azul da marca */
+  --cor-azul-tela: #0E203B;   /* fundo das telas de exemplo (WhatsApp, planilha) */
+  --cor-laranja: #FF8A2B;     /* botões e "esperando"; texto em cima dele: SEMPRE escuro */
+  --cor-verde: #2ED3A0;       /* "feito", vistos e o "melhorado" */
+  --cor-gelo: #EEF3FA;        /* títulos no fundo escuro */
+  --cor-texto-claro: #B8C5DA; /* texto corrido no fundo escuro */
+  --cor-nevoa: #8D9BB5;       /* texto de apoio no fundo escuro (legendas, horários) */
+  --cor-linha: rgba(148, 178, 230, 0.16);       /* linhas finas e bordas no escuro */
+  --cor-linha-forte: rgba(148, 178, 230, 0.32); /* linhas que precisam aparecer mais */
+
+  /* ---------- Cores claras (o site de exemplo dentro da demonstração) ---------- */
+  --cor-fundo: #F7F8FB;
+  --cor-texto: #1A2233;
+  --cor-cinza: #55607A;
+  --cor-borda: #E3E7EF;
   --cor-branco: #FFFFFF;
-  --cor-borda: #E3E7EF;       /* linhas finas no fundo claro */
-  --cor-azul-claro: #16294A;  /* cartões dentro das partes escuras */
-  --cor-texto-claro: #C9D3E3; /* texto secundário nas partes escuras */
+  --cor-whatsapp: #25D366;    /* botões de WhatsApp */
 
   /* ---------- Fontes ---------- */
   --fonte-titulo: "Sora", system-ui, sans-serif;
   --fonte-texto: "Inter", system-ui, sans-serif;
+  /* Letra "de máquina" das telas de exemplo (horários, planilha, registro).
+     É a do próprio aparelho: nenhum arquivo a mais para baixar. */
+  --fonte-maquina: ui-monospace, "SF Mono", "Cascadia Mono", "Segoe UI Mono", Consolas, "Roboto Mono", monospace;
 
   /* ---------- Espaçamentos (de pequeno a grande) ---------- */
   --espaco-1: 0.5rem;
@@ -62,6 +74,6 @@
   --espaco-5: 4rem;
   --espaco-6: 6rem;
 
-  --raio: 14px;          /* arredondamento dos cantos */
-  --largura-max: 1120px; /* largura máxima do conteúdo em telas grandes */
+  --raio: 16px;          /* arredondamento das telas e janelas */
+  --largura-max: 1240px; /* largura máxima do conteúdo em telas grandes */
 }

@@ -13,7 +13,7 @@ site/                      ← o site. SÓ ESTA PASTA vai para a internet.
   css/estilo.css           ← o resto do visual
   js/config.js             ← número do WhatsApp, mensagens, chaves liga/desliga
   js/whatsapp.js           ← monta os links do WhatsApp
-  js/main.js               ← faz o menu, as janelas dos serviços, as abas do "Como funciona", a demonstração e o formulário funcionarem
+  js/main.js               ← faz o menu, a máquina do topo, as demonstrações, as janelas dos serviços, as abas do "Como funciona", o fundo e o formulário funcionarem
   img/  fonts/             ← imagens e fontes
   robots.txt, sitemap.xml  ← ajudam o Google a encontrar as páginas
 testes/                    ← testes automáticos (conferem as regras do site)
@@ -62,6 +62,27 @@ Se tudo estiver certo, aparece `OK` e `fail 0`. Se algo falhar, a mensagem diz o
 
 - `demoAoVivo: true`: quando o robô do WhatsApp estiver pronto, o botão da demonstração vira **"Teste você mesmo"**.
 - `mostrarPortfolio: true`: mostra a seção **Projetos** e o link "Projetos" do menu. Antes, preencha os cartões (`<article class="case">`) no `index.html` com dados **reais** do cliente: imagem do site, desafio, o que foi feito e o link. Nunca coloque números inventados; o bloco de antes e depois (está comentado no HTML) só entra com números medidos.
+
+## Como mudar as demonstrações
+
+O site mostra o trabalho funcionando, em vez de só falar dele. Quem ligou "reduzir movimento" no aparelho vê tudo parado, já com o resultado pronto.
+
+**A máquina do topo** (WhatsApp → planilha → resumo para o dono):
+
+- Os exemplos ficam em `site/js/config.js`, em `upgradeLab.cenarios`. A máquina mostra um depois do outro e recomeça.
+- Cada exemplo tem: `hora`, `cliente`, `servico`, `bairro`, `visita`, a `conversa` (4 mensagens: cliente, atendente, cliente, atendente), `resumoHora` e `resumo`.
+- Mensagens curtas (até 60 letras), para caber no balão.
+- O **primeiro** exemplo também está escrito no `index.html`: é o que aparece sem JavaScript. Se mudar o primeiro no `config.js`, mude no HTML também. O teste avisa se ficar diferente.
+- A posição de cada tela fica no `estilo.css`, no bloco `@container maquina`. As linhas que ligam as telas ficam no `index.html` (`<path class="trilha" d="...">`). Se mudar uma tela de lugar, mude o `d` da linha também, senão a linha não encosta na tela.
+
+**As demonstrações dos serviços** (seção SERVICOS do `index.html`):
+
+- **Site:** o site de exemplo é HTML comum, dentro de `<div class="mini-site">`. Os botões "Computador" e "Celular" só mudam a largura dele.
+- **Atendente:** cada pergunta é um botão com `data-resposta="..."`. O texto do botão é a pergunta; o `data-resposta` é o que o atendente responde. Para trocar, mude os dois.
+- **Automações:** cada nota é um `<li class="nota">` com `data-fornecedor`, `data-vencimento` e `data-valor`. A tabela "Contas a pagar" já vem preenchida no HTML (é o que aparece sem JavaScript): se mudar uma nota, mude a linha dela na tabela também.
+- O atendente e as automações tocam sozinhos uma vez, quando aparecem na tela. Depois, quem quiser aperta os botões.
+
+**O fundo:** uma malha de pontos com sinais que sobem em degraus, do laranja ao verde. Os sinais desviam sozinhos de textos, botões e imagens, então você pode mudar os textos à vontade.
 
 ## Como publicar no GitHub Pages
 
@@ -117,7 +138,7 @@ Hoje nada aparece vazio para o visitante: o que ainda não existe foi tirado do 
 - **CNPJ ou nome completo do responsável:** na Política de Privacidade, em "Quem é o responsável pelos dados" (converse com um contador sobre MEI ou CNPJ)
 - **Serviço de inteligência artificial do atendente:** quando o robô do WhatsApp estiver pronto, diga na Política de Privacidade qual serviço de IA ele usa e por quanto tempo as conversas ficam guardadas
 - **Projetos:** troque ou acrescente o cartão da Reforlar quando o site dela estiver no ar
-- **Logo final:** hoje o logo é provisório (o degrau laranja + o nome)
+- **Logo final:** hoje o logo é provisório (o degrau do laranja ao verde + o nome)
 - **Domínio:** registrar `upgradelabdf.com.br`
 
 ## Avisos importantes

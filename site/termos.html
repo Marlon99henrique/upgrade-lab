@@ -6,7 +6,7 @@
   <title>Termos de uso | Upgrade Lab</title>
   <meta name="description" content="Termos de uso do site da Upgrade Lab.">
   <link rel="canonical" href="https://upgradelabdf.com.br/termos.html">
-  <meta name="theme-color" content="#0B1B33">
+  <meta name="theme-color" content="#050C18">
   <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="css/cores-e-fontes.css">
   <link rel="stylesheet" href="css/estilo.css">
@@ -17,12 +17,26 @@
 <body>
   <a class="pular" href="#conteudo">Pular para o conteúdo</a>
 
+  <!-- Fundo igual ao da página inicial (malha de pontos e luzes),
+       sem os sinais que andam: aqui o importante é ler o texto. -->
+  <div class="fundo-pagina" aria-hidden="true">
+    <span class="fundo-pagina__luz fundo-pagina__luz--azul"></span>
+    <span class="fundo-pagina__luz fundo-pagina__luz--laranja"></span>
+    <span class="fundo-pagina__luz fundo-pagina__luz--verde"></span>
+  </div>
+
   <!-- ===== SEÇÃO: TOPO ===== -->
   <header class="topo topo--simples" id="topo">
     <div class="container topo__linha">
       <a class="marca" href="index.html" aria-label="Upgrade Lab, voltar à página inicial">
         <svg class="marca__icone" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
-          <path d="M4 26h8v-7h8v-7h8" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <defs>
+            <linearGradient id="degrade-marca-topo" x1="0" y1="1" x2="1" y2="0">
+              <stop offset="0" stop-color="#FF8A2B"/>
+              <stop offset="1" stop-color="#2ED3A0"/>
+            </linearGradient>
+          </defs>
+          <path d="M4 26h8v-7h8v-7h8" fill="none" stroke="url(#degrade-marca-topo)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
         </svg>
         <span class="marca__nome">Upgrade Lab</span>
       </a>
@@ -64,7 +78,13 @@
       <div>
         <a class="marca" href="index.html">
           <svg class="marca__icone" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
-            <path d="M4 26h8v-7h8v-7h8" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+            <defs>
+              <linearGradient id="degrade-marca-rodape" x1="0" y1="1" x2="1" y2="0">
+                <stop offset="0" stop-color="#FF8A2B"/>
+                <stop offset="1" stop-color="#2ED3A0"/>
+              </linearGradient>
+            </defs>
+            <path d="M4 26h8v-7h8v-7h8" fill="none" stroke="url(#degrade-marca-rodape)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
           </svg>
           <span class="marca__nome">Upgrade Lab</span>
         </a>

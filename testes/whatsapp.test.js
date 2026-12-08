@@ -10,6 +10,7 @@ const {
   limparNumero,
   montarLinkWhatsApp,
   montarMensagemFormulario,
+  partesDaPrevia,
 } = require(path.join(SITE, 'js', 'whatsapp.js'));
 const CONFIG = require(path.join(SITE, 'js', 'config.js'));
 
@@ -107,4 +108,54 @@ test('o href de reserva de cada data-wa é igual ao link que o JS monta', () => 
     const href = tag.match(/href="([^"]*)"/)[1].replace(/&amp;/g, '&');
     assert.equal(href, montarLinkWhatsApp(CONFIG.geral.whatsapp, CONFIG.mensagens[chave]), chave);
   }
+});
+
+// ---------- Prévia da mensagem (ao lado do formulário de contato) ----------
+const juntar = (partes) => partes.map((p) => p.texto).join('');
+
+test('partesDaPrevia: com tudo preenchido, a prévia é igual à mensagem enviada', () => {
+  const dados = { nome: ' Ana ', negocio: 'clínica odontológica', precisa: ' demoro para responder ' };
+  assert.equal(juntar(partesDaPrevia(dados)), montarMensagemFormulario(dados));
+});
+
+test('partesDaPrevia: sem "precisa", termina na empresa, igual à mensagem', () => {
+  const dados = { nome: 'Ana', negocio: 'Reforlar.', precisa: '' };
+  assert.equal(juntar(partesDaPrevia(dados)), montarMensagemFormulario(dados));
+});
+
+test('partesDaPrevia: campo vazio vira marcador "seu nome" / "sua empresa"', () => {
+  const partes = partesDaPrevia({ nome: '', negocio: '  ', precisa: '' });
+  assert.deepEqual(partes.filter((p) => p.vazio).map((p) => p.texto), ['seu nome', 'sua empresa']);
+  assert.equal(juntar(partes), 'Olá! Meu nome é seu nome. Minha empresa: sua empresa.');
+});
+
+test('partesDaPrevia: o que a pessoa digita fica num pedaço só (nunca vira HTML)', () => {
+  const partes = partesDaPrevia({ nome: '<b>Ana</b>', negocio: 'x', precisa: '' });
+  assert.ok(partes.some((p) => p.texto === '<b>Ana</b>' && !p.vazio));
+});
+
+// ---------- Exemplos da máquina da primeira tela ----------
+test('CONFIG.upgradeLab.cenarios: pelo menos 3 exemplos completos', () => {
+  const cenarios = CONFIG.upgradeLab.cenarios;
+  assert.ok(Array.isArray(cenarios) && cenarios.length >= 3);
+  for (const c of cenarios) {
+    for (const campo of ['hora', 'cliente', 'servico', 'bairro', 'visita', 'resumoHora', 'resumo']) {
+      assert.equal(typeof c[campo], 'string', campo);
+      assert.ok(c[campo].trim().length > 0, campo);
+    }
+    assert.match(c.hora, /^\d\d:\d\d$/);
+    assert.equal(c.conversa.length, 4, 'quatro mensagens cabem na tela do exemplo');
+    c.conversa.forEach((m, i) => {
+      assert.equal(m.de, i % 2 === 0 ? 'cliente' : 'ia', 'cliente e atendente se alternam');
+      assert.ok(m.texto.length <= 60, 'mensagem curta: ' + m.texto);
+    });
+  }
+});
+
+test('o primeiro exemplo da máquina é o que aparece parado no HTML (sem JavaScript)', () => {
+  const html = fs.readFileSync(path.join(SITE, 'index.html'), 'utf8');
+  const c = CONFIG.upgradeLab.cenarios[0];
+  for (const m of c.conversa) assert.ok(html.includes(m.texto), 'falta no HTML: ' + m.texto);
+  assert.ok(html.includes(c.resumo), 'falta no HTML: ' + c.resumo);
+  assert.ok(html.includes('<td>' + c.cliente + '</td>'), 'falta a linha da planilha no HTML');
 });

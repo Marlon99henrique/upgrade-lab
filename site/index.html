@@ -8,7 +8,7 @@
   <title>Upgrade Lab | Sites, atendente de IA e automações para pequenas e médias empresas</title>
   <meta name="description" content="Site profissional, atendente de IA 24h no WhatsApp e automações sob medida para pequenas e médias empresas. De Brasília para todo o Brasil. Testado, validado, melhorado.">
   <link rel="canonical" href="https://upgradelabdf.com.br/">
-  <meta name="theme-color" content="#0B1B33">
+  <meta name="theme-color" content="#050C18">
 
   <!-- Prévia ao compartilhar no WhatsApp, Instagram e Facebook -->
   <meta property="og:type" content="website">
@@ -57,16 +57,18 @@
   <script src="js/whatsapp.js" defer></script>
   <script src="js/main.js" defer></script>
 </head>
-<!-- TESTE "fundo contínuo": um fundo azul só, que se mexe, atrás da página inteira.
-     Para voltar às seções com fundos separados, apague class="fundo-continuo". -->
-<body class="fundo-continuo">
+<body>
   <a class="pular" href="#conteudo">Pular para o conteúdo</a>
 
-  <div class="fundo-vivo fundo-pagina" aria-hidden="true">
-    <span class="fundo-vivo__luz fundo-vivo__luz--azul"></span>
-    <span class="fundo-vivo__luz fundo-vivo__luz--laranja"></span>
-    <span class="fundo-vivo__luz fundo-vivo__luz--verde"></span>
-    <canvas class="fundo-vivo__rede" data-rede></canvas>
+  <!-- Fundo da página inteira: uma malha de pontos, luzes que andam devagar
+       e sinais que sobem em degraus (como o logo), do laranja ao verde.
+       É só enfeite: fica escondido para leitor de tela.
+       Com "reduzir movimento" ligado no aparelho, fica parado. -->
+  <div class="fundo-pagina" aria-hidden="true">
+    <span class="fundo-pagina__luz fundo-pagina__luz--azul"></span>
+    <span class="fundo-pagina__luz fundo-pagina__luz--laranja"></span>
+    <span class="fundo-pagina__luz fundo-pagina__luz--verde"></span>
+    <canvas class="fundo-pagina__sinais" data-sinais></canvas>
   </div>
 
   <!-- ===== SEÇÃO: TOPO ===== -->
@@ -74,7 +76,13 @@
     <div class="container topo__linha">
       <a class="marca" href="#inicio" aria-label="Upgrade Lab, voltar ao início">
         <svg class="marca__icone" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
-          <path d="M4 26h8v-7h8v-7h8" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <defs>
+            <linearGradient id="degrade-marca-topo" x1="0" y1="1" x2="1" y2="0">
+              <stop offset="0" stop-color="#FF8A2B"/>
+              <stop offset="1" stop-color="#2ED3A0"/>
+            </linearGradient>
+          </defs>
+          <path d="M4 26h8v-7h8v-7h8" fill="none" stroke="url(#degrade-marca-topo)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
         </svg>
         <span class="marca__nome">Upgrade Lab</span>
       </a>
@@ -102,47 +110,90 @@
   <main id="conteudo">
 
     <!-- ===== SEÇÃO: INICIO ===== -->
-    <section class="hero secao--escura vivo" id="inicio" aria-labelledby="titulo-inicio">
-      <!-- Fundo que se mexe: luzes que deslizam devagar e uma rede de pontos
-           ligados por linhas (a rede reage ao mouse). Enfeite: fica escondido
-           para leitor de tela. Com "reduzir movimento", fica só parado. -->
-      <div class="fundo-vivo" aria-hidden="true">
-        <span class="fundo-vivo__luz fundo-vivo__luz--azul"></span>
-        <span class="fundo-vivo__luz fundo-vivo__luz--laranja"></span>
-        <span class="fundo-vivo__luz fundo-vivo__luz--verde"></span>
-        <canvas class="fundo-vivo__rede" data-rede></canvas>
-      </div>
+    <section class="hero" id="inicio" aria-labelledby="titulo-inicio">
       <div class="container hero__grade">
         <div class="hero__texto">
-          <p class="hero__local">Tecnologia para pequenas e médias empresas</p>
+          <p class="hero__local"><span class="hero__luz" aria-hidden="true"></span>Tecnologia para pequenas e médias empresas</p>
           <h1 id="titulo-inicio">Sua empresa funcionando sozinha enquanto você cuida do que importa.</h1>
+          <p class="hero__sub">Site profissional, atendente de IA no WhatsApp e automações sob medida que trabalham pela sua empresa, até de madrugada.</p>
           <div class="hero__acoes">
             <a class="botao" data-wa="hero"
                href="https://wa.me/5561981788041?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20quero%20levar%20a%20minha%20empresa%20para%20o%20pr%C3%B3ximo%20n%C3%ADvel."
                target="_blank" rel="noopener">Chamar no WhatsApp</a>
-            <a class="botao botao--contorno" href="#como-funciona">Ver como funciona</a>
+            <a class="botao botao--contorno" href="#servicos">Ver os serviços</a>
           </div>
+          <!-- O slogan sobe em degraus, cada etapa com o seu ✓: é o "upgrade" -->
+          <p class="degraus">
+            <span class="degrau degrau--1"><span class="degrau__palavra">Testado,</span></span>
+            <span class="degrau degrau--2"><span class="degrau__palavra">validado,</span></span>
+            <span class="degrau degrau--3"><span class="degrau__palavra">melhorado.</span></span>
+          </p>
         </div>
 
-        <!-- O slogan sobe em degraus: é o "upgrade" desenhado -->
-        <p class="degraus">
-          <span class="degrau degrau--1"><span class="degrau__palavra">Testado,</span></span>
-          <span class="degrau degrau--2"><span class="degrau__palavra">validado,</span></span>
-          <span class="degrau degrau--3"><span class="degrau__palavra">melhorado.</span></span>
-        </p>
+        <!-- A MÁQUINA: os três serviços trabalhando juntos, num exemplo.
+             1) chega uma mensagem no WhatsApp e o atendente de IA responde;
+             2) o pedido entra sozinho na planilha;
+             3) o dono recebe um resumo.
+             Um sinal sobe pelas trilhas em degraus, do laranja (esperando) ao
+             verde (feito). O JavaScript repete com outros exemplos, que ficam
+             em js/config.js (cenarios). O que está escrito aqui é o primeiro
+             exemplo, já pronto: é o que aparece sem JavaScript. -->
+        <figure class="maquina">
+          <div class="maquina__palco" aria-hidden="true" data-maquina>
+            <svg class="maquina__trilhas" viewBox="0 0 620 600" focusable="false">
+              <path class="trilha" data-trilha d="M300 473 H380 V328"/>
+              <path class="trilha" data-trilha d="M530 243 H580 V140"/>
+              <circle class="sinal" data-sinal r="5" cx="-40" cy="-40"/>
+            </svg>
+
+            <div class="estacao estacao--whats">
+              <div class="estacao__topo">
+                <span class="zap__avatar">PR</span>
+                <span class="estacao__nome"><b>Pinturas e Reformas</b><span class="estado estado--feito" data-estado>IA respondeu</span></span>
+              </div>
+              <ol class="estacao__chat" data-chat>
+                <li class="bolha bolha--cliente">Boa noite! Vocês fazem pintura de apartamento?<time>23:14</time></li>
+                <li class="bolha bolha--ia">Fazemos sim! Qual é o bairro e quantos cômodos?<time>23:14 <span class="vistos">✓✓</span></time></li>
+                <li class="bolha bolha--cliente">Águas Claras, 3 quartos e sala.<time>23:15</time></li>
+                <li class="bolha bolha--ia">Anotado! A visita pode ser sábado, às 9h?<time>23:15 <span class="vistos">✓✓</span></time></li>
+              </ol>
+            </div>
+
+            <div class="estacao estacao--planilha">
+              <div class="estacao__topo">
+                <span class="icone-planilha"></span>
+                <span class="estacao__nome"><b>Pedidos de orçamento</b><span class="estado estado--feito" data-estado>planilha atualizada</span></span>
+              </div>
+              <table class="mini-planilha">
+                <thead><tr><th>Cliente</th><th>Serviço</th><th>Bairro</th><th>Visita</th></tr></thead>
+                <tbody data-linhas>
+                  <tr><td>Carla</td><td>Pintura</td><td>Asa Sul</td><td>Qui, 15h</td></tr>
+                  <tr><td>Roberto</td><td>Gesso</td><td>Guará</td><td>Sex, 8h</td></tr>
+                  <tr class="linha--nova"><td>Ana</td><td>Pintura</td><td>Águas Claras</td><td>Sáb, 9h</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="estacao estacao--resumo">
+              <div class="estacao__topo">
+                <span class="icone-resumo"></span>
+                <span class="estacao__nome"><b>Resumo para o dono</b><span class="estado estado--feito" data-estado>enviado às 07:00</span></span>
+              </div>
+              <p class="estacao__resumo" data-resumo>Pedido novo de madrugada: Ana, pintura em Águas Claras. Visita no sábado, às 9h.</p>
+            </div>
+          </div>
+          <figcaption class="maquina__legenda">Exemplo: um pedido de orçamento chega de madrugada no WhatsApp. O atendente de IA responde, o pedido entra sozinho na planilha e, de manhã, o dono recebe um resumo.</figcaption>
+        </figure>
       </div>
     </section>
     <!-- ===== FIM: INICIO ===== -->
 
     <!-- ===== SEÇÃO: SERVICOS ===== -->
-    <section class="secao secao--branca vivo vivo--claro" id="servicos" aria-labelledby="titulo-servicos">
-      <div class="fundo-vivo fundo-vivo--claro" aria-hidden="true">
-        <span class="fundo-vivo__luz fundo-vivo__luz--azul"></span>
-        <span class="fundo-vivo__luz fundo-vivo__luz--laranja"></span>
-        <span class="fundo-vivo__luz fundo-vivo__luz--verde"></span>
-        <canvas class="fundo-vivo__rede" data-rede data-tema="claro"></canvas>
-      </div>
+    <!-- Cada serviço tem uma demonstração que a pessoa pode usar (à esquerda
+         ou à direita) e o texto que explica o serviço. -->
+    <section class="secao" id="servicos" aria-labelledby="titulo-servicos">
       <div class="container">
+        <div class="marco" aria-hidden="true"></div>
         <div class="secao__intro">
           <h2 id="titulo-servicos">O que a Upgrade Lab faz</h2>
           <p>Três jeitos de a tecnologia trabalhar pela sua empresa: um site que traz
@@ -150,75 +201,184 @@
             que fazem o trabalho repetido por você. Você contrata só o que a sua empresa precisa.</p>
         </div>
 
-        <div class="servicos__grade">
+        <div class="servicos__lista">
+          <!-- ---------- Site profissional ---------- -->
           <article class="cartao">
-            <div class="cartao__arte cartao__arte--site" aria-hidden="true">
-              <div class="arte-navegador">
-                <div class="arte-navegador__barra"><span></span><span></span><span></span></div>
-                <div class="arte-navegador__tela">
-                  <i class="arte-linha"></i>
-                  <i class="arte-bloco"></i>
-                  <i class="arte-botao"></i>
-                  <div class="arte-grade"><b></b><b></b><b></b></div>
+            <div class="cartao__texto">
+              <h3>Site profissional</h3>
+              <p class="cartao__dor">Seu cliente te procura no Google e não te acha?</p>
+              <p class="cartao__oque">É a página da sua empresa na internet: aparece no Google, passa confiança e leva o cliente direto ao seu WhatsApp.</p>
+              <ul class="lista-check">
+                <li>Feito para abrir rápido no celular</li>
+                <li>Botão de WhatsApp em todas as partes</li>
+                <li>Aparece no Google para quem busca na sua cidade</li>
+                <li>No ar em até 10 dias</li>
+              </ul>
+              <div class="cartao__acoes">
+                <a class="botao" data-wa="sites"
+                   href="https://wa.me/5561981788041?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20quero%20saber%20sobre%20um%20site%20para%20o%20meu%20neg%C3%B3cio."
+                   target="_blank" rel="noopener">Quero um site</a>
+                <button class="cartao__detalhes" type="button" data-painel aria-haspopup="dialog" aria-controls="painel-sites">Ver detalhes</button>
+              </div>
+            </div>
+            <div class="cartao__demo">
+              <p class="demo__dica">Experimente: veja o mesmo site no computador e no celular.</p>
+              <div class="demo-site" data-demo-site data-modo="computador">
+                <div class="demo-site__trocar" role="group" aria-label="Ver o site de exemplo no">
+                  <button type="button" data-tela="computador" aria-pressed="true">Computador</button>
+                  <button type="button" data-tela="celular" aria-pressed="false">Celular</button>
+                </div>
+                <!-- Um site de exemplo, de uma empresa inventada -->
+                <div class="demo-site__palco" aria-hidden="true">
+                  <div class="navegador">
+                    <div class="navegador__barra">
+                      <span class="navegador__bolinhas"><i></i><i></i><i></i></span>
+                      <span class="navegador__endereco">pinturasereformas.com.br</span>
+                    </div>
+                    <div class="mini-site">
+                      <div class="mini-site__topo">
+                        <b class="mini-site__logo">Pinturas e Reformas</b>
+                        <span class="mini-site__menu"><i></i><i></i><i></i></span>
+                      </div>
+                      <div class="mini-site__hero">
+                        <div class="mini-site__texto">
+                          <strong>Pintura e reforma sem sujeira e no prazo</strong>
+                          <span>Orçamento sem compromisso, com visita marcada pelo WhatsApp.</span>
+                          <em class="mini-site__botao">Pedir orçamento no WhatsApp</em>
+                        </div>
+                        <div class="mini-site__foto"></div>
+                      </div>
+                      <div class="mini-site__servicos">
+                        <span class="mini-site__servico mini-site__servico--pintura">Pintura</span>
+                        <span class="mini-site__servico mini-site__servico--eletrica">Elétrica</span>
+                        <span class="mini-site__servico mini-site__servico--gesso">Gesso</span>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="busca">
+                    <div class="busca__campo">pintor em águas claras</div>
+                    <div class="busca__resultado">
+                      <small>pinturasereformas.com.br</small>
+                      <b>Pinturas e Reformas | Pintura em Águas Claras</b>
+                      <span>Orçamento sem compromisso pelo WhatsApp. Pintura, elétrica e gesso.</span>
+                    </div>
+                  </div>
                 </div>
               </div>
             </div>
-            <h3><button class="cartao__abrir" type="button" data-painel aria-haspopup="dialog" aria-controls="painel-sites">Site profissional</button></h3>
-            <span class="cartao__dica" aria-hidden="true">Ver detalhes</span>
-            <p class="cartao__dor">Seu cliente te procura no Google e não te acha?</p>
-            <p class="cartao__oque">É a página da sua empresa na internet: aparece no Google, passa confiança e leva o cliente direto ao seu WhatsApp.</p>
-            <ul class="lista-check">
-              <li>Feito para abrir rápido no celular</li>
-              <li>Botão de WhatsApp em todas as partes</li>
-              <li>Aparece no Google para quem busca na sua cidade</li>
-              <li>No ar em até 10 dias</li>
-            </ul>
-            <a class="botao botao--contorno" data-wa="sites"
-               href="https://wa.me/5561981788041?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20quero%20saber%20sobre%20um%20site%20para%20o%20meu%20neg%C3%B3cio."
-               target="_blank" rel="noopener">Quero um site</a>
           </article>
 
-
+          <!-- ---------- Atendente de IA ---------- -->
           <article class="cartao">
-            <div class="cartao__arte cartao__arte--whats" aria-hidden="true">
-              <div class="arte-chat">
-                <span class="arte-bolha arte-bolha--cliente">Vocês fazem orçamento hoje?</span>
-                <span class="arte-bolha arte-bolha--robo">Fazemos sim! Em qual cidade?<em>✓✓</em></span>
+            <div class="cartao__texto">
+              <h3>Atendente de IA 24h no WhatsApp</h3>
+              <p class="cartao__dor">Perde cliente porque demorou para responder?</p>
+              <p class="cartao__oque">É um programa com inteligência artificial que conversa no seu WhatsApp como um atendente. Trabalha 24 horas, não falta, não tem 13º e custa uma fração de um funcionário.</p>
+              <ul class="lista-check">
+                <li>Tira as dúvidas de sempre</li>
+                <li>Anota os dados do pedido de orçamento</li>
+                <li>Agenda visitas e horários</li>
+                <li>Relatório do mês com o que aconteceu</li>
+              </ul>
+              <div class="cartao__acoes">
+                <a class="botao" data-wa="whatsappIA"
+                   href="https://wa.me/5561981788041?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20quero%20saber%20sobre%20o%20atendimento%20autom%C3%A1tico%20no%20WhatsApp."
+                   target="_blank" rel="noopener">Quero no meu WhatsApp</a>
+                <button class="cartao__detalhes" type="button" data-painel aria-haspopup="dialog" aria-controls="painel-whatsapp">Ver detalhes</button>
               </div>
             </div>
-            <h3><button class="cartao__abrir" type="button" data-painel aria-haspopup="dialog" aria-controls="painel-whatsapp">Atendente de IA 24h no WhatsApp</button></h3>
-            <span class="cartao__dica" aria-hidden="true">Ver detalhes</span>
-            <p class="cartao__dor">Perde cliente porque demorou para responder?</p>
-            <p class="cartao__oque">É um programa com inteligência artificial que conversa no seu WhatsApp como um atendente. Trabalha 24 horas, não falta, não tem 13º e custa uma fração de um funcionário.</p>
-            <ul class="lista-check">
-              <li>Tira as dúvidas de sempre</li>
-              <li>Anota os dados do pedido de orçamento</li>
-              <li>Agenda visitas e horários</li>
-              <li>Relatório do mês com o que aconteceu</li>
-            </ul>
-            <a class="botao botao--contorno" data-wa="whatsappIA"
-               href="https://wa.me/5561981788041?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20quero%20saber%20sobre%20o%20atendimento%20autom%C3%A1tico%20no%20WhatsApp."
-               target="_blank" rel="noopener">Quero no meu WhatsApp</a>
-          </article>
-          <article class="cartao">
-            <div class="cartao__arte cartao__arte--auto" aria-hidden="true">
-              <div class="arte-pdf">PDF</div>
-              <span class="arte-seta"></span>
-              <div class="arte-planilha"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+            <div class="cartao__demo">
+              <p class="demo__dica">Simulação: toque numa pergunta e veja como o atendente responde.</p>
+              <!-- As respostas ficam em data-resposta, em cada botão de pergunta -->
+              <div class="demo-zap" data-demo-atendente>
+                <div class="zap">
+                  <div class="zap__topo">
+                    <span class="zap__avatar" aria-hidden="true">PR</span>
+                    <span class="zap__nome"><b>Pinturas e Reformas</b><small>online</small></span>
+                  </div>
+                  <ol class="zap__conversa" role="log" aria-live="polite" aria-label="Conversa de exemplo" data-conversa>
+                    <li class="zap__msg zap__msg--empresa">Olá! Aqui é o atendimento da Pinturas e Reformas. Como posso ajudar?<time>agora</time></li>
+                  </ol>
+                </div>
+                <div class="demo-zap__perguntas" role="group" aria-label="Perguntas de exemplo">
+                  <button type="button" data-resposta="Depende do tamanho e de como estão as paredes. Me diga quantos cômodos são e o bairro, que eu já anoto o seu pedido de orçamento, sem compromisso.">Quanto custa pintar um apartamento?</button>
+                  <button type="button" data-resposta="Atendemos sim! A visita para o orçamento pode ser no sábado de manhã. Quer que eu marque?">Vocês atendem no sábado?</button>
+                  <button type="button" data-resposta="Claro! Tenho sábado às 9h ou segunda às 14h. Qual horário fica melhor para você?">Quero marcar uma visita</button>
+                  <button type="button" data-resposta="Tudo bem! Já avisei o responsável, e ele continua a conversa com você por aqui.">Quero falar com uma pessoa</button>
+                </div>
+              </div>
             </div>
-            <h3><button class="cartao__abrir" type="button" data-painel aria-haspopup="dialog" aria-controls="painel-automacoes">Automações sob medida</button></h3>
-            <span class="cartao__dica" aria-hidden="true">Ver detalhes</span>
-            <p class="cartao__dor">Passa horas fazendo a mesma tarefa no computador?</p>
-            <p class="cartao__oque">É um programa feito para a sua empresa que faz sozinho o trabalho repetido: copiar dados, montar planilhas, conferir pagamentos.</p>
-            <ul class="lista-check">
-              <li>Dados de PDF e notas direto para a planilha</li>
-              <li>Relatórios que se montam sozinhos</li>
-              <li>Boletos e pagamentos organizados e conferidos</li>
-              <li>Avisos automáticos para clientes e equipe</li>
-            </ul>
-            <a class="botao botao--contorno" data-wa="automacoes"
-               href="https://wa.me/5561981788041?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20quero%20automatizar%20uma%20tarefa%20da%20minha%20empresa."
-               target="_blank" rel="noopener">Quero automatizar</a>
+          </article>
+
+          <!-- ---------- Automações ---------- -->
+          <article class="cartao">
+            <div class="cartao__texto">
+              <h3>Automações sob medida</h3>
+              <p class="cartao__dor">Passa horas fazendo a mesma tarefa no computador?</p>
+              <p class="cartao__oque">É um programa feito para a sua empresa que faz sozinho o trabalho repetido: copiar dados, montar planilhas, conferir pagamentos.</p>
+              <ul class="lista-check">
+                <li>Dados de PDF e notas direto para a planilha</li>
+                <li>Relatórios que se montam sozinhos</li>
+                <li>Boletos e pagamentos organizados e conferidos</li>
+                <li>Avisos automáticos para clientes e equipe</li>
+              </ul>
+              <div class="cartao__acoes">
+                <a class="botao" data-wa="automacoes"
+                   href="https://wa.me/5561981788041?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20quero%20automatizar%20uma%20tarefa%20da%20minha%20empresa."
+                   target="_blank" rel="noopener">Quero automatizar</a>
+                <button class="cartao__detalhes" type="button" data-painel aria-haspopup="dialog" aria-controls="painel-automacoes">Ver detalhes</button>
+              </div>
+            </div>
+            <div class="cartao__demo">
+              <p class="demo__dica">Experimente: aperte o botão e veja as notas virarem planilha.</p>
+              <!-- As notas são de exemplo. A planilha já vem preenchida no HTML
+                   (é o que aparece sem JavaScript); o JavaScript esvazia e
+                   preenche de novo quando a automação "roda". -->
+              <div class="demo-auto" data-demo-automacao>
+                <div class="demo-auto__mesa">
+                  <ol class="demo-auto__notas" aria-label="Notas fiscais de exemplo">
+                    <li class="nota" data-fornecedor="Tintas Cor Viva" data-vencimento="10/12" data-valor="1.250,00">
+                      <span class="nota__tipo">Nota fiscal</span>
+                      <b class="nota__numero">Nº 1023</b>
+                      <span class="nota__linha"><span>Fornecedor</span> Tintas Cor Viva</span>
+                      <span class="nota__linha"><span>Vencimento</span> 10/12</span>
+                      <span class="nota__linha"><span>Valor</span> 1.250,00</span>
+                    </li>
+                    <li class="nota" data-fornecedor="Elétrica Central" data-vencimento="12/12" data-valor="480,90">
+                      <span class="nota__tipo">Nota fiscal</span>
+                      <b class="nota__numero">Nº 1024</b>
+                      <span class="nota__linha"><span>Fornecedor</span> Elétrica Central</span>
+                      <span class="nota__linha"><span>Vencimento</span> 12/12</span>
+                      <span class="nota__linha"><span>Valor</span> 480,90</span>
+                    </li>
+                    <li class="nota" data-fornecedor="Gesso Forte" data-vencimento="15/12" data-valor="2.310,00">
+                      <span class="nota__tipo">Nota fiscal</span>
+                      <b class="nota__numero">Nº 1025</b>
+                      <span class="nota__linha"><span>Fornecedor</span> Gesso Forte</span>
+                      <span class="nota__linha"><span>Vencimento</span> 15/12</span>
+                      <span class="nota__linha"><span>Valor</span> 2.310,00</span>
+                    </li>
+                  </ol>
+                  <span class="demo-auto__seta" aria-hidden="true"></span>
+                  <div class="planilha">
+                    <div class="planilha__topo"><span class="icone-planilha" aria-hidden="true"></span>Contas a pagar</div>
+                    <table>
+                      <caption class="visualmente-escondido">Planilha de contas a pagar, de exemplo</caption>
+                      <thead><tr><th scope="col">Fornecedor</th><th scope="col">Vencimento</th><th scope="col">Valor</th></tr></thead>
+                      <tbody data-planilha>
+                        <tr><td>Tintas Cor Viva</td><td>10/12</td><td>1.250,00</td></tr>
+                        <tr><td>Elétrica Central</td><td>12/12</td><td>480,90</td></tr>
+                        <tr><td>Gesso Forte</td><td>15/12</td><td>2.310,00</td></tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+                <div class="demo-auto__comandos">
+                  <button class="botao botao--contorno demo-auto__rodar" type="button" data-rodar>Rodar automação</button>
+                  <ol class="demo-auto__registro" role="log" aria-live="polite" aria-label="Registro da automação" data-registro></ol>
+                </div>
+              </div>
+            </div>
           </article>
         </div>
 
@@ -229,7 +389,7 @@
           Eu digo o que faz sentido para a sua empresa, mesmo que não seja contratar nada.</p>
         </div>
 
-        <!-- Painéis: abrem no meio da tela quando a pessoa clica num cartão.
+        <!-- Painéis: abrem no meio da tela quando a pessoa clica em "Ver detalhes".
              Cada um mostra em detalhe o que entra no serviço. -->
         <dialog class="painel" id="painel-sites" aria-labelledby="titulo-painel-sites">
           <div class="painel__topo">
@@ -372,17 +532,15 @@
 
 
     <!-- ===== SEÇÃO: COMO_FUNCIONA ===== -->
-    <section class="secao secao--escura vivo" id="como-funciona" aria-labelledby="titulo-como">
-      <div class="fundo-vivo" aria-hidden="true">
-        <span class="fundo-vivo__luz fundo-vivo__luz--azul"></span>
-        <span class="fundo-vivo__luz fundo-vivo__luz--laranja"></span>
-        <span class="fundo-vivo__luz fundo-vivo__luz--verde"></span>
-        <canvas class="fundo-vivo__rede" data-rede></canvas>
-      </div>
+    <!-- Os quatro passos formam uma escada: cada degrau só acende
+         quando o anterior deu certo (com "reduzir movimento", já
+         aparecem todos acesos). -->
+    <section class="secao" id="como-funciona" aria-labelledby="titulo-como">
       <div class="container">
+        <div class="marco" aria-hidden="true"></div>
         <div class="secao__intro">
           <h2 id="titulo-como">Como funciona</h2>
-          <p>Para pequenas e médias empresas, o caminho é sempre o mesmo, e você acompanha cada etapa.</p>
+          <p>Para pequenas e médias empresas, o caminho é sempre o mesmo, e você acompanha cada etapa. Um degrau só começa quando o anterior deu certo.</p>
         </div>
         <div class="abas" role="tablist" aria-label="Escolha o serviço">
           <button class="aba" type="button" role="tab" id="aba-site" aria-controls="como-site" aria-selected="true" tabindex="0">Site profissional</button>
@@ -391,7 +549,7 @@
         </div>
         <div class="como__painel" id="como-site" role="tabpanel" aria-labelledby="aba-site" tabindex="0">
           <h3 class="como__titulo">Site profissional</h3>
-          <ol class="passos">
+          <ol class="passos escada">
             <li class="passo">
               <h4>Conversa</h4>
               <p>Você me conta o que a sua empresa faz, para quem vende e o que o cliente precisa achar no site. Depois me manda os textos, as fotos e os contatos. Se não tiver tudo pronto, eu ajudo a montar.</p>
@@ -412,7 +570,7 @@
         </div>
         <div class="como__painel" id="como-atendente" role="tabpanel" aria-labelledby="aba-atendente" tabindex="0">
           <h3 class="como__titulo">Atendente de IA 24h no WhatsApp</h3>
-          <ol class="passos">
+          <ol class="passos escada">
             <li class="passo">
               <h4>Conversa</h4>
               <p>Você me conta as perguntas que mais chegam, os preços, os horários e como é o seu atendimento hoje. É com isso que o atendente aprende a falar como a sua empresa.</p>
@@ -433,7 +591,7 @@
         </div>
         <div class="como__painel" id="como-automacoes" role="tabpanel" aria-labelledby="aba-automacoes" tabindex="0">
           <h3 class="como__titulo">Automações sob medida</h3>
-          <ol class="passos">
+          <ol class="passos escada">
             <li class="passo">
               <h4>Conversa</h4>
               <p>Você me mostra, na tela, como faz a tarefa hoje: de onde vêm os dados, para onde vão e quanto tempo isso leva.</p>
@@ -461,14 +619,9 @@
          Para mostrar: em js/config.js, mude mostrarPortfolio para true
          (o link "Projetos" do menu aparece junto).
          NUNCA coloque números inventados aqui. -->
-    <section class="secao secao--branca vivo vivo--claro" id="projetos" aria-labelledby="titulo-projetos" hidden>
-      <div class="fundo-vivo fundo-vivo--claro" aria-hidden="true">
-        <span class="fundo-vivo__luz fundo-vivo__luz--azul"></span>
-        <span class="fundo-vivo__luz fundo-vivo__luz--laranja"></span>
-        <span class="fundo-vivo__luz fundo-vivo__luz--verde"></span>
-        <canvas class="fundo-vivo__rede" data-rede data-tema="claro"></canvas>
-      </div>
+    <section class="secao" id="projetos" aria-labelledby="titulo-projetos" hidden>
       <div class="container">
+        <div class="marco" aria-hidden="true"></div>
         <div class="secao__intro">
           <h2 id="titulo-projetos">Projetos entregues</h2>
           <p>Trabalhos reais, no ar, que você pode abrir e conferir.</p>
@@ -476,6 +629,7 @@
         <div class="projetos__grade">
           <!-- Modelo de projeto: copie este bloco (do <article> ao </article>) para cada cliente.
                Imagem: foto da tela do site, recortada em 8:5, salva com 960x600 em WebP.
+               Na barra do navegador, escreva o endereço do site do cliente.
                No style, --case-fundo é a cor do fundo dessa foto (preenche a sobra no computador).
                Antes e depois: só com números REAIS medidos no cliente. Modelo:
               <div class="case__numeros">
@@ -483,8 +637,14 @@
                 <div><span class="case__rotulo">Depois</span><span class="case__valor">...</span></div>
               </div> -->
           <article class="case">
-            <img class="case__imagem" src="img/projeto-portfolio-marlon.webp" width="960" height="600" style="--case-fundo: #0C101C"
-                 alt="Página inicial do portfólio de Marlon Henrique, com foto e o título Cientista de Dados" loading="lazy">
+            <div class="case__tela">
+              <div class="navegador__barra" aria-hidden="true">
+                <span class="navegador__bolinhas"><i></i><i></i><i></i></span>
+                <span class="navegador__endereco">marlon99henrique.github.io</span>
+              </div>
+              <img class="case__imagem" src="img/projeto-portfolio-marlon.webp" width="960" height="600" style="--case-fundo: #0C101C"
+                   alt="Página inicial do portfólio de Marlon Henrique, com foto e o título Cientista de Dados" loading="lazy">
+            </div>
             <div class="case__corpo">
               <h3>Portfólio de Ciência de Dados</h3>
               <p class="case__ramo">Site pessoal de Marlon Henrique</p>
@@ -504,14 +664,9 @@
     <!-- ===== FIM: PROJETOS ===== -->
 
     <!-- ===== SEÇÃO: SOBRE ===== -->
-    <section class="secao secao--escura vivo" id="sobre" aria-labelledby="titulo-sobre">
-      <div class="fundo-vivo" aria-hidden="true">
-        <span class="fundo-vivo__luz fundo-vivo__luz--azul"></span>
-        <span class="fundo-vivo__luz fundo-vivo__luz--laranja"></span>
-        <span class="fundo-vivo__luz fundo-vivo__luz--verde"></span>
-        <canvas class="fundo-vivo__rede" data-rede></canvas>
-      </div>
+    <section class="secao" id="sobre" aria-labelledby="titulo-sobre">
       <div class="container">
+        <div class="marco" aria-hidden="true"></div>
         <!-- Em cima: foto ao lado do texto. Embaixo: a linha do tempo, deitada. -->
         <div class="sobre__grade">
           <figure class="sobre__retrato">
@@ -551,14 +706,9 @@
     <!-- ===== FIM: SOBRE ===== -->
 
     <!-- ===== SEÇÃO: PERGUNTAS ===== -->
-    <section class="secao secao--branca vivo vivo--claro" id="perguntas" aria-labelledby="titulo-perguntas">
-      <div class="fundo-vivo fundo-vivo--claro" aria-hidden="true">
-        <span class="fundo-vivo__luz fundo-vivo__luz--azul"></span>
-        <span class="fundo-vivo__luz fundo-vivo__luz--laranja"></span>
-        <span class="fundo-vivo__luz fundo-vivo__luz--verde"></span>
-        <canvas class="fundo-vivo__rede" data-rede data-tema="claro"></canvas>
-      </div>
-      <div class="container perguntas__grade">
+    <section class="secao" id="perguntas" aria-labelledby="titulo-perguntas">
+      <div class="container">
+        <div class="marco" aria-hidden="true"></div>
         <h2 id="titulo-perguntas">Perguntas frequentes</h2>
         <div class="perguntas__lista">
           <details>
@@ -603,40 +753,53 @@
     <!-- ===== FIM: PERGUNTAS ===== -->
 
     <!-- ===== SEÇÃO: CONTATO ===== -->
-    <section class="secao secao--escura vivo" id="contato" aria-labelledby="titulo-contato">
-      <div class="fundo-vivo fundo-vivo--contato" aria-hidden="true">
-        <span class="fundo-vivo__luz fundo-vivo__luz--azul"></span>
-        <span class="fundo-vivo__luz fundo-vivo__luz--laranja"></span>
-        <span class="fundo-vivo__luz fundo-vivo__luz--verde"></span>
-        <canvas class="fundo-vivo__rede" data-rede></canvas>
-      </div>
-      <div class="container contato__grade">
-        <div>
-          <h2 id="titulo-contato">Pronto para dar o upgrade?</h2>
-          <p>Conte rapidinho sobre a sua empresa. O formulário abre o WhatsApp com a mensagem já escrita, e você só aperta enviar.</p>
-          <p>Prefere ir direto? Também dá.</p>
-          <a class="botao botao--contorno" data-wa="final"
-             href="https://wa.me/5561981788041?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20quero%20um%20or%C3%A7amento%20sem%20compromisso."
-             target="_blank" rel="noopener">Chamar direto no WhatsApp</a>
-        </div>
+    <section class="secao contato" id="contato" aria-labelledby="titulo-contato">
+      <div class="container">
+        <div class="marco" aria-hidden="true"></div>
+        <div class="contato__grade">
+          <div class="contato__texto">
+            <h2 id="titulo-contato">Pronto para dar o upgrade?</h2>
+            <p>Conte rapidinho sobre a sua empresa. O formulário abre o WhatsApp com a mensagem já escrita, e você só aperta enviar.</p>
+            <p>Prefere ir direto? Também dá.</p>
+            <a class="botao botao--contorno" data-wa="final"
+               href="https://wa.me/5561981788041?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20quero%20um%20or%C3%A7amento%20sem%20compromisso."
+               target="_blank" rel="noopener">Chamar direto no WhatsApp</a>
+          </div>
 
-        <form class="formulario" id="form-contato">
-          <div class="campo">
-            <label for="campo-nome">Seu nome</label>
-            <input id="campo-nome" name="nome" type="text" autocomplete="name" required>
+          <form class="formulario" id="form-contato">
+            <div class="campo">
+              <label for="campo-nome">Seu nome</label>
+              <input id="campo-nome" name="nome" type="text" autocomplete="name" required>
+            </div>
+            <div class="campo">
+              <label for="campo-negocio">Qual é a sua empresa?</label>
+              <input id="campo-negocio" name="negocio" type="text" placeholder="Ex.: reformas, clínica" required>
+            </div>
+            <div class="campo">
+              <label for="campo-precisa">O que está tomando o seu tempo? <span class="campo__opcional">(opcional)</span></label>
+              <textarea id="campo-precisa" name="precisa" rows="4" placeholder="Ex.: demoro para responder orçamento no WhatsApp; passo horas passando notas para a planilha"></textarea>
+            </div>
+            <p class="form-erro" aria-live="polite"></p>
+            <button class="botao" type="submit">Enviar pelo WhatsApp</button>
+            <p class="formulario__nota">Nada fica guardado no site: o formulário só abre o WhatsApp.</p>
+          </form>
+
+          <!-- Prévia: enquanto a pessoa preenche, a mensagem se monta aqui.
+               É uma cópia do formulário, por isso fica escondida para leitor de tela. -->
+          <div class="previa" aria-hidden="true">
+            <p class="previa__rotulo">A mensagem vai chegar assim no WhatsApp:</p>
+            <div class="zap zap--previa">
+              <div class="zap__topo">
+                <span class="zap__avatar zap__avatar--marca">UL</span>
+                <span class="zap__nome"><b>Upgrade Lab</b><small>online</small></span>
+              </div>
+              <div class="zap__conversa">
+                <span class="zap__dia">Hoje</span>
+                <p class="zap__msg zap__msg--voce" data-previa>Olá! Meu nome é <span class="previa__vazio">seu nome</span>. Minha empresa: <span class="previa__vazio">sua empresa</span>.</p>
+              </div>
+            </div>
           </div>
-          <div class="campo">
-            <label for="campo-negocio">Qual é a sua empresa?</label>
-            <input id="campo-negocio" name="negocio" type="text" placeholder="Ex.: reformas, clínica" required>
-          </div>
-          <div class="campo">
-            <label for="campo-precisa">O que está tomando o seu tempo? <span class="campo__opcional">(opcional)</span></label>
-            <textarea id="campo-precisa" name="precisa" rows="4" placeholder="Ex.: demoro para responder orçamento no WhatsApp; passo horas passando notas para a planilha"></textarea>
-          </div>
-          <p class="form-erro" aria-live="polite"></p>
-          <button class="botao" type="submit">Enviar pelo WhatsApp</button>
-          <p class="formulario__nota">Nada fica guardado no site: o formulário só abre o WhatsApp.</p>
-        </form>
+        </div>
       </div>
     </section>
     <!-- ===== FIM: CONTATO ===== -->
@@ -650,7 +813,13 @@
       <div>
         <a class="marca" href="index.html">
           <svg class="marca__icone" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
-            <path d="M4 26h8v-7h8v-7h8" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+            <defs>
+              <linearGradient id="degrade-marca-rodape" x1="0" y1="1" x2="1" y2="0">
+                <stop offset="0" stop-color="#FF8A2B"/>
+                <stop offset="1" stop-color="#2ED3A0"/>
+              </linearGradient>
+            </defs>
+            <path d="M4 26h8v-7h8v-7h8" fill="none" stroke="url(#degrade-marca-rodape)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
           </svg>
           <span class="marca__nome">Upgrade Lab</span>
         </a>
