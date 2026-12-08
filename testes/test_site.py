@@ -258,24 +258,25 @@ class TestConteudo(unittest.TestCase):
 
     def test_perguntas(self):
         s = trecho("perguntas")
-        self.assertEqual(len(s.todas("details")), 9)
+        self.assertEqual(len(s.todas("details")), 8)
         perguntas = re.findall(r"<summary[^>]*>(.*?)</summary>",
                                ler("index.html"), re.S)
         esperado = ["Quanto custa", "Quanto tempo", "entender de tecnologia",
-                    "fora de Brasília", "automatizar", "oficial",
+                    "fora de Brasília", "automatizar",
                     "trocar meu número", "fidelidade", "dados"]
-        self.assertEqual(len(perguntas), 9)
+        self.assertEqual(len(perguntas), 8)
         for pergunta, trecho_esperado in zip(perguntas, esperado):
             self.assertIn(trecho_esperado, pergunta)
         texto = s.texto_limpo
-        # só o atendente é mensal (decisão do Marlon em 2026-12-07)
-        self.assertIn("O atendente de IA é mensal", texto)
+        # só o agente de IA é mensal (decisões do Marlon em 2026-12-07 e 2026-12-08)
+        self.assertIn("O agente de IA é mensal", texto)
         self.assertNotIn("É mensal, sem fidelidade", texto)
         self.assertIn('href="privacidade.html"', ler("index.html")[ler("index.html").index('id="perguntas"'):])
 
     def test_sem_preco(self):
         # O iFood pode aparecer: o Marlon pediu para citar que trabalha lá (2026-12-07)
-        proibidos = ["r$", "adesão", "a partir de", "chatbot", "landing page"]
+        # "chatbot" saiu da lista: virou um tipo vendido (decisão do Marlon em 2026-12-08)
+        proibidos = ["r$", "adesão", "a partir de", "landing page"]
         for arquivo in arquivos_do_site():
             texto = arquivo.read_text(encoding="utf-8").lower()
             for palavra in proibidos:
@@ -813,6 +814,7 @@ class TestRepaginada(unittest.TestCase):
 # ---------------------------------------------------------------- Tipos em "Como funciona" (2026-12-08)
 TIPOS = {
     "como-site": ["tipo-pagina-unica", "tipo-institucional", "tipo-catalogo"],
+    "como-atendente": ["tipo-chatbot", "tipo-agente"],
 }
 
 
@@ -860,6 +862,28 @@ class TestTiposComoFunciona(unittest.TestCase):
         cat = trecho("tipo-catalogo")
         self.assertGreaterEqual(len([a for a in cat.todas("button") if "data-produto" in a]), 3)
         self.assertIn("Vi no site e quero", corpo_da_funcao(js, "iniciarDemoCatalogo"))
+
+    def test_whatsapp_sem_plataforma_e_com_novo_nome(self):
+        # o Marlon ainda não escolheu a plataforma (2026-12-08): o site não fala dela
+        for arquivo in arquivos_do_site():
+            self.assertNotIn("plataforma", arquivo.read_text(encoding="utf-8").lower(), arquivo.name)
+        html = ler("index.html")
+        self.assertNotIn("Atendente de IA 24h no WhatsApp", html)
+        self.assertGreaterEqual(html.count("Atendimento 24h no WhatsApp"), 4)
+
+    def test_chatbot_tem_menu_e_agente_entende_texto_solto(self):
+        bot = trecho("tipo-chatbot")
+        opcoes = [a for a in bot.todas("button") if "data-resposta" in a]
+        self.assertGreaterEqual(len(opcoes), 3)
+        self.assertIn("Chatbot de mensagens automáticas", bot.texto_limpo)
+        agente = trecho("tipo-agente")
+        self.assertIn("Agente de IA", agente.texto_limpo)
+        self.assertGreaterEqual(len([a for a in agente.todas("button") if "data-resposta" in a]), 3)
+        for t in (bot, agente):
+            self.assertEqual(len(t.com_classe("demo-zap")), 1)
+            self.assertNotIn("textarea", [tag for tag, _ in t.tags], "sem caixa de texto livre")
+            respostas = " ".join(a["data-resposta"] for a in t.todas("button") if "data-resposta" in a)
+            self.assertIn("responsável", respostas, "os dois passam a conversa para o dono")
 
 
 if __name__ == "__main__":

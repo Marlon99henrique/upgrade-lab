@@ -271,7 +271,7 @@
           <!-- ---------- Atendente de IA ---------- -->
           <article class="cartao">
             <div class="cartao__texto">
-              <h3>Atendente de IA 24h no WhatsApp</h3>
+              <h3>Atendimento 24h no WhatsApp</h3>
               <p class="cartao__dor">Perde cliente porque demorou para responder?</p>
               <p class="cartao__oque">Atendimento inteligente 24 horas, respostas rápidas e menos oportunidades perdidas. Sua equipe ganha tempo para cuidar do que realmente precisa de atenção humana.</p>
               <ul class="lista-check">
@@ -425,7 +425,7 @@
 
         <dialog class="painel painel--largo" id="painel-whatsapp" aria-labelledby="titulo-painel-whatsapp">
           <div class="painel__topo">
-            <h2 id="titulo-painel-whatsapp">Atendente de IA 24h no WhatsApp</h2>
+            <h2 id="titulo-painel-whatsapp">Atendimento 24h no WhatsApp</h2>
             <button class="painel__fechar" type="button" data-fechar aria-label="Fechar">
               <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
             </button>
@@ -544,7 +544,7 @@
         </div>
         <div class="abas" role="tablist" aria-label="Escolha o serviço">
           <button class="aba" type="button" role="tab" id="aba-site" aria-controls="como-site" aria-selected="true" tabindex="0">Site profissional</button>
-          <button class="aba" type="button" role="tab" id="aba-atendente" aria-controls="como-atendente" aria-selected="false" tabindex="-1">Atendente de IA 24h no WhatsApp</button>
+          <button class="aba" type="button" role="tab" id="aba-atendente" aria-controls="como-atendente" aria-selected="false" tabindex="-1">Atendimento 24h no WhatsApp</button>
           <button class="aba" type="button" role="tab" id="aba-automacoes" aria-controls="como-automacoes" aria-selected="false" tabindex="-1">Automações sob medida</button>
         </div>
         <div class="como__painel" id="como-site" role="tabpanel" aria-labelledby="aba-site" tabindex="0">
@@ -704,7 +704,74 @@
           </ol>
         </div>
         <div class="como__painel" id="como-atendente" role="tabpanel" aria-labelledby="aba-atendente" tabindex="0">
-          <h3 class="como__titulo">Atendente de IA 24h no WhatsApp</h3>
+          <h3 class="como__titulo">Atendimento 24h no WhatsApp</h3>
+          <div class="tipos" role="group" aria-label="Tipos de atendimento no WhatsApp" data-tipos>
+            <button type="button" data-tipo aria-controls="tipo-chatbot" aria-pressed="true">Chatbot de mensagens automáticas</button>
+            <button type="button" data-tipo aria-controls="tipo-agente" aria-pressed="false">Agente de IA</button>
+          </div>
+
+          <div class="tipo" id="tipo-chatbot">
+            <div class="tipo__texto">
+              <h4 class="tipo__nome">Chatbot de mensagens automáticas</h4>
+              <p class="tipo__para">A opção mais simples, para quem recebe sempre as mesmas perguntas.</p>
+              <ul class="lista-check">
+                <li>Menu com opções numeradas</li>
+                <li>Respostas prontas, na hora, a qualquer hora</li>
+                <li>Passa a conversa para você quando precisa</li>
+              </ul>
+            </div>
+            <div class="tipo__demo">
+              <p class="demo__dica">Simulação: toque numa opção do menu, como o cliente faria.</p>
+              <div class="demo-zap" data-demo-atendente>
+                <div class="zap">
+                  <div class="zap__topo">
+                    <span class="zap__avatar" aria-hidden="true">PR</span>
+                    <span class="zap__nome"><b>Pinturas e Reformas</b><small>online</small></span>
+                  </div>
+                  <ol class="zap__conversa" role="log" aria-live="polite" aria-label="Conversa de exemplo" data-conversa>
+                    <li class="zap__msg zap__msg--empresa">Olá! Aqui é o atendimento da Pinturas e Reformas. Escolha uma opção: 1 – Orçamento · 2 – Horários · 3 – Falar com uma pessoa<time>agora</time></li>
+                  </ol>
+                </div>
+                <div class="demo-zap__perguntas" role="group" aria-label="Mensagens de exemplo">
+                  <button type="button" data-resposta="Para o orçamento, mande o bairro e quantos cômodos são. Nossa equipe retorna com o valor.">1 – Orçamento</button>
+                  <button type="button" data-resposta="Atendemos de segunda a sexta, das 8h às 18h, e no sábado, das 8h às 12h.">2 – Horários</button>
+                  <button type="button" data-resposta="Certo! Já avisei o responsável, e ele continua a conversa com você por aqui.">3 – Falar com uma pessoa</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="tipo" id="tipo-agente">
+            <div class="tipo__texto">
+              <h4 class="tipo__nome">Agente de IA</h4>
+              <p class="tipo__para">O completo: entende o que o cliente escreve e responde como uma pessoa.</p>
+              <ul class="lista-check">
+                <li>Entende frase solta e erro de digitação</li>
+                <li>Agenda visitas e anota pedidos de orçamento</li>
+                <li>Passa a conversa para você quando não sabe responder</li>
+              </ul>
+            </div>
+            <div class="tipo__demo">
+              <p class="demo__dica">Simulação: toque numa mensagem escrita do jeito que o cliente escreve.</p>
+              <div class="demo-zap" data-demo-atendente>
+                <div class="zap">
+                  <div class="zap__topo">
+                    <span class="zap__avatar" aria-hidden="true">PR</span>
+                    <span class="zap__nome"><b>Pinturas e Reformas</b><small>online</small></span>
+                  </div>
+                  <ol class="zap__conversa" role="log" aria-live="polite" aria-label="Conversa de exemplo" data-conversa>
+                    <li class="zap__msg zap__msg--empresa">Olá! Aqui é o atendimento da Pinturas e Reformas. Como posso ajudar?<time>agora</time></li>
+                  </ol>
+                </div>
+                <div class="demo-zap__perguntas" role="group" aria-label="Mensagens de exemplo">
+                  <button type="button" data-resposta="Depende do tamanho e de como estão as paredes. Para 3 quartos, me diga o bairro e se tem sala junto, que eu já anoto o seu pedido de orçamento.">qnto fica pra pintar 3 quarto?</button>
+                  <button type="button" data-resposta="Vamos sim! A visita para o orçamento pode ser no sábado de manhã. Quer que eu marque?">vcs vem sabado?</button>
+                  <button type="button" data-resposta="Claro! Tenho terça às 9h ou quinta às 14h. Qual fica melhor para você?">quero marcar uma visita pra semana q vem</button>
+                  <button type="button" data-resposta="Pode sim! Já avisei o responsável, e ele continua a conversa com você por aqui.">posso falar c alguem?</button>
+                </div>
+              </div>
+            </div>
+          </div>
           <ol class="passos escada">
             <li class="passo">
               <h4>Conversa</h4>
@@ -716,7 +783,7 @@
             </li>
             <li class="passo">
               <h4>Validado</h4>
-              <p>Você testa também, do seu celular, e aprova. Só depois ele começa a atender no WhatsApp da sua empresa, pela plataforma oficial. Quando não souber responder, ele passa a conversa para você.</p>
+              <p>Você testa também, do seu celular, e aprova. Só depois ele começa a atender no WhatsApp da sua empresa. Quando não souber responder, ele passa a conversa para você.</p>
             </li>
             <li class="passo passo--verde">
               <h4>Melhorado</h4>
@@ -848,11 +915,11 @@
         <div class="perguntas__lista">
           <details>
             <summary>Quanto custa?</summary>
-            <p>Depende do que a sua empresa precisa. Você contrata só o que quiser: o site, o atendente de IA, uma automação ou tudo junto. Chame no WhatsApp e receba um orçamento sem compromisso.</p>
+            <p>Depende do que a sua empresa precisa. Você contrata só o que quiser: o site, o atendimento no WhatsApp, uma automação ou tudo junto. Chame no WhatsApp e receba um orçamento sem compromisso.</p>
           </details>
           <details>
             <summary>Quanto tempo leva para ficar pronto?</summary>
-            <p>O site fica no ar em até 10 dias corridos depois que você manda as informações da sua empresa (textos, fotos e contatos). O atendente de IA e as automações dependem do tamanho da tarefa: o prazo é combinado antes de começar.</p>
+            <p>O site fica no ar em até 10 dias corridos depois que você manda as informações da sua empresa (textos, fotos e contatos). O atendimento no WhatsApp e as automações dependem do tamanho da tarefa: o prazo é combinado antes de começar.</p>
           </details>
           <details>
             <summary>Preciso entender de tecnologia?</summary>
@@ -867,16 +934,12 @@
             <p>Quase toda tarefa que se repete e segue uma regra: copiar dados de um lugar para outro, montar relatórios, conferir pagamentos, mandar avisos. Se você faz a mesma coisa toda semana, vale conversar.</p>
           </details>
           <details>
-            <summary>O atendente de IA é oficial e seguro?</summary>
-            <p>Sim. Uso a plataforma oficial do WhatsApp para empresas, da Meta, desde o primeiro dia. Nada de gambiarra que coloque o seu número em risco de bloqueio.</p>
-          </details>
-          <details>
             <summary>Preciso trocar meu número?</summary>
             <p>Depende do seu caso. A gente vê isso juntos na primeira conversa, antes de você decidir qualquer coisa.</p>
           </details>
           <details>
             <summary>Tem contrato de fidelidade?</summary>
-            <p>Não. O atendente de IA é mensal e sem fidelidade: se quiser parar, é só avisar. Para o site e as automações, a forma de pagamento é combinada no orçamento.</p>
+            <p>Não. O agente de IA é mensal e sem fidelidade: se quiser parar, é só avisar. Para o site e as automações, a forma de pagamento é combinada no orçamento.</p>
           </details>
           <details>
             <summary>Meus dados e os dos meus clientes ficam seguros?</summary>
