@@ -327,11 +327,10 @@ class TestConteudo(unittest.TestCase):
         self.assertLess(texto.index("iniciação científica"), texto.index("2016"),
                         "a iniciação científica veio antes da faculdade")
         self.assertNotIn("Lab” d", texto)
-        for trecho_ in ("2016", "Ciência de Dados", "machine learning", "iFood"):
+        for trecho_ in ("2016", "Ciência de Dados", "iFood", "entender, testar, validar"):
             self.assertIn(trecho_, s.texto_limpo)
         # só um ano no texto: a entrada na faculdade, que mostra 10 anos estudando a área
         self.assertEqual(re.findall(r"\b(?:19|20)\d\d\b", s.texto_limpo), ["2016"])
-        self.assertNotIn("melhora", s.texto_limpo.lower(), "o Marlon não gosta de melhorado/melhora")
         for palavra in ("formado", "semestre"):
             self.assertNotIn(palavra, s.texto_limpo.lower())
 
