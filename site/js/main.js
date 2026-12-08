@@ -1021,7 +1021,7 @@ function iniciarDemoEtapas() {
         setTimeout(() => {
           if (!jaUsou) rodar();
         }, 700);
-      }, 0.5);
+      }, 0.3);
     }
   });
 }

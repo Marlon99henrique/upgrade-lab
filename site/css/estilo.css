@@ -1492,14 +1492,22 @@ html:has(.painel[open]) { overflow: hidden; }
 .exemplo__produto-foto--2 { background: linear-gradient(135deg, #E3E7EF, #B9C2D0); }
 .exemplo__produto-foto--3 { background: linear-gradient(135deg, #CFE3F7, #7FA8D6); }
 .exemplo__produto-foto--4 { background: linear-gradient(135deg, #F6E7A8, #D9B84A); }
+/* A mensagem pronta aparece por cima, no pé da tela de exemplo */
+[data-demo-catalogo] .exemplo { position: relative; }
 .exemplo__msg {
-  margin: 0 0.7rem;
-  padding: 0.45rem 0.7rem;
+  position: absolute;
+  right: 0.7rem;
+  bottom: 0.7rem;
+  left: 0.7rem;
+  margin: 0;
+  padding: 0.55rem 0.8rem;
   border-radius: 10px 10px 2px 10px;
   background: #D9FDD3;
   color: #12301F;
+  font-weight: 600;
+  box-shadow: 0 8px 24px -8px rgba(0, 0, 0, 0.45);
 }
-.exemplo__msg:empty::before { content: "A mensagem pronta aparece aqui."; color: var(--cor-cinza); }
+.exemplo__msg:empty { display: none; }
 
 /* Automações de exemplo (relatório, cobrança, formulário).
    Antes de rodar, as partes com data-etapa ficam apagadas; cada uma
@@ -1862,7 +1870,7 @@ html:has(.painel[open]) { overflow: hidden; }
 .sem-js .exemplo__pagina[hidden] { display: block; }
 .sem-js .navegador--tipo { height: auto; }
 .sem-js .exemplo { height: auto; }
-.sem-js .exemplo__rolo { transform: none; }
+.sem-js .exemplo--rola .exemplo__rolo { transform: none; animation: none; }
 .sem-js .demo-etapas .demo-auto__comandos { display: none; }
 .sem-js .como__painel[hidden] { display: block; }
 .sem-js .como__titulo {

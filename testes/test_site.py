@@ -904,6 +904,13 @@ class TestTiposComoFunciona(unittest.TestCase):
             self.assertIn(trecho_js, corpo)
         self.assertRegex(ler("css/estilo.css"), r"\.demo-etapas--esperando \[data-etapa\]")
 
+    def test_sem_js_a_pagina_unica_fica_parada_e_inteira(self):
+        # conferência no navegador (2026-12-08): sem JS a animação deixava a janela meio vazia
+        corpo = regra(ler("css/estilo.css"), ".sem-js .exemplo--rola .exemplo__rolo")
+        self.assertIsNotNone(corpo)
+        self.assertIn("animation: none", corpo)
+        self.assertIn("transform: none", corpo)
+
 
 if __name__ == "__main__":
     unittest.main()
