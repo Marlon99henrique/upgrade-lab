@@ -1558,13 +1558,13 @@ html:has(.painel[open]) { overflow: hidden; }
    linha descendo; no computador, uma escada subindo do laranja ao verde.
    Cada passo tem a sua cor (--cor-passo) e a do próximo (--cor-proximo). */
 .passos { list-style: none; margin: 0; padding: 0; counter-reset: passo; }
-.escada { --bola: 2.2rem; display: grid; }
+.escada { --bola: 1.8rem; display: grid; }
 .passo {
   --cor-passo: var(--cor-laranja);
   --cor-proximo: #B9A252;
   counter-increment: passo;
   position: relative;
-  padding: 0 0 var(--espaco-4) calc(var(--bola) + 1.1rem);
+  padding: 0 0 var(--espaco-3) calc(var(--bola) + 1rem);
   transition: border-color 0.45s;
 }
 .passo:nth-child(2) { --cor-passo: #B9A252; --cor-proximo: #74BB79; }
@@ -1574,8 +1574,8 @@ html:has(.painel[open]) { overflow: hidden; }
   display: flex;
   align-items: center;
   min-height: var(--bola);
-  margin: 0 0 0.35rem;
-  font-size: 1.35rem;
+  margin: 0 0 0.25rem;
+  font-size: 1.15rem;
   transition: opacity 0.45s;
 }
 .passo--verde h4 { color: var(--cor-verde); }
@@ -1593,7 +1593,7 @@ html:has(.painel[open]) { overflow: hidden; }
   border-radius: 50%;
   background: var(--cor-passo);
   color: var(--cor-tinta);
-  font-size: 0.95rem;
+  font-size: 0.85rem;
   font-weight: 700;
   transition: background-color 0.45s, color 0.45s, box-shadow 0.45s;
 }
@@ -1609,7 +1609,7 @@ html:has(.painel[open]) { overflow: hidden; }
   background: linear-gradient(var(--cor-passo), var(--cor-proximo));
 }
 .passo:last-child::after { display: none; }
-.passo p { margin: 0; max-width: 40rem; transition: opacity 0.45s; }
+.passo p { margin: 0; max-width: 40rem; font-size: 0.95rem; line-height: 1.5; transition: opacity 0.45s; }
 /* Com JavaScript, a escada começa apagada e acende passo a passo.
    Sem JavaScript, o CSS acima já mostra tudo aceso. */
 .escada--esperando .passo:not(.passo--feito) {
@@ -1976,10 +1976,10 @@ html:has(.painel[open]) { overflow: hidden; }
   /* Tipos: texto de um lado, demonstração do outro */
   .tipo { grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); gap: var(--espaco-5); align-items: start; }
 
-  .escada { --degrau: 3.4rem; grid-template-columns: repeat(4, minmax(0, 1fr)); align-items: start; }
+  .escada { --degrau: 1.6rem; grid-template-columns: repeat(4, minmax(0, 1fr)); align-items: start; }
   .passo {
     margin-top: calc((3 - var(--i)) * var(--degrau));
-    padding: calc(var(--bola) / 2 + 1rem) 1.75rem 0 0;
+    padding: calc(var(--bola) / 2 + 0.75rem) 1.5rem 0 0;
     border-top: 3px solid var(--cor-passo);
   }
   .passo:nth-child(1) { --i: 0; }
@@ -1989,7 +1989,7 @@ html:has(.painel[open]) { overflow: hidden; }
   /* Do 2º passo em diante, o texto começa um pouco depois da linha
      que sobe do passo anterior (sem isso, a linha encosta no título) */
   .passo + .passo { padding-left: 1.25rem; }
-  .passo h4 { min-height: 0; margin-bottom: 0.6rem; }
+  .passo h4 { min-height: 0; margin-bottom: 0.35rem; }
   /* a bolinha fica em cima da linha do degrau, no começo dele */
   .passo h4::before { top: calc(var(--bola) / -2 - 1.5px); }
   /* o espelho: a linha que sobe do fim deste degrau até o próximo */
@@ -2002,7 +2002,7 @@ html:has(.painel[open]) { overflow: hidden; }
     border-radius: 0;
     background: linear-gradient(to top, var(--cor-passo), var(--cor-proximo));
   }
-  .passo p { font-size: 1rem; }
+  .passo p { font-size: 0.92rem; }
 
   .projetos__grade .case:only-child { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: var(--espaco-5); }
   .sobre__grade { grid-template-columns: 300px 1fr; gap: var(--espaco-5); }

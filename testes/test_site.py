@@ -589,6 +589,15 @@ class TestPaineis(unittest.TestCase):
                         "a animação dos degraus deve ficar dentro do bloco no-preference")
         self.assertNotIn("infinite", bloco[:2000], "a animação roda uma vez só")
 
+    def test_escada_compacta(self):
+        # pedido do Marlon (2026-12-08): a escada estava muito grande
+        css = ler("css/estilo.css")
+        degrau = re.search(r"\.escada \{ --degrau: ([\d.]+)rem", css)
+        self.assertIsNotNone(degrau)
+        self.assertLessEqual(float(degrau.group(1)), 1.8, "cada degrau sobe pouco")
+        bola = re.search(r"\.escada \{ --bola: ([\d.]+)rem", css)
+        self.assertLessEqual(float(bola.group(1)), 1.9)
+
     def test_cartoes_explicam_para_quem_nao_conhece(self):
         """Cada cartão começa pela dor e diz o que o serviço é, sem jargão."""
         s = trecho("servicos")
