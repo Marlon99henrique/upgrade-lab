@@ -1832,9 +1832,11 @@ html:has(.painel[open]) { overflow: hidden; }
 
 /* Tela larga: o texto da primeira tela ao lado da máquina */
 @media (min-width: 1180px) {
-  .hero__grade { grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); gap: var(--espaco-4); }
+  .hero__grade { grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr); gap: var(--espaco-4); }
   .hero h1 { font-size: clamp(2.9rem, 1.2rem + 2.4vw, 3.35rem); }
-  .maquina { max-width: none; margin-inline: 0; }
+  /* máquina menor, encostada à direita (36rem fica logo acima dos 540px
+     em que ela viraria a versão do celular) */
+  .maquina { max-width: 36rem; margin-inline: auto 0; }
 }
 
 /* Notebook (tela larga, mas baixa): a primeira tela inteira cabe sem
@@ -1849,7 +1851,7 @@ html:has(.painel[open]) { overflow: hidden; }
   .hero__sub,
   .hero__acoes { margin-bottom: var(--espaco-3); }
   .maquina {
-    max-width: max(560px, calc((100vh - 68px - var(--espaco-4) - 1rem) * 620 / 600));
+    max-width: min(36rem, max(560px, calc((100vh - 68px - var(--espaco-4) - 1rem) * 620 / 600)));
     margin-left: auto;
   }
 }
