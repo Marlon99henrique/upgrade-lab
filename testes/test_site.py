@@ -348,18 +348,29 @@ class TestDemoEPortfolio(unittest.TestCase):
         self.assertIsNone(re.search(r"\d\s*%|\+\s*\d", s.texto), "nada de números inventados")
 
     def test_cartao_do_projeto(self):
-        """Por enquanto o projeto é o portfólio do Marlon; amanhã entra a Reforlar."""
+        """Dois projetos no ar: o site da Reforlar (primeiro) e o portfólio do Marlon."""
         s = trecho("projetos")
-        self.assertEqual(len(s.com_classe("case")), 1)
-        self.assertEqual(len(s.com_classe("case__servicos")), 1)
+        self.assertEqual(len(s.com_classe("case")), 2)
+        self.assertEqual(len(s.com_classe("case__servicos")), 2)
         imagens = [a for a in s.todas("img") if "case__imagem" in a.get("class", "")]
-        self.assertEqual(len(imagens), 1)
-        self.assertTrue(imagens[0].get("alt", "").strip())
-        self.assertTrue((SITE / imagens[0]["src"]).exists())
+        self.assertEqual(len(imagens), 2)
+        for imagem in imagens:
+            self.assertTrue(imagem.get("alt", "").strip())
+            self.assertTrue((SITE / imagem["src"]).exists(), imagem["src"])
         links = [a for a in s.todas("a") if a.get("href", "").startswith("https://")]
-        self.assertEqual(len(links), 1, "o cartão precisa do botão para ver o site no ar")
-        self.assertEqual(links[0].get("rel"), "noopener")
+        self.assertEqual(len(links), 2, "cada cartão precisa do botão para ver o site no ar")
+        for link in links:
+            self.assertEqual(link.get("rel"), "noopener")
+        self.assertEqual(links[0]["href"], "https://marlon99henrique.github.io/reforlar/",
+                         "a Reforlar vem primeiro: é o trabalho para um cliente")
+        self.assertIn("Reforlar", s.texto_limpo)
         self.assertNotIn("[AGUARDANDO]", s.texto_limpo)
+
+    def test_projetos_lado_a_lado_no_computador(self):
+        """Com mais de um projeto, cada cartão continua com a foto ao lado do texto."""
+        css = ler("css/estilo.css")
+        self.assertNotIn(".case:only-child", css)
+        self.assertRegex(css, r"\.projetos__grade \.case \{ grid-template-columns:")
 
     def test_link_do_menu_some_junto_com_a_secao(self):
         links = [a for a in analisar("index.html").todas("a") if a.get("href") == "#projetos"]
