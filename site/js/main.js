@@ -15,7 +15,7 @@ function iniciar() {
   // Cada parte roda protegida: se uma der erro (ex.: algo errado no
   // config.js), as outras continuam funcionando.
   const partes = [aplicarLinksWhatsApp, iniciarMenu, iniciarBotaoFlutuante,
-                  iniciarPaineis, iniciarAbas,
+                  iniciarPaineis, iniciarAbas, iniciarTipos,
                   iniciarDemo, iniciarPortfolio, iniciarFormulario, iniciarFundo,
                   iniciarMaquina, iniciarDemoSite, iniciarDemoAtendente,
                   iniciarDemoAutomacao, iniciarEscada, iniciarPrevia, preencherAno];
@@ -278,6 +278,28 @@ function iniciarAbas() {
   document.getElementById(inicial.getAttribute('aria-controls')).classList.remove('como__painel--entrando');
 }
 
+/* Tipos de cada serviço em "Como funciona": cada botão mostra o bloco
+   que ele controla (aria-controls) e esconde os outros do mesmo grupo.
+   Sem JavaScript, nada fica escondido: os blocos aparecem um embaixo do outro. */
+function iniciarTipos() {
+  document.querySelectorAll('[data-tipos]').forEach((grupo) => {
+    const botoes = [...grupo.querySelectorAll('[data-tipo]')];
+    const blocos = botoes.map((botao) => document.getElementById(botao.getAttribute('aria-controls')));
+    if (!botoes.length || blocos.some((bloco) => !bloco)) return;
+
+    function mostrar(escolhido) {
+      botoes.forEach((botao, i) => {
+        const marcado = botao === escolhido;
+        botao.setAttribute('aria-pressed', String(marcado));
+        blocos[i].hidden = !marcado;
+      });
+    }
+
+    botoes.forEach((botao) => botao.addEventListener('click', () => mostrar(botao)));
+    mostrar(botoes.find((b) => b.getAttribute('aria-pressed') === 'true') || botoes[0]);
+  });
+}
+
 /* Projetos (portfólio): a seção e o link "Projetos" do menu começam
    escondidos no HTML e só aparecem quando CONFIG.upgradeLab.mostrarPortfolio
    for true. */
@@ -340,7 +362,7 @@ function iniciarFundo() {
   const CONTEUDO = 'p, h1, h2, h3, h4, li, a, button, label, summary, dt, dd, figure, img, ' +
     'input, textarea, table, form, .marco, .degraus, .navegador, .busca, .zap, .planilha, ' +
     '.demo-auto__mesa, .demo-auto__comandos, .demo-site__trocar, .case__tela, .abas, ' +
-    '.servicos__ajuda, .topo, .rodape, .whatsapp-flutuante';
+    '.servicos__ajuda, .topo, .rodape, .whatsapp-flutuante, .tipos, .tipo__demo';
   let largura = 0;
   let altura = 0;
   let sinais = [];

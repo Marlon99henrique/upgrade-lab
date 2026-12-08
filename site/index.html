@@ -549,6 +549,141 @@
         </div>
         <div class="como__painel" id="como-site" role="tabpanel" aria-labelledby="aba-site" tabindex="0">
           <h3 class="como__titulo">Site profissional</h3>
+          <!-- Tipos de site: o botão marcado mostra o bloco dele (iniciarTipos).
+               Sem JavaScript, os três blocos aparecem um embaixo do outro. -->
+          <div class="tipos" role="group" aria-label="Tipos de site" data-tipos>
+            <button type="button" data-tipo aria-controls="tipo-pagina-unica" aria-pressed="true">Página única</button>
+            <button type="button" data-tipo aria-controls="tipo-institucional" aria-pressed="false">Site institucional</button>
+            <button type="button" data-tipo aria-controls="tipo-catalogo" aria-pressed="false">Catálogo / vitrine</button>
+          </div>
+
+          <div class="tipo" id="tipo-pagina-unica">
+            <div class="tipo__texto">
+              <h4 class="tipo__nome">Página única</h4>
+              <p class="tipo__para">Para quem quer ser achado no Google e receber o contato direto no WhatsApp.</p>
+              <ul class="lista-check">
+                <li>Tudo numa página só, do que você faz até o contato</li>
+                <li>Botão de WhatsApp sempre à mão</li>
+                <li>O mais rápido de ficar pronto</li>
+              </ul>
+            </div>
+            <div class="tipo__demo">
+              <p class="demo__dica">Exemplo: a página desce sozinha até o botão do WhatsApp.</p>
+              <div class="navegador navegador--tipo" aria-hidden="true">
+                <div class="navegador__barra">
+                  <span class="navegador__bolinhas"><i></i><i></i><i></i></span>
+                  <span class="navegador__endereco">pinturasereformas.com.br</span>
+                </div>
+                <div class="exemplo exemplo--rola">
+                  <div class="exemplo__rolo">
+                    <div class="exemplo__topo"><b>Pinturas e Reformas</b></div>
+                    <div class="exemplo__hero">
+                      <strong>Pintura e reforma sem sujeira e no prazo</strong>
+                      <span>Orçamento sem compromisso.</span>
+                    </div>
+                    <div class="exemplo__bloco">
+                      <b>Serviços</b>
+                      <span class="exemplo__etiquetas"><i>Pintura</i><i>Elétrica</i><i>Gesso</i></span>
+                    </div>
+                    <div class="exemplo__bloco">
+                      <b>Trabalhos feitos</b>
+                      <span class="exemplo__fotos"><i></i><i></i><i></i></span>
+                    </div>
+                    <div class="exemplo__bloco">
+                      <b>Quem já contratou</b>
+                      <span>"Pintaram o apartamento em 3 dias e deixaram tudo limpo." — Ana, Águas Claras</span>
+                    </div>
+                    <div class="exemplo__bloco exemplo__contato">
+                      <b>Fale com a gente</b>
+                      <em class="exemplo__botao">Pedir orçamento no WhatsApp</em>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="tipo" id="tipo-institucional">
+            <div class="tipo__texto">
+              <h4 class="tipo__nome">Site institucional</h4>
+              <p class="tipo__para">Para a empresa com vários serviços, que precisa de mais de uma página.</p>
+              <ul class="lista-check">
+                <li>Uma página para cada serviço</li>
+                <li>Menu simples para o cliente achar tudo</li>
+                <li>Espaço para fotos de trabalhos feitos</li>
+              </ul>
+            </div>
+            <div class="tipo__demo">
+              <p class="demo__dica">Experimente: toque no menu do site de exemplo.</p>
+              <div class="navegador navegador--tipo" data-demo-institucional>
+                <div class="navegador__barra" aria-hidden="true">
+                  <span class="navegador__bolinhas"><i></i><i></i><i></i></span>
+                  <span class="navegador__endereco">pinturasereformas.com.br</span>
+                </div>
+                <div class="exemplo">
+                  <div class="exemplo__topo">
+                    <b>Pinturas e Reformas</b>
+                    <span class="exemplo__menu" role="group" aria-label="Menu do site de exemplo">
+                      <button type="button" data-pagina="inicio" aria-pressed="true">Início</button>
+                      <button type="button" data-pagina="servicos" aria-pressed="false">Serviços</button>
+                      <button type="button" data-pagina="contato" aria-pressed="false">Contato</button>
+                    </span>
+                  </div>
+                  <div class="exemplo__pagina" data-pagina-conteudo="inicio">
+                    <div class="exemplo__hero">
+                      <strong>Pintura e reforma sem sujeira e no prazo</strong>
+                      <span>Há 12 anos cuidando de casas e apartamentos.</span>
+                    </div>
+                  </div>
+                  <div class="exemplo__pagina" data-pagina-conteudo="servicos">
+                    <div class="exemplo__bloco">
+                      <b>Serviços</b>
+                      <span class="exemplo__lista"><i>Pintura interna e externa</i><i>Instalação elétrica</i><i>Gesso e drywall</i><i>Pequenos reparos</i></span>
+                    </div>
+                  </div>
+                  <div class="exemplo__pagina" data-pagina-conteudo="contato">
+                    <div class="exemplo__bloco exemplo__contato">
+                      <b>Contato</b>
+                      <span>Atendemos de segunda a sábado.</span>
+                      <em class="exemplo__botao">Chamar no WhatsApp</em>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="tipo" id="tipo-catalogo">
+            <div class="tipo__texto">
+              <h4 class="tipo__nome">Catálogo / vitrine</h4>
+              <p class="tipo__para">Para quem vende produtos e recebe o pedido pelo WhatsApp.</p>
+              <ul class="lista-check">
+                <li>Seus produtos com foto e descrição</li>
+                <li>O cliente escolhe e já chama no WhatsApp</li>
+                <li>Fácil de trocar ou incluir produto</li>
+              </ul>
+            </div>
+            <div class="tipo__demo">
+              <p class="demo__dica">Experimente: escolha um produto da loja de exemplo.</p>
+              <div class="navegador navegador--tipo" data-demo-catalogo>
+                <div class="navegador__barra" aria-hidden="true">
+                  <span class="navegador__bolinhas"><i></i><i></i><i></i></span>
+                  <span class="navegador__endereco">casadastintas.com.br</span>
+                </div>
+                <div class="exemplo">
+                  <div class="exemplo__topo"><b>Casa das Tintas</b></div>
+                  <ul class="exemplo__produtos">
+                    <li><span class="exemplo__produto-foto exemplo__produto-foto--1"></span><b>Tinta acrílica fosca 18L</b><button type="button" data-produto="Tinta acrílica fosca 18L">Pedir no WhatsApp</button></li>
+                    <li><span class="exemplo__produto-foto exemplo__produto-foto--2"></span><b>Massa corrida 25kg</b><button type="button" data-produto="Massa corrida 25kg">Pedir no WhatsApp</button></li>
+                    <li><span class="exemplo__produto-foto exemplo__produto-foto--3"></span><b>Rolo de lã 23cm</b><button type="button" data-produto="Rolo de lã 23cm">Pedir no WhatsApp</button></li>
+                    <li><span class="exemplo__produto-foto exemplo__produto-foto--4"></span><b>Fita crepe 48mm</b><button type="button" data-produto="Fita crepe 48mm">Pedir no WhatsApp</button></li>
+                  </ul>
+                  <p class="exemplo__msg" data-catalogo-msg aria-live="polite"></p>
+                </div>
+              </div>
+            </div>
+          </div>
+
           <ol class="passos escada">
             <li class="passo">
               <h4>Conversa</h4>

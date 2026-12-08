@@ -252,8 +252,8 @@ class TestConteudo(unittest.TestCase):
     def test_como_funciona(self):
         """Uma aba por serviço, cada uma com os 4 passos do método."""
         s = trecho("como-funciona")
-        self.assertEqual(len(s.todas("ol")), 3)
-        self.assertEqual(len(s.todas("li")), 12)
+        self.assertEqual(len(s.com_classe("escada")), 3)
+        self.assertEqual(len(s.com_classe("passo")), 12)
         self.assertIn("10 dias", trecho("como-site").texto_limpo)
 
     def test_perguntas(self):
@@ -807,6 +807,47 @@ class TestRepaginada(unittest.TestCase):
     def test_letra_das_telas_vem_do_aparelho(self):
         # a letra "de máquina" das telas de exemplo é a do sistema: nada a mais para baixar
         self.assertRegex(ler("css/cores-e-fontes.css"), r"--fonte-maquina:\s*ui-monospace")
+
+
+
+# ---------------------------------------------------------------- Tipos em "Como funciona" (2026-12-08)
+TIPOS = {
+    "como-site": ["tipo-pagina-unica", "tipo-institucional", "tipo-catalogo"],
+}
+
+
+class TestTiposComoFunciona(unittest.TestCase):
+    """Cada aba de "Como funciona" mostra os tipos do serviço, com demonstração."""
+
+    def test_cada_aba_tem_botoes_de_tipo(self):
+        for painel, ids in TIPOS.items():
+            p = trecho(painel)
+            grupos = [a for a in p.todas("div") if "data-tipos" in a]
+            self.assertEqual(len(grupos), 1, painel)
+            self.assertEqual(grupos[0].get("role"), "group")
+            botoes = [a for a in p.todas("button") if "data-tipo" in a]
+            self.assertEqual([b["aria-controls"] for b in botoes], ids)
+            self.assertEqual([b["aria-pressed"] for b in botoes], ["true"] + ["false"] * (len(ids) - 1))
+            for id_ in ids:
+                bloco = trecho(id_).tags[0][1]
+                self.assertIn("tipo", bloco.get("class", "").split())
+                self.assertNotIn("hidden", bloco, "sem JS todos aparecem")
+                self.assertNotIn("role", bloco, "não é tabpanel: não confunde com as abas")
+
+    def test_tipos_vem_antes_da_escada(self):
+        html = ler("index.html")
+        for painel in TIPOS:
+            trecho_html = html[html.index(f'id="{painel}"'):]
+            self.assertLess(trecho_html.index("data-tipos"), trecho_html.index('class="passos escada"'))
+
+    def test_site_sem_loja_virtual(self):
+        texto = trecho("como-site").texto_limpo.lower()
+        for palavra in ("loja virtual", "carrinho", "pagamento"):
+            self.assertNotIn(palavra, texto)
+
+    def test_js_e_sem_js_dos_tipos(self):
+        self.assertIn("iniciarTipos", corpo_da_funcao(ler("js/main.js"), "iniciar"))
+        self.assertRegex(ler("css/estilo.css"), r"\.sem-js \.tipos[^{]*\{[^}]*display:\s*none")
 
 
 if __name__ == "__main__":

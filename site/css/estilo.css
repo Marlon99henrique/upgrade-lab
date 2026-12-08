@@ -1379,6 +1379,128 @@ html:has(.painel[open]) { overflow: hidden; }
   white-space: nowrap;
 }
 
+/* ---------- Tipos de cada serviço (acima da escada) ----------
+   Os botões trocam o bloco que aparece (iniciarTipos, no main.js).
+   Sem JS, os botões somem e os blocos ficam um embaixo do outro. */
+.tipos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  width: fit-content;
+  max-width: 100%;
+  margin-bottom: var(--espaco-3);
+  padding: 0.3rem;
+  border: 1px solid var(--cor-linha-forte);
+  border-radius: 24px;
+  background: rgba(5, 12, 24, 0.6);
+}
+.tipos button {
+  min-height: 40px;
+  padding: 0.4rem 1.1rem;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--cor-texto-claro);
+  font: 600 0.95rem var(--fonte-texto);
+  cursor: pointer;
+  transition: background-color 0.2s, color 0.2s;
+}
+.tipos button:hover { color: var(--cor-gelo); }
+.tipos button[aria-pressed="true"] { background: var(--cor-gelo); color: var(--cor-tinta); }
+.tipos button:focus-visible { outline: 3px solid var(--cor-verde); outline-offset: 2px; }
+.tipo {
+  display: grid;
+  gap: var(--espaco-3);
+  margin-bottom: var(--espaco-5);
+}
+.tipo[hidden] { display: none; }
+.tipo__nome {
+  margin: 0 0 0.4rem;
+  color: var(--cor-gelo);
+  font-family: var(--fonte-titulo);
+  font-size: 1.35rem;
+}
+.tipo__para { margin: 0 0 var(--espaco-2); color: var(--cor-texto-claro); }
+.tipo__demo { min-width: 0; }
+.tipos__mais { margin: calc(var(--espaco-3) * -1) 0 var(--espaco-5); color: var(--cor-laranja); font-weight: 600; }
+
+/* Os sites de exemplo dos tipos: uma janela de navegador menor */
+.navegador--tipo { height: 19.5rem; }
+.exemplo { height: calc(100% - 2.2rem); overflow: hidden; background: var(--cor-fundo); color: var(--cor-texto); font-size: 0.8rem; line-height: 1.45; }
+.exemplo__topo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem;
+  padding: 0.6rem 0.9rem;
+  background: var(--cor-branco);
+  border-bottom: 1px solid var(--cor-borda);
+}
+.exemplo__topo b { font-family: var(--fonte-titulo); color: #17324D; }
+.exemplo__hero { display: grid; gap: 0.3rem; padding: 1.1rem 0.9rem; background: linear-gradient(135deg, #1D4E7A, #17324D); color: #FFFFFF; }
+.exemplo__hero strong { font-family: var(--fonte-titulo); font-size: 1rem; line-height: 1.25; }
+.exemplo__bloco { display: grid; gap: 0.4rem; padding: 0.8rem 0.9rem; border-bottom: 1px solid var(--cor-borda); }
+.exemplo__bloco b { color: #17324D; }
+.exemplo__etiquetas, .exemplo__lista { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+.exemplo__etiquetas i, .exemplo__lista i { padding: 0.15rem 0.6rem; border-radius: 999px; background: #E6EEF7; font-style: normal; }
+.exemplo__fotos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.35rem; }
+.exemplo__fotos i { height: 3.2rem; border-radius: 6px; background: linear-gradient(135deg, #C9D6E6, #9FB3CC); }
+.exemplo__fotos i:nth-child(2) { background: linear-gradient(135deg, #E9D3B8, #CFA77A); }
+.exemplo__fotos i:nth-child(3) { background: linear-gradient(135deg, #CFE3D8, #8FBFA6); }
+.exemplo__contato { background: var(--cor-branco); }
+.exemplo__botao {
+  justify-self: start;
+  padding: 0.4rem 0.8rem;
+  border-radius: 999px;
+  background: var(--cor-whatsapp);
+  color: #06301C;
+  font-style: normal;
+  font-weight: 700;
+}
+/* Página única: a página inteira desce até o contato.
+   Parada (sem animação), mostra o fim: o botão do WhatsApp. */
+.exemplo__rolo { transform: translateY(calc(-100% + 17.3rem)); }
+/* Site institucional: o menu troca a página */
+.exemplo__menu { display: flex; gap: 0.2rem; }
+.exemplo__menu button {
+  min-height: 32px;
+  padding: 0.2rem 0.6rem;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--cor-cinza);
+  font: 600 0.78rem var(--fonte-texto);
+  cursor: pointer;
+}
+.exemplo__menu button[aria-pressed="true"] { background: #17324D; color: #FFFFFF; }
+.exemplo__pagina[hidden] { display: none; }
+/* Catálogo: produtos com o botão de pedir */
+.exemplo__produtos { list-style: none; margin: 0; padding: 0.7rem; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.5rem; }
+.exemplo__produtos li { display: grid; gap: 0.3rem; padding: 0.45rem; border: 1px solid var(--cor-borda); border-radius: 8px; background: var(--cor-branco); }
+.exemplo__produtos b { color: #17324D; font-size: 0.75rem; line-height: 1.25; }
+.exemplo__produtos button {
+  min-height: 30px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--cor-whatsapp);
+  color: #06301C;
+  font: 700 0.72rem var(--fonte-texto);
+  cursor: pointer;
+}
+.exemplo__produto-foto { height: 2.4rem; border-radius: 5px; background: linear-gradient(135deg, #F3C98B, #E58E3A); }
+.exemplo__produto-foto--2 { background: linear-gradient(135deg, #E3E7EF, #B9C2D0); }
+.exemplo__produto-foto--3 { background: linear-gradient(135deg, #CFE3F7, #7FA8D6); }
+.exemplo__produto-foto--4 { background: linear-gradient(135deg, #F6E7A8, #D9B84A); }
+.exemplo__msg {
+  margin: 0 0.7rem;
+  padding: 0.45rem 0.7rem;
+  border-radius: 10px 10px 2px 10px;
+  background: #D9FDD3;
+  color: #12301F;
+}
+.exemplo__msg:empty::before { content: "A mensagem pronta aparece aqui."; color: var(--cor-cinza); }
+
 /* Os passos: Conversa, Testado, Validado, Melhorado. No celular, uma
    linha descendo; no computador, uma escada subindo do laranja ao verde.
    Cada passo tem a sua cor (--cor-passo) e a do próximo (--cor-proximo). */
@@ -1694,6 +1816,8 @@ html:has(.painel[open]) { overflow: hidden; }
 .sem-js .cartao__detalhes,
 .sem-js .demo__dica { display: none; }
 .sem-js .abas { display: none; }
+.sem-js .tipos { display: none; }
+.sem-js .tipo[hidden] { display: grid; }
 .sem-js .como__painel[hidden] { display: block; }
 .sem-js .como__titulo {
   position: static;
@@ -1767,6 +1891,9 @@ html:has(.painel[open]) { overflow: hidden; }
 
   /* A escada: cada passo um degrau acima do anterior.
      --degrau: quanto cada passo sobe; --i: a posição do passo (0 a 3). */
+  /* Tipos: texto de um lado, demonstração do outro */
+  .tipo { grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); gap: var(--espaco-5); align-items: start; }
+
   .escada { --degrau: 3.4rem; grid-template-columns: repeat(4, minmax(0, 1fr)); align-items: start; }
   .passo {
     margin-top: calc((3 - var(--i)) * var(--degrau));
@@ -1838,6 +1965,8 @@ html:has(.painel[open]) { overflow: hidden; }
    Tudo o que se mexe sozinho fica aqui dentro: só roda para quem não
    pediu "reduzir movimento" no aparelho. */
 @media (prefers-reduced-motion: no-preference) {
+  /* página única de exemplo: desce até o contato, espera e volta */
+  .exemplo--rola .exemplo__rolo { animation: pagina-rola 9s ease-in-out infinite; }
   /* luzes do fundo, bem devagar */
   .fundo-pagina__luz--azul { animation: luz-azul 26s ease-in-out infinite alternate; }
   .fundo-pagina__luz--laranja { animation: luz-laranja 32s ease-in-out infinite alternate; }
@@ -1931,4 +2060,10 @@ html:has(.painel[open]) { overflow: hidden; }
 @keyframes como-entra {
   from { opacity: 0; transform: translateY(8px); }
   to   { opacity: 1; transform: none; }
+}
+
+@keyframes pagina-rola {
+  0%, 12% { transform: translateY(0); }
+  55%, 85% { transform: translateY(calc(-100% + 17.3rem)); }
+  100% { transform: translateY(0); }
 }
