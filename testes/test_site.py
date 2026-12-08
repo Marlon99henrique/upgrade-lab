@@ -837,11 +837,14 @@ class TestTiposComoFunciona(unittest.TestCase):
                 self.assertNotIn("hidden", bloco, "sem JS todos aparecem")
                 self.assertNotIn("role", bloco, "não é tabpanel: não confunde com as abas")
 
-    def test_tipos_vem_antes_da_escada(self):
+    def test_escada_vem_antes_dos_tipos(self):
+        # pedido do Marlon (2026-12-08): com os tipos em cima, a escada nem aparecia na tela
         html = ler("index.html")
         for painel in TIPOS:
             trecho_html = html[html.index(f'id="{painel}"'):]
-            self.assertLess(trecho_html.index("data-tipos"), trecho_html.index('class="passos escada"'))
+            self.assertLess(trecho_html.index('class="passos escada"'), trecho_html.index("data-tipos"))
+            area = trecho_html[trecho_html.index('class="tipos__area"'):]
+            self.assertIn('class="tipos__rotulo"', area[:area.index("data-tipos")], "um título curto antes dos botões")
 
     def test_site_sem_loja_virtual(self):
         texto = trecho("como-site").texto_limpo.lower()
@@ -937,7 +940,9 @@ class TestTiposComoFunciona(unittest.TestCase):
         html = ler("index.html")
         for painel in TIPOS:
             area = html[html.index(f'id="{painel}"'):]
-            area = area[area.index('class="tipos__area"'):area.index('class="passos escada"')]
+            area = area[area.index('class="tipos__area"'):]
+            fim = area.find('role="tabpanel"')
+            area = area[:fim if fim > 0 else area.index("FIM: COMO_FUNCIONA")]
             self.assertIn("data-tipos", area, "os botões ficam dentro da área")
             self.assertIn('class="tipo"', area)
         css = ler("css/estilo.css")

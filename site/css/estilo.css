@@ -1408,12 +1408,14 @@ html:has(.painel[open]) { overflow: hidden; }
 .tipos button:hover { color: var(--cor-gelo); }
 .tipos button[aria-pressed="true"] { background: var(--cor-gelo); color: var(--cor-tinta); }
 .tipos button:focus-visible { outline: 3px solid var(--cor-verde); outline-offset: 2px; }
+.tipos__area { margin-top: var(--espaco-5); padding-top: var(--espaco-4); border-top: 1px solid var(--cor-linha); }
+.tipos__rotulo { margin: 0 0 var(--espaco-2); color: var(--cor-gelo); font-family: var(--fonte-titulo); font-size: 1.25rem; font-weight: 700; }
 .tipo {
   display: grid;
   gap: var(--espaco-3);
-  margin-bottom: var(--espaco-5);
 }
 .tipo[hidden] { display: none; }
+.sem-js .tipo { margin-bottom: var(--espaco-5); }
 .tipo__nome {
   margin: 0 0 0.4rem;
   color: var(--cor-gelo);
@@ -1422,7 +1424,7 @@ html:has(.painel[open]) { overflow: hidden; }
 }
 .tipo__para { margin: 0 0 var(--espaco-2); color: var(--cor-texto-claro); }
 .tipo__demo { min-width: 0; }
-.tipos__mais { margin: calc(var(--espaco-3) * -1) 0 var(--espaco-5); color: var(--cor-laranja); font-weight: 600; }
+.tipos__mais { margin: var(--espaco-3) 0 0; color: var(--cor-laranja); font-weight: 600; }
 
 /* Os sites de exemplo dos tipos: uma janela de navegador menor */
 .navegador--tipo { height: 19.5rem; }
@@ -1890,7 +1892,7 @@ html:has(.painel[open]) { overflow: hidden; }
 /* ---------- Celular e tablet: botões de tipo grudados ----------
    Enquanto a pessoa rola pelos tipos, os botões ficam presos logo abaixo
    do menu do site (68px), então dá para trocar de tipo sem voltar. O limite
-   é a .tipos__area: quando a escada começa, os botões soltam. */
+   é a .tipos__area: quando ela acaba, os botões soltam. */
 @media (max-width: 1023px) {
   .tipos {
     position: sticky;
