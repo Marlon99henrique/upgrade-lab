@@ -331,7 +331,10 @@ class TestConteudo(unittest.TestCase):
             self.assertIn(trecho_, s.texto_limpo)
         # só um ano no texto: a entrada na faculdade, que mostra 10 anos estudando a área
         self.assertEqual(re.findall(r"\b(?:19|20)\d\d\b", s.texto_limpo), ["2016"])
-        for palavra in ("formado", "semestre"):
+        self.assertNotIn("melhora", s.texto_limpo.lower(), "o Marlon não gosta de melhorado/melhora")
+        lead = s.com_classe("sobre__lead")
+        self.assertEqual(len(lead), 1)
+        for palavra in ("formado", "formação", "semestre"):
             self.assertNotIn(palavra, s.texto_limpo.lower())
 
 
