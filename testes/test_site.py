@@ -838,7 +838,9 @@ class TestTiposComoFunciona(unittest.TestCase):
         html = ler("index.html")
         intro = html[html.index('id="titulo-como"'):html.index('class="abas"')]
         texto = " ".join(re.sub(r"<[^>]+>", "", intro).split()).lower()
-        for palavra in ("conversa", "testad", "validad", "melhorad", "exemplos", "chatbot", "agente de ia", "automações"):
+        # texto do Marlon (2026-12-08): analisar o negócio, protótipo, testar, aprovar, upgrade contínuo
+        for palavra in ("analisar o seu negócio", "protótipo", "testado", "aprovação", "upgrade contínuo",
+                        "laboratório", "exemplos", "chatbot", "agente de ia", "automações"):
             self.assertIn(palavra, texto)
         self.assertIn('href="#contato"', intro, "o convite leva ao contato")
 
