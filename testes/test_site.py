@@ -145,16 +145,18 @@ class TestIndexBase(unittest.TestCase):
         self.assertIn("telephone", dados)
 
     def test_slogan(self):
-        # slogan novo escolhido pelo Marlon em 2026-12-08 (antes: "Testado, validado, melhorado.")
-        self.assertIn("Do diagnóstico ao upgrade contínuo.", self.p.texto_limpo)
+        # slogan escolhido pelo Marlon em 2026-12-08
+        # (antes: "Testado, validado, melhorado." e "Do diagnóstico ao upgrade contínuo.")
+        self.assertIn("Seu laboratório de automação e inovação.", self.p.texto_limpo)
         for pagina in ("index.html", "privacidade.html", "termos.html"):
             self.assertNotIn("melhorado.", ler(pagina), pagina)
-        self.assertIn('"slogan": "Do diagnóstico ao upgrade contínuo."', ler("index.html"))
+            self.assertNotIn("Do diagnóstico ao upgrade", ler(pagina), pagina)
+        self.assertIn('"slogan": "Seu laboratório de automação e inovação."', ler("index.html"))
 
-    def test_topo_mostra_o_metodo_em_degraus(self):
-        palavras = re.findall(r'<span class="degrau__palavra">(.*?)</span>', ler("index.html"))
-        self.assertEqual(palavras, ["Diagnóstico", "Teste", "Validação", "Upgrade contínuo"])
-        self.assertIn(".degrau--4", ler("css/estilo.css"))
+    def test_topo_sem_degraus(self):
+        # pedido do Marlon (2026-12-08): o topo estava poluído
+        self.assertNotIn('class="degraus"', ler("index.html"))
+        self.assertNotIn(".degrau", ler("css/estilo.css"))
 
     def test_links_whatsapp_tem_reserva(self):
         links = [a for a in self.p.todas("a") if "data-wa" in a]
@@ -398,7 +400,7 @@ class TestContatoELegais(unittest.TestCase):
         hrefs = [a.get("href") for a in r.todas("a")]
         self.assertIn("privacidade.html", hrefs)
         self.assertIn("termos.html", hrefs)
-        for texto in ("Do diagnóstico ao upgrade contínuo.", "Brasília-DF"):
+        for texto in ("Seu laboratório de automação e inovação.", "Brasília-DF"):
             self.assertIn(texto, r.texto_limpo)
         # E-mail e Instagram só entram quando existirem (o Marlon ainda não tem)
         for h in hrefs:
@@ -589,18 +591,6 @@ class TestPaineis(unittest.TestCase):
         self.assertIn("Automações sob medida", index)
         self.assertIn("Que tipo de tarefa dá para automatizar?", index)
 
-    def test_degraus_sobem_em_sequencia(self):
-        """Cada degrau aparece depois que o anterior "deu certo" (✓), uma vez só,
-        e só para quem não pediu para reduzir movimento."""
-        css = ler("css/estilo.css")
-        self.assertIn("@keyframes degrau-sobe", css)
-        self.assertIn("@keyframes check-entra", css)
-        bloco = css[css.index("/* Degraus em sequência"):]
-        self.assertTrue(bloco.startswith("/* Degraus em sequência") and
-                        "@media (prefers-reduced-motion: no-preference)" in bloco[:400],
-                        "a animação dos degraus deve ficar dentro do bloco no-preference")
-        self.assertNotIn("infinite", bloco[:2000], "a animação roda uma vez só")
-
     def test_cartoes_explicam_para_quem_nao_conhece(self):
         """Cada cartão começa pela dor e diz o que o serviço é, sem jargão."""
         s = trecho("servicos")
@@ -723,7 +713,6 @@ class TestRepaginada(unittest.TestCase):
     def test_topo_tem_titulo_slogan_e_chamada(self):
         s = trecho("inicio")
         self.assertIn("Sua empresa funcionando sozinha enquanto você cuida do que importa.", s.texto_limpo)
-        self.assertEqual(len(s.com_classe("degraus")), 1)
         self.assertIn("hero", [a.get("data-wa") for a in s.todas("a")])
 
     def test_demo_do_site_troca_computador_e_celular(self):
