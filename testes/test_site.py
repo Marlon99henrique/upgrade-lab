@@ -316,12 +316,17 @@ class TestConteudo(unittest.TestCase):
 
     def test_sobre_em_paragrafos_com_o_laboratorio(self):
         """Quem está por trás é contado em parágrafos (sem linha do tempo) e cita a
-        iniciação científica júnior na Católica, que explica o "Lab" do nome."""
+        iniciação científica júnior na Católica (2008, antes do varejo), de onde vem o
+        método analisar, testar e aprovar. O texto não explica o "Lab" do nome."""
         s = trecho("sobre")
         self.assertEqual(len(s.com_classe("trajetoria")), 0)
         self.assertNotIn(".trajetoria", ler("css/estilo.css"))
         self.assertIn("Universidade Católica de Brasília", s.texto_limpo)
         self.assertIn("iniciação científica júnior", s.texto_limpo)
+        texto = s.texto_limpo
+        self.assertLess(texto.index("iniciação científica"), texto.index("2016"),
+                        "a iniciação científica veio antes da faculdade")
+        self.assertNotIn("Lab” d", texto)
         for trecho_ in ("2016", "Ciência de Dados", "machine learning", "iFood"):
             self.assertIn(trecho_, s.texto_limpo)
         # só um ano no texto: a entrada na faculdade, que mostra 10 anos estudando a área
