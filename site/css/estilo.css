@@ -1439,6 +1439,8 @@ html:has(.painel[open]) { overflow: hidden; }
 }
 .exemplo__topo b { font-family: var(--fonte-titulo); color: #17324D; }
 .exemplo__hero { display: grid; gap: 0.3rem; padding: 1.1rem 0.9rem; background: linear-gradient(135deg, #1D4E7A, #17324D); color: #FFFFFF; }
+.exemplo__hero--barbearia { background: linear-gradient(135deg, #3A2A1E, #17110C); }
+.exemplo__selo { padding: 0.1rem 0.6rem; border-radius: 999px; background: #FFE8D2; color: #8A3D00; font-size: 0.72rem; font-weight: 700; }
 .exemplo__hero strong { font-family: var(--fonte-titulo); font-size: 1rem; line-height: 1.25; }
 .exemplo__bloco { display: grid; gap: 0.4rem; padding: 0.8rem 0.9rem; border-bottom: 1px solid var(--cor-borda); }
 .exemplo__bloco b { color: #17324D; }

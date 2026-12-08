@@ -922,6 +922,16 @@ class TestTiposComoFunciona(unittest.TestCase):
         cabecalhos = re.findall(r"<th[^>]*>(.*?)</th>", ler("index.html")[ler("index.html").index('id="tipo-formulario"'):ler("index.html").index('id="tipo-formulario"') + 4000])
         self.assertLessEqual(len(cabecalhos), 2)
 
+    def test_exemplos_de_varios_tipos_de_negocio(self):
+        # pedido do Marlon (2026-12-08): não só reformas; barbearia, lanchonete e outros
+        ids = [i for lista in TIPOS.values() for i in lista]
+        textos = {i: trecho(i).texto_limpo for i in ids}
+        com_reforma = [i for i, t in textos.items() if "Pinturas e Reformas" in t]
+        self.assertLessEqual(len(com_reforma), 1, com_reforma)
+        tudo = " ".join(textos.values())
+        for negocio in ("Barbearia", "Lanchonete", "Academia", "Pet"):
+            self.assertIn(negocio, tudo)
+
 
 if __name__ == "__main__":
     unittest.main()
