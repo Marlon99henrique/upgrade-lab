@@ -1488,7 +1488,7 @@ html:has(.painel[open]) { overflow: hidden; }
   font: 700 0.72rem var(--fonte-texto);
   cursor: pointer;
 }
-.exemplo__produto-foto { height: 2.4rem; border-radius: 5px; background: linear-gradient(135deg, #F3C98B, #E58E3A); }
+.exemplo__produto-foto { height: 1.8rem; border-radius: 5px; background: linear-gradient(135deg, #F3C98B, #E58E3A); }
 .exemplo__produto-foto--2 { background: linear-gradient(135deg, #E3E7EF, #B9C2D0); }
 .exemplo__produto-foto--3 { background: linear-gradient(135deg, #CFE3F7, #7FA8D6); }
 .exemplo__produto-foto--4 { background: linear-gradient(135deg, #F6E7A8, #D9B84A); }
@@ -1506,8 +1506,11 @@ html:has(.painel[open]) { overflow: hidden; }
   color: #12301F;
   font-weight: 600;
   box-shadow: 0 8px 24px -8px rgba(0, 0, 0, 0.45);
+  pointer-events: none; /* nunca tampa um botão */
 }
 .exemplo__msg:empty { display: none; }
+/* O catálogo é mais alto: as duas fileiras de produtos e a mensagem cabem juntas */
+[data-demo-catalogo].navegador--tipo { height: 25rem; }
 
 /* Automações de exemplo (relatório, cobrança, formulário).
    Antes de rodar, as partes com data-etapa ficam apagadas; cada uma

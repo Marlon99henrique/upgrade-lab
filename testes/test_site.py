@@ -911,6 +911,17 @@ class TestTiposComoFunciona(unittest.TestCase):
         self.assertIn("animation: none", corpo)
         self.assertIn("transform: none", corpo)
 
+    def test_mensagem_do_catalogo_nao_tampa_os_produtos(self):
+        # revisão final (2026-12-08): a mensagem cobria os botões da segunda fileira
+        css = ler("css/estilo.css")
+        self.assertIn("pointer-events: none", regra(css, ".exemplo__msg"))
+        self.assertIsNotNone(regra(css, "[data-demo-catalogo].navegador--tipo"))
+
+    def test_planilha_de_clientes_cabe_no_celular(self):
+        # revisão final (2026-12-08): a coluna de telefone era cortada em 360 px
+        cabecalhos = re.findall(r"<th[^>]*>(.*?)</th>", ler("index.html")[ler("index.html").index('id="tipo-formulario"'):ler("index.html").index('id="tipo-formulario"') + 4000])
+        self.assertLessEqual(len(cabecalhos), 2)
+
 
 if __name__ == "__main__":
     unittest.main()
