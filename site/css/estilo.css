@@ -1818,6 +1818,13 @@ html:has(.painel[open]) { overflow: hidden; }
 .sem-js .abas { display: none; }
 .sem-js .tipos { display: none; }
 .sem-js .tipo[hidden] { display: grid; }
+.sem-js .exemplo__menu,
+.sem-js .exemplo__produtos button,
+.sem-js .exemplo__msg { display: none; }
+.sem-js .exemplo__pagina[hidden] { display: block; }
+.sem-js .navegador--tipo { height: auto; }
+.sem-js .exemplo { height: auto; }
+.sem-js .exemplo__rolo { transform: none; }
 .sem-js .como__painel[hidden] { display: block; }
 .sem-js .como__titulo {
   position: static;

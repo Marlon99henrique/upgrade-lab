@@ -17,7 +17,8 @@ function iniciar() {
   const partes = [aplicarLinksWhatsApp, iniciarMenu, iniciarBotaoFlutuante,
                   iniciarPaineis, iniciarAbas, iniciarTipos,
                   iniciarDemo, iniciarPortfolio, iniciarFormulario, iniciarFundo,
-                  iniciarMaquina, iniciarDemoSite, iniciarDemoAtendente,
+                  iniciarMaquina, iniciarDemoSite, iniciarDemoInstitucional,
+                  iniciarDemoCatalogo, iniciarDemoAtendente,
                   iniciarDemoAutomacao, iniciarEscada, iniciarPrevia, preencherAno];
   let tudoCerto = true;
   for (const parte of partes) {
@@ -781,6 +782,38 @@ function iniciarDemoSite() {
       botao.addEventListener('click', () => {
         botoes.forEach((outro) => outro.setAttribute('aria-pressed', String(outro === botao)));
         demo.dataset.modo = botao.dataset.tela;
+      });
+    });
+  });
+}
+
+/* Tipo "Site institucional": o menu do site de exemplo troca a página.
+   Sem JavaScript, as três páginas aparecem uma embaixo da outra. */
+function iniciarDemoInstitucional() {
+  document.querySelectorAll('[data-demo-institucional]').forEach((demo) => {
+    const botoes = [...demo.querySelectorAll('[data-pagina]')];
+    const paginas = [...demo.querySelectorAll('[data-pagina-conteudo]')];
+    if (!botoes.length || !paginas.length) return;
+
+    function abrir(nome) {
+      botoes.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.pagina === nome)));
+      paginas.forEach((p) => { p.hidden = p.dataset.paginaConteudo !== nome; });
+    }
+
+    botoes.forEach((botao) => botao.addEventListener('click', () => abrir(botao.dataset.pagina)));
+    abrir(botoes[0].dataset.pagina);
+  });
+}
+
+/* Tipo "Catálogo": ao tocar em "Pedir no WhatsApp", aparece a mensagem
+   pronta que o cliente mandaria, já com o nome do produto. */
+function iniciarDemoCatalogo() {
+  document.querySelectorAll('[data-demo-catalogo]').forEach((demo) => {
+    const msg = demo.querySelector('[data-catalogo-msg]');
+    if (!msg) return;
+    demo.querySelectorAll('[data-produto]').forEach((botao) => {
+      botao.addEventListener('click', () => {
+        msg.textContent = 'Olá! Vi no site e quero: ' + botao.dataset.produto + '.';
       });
     });
   });

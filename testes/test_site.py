@@ -849,6 +849,18 @@ class TestTiposComoFunciona(unittest.TestCase):
         self.assertIn("iniciarTipos", corpo_da_funcao(ler("js/main.js"), "iniciar"))
         self.assertRegex(ler("css/estilo.css"), r"\.sem-js \.tipos[^{]*\{[^}]*display:\s*none")
 
+    def test_demos_de_site_tem_js(self):
+        js = ler("js/main.js")
+        iniciar = corpo_da_funcao(js, "iniciar")
+        for nome in ("iniciarDemoInstitucional", "iniciarDemoCatalogo"):
+            self.assertIn(nome, iniciar)
+        inst = trecho("tipo-institucional")
+        self.assertEqual([a["data-pagina"] for a in inst.todas("button") if "data-pagina" in a],
+                         ["inicio", "servicos", "contato"])
+        cat = trecho("tipo-catalogo")
+        self.assertGreaterEqual(len([a for a in cat.todas("button") if "data-produto" in a]), 3)
+        self.assertIn("Vi no site e quero", corpo_da_funcao(js, "iniciarDemoCatalogo"))
+
 
 if __name__ == "__main__":
     unittest.main()
