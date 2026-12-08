@@ -1345,7 +1345,7 @@ html:has(.painel[open]) { overflow: hidden; }
   font-weight: 600;
 }
 
-/* ---------- Como funciona: abas e a escada ---------- */
+/* ---------- Como funciona: abas ---------- */
 .abas { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: var(--espaco-5); }
 .aba {
   min-height: 44px;
@@ -1379,7 +1379,7 @@ html:has(.painel[open]) { overflow: hidden; }
   white-space: nowrap;
 }
 
-/* ---------- Tipos de cada serviço (acima da escada) ----------
+/* ---------- Tipos de cada serviço ----------
    Os botões trocam o bloco que aparece (iniciarTipos, no main.js).
    Sem JS, os botões somem e os blocos ficam um embaixo do outro. */
 .tipos {
@@ -1408,7 +1408,7 @@ html:has(.painel[open]) { overflow: hidden; }
 .tipos button:hover { color: var(--cor-gelo); }
 .tipos button[aria-pressed="true"] { background: var(--cor-gelo); color: var(--cor-tinta); }
 .tipos button:focus-visible { outline: 3px solid var(--cor-verde); outline-offset: 2px; }
-.tipos__area { margin-top: var(--espaco-5); padding-top: var(--espaco-4); border-top: 1px solid var(--cor-linha); }
+.tipos__area { margin-top: var(--espaco-4); }
 .tipos__rotulo { margin: 0 0 var(--espaco-2); color: var(--cor-gelo); font-family: var(--fonte-titulo); font-size: 1.25rem; font-weight: 700; }
 .tipo {
   display: grid;
@@ -1553,78 +1553,6 @@ html:has(.painel[open]) { overflow: hidden; }
 .ficha-site small { color: var(--cor-cinza); }
 .agenda { border-left: 4px solid var(--cor-laranja); }
 .agenda__item time { font-weight: 700; margin-right: 0.4rem; }
-
-/* Os passos: Conversa, Testado, Validado, Melhorado. No celular, uma
-   linha descendo; no computador, uma escada subindo do laranja ao verde.
-   Cada passo tem a sua cor (--cor-passo) e a do próximo (--cor-proximo). */
-.passos { list-style: none; margin: 0; padding: 0; counter-reset: passo; }
-.escada { --bola: 1.8rem; display: grid; }
-.passo {
-  --cor-passo: var(--cor-laranja);
-  --cor-proximo: #B9A252;
-  counter-increment: passo;
-  position: relative;
-  padding: 0 0 var(--espaco-3) calc(var(--bola) + 1rem);
-  transition: border-color 0.45s;
-}
-.passo:nth-child(2) { --cor-passo: #B9A252; --cor-proximo: #74BB79; }
-.passo:nth-child(3) { --cor-passo: #74BB79; --cor-proximo: var(--cor-verde); }
-.passo:nth-child(4) { --cor-passo: var(--cor-verde); padding-bottom: 0; }
-.passo h4 {
-  display: flex;
-  align-items: center;
-  min-height: var(--bola);
-  margin: 0 0 0.25rem;
-  font-size: 1.15rem;
-  transition: opacity 0.45s;
-}
-.passo--verde h4 { color: var(--cor-verde); }
-/* A bolinha de cada passo: ✓ quando a etapa está feita */
-.passo h4::before {
-  content: "✓";
-  content: "✓" / "";
-  position: absolute;
-  left: 0;
-  top: 0;
-  display: grid;
-  place-items: center;
-  width: var(--bola);
-  height: var(--bola);
-  border-radius: 50%;
-  background: var(--cor-passo);
-  color: var(--cor-tinta);
-  font-size: 0.85rem;
-  font-weight: 700;
-  transition: background-color 0.45s, color 0.45s, box-shadow 0.45s;
-}
-/* A linha que liga uma bolinha à próxima */
-.passo::after {
-  content: "";
-  position: absolute;
-  left: calc(var(--bola) / 2 - 1.5px);
-  top: calc(var(--bola) + 0.35rem);
-  bottom: 0.35rem;
-  width: 3px;
-  border-radius: 3px;
-  background: linear-gradient(var(--cor-passo), var(--cor-proximo));
-}
-.passo:last-child::after { display: none; }
-.passo p { margin: 0; max-width: 40rem; font-size: 0.95rem; line-height: 1.5; transition: opacity 0.45s; }
-/* Com JavaScript, a escada começa apagada e acende passo a passo.
-   Sem JavaScript, o CSS acima já mostra tudo aceso. */
-.escada--esperando .passo:not(.passo--feito) {
-  --cor-passo: rgba(148, 178, 230, 0.22);
-  --cor-proximo: rgba(148, 178, 230, 0.22);
-}
-.escada--esperando .passo:not(.passo--feito) h4,
-.escada--esperando .passo:not(.passo--feito) p { opacity: 0.4; }
-.escada--esperando .passo:not(.passo--feito) h4::before {
-  content: counter(passo);
-  background: var(--cor-tinta);
-  color: var(--cor-nevoa);
-  box-shadow: inset 0 0 0 2px rgba(148, 178, 230, 0.35);
-}
-.escada--esperando .passo:has(+ .passo:not(.passo--feito))::after { background: rgba(148, 178, 230, 0.22); }
 
 /* ---------- Projetos ---------- */
 .projetos__grade { display: grid; gap: var(--espaco-4); }
@@ -1971,38 +1899,9 @@ html:has(.painel[open]) { overflow: hidden; }
   .cartao:nth-child(odd) { grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr); }
   .cartao:nth-child(odd) .cartao__demo { order: -1; }
 
-  /* A escada: cada passo um degrau acima do anterior.
-     --degrau: quanto cada passo sobe; --i: a posição do passo (0 a 3). */
-  /* Tipos: texto de um lado, demonstração do outro */
+  /* Tipos de Como funciona: texto de um lado, demonstração do outro */
   .tipo { grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); gap: var(--espaco-5); align-items: start; }
 
-  .escada { --degrau: 1.6rem; grid-template-columns: repeat(4, minmax(0, 1fr)); align-items: start; }
-  .passo {
-    margin-top: calc((3 - var(--i)) * var(--degrau));
-    padding: calc(var(--bola) / 2 + 0.75rem) 1.5rem 0 0;
-    border-top: 3px solid var(--cor-passo);
-  }
-  .passo:nth-child(1) { --i: 0; }
-  .passo:nth-child(2) { --i: 1; }
-  .passo:nth-child(3) { --i: 2; }
-  .passo:nth-child(4) { --i: 3; padding-bottom: 0; }
-  /* Do 2º passo em diante, o texto começa um pouco depois da linha
-     que sobe do passo anterior (sem isso, a linha encosta no título) */
-  .passo + .passo { padding-left: 1.25rem; }
-  .passo h4 { min-height: 0; margin-bottom: 0.35rem; }
-  /* a bolinha fica em cima da linha do degrau, no começo dele */
-  .passo h4::before { top: calc(var(--bola) / -2 - 1.5px); }
-  /* o espelho: a linha que sobe do fim deste degrau até o próximo */
-  .passo::after {
-    left: auto;
-    right: 0;
-    top: calc(-3px - var(--degrau));
-    bottom: auto;
-    height: calc(var(--degrau) + 3px);
-    border-radius: 0;
-    background: linear-gradient(to top, var(--cor-passo), var(--cor-proximo));
-  }
-  .passo p { font-size: 0.92rem; }
 
   .projetos__grade .case:only-child { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: var(--espaco-5); }
   .sobre__grade { grid-template-columns: 300px 1fr; gap: var(--espaco-5); }

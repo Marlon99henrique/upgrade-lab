@@ -250,11 +250,14 @@ class TestConteudo(unittest.TestCase):
             self.assertIn(chave, chaves)
 
     def test_como_funciona(self):
-        """Uma aba por serviço, cada uma com os 4 passos do método."""
+        """Uma aba por serviço, cada uma com os seus tipos e demonstrações.
+        A escada de passos saiu a pedido do Marlon (2026-12-08); o slogan
+        continua no topo do site."""
         s = trecho("como-funciona")
-        self.assertEqual(len(s.com_classe("escada")), 3)
-        self.assertEqual(len(s.com_classe("passo")), 12)
-        self.assertIn("10 dias", trecho("como-site").texto_limpo)
+        self.assertEqual(len(s.com_classe("escada")), 0)
+        self.assertEqual(len(s.com_classe("tipos__area")), 3)
+        self.assertNotIn("degrau", s.texto_limpo.lower(), "o texto de abertura não fala mais da escada")
+        self.assertNotIn("function iniciarEscada", ler("js/main.js"))
 
     def test_perguntas(self):
         s = trecho("perguntas")
@@ -589,15 +592,6 @@ class TestPaineis(unittest.TestCase):
                         "a animação dos degraus deve ficar dentro do bloco no-preference")
         self.assertNotIn("infinite", bloco[:2000], "a animação roda uma vez só")
 
-    def test_escada_compacta(self):
-        # pedido do Marlon (2026-12-08): a escada estava muito grande
-        css = ler("css/estilo.css")
-        degrau = re.search(r"\.escada \{ --degrau: ([\d.]+)rem", css)
-        self.assertIsNotNone(degrau)
-        self.assertLessEqual(float(degrau.group(1)), 1.8, "cada degrau sobe pouco")
-        bola = re.search(r"\.escada \{ --bola: ([\d.]+)rem", css)
-        self.assertLessEqual(float(bola.group(1)), 1.9)
-
     def test_cartoes_explicam_para_quem_nao_conhece(self):
         """Cada cartão começa pela dor e diz o que o serviço é, sem jargão."""
         s = trecho("servicos")
@@ -618,14 +612,6 @@ class TestPaineis(unittest.TestCase):
         ajuda = html[html.index('class="servicos__ajuda"'):]
         ajuda = ajuda[:ajuda.index("</div>")]
         self.assertNotIn("<a ", ajuda)
-
-    def test_como_funciona_conta_o_slogan(self):
-        """Em cada serviço os passos são o método do slogan."""
-        html = ler("index.html")
-        secao = html[html.index('id="como-funciona"'):html.index("FIM: COMO_FUNCIONA")]
-        titulos = re.findall(r"<h4>(.*?)</h4>", secao)
-        self.assertEqual(titulos, ["Conversa", "Testado", "Validado", "Melhorado"] * 3)
-        self.assertNotIn("Todo mês", secao, "não prometer acompanhamento mensal ainda")
 
     def test_como_funciona_tem_abas_acessiveis(self):
         s = trecho("como-funciona")
@@ -773,11 +759,6 @@ class TestRepaginada(unittest.TestCase):
             self.assertEqual(" ".join(texto.split()), "Ver detalhes")
         self.assertNotIn(".cartao__abrir::after", self.css)
 
-    def test_como_funciona_e_uma_escada(self):
-        self.assertEqual(len(trecho("como-funciona").com_classe("escada")), 3, "uma escada por aba")
-        self.assertIn("iniciarEscada", self.iniciar)
-        self.assertIn("prefers-reduced-motion", corpo_da_funcao(self.js, "iniciarEscada"))
-
     def test_cada_secao_comeca_com_o_marco(self):
         for id_ in ("servicos", "como-funciona", "projetos", "sobre", "perguntas", "contato"):
             marcos = trecho(id_).com_classe("marco")
@@ -846,12 +827,16 @@ class TestTiposComoFunciona(unittest.TestCase):
                 self.assertNotIn("hidden", bloco, "sem JS todos aparecem")
                 self.assertNotIn("role", bloco, "não é tabpanel: não confunde com as abas")
 
-    def test_escada_vem_antes_dos_tipos(self):
-        # pedido do Marlon (2026-12-08): com os tipos em cima, a escada nem aparecia na tela
+    def test_tipo_em_duas_colunas_no_computador(self):
+        css = ler("css/estilo.css")
+        trechos = blocos_media(css, "@media (min-width: 1024px)")
+        self.assertTrue(any(".tipo { grid-template-columns" in css[a:b] for a, b in trechos),
+                        "no computador, texto de um lado e demonstração do outro")
+
+    def test_tipos_tem_titulo_curto(self):
         html = ler("index.html")
         for painel in TIPOS:
             trecho_html = html[html.index(f'id="{painel}"'):]
-            self.assertLess(trecho_html.index('class="passos escada"'), trecho_html.index("data-tipos"))
             area = trecho_html[trecho_html.index('class="tipos__area"'):]
             self.assertIn('class="tipos__rotulo"', area[:area.index("data-tipos")], "um título curto antes dos botões")
 

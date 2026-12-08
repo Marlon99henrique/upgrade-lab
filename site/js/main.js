@@ -19,7 +19,7 @@ function iniciar() {
                   iniciarDemo, iniciarPortfolio, iniciarFormulario, iniciarFundo,
                   iniciarMaquina, iniciarDemoSite, iniciarDemoInstitucional,
                   iniciarDemoCatalogo, iniciarDemoAtendente,
-                  iniciarDemoAutomacao, iniciarDemoEtapas, iniciarEscada, iniciarPrevia, preencherAno];
+                  iniciarDemoAutomacao, iniciarDemoEtapas, iniciarPrevia, preencherAno];
   let tudoCerto = true;
   for (const parte of partes) {
     try {
@@ -1035,54 +1035,6 @@ function iniciarDemoEtapas() {
         }, 700);
       }, 0.3);
     }
-  });
-}
-
-/* "Como funciona" em escada: quando a escada aparece, os degraus acendem
-   um depois do outro, do laranja ao verde, e cada um só acende depois do
-   anterior. Ao trocar de aba, a escada nova acende do mesmo jeito.
-   Sem JavaScript, ou com "reduzir movimento" ligado (prefers-reduced-motion),
-   os degraus já aparecem todos acesos. */
-function iniciarEscada() {
-  const escadas = [...document.querySelectorAll('.escada')];
-  if (!escadas.length || !('IntersectionObserver' in window)) return;
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-
-  const relogios = new Map();
-  let jaApareceu = false;
-
-  function acender(escada) {
-    (relogios.get(escada) || []).forEach(clearTimeout);
-    const passos = [...escada.querySelectorAll('.passo')];
-    passos.forEach((passo) => passo.classList.remove('passo--feito'));
-    relogios.set(escada, passos.map((passo, i) =>
-      setTimeout(() => passo.classList.add('passo--feito'), 250 + i * 550)));
-  }
-
-  function escadaAberta() {
-    return escadas.find((escada) => !escada.closest('[hidden]'));
-  }
-
-  escadas.forEach((escada) => escada.classList.add('escada--esperando'));
-  const primeira = escadaAberta() || escadas[0];
-  quandoAparecer(primeira, () => {
-    jaApareceu = true;
-    const aberta = escadaAberta();
-    if (aberta) acender(aberta);
-  }, 0.25);
-
-  // Troca de aba: o painel que aparece perde o atributo hidden
-  const observador = new MutationObserver((mudancas) => {
-    if (!jaApareceu) return;
-    mudancas.forEach((mudanca) => {
-      if (mudanca.target.hidden) return;
-      const escada = mudanca.target.querySelector('.escada');
-      if (escada) acender(escada);
-    });
-  });
-  escadas.forEach((escada) => {
-    const painel = escada.closest('[role="tabpanel"]');
-    if (painel) observador.observe(painel, { attributes: true, attributeFilter: ['hidden'] });
   });
 }
 
