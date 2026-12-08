@@ -833,12 +833,9 @@ class TestTiposComoFunciona(unittest.TestCase):
         self.assertTrue(any(".tipo { grid-template-columns" in css[a:b] for a, b in trechos),
                         "no computador, texto de um lado e demonstração do outro")
 
-    def test_tipos_tem_titulo_curto(self):
-        html = ler("index.html")
-        for painel in TIPOS:
-            trecho_html = html[html.index(f'id="{painel}"'):]
-            area = trecho_html[trecho_html.index('class="tipos__area"'):]
-            self.assertIn('class="tipos__rotulo"', area[:area.index("data-tipos")], "um título curto antes dos botões")
+    def test_sem_titulo_repetido_antes_dos_tipos(self):
+        # pedido do Marlon (2026-12-08): "Exemplos de automação" ficava como um segundo título
+        self.assertNotIn("tipos__rotulo", ler("index.html"))
 
     def test_site_sem_loja_virtual(self):
         texto = trecho("como-site").texto_limpo.lower()

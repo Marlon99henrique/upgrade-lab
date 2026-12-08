@@ -1408,8 +1408,7 @@ html:has(.painel[open]) { overflow: hidden; }
 .tipos button:hover { color: var(--cor-gelo); }
 .tipos button[aria-pressed="true"] { background: var(--cor-gelo); color: var(--cor-tinta); }
 .tipos button:focus-visible { outline: 3px solid var(--cor-verde); outline-offset: 2px; }
-.tipos__area { margin-top: var(--espaco-4); }
-.tipos__rotulo { margin: 0 0 var(--espaco-2); color: var(--cor-gelo); font-family: var(--fonte-titulo); font-size: 1.25rem; font-weight: 700; }
+.tipos__area { margin-top: var(--espaco-3); }
 .tipo {
   display: grid;
   gap: var(--espaco-3);
