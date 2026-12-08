@@ -153,6 +153,14 @@ class TestIndexBase(unittest.TestCase):
             self.assertNotIn("Do diagnóstico ao upgrade", ler(pagina), pagina)
         self.assertIn('"slogan": "Seu laboratório de automação e inovação."', ler("index.html"))
 
+    def test_slogan_no_pe_da_primeira_tela(self):
+        # pedido do Marlon (2026-12-08): o slogan fecha o topo, logo antes do que a empresa faz
+        html = ler("index.html")
+        topo = html[html.index('id="inicio"'):html.index("FIM: INICIO")]
+        self.assertIn('class="hero__slogan"', topo)
+        self.assertIn("Seu laboratório de automação e inovação.", topo)
+        self.assertGreater(topo.index('class="hero__slogan"'), topo.index('class="maquina'))
+
     def test_topo_sem_degraus(self):
         # pedido do Marlon (2026-12-08): o topo estava poluído
         self.assertNotIn('class="degraus"', ler("index.html"))

@@ -332,6 +332,28 @@ strong { color: var(--cor-gelo); font-weight: 600; }
 }
 .hero__acoes { display: flex; flex-wrap: wrap; gap: 0.75rem 1rem; margin-bottom: var(--espaco-4); }
 
+/* O slogan no pé da primeira tela, centralizado */
+.hero__slogan {
+  display: grid;
+  justify-items: center;
+  gap: 0.4rem;
+  margin: var(--espaco-5) auto 0;
+  text-align: center;
+  color: var(--cor-gelo);
+  font-family: var(--fonte-titulo);
+  font-weight: 600;
+  font-size: clamp(1.35rem, 1rem + 1.5vw, 2.1rem);
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+}
+.hero__slogan-nome {
+  color: var(--cor-laranja);
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
 /* ---------- A máquina do topo ----------
    Três telas (WhatsApp, planilha e resumo) ligadas por trilhas.
    No celular, ficam uma embaixo da outra. Com espaço (540px ou mais),
