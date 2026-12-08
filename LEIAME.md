@@ -120,7 +120,7 @@ Enquanto o domínio não estiver ligado, a prévia com imagem não aparece quand
    - 1 entrada do tipo **CNAME** com o nome `www` apontando para `SEU-USUARIO.github.io`.
 3. No GitHub, **Settings → Pages → Custom domain**: digite `upgradelabdf.com.br` e salve. Pode levar algumas horas para valer.
 4. Quando aparecer a opção, marque **Enforce HTTPS** (o cadeado do navegador).
-5. Teste: compartilhe o link no WhatsApp. Deve aparecer a imagem com "Upgrade Lab, testado, validado, melhorado".
+5. Teste: compartilhe o link no WhatsApp. Deve aparecer a imagem com "Upgrade Lab" e o slogan "Do diagnóstico ao upgrade contínuo.".
 
 (Outra opção grátis é o Cloudflare Pages, que aceita repositório **privado**: crie um projeto ligado ao GitHub e configure o **diretório de saída** como `site`.)
 

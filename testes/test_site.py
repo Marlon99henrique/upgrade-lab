@@ -145,7 +145,16 @@ class TestIndexBase(unittest.TestCase):
         self.assertIn("telephone", dados)
 
     def test_slogan(self):
-        self.assertIn("Testado, validado, melhorado.", self.p.texto_limpo)
+        # slogan novo escolhido pelo Marlon em 2026-12-08 (antes: "Testado, validado, melhorado.")
+        self.assertIn("Do diagnóstico ao upgrade contínuo.", self.p.texto_limpo)
+        for pagina in ("index.html", "privacidade.html", "termos.html"):
+            self.assertNotIn("melhorado.", ler(pagina), pagina)
+        self.assertIn('"slogan": "Do diagnóstico ao upgrade contínuo."', ler("index.html"))
+
+    def test_topo_mostra_o_metodo_em_degraus(self):
+        palavras = re.findall(r'<span class="degrau__palavra">(.*?)</span>', ler("index.html"))
+        self.assertEqual(palavras, ["Diagnóstico", "Teste", "Validação", "Upgrade contínuo"])
+        self.assertIn(".degrau--4", ler("css/estilo.css"))
 
     def test_links_whatsapp_tem_reserva(self):
         links = [a for a in self.p.todas("a") if "data-wa" in a]
@@ -389,7 +398,7 @@ class TestContatoELegais(unittest.TestCase):
         hrefs = [a.get("href") for a in r.todas("a")]
         self.assertIn("privacidade.html", hrefs)
         self.assertIn("termos.html", hrefs)
-        for texto in ("Testado, validado, melhorado.", "Brasília-DF"):
+        for texto in ("Do diagnóstico ao upgrade contínuo.", "Brasília-DF"):
             self.assertIn(texto, r.texto_limpo)
         # E-mail e Instagram só entram quando existirem (o Marlon ainda não tem)
         for h in hrefs:
