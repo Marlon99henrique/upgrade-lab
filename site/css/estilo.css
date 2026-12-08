@@ -104,6 +104,9 @@ strong { color: var(--cor-gelo); font-weight: 600; }
 }
 .secao__intro { max-width: 44rem; margin-bottom: var(--espaco-4); }
 .secao__intro p { font-size: 1.125rem; }
+.secao__intro p + p { margin-top: 0.75rem; }
+.secao__intro strong { color: var(--cor-gelo); }
+.secao__intro a { color: var(--cor-laranja); font-weight: 600; text-underline-offset: 3px; }
 
 /* ---------- Fundo da página ----------
    Preso na tela, atrás de tudo: uma malha de pontos a cada 32px (o "circuito"),

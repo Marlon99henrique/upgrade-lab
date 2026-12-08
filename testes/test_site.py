@@ -833,6 +833,15 @@ class TestTiposComoFunciona(unittest.TestCase):
         self.assertTrue(any(".tipo { grid-template-columns" in css[a:b] for a, b in trechos),
                         "no computador, texto de um lado e demonstração do outro")
 
+    def test_abertura_explica_o_metodo_e_convida(self):
+        # pedido do Marlon (2026-12-08): sem a escada, o texto resume o método
+        html = ler("index.html")
+        intro = html[html.index('id="titulo-como"'):html.index('class="abas"')]
+        texto = " ".join(re.sub(r"<[^>]+>", "", intro).split()).lower()
+        for palavra in ("conversa", "testad", "validad", "melhorad", "exemplos", "chatbot", "agente de ia", "automações"):
+            self.assertIn(palavra, texto)
+        self.assertIn('href="#contato"', intro, "o convite leva ao contato")
+
     def test_sem_titulo_repetido_antes_dos_tipos(self):
         # pedido do Marlon (2026-12-08): "Exemplos de automação" ficava como um segundo título
         self.assertNotIn("tipos__rotulo", ler("index.html"))
