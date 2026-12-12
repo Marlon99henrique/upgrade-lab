@@ -6,7 +6,7 @@ const assert = require('node:assert/strict');
 const path = require('node:path');
 
 const SITE = path.join(__dirname, '..', 'site');
-const { TEMPOS, fimDaMontagem, inclinacao, deslocamentoDaAncora, comprimentoNaTela } =
+const { TEMPOS, fimDaMontagem, inclinacao, deslocamentoDaAncora, comprimentoNaTela, deveMontar } =
   require(path.join(SITE, 'js', 'movimento.js'));
 
 const perto = (a, b) => assert.ok(Math.abs(a - b) < 1e-9, `${a} != ${b}`);
@@ -64,4 +64,19 @@ test('comprimentoNaTela: soma os trechos entre os pontos', () => {
   assert.equal(comprimentoNaTela([]), 0);
   assert.equal(comprimentoNaTela([{ x: 0, y: 0 }]), 0);
   assert.equal(comprimentoNaTela([{ x: 0, y: 0 }, { x: 3, y: 4 }, { x: 3, y: 10 }]), 11);
+});
+
+test('deveMontar: só monta se ainda não montou e se a página não foi pintada pronta', () => {
+  // Ainda não pintou (sem medida): monta.
+  assert.equal(deveMontar(null, 200, false), true);
+  assert.equal(deveMontar(undefined, 200, false), true);
+  // Pintou há pouco (até 150 ms): monta.
+  assert.equal(deveMontar(180, 200, false), true);
+  assert.equal(deveMontar(50, 200, false), true);
+  // Pintou faz tempo (internet lenta): as telas prontas já apareceram, não monta.
+  assert.equal(deveMontar(400, 551, false), false);
+  assert.equal(deveMontar(1000, 3000, false), false);
+  // Já montou nesta aba: nunca monta de novo.
+  assert.equal(deveMontar(null, 200, true), false);
+  assert.equal(deveMontar(180, 200, true), false);
 });

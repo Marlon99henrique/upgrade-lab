@@ -178,11 +178,25 @@ class TestCompartilhado(unittest.TestCase):
     """site/exemplos/exemplos.css e exemplos.js."""
 
     def test_exemplos_js_so_aplica_os_links(self):
+        """exemplos.js faz só duas coisas: refaz os links do WhatsApp e
+        (Task 11) tira da transição de página o topo que já saiu da vista."""
         js = ler("exemplos/exemplos.js")
         self.assertIn("aplicarLinksWhatsApp(", js)
         self.assertNotRegex(js, r"(?m)^\s*(import|export)\s")
         self.assertNotIn("innerHTML", js)
-        self.assertNotRegex(js, r"\bfunction\s+\w+\s*\(|=>", "exemplos.js só chama aplicarLinksWhatsApp")
+        sem_guarda = re.sub(r"if \('onpageswap' in window\) \{.*?\n\}\n", "", js, flags=re.S)
+        self.assertNotRegex(sem_guarda, r"\bfunction\s*\w*\s*\(|=>|addEventListener",
+                            "fora da guarda da transição, exemplos.js só chama aplicarLinksWhatsApp")
+
+    def test_exemplos_js_guarda_da_transicao(self):
+        js = ler("exemplos/exemplos.js")
+        guarda = re.search(r"if \('onpageswap' in window\) \{.*?\n\}\n", js, re.S)
+        self.assertTrue(guarda, "falta a guarda do pageswap (só onde o navegador tem o evento)")
+        corpo = guarda.group(0)
+        self.assertIn("addEventListener('pageswap'", corpo)
+        self.assertIn("[data-transicao]", corpo)
+        self.assertIn("viewTransitionName = 'none'", corpo)
+        self.assertIn("getBoundingClientRect", corpo)
 
     def test_faixa_visivel_e_com_manrope(self):
         css = ler("exemplos/exemplos.css")

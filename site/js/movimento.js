@@ -75,6 +75,18 @@ function deslocamentoDaAncora(valorCss) {
   return -((Number.isNaN(altura) ? 72 : altura) + 16);
 }
 
+/* Decide se a montagem do topo roda. Não roda se já rodou nesta aba
+   (jaMontou) nem se o navegador já pintou a página há mais de 150 ms
+   (fcpMs = momento da primeira pintura com conteúdo, agoraMs = agora,
+   os dois em ms desde o início da página). Nesse caso, a pessoa já viu
+   as telas prontas: esconder e montar de novo seria um "piscar".
+   Sem a medida da pintura (fcpMs nulo), ainda não pintou: monta. */
+function deveMontar(fcpMs, agoraMs, jaMontou) {
+  if (jaMontou) return false;
+  if (typeof fcpMs !== 'number' || Number.isNaN(fcpMs)) return true;
+  return agoraMs - fcpMs <= 150;
+}
+
 /* Comprimento de uma linha passando pelos pontos (em pixels da tela). */
 function comprimentoNaTela(pontos) {
   let total = 0;
@@ -187,7 +199,9 @@ function focarAlvo(alvo) {
    site pronto. No fim, limpa tudo o que o GSAP pôs: o resultado é igual
    ao HTML parado. Depois, as telas flutuam e o celular rola sozinho.
    Quem volta de um exemplo na mesma visita (mesma aba) já vê as telas
-   prontas: a transição de página traz o exemplo de volta para a tela. */
+   prontas: a transição de página traz o exemplo de volta para a tela.
+   Se a página já foi pintada pronta (internet lenta: o script chegou
+   depois), também não monta: nada pisca (veja deveMontar). */
 function montarTelasDoTopo() {
   const caixa = document.querySelector('.telas');
   if (!caixa) return;
@@ -200,8 +214,16 @@ function montarTelasDoTopo() {
     jaMontou = window.sessionStorage.getItem(CHAVE) === '1';
     window.sessionStorage.setItem(CHAVE, '1');
   } catch (erro) { /* sem sessionStorage: monta sempre */ }
-  if (jaMontou) {
-    depoisDaMontagem(caixa, telas);
+  let fcp = null;
+  try {
+    const pintura = performance.getEntriesByName('first-contentful-paint', 'paint')[0];
+    if (pintura) fcp = pintura.startTime;
+  } catch (erro) { /* sem a medida: conta como "ainda não pintou" */ }
+
+  lacosDoTopo = criarLacos(caixa);
+  if (!deveMontar(fcp, performance.now(), jaMontou)) {
+    telas.forEach((tela) => lacosDoTopo.flutuar(tela));
+    lacosDoTopo.rolarCelular();
     return;
   }
 
@@ -216,7 +238,7 @@ function montarTelasDoTopo() {
     if (terminou) return;
     terminou = true;
     limpar(mexidos);
-    depoisDaMontagem(caixa, telas);
+    if (lacosDoTopo) lacosDoTopo.rolarCelular();
   }
 
   try {
@@ -267,6 +289,8 @@ function montarTelasDoTopo() {
         y: 0, opacity: 1, ease: CURVAS.saida,
         duration: k.dura * 0.6, stagger: { amount: k.dura * 0.4 },
       }, inicio);
+      // A flutuação desta tela começa quando ela termina (1,80 / 1,95 / 2,10 s).
+      linhaDoTempo.call(() => { if (lacosDoTopo) lacosDoTopo.flutuar(tela); }, null, inicio + k.dura);
     });
 
     // Linhas de planta do topo: de 0,2 s a 1,4 s; o quadradinho no fim.
@@ -287,8 +311,11 @@ function montarTelasDoTopo() {
       if (!terminou && !document.hidden) linhaDoTempo.progress(1);
     }, (TEMPOS.espera + fimDaMontagem(T) + 2.5) * 1000);
   } catch (erro) {
-    linhaDoTempo.progress(1);
-    terminar();
+    // Vai para o fim sem disparar nada (nem flutuação, nem rolagem do
+    // celular) e devolve o HTML parado. O DESFAZER desliga os laços.
+    terminou = true;
+    linhaDoTempo.progress(1, true).kill();
+    limpar(mexidos);
     throw erro;
   }
 }
@@ -304,62 +331,86 @@ function textosDe(conteudo) {
   return escolhidos;
 }
 
-/* Depois da montagem: flutuação leve e o celular rolando o próprio site.
-   Tudo pausa quando o topo sai da tela ou a aba fica escondida. */
-function depoisDaMontagem(caixa, telas) {
+/* Os laços do topo: flutuação leve de cada tela e o celular rolando o
+   próprio site. Tudo pausa quando o topo sai da tela ou a aba fica
+   escondida. desligar() para tudo e tira os ouvintes (usado se der erro). */
+let lacosDoTopo = null;
+
+function criarLacos(caixa) {
   const ciclos = { computador: 6, navegador: 7, celular: 5.5 };
   const lacos = [];
-
-  telas.forEach((tela) => {
-    const tipo = (tela.className.match(/tela--(\w+)/) || [])[1];
-    const corpo = tela.querySelector('.tela__corpo');
-    if (!corpo) return;
-    lacos.push(gsap.to(corpo, {
-      y: -6, ease: CURVAS.vaieVolta, duration: (ciclos[tipo] || 6) / 2,
-      yoyo: true, repeat: -1,
-    }));
-  });
-
-  // O celular rola o próprio conteúdo: 14 s para descer, pausa 2 s, volta.
   const celular = caixa.querySelector('.tela--celular');
   const janela = celular && celular.querySelector('.tela__tela');
   const site = janela && janela.querySelector('.ms');
   let rolagem = null;
   let mouseNoCelular = false;
   let naTela = true;
-  function criarRolagem() {
-    if (rolagem) { rolagem.kill(); gsap.set(site, { clearProps: 'transform' }); }
-    const distancia = site.offsetHeight - janela.clientHeight;
-    if (distancia <= 0 || !aparece(celular)) { rolagem = null; return; }
-    rolagem = gsap.to(site, {
-      y: -distancia, ease: CURVAS.vaieVolta, duration: 14,
-      yoyo: true, repeat: -1, repeatDelay: 2, delay: 2,
-    });
-    atualizar();
-  }
-  if (site) {
-    criarRolagem();
-    celular.addEventListener('mouseenter', () => { mouseNoCelular = true; atualizar(); });
-    celular.addEventListener('mouseleave', () => { mouseNoCelular = false; atualizar(); });
-    let espera;
-    window.addEventListener('resize', () => {
-      clearTimeout(espera);
-      espera = setTimeout(criarRolagem, 300);
-    });
-  }
+  let espera = null;
+  let observador = null;
 
   function atualizar() {
     const ligado = naTela && !document.hidden;
     lacos.forEach((laco) => (ligado ? laco.resume() : laco.pause()));
     if (rolagem) (ligado && !mouseNoCelular ? rolagem.resume() : rolagem.pause());
   }
+  function criarRolagem() {
+    if (rolagem) { rolagem.kill(); gsap.set(site, { clearProps: 'transform' }); }
+    rolagem = null;
+    const distancia = site.offsetHeight - janela.clientHeight;
+    if (distancia <= 0 || !aparece(celular)) return;
+    // 14 s para descer, pausa 2 s, volta.
+    rolagem = gsap.to(site, {
+      y: -distancia, ease: CURVAS.vaieVolta, duration: 14,
+      yoyo: true, repeat: -1, repeatDelay: 2, delay: 2,
+    });
+    atualizar();
+  }
+  const entrar = () => { mouseNoCelular = true; atualizar(); };
+  const sair = () => { mouseNoCelular = false; atualizar(); };
+  const redimensionar = () => { clearTimeout(espera); espera = setTimeout(criarRolagem, 300); };
+
   if ('IntersectionObserver' in window) {
-    new IntersectionObserver((entradas) => {
+    observador = new IntersectionObserver((entradas) => {
       naTela = entradas[0].isIntersecting;
       atualizar();
-    }).observe(caixa);
+    });
+    observador.observe(caixa);
   }
   document.addEventListener('visibilitychange', atualizar);
+
+  return {
+    flutuar(tela) {
+      const corpo = tela.querySelector('.tela__corpo');
+      if (!corpo || gsap.isTweening(corpo)) return;
+      const tipo = (tela.className.match(/tela--(\w+)/) || [])[1];
+      lacos.push(gsap.to(corpo, {
+        y: -6, ease: CURVAS.vaieVolta, duration: (ciclos[tipo] || 6) / 2,
+        yoyo: true, repeat: -1,
+      }));
+      atualizar();
+    },
+    rolarCelular() {
+      if (!site || rolagem) return;
+      criarRolagem();
+      celular.addEventListener('mouseenter', entrar);
+      celular.addEventListener('mouseleave', sair);
+      window.addEventListener('resize', redimensionar);
+    },
+    desligar() {
+      clearTimeout(espera);
+      if (observador) observador.disconnect();
+      document.removeEventListener('visibilitychange', atualizar);
+      window.removeEventListener('resize', redimensionar);
+      if (celular) {
+        celular.removeEventListener('mouseenter', entrar);
+        celular.removeEventListener('mouseleave', sair);
+      }
+      lacos.forEach((laco) => laco.kill());
+      if (rolagem) rolagem.kill();
+      lacos.length = 0;
+      rolagem = null;
+    },
+  };
 }
 
 /* ---------- Inclinar com o mouse ---------- */
@@ -492,6 +543,7 @@ const DESFAZER = {
     if (lenis) { lenis.destroy(); lenis = null; }
   },
   montarTelasDoTopo() {
+    if (lacosDoTopo) { lacosDoTopo.desligar(); lacosDoTopo = null; }
     const alvos = document.querySelectorAll('.telas *');
     gsap.killTweensOf(alvos);
     limpar(alvos);
@@ -554,5 +606,6 @@ if (typeof document !== 'undefined') {
 
 // Linha usada só pelos testes (no navegador ela não faz nada).
 if (typeof module !== 'undefined') {
-  module.exports = { TEMPOS, fimDaMontagem, inclinacao, deslocamentoDaAncora, comprimentoNaTela };
+  module.exports = { TEMPOS, fimDaMontagem, inclinacao, deslocamentoDaAncora, comprimentoNaTela,
+                     deveMontar };
 }
