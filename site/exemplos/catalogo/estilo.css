@@ -1,0 +1,971 @@
+/* =====================================================================
+   ONDALTA (site de exemplo da Upgrade Lab): catálogo de áudio
+   Conceito "No ar": a luz vermelha de "gravando / no ar" dos estúdios de
+   som vira o destaque. Ela aparece pouco e sempre com sentido: no nome,
+   no sinal do topo, no filtro ativo e no botão. Fotos de produto em
+   fundo escuro; catálogo claro e organizado. Sem carrinho, sem preço:
+   cada produto leva a uma conversa no WhatsApp.
+   Valores de docs/direcao-de-arte.md, seção "Exemplo: catálogo".
+   A faixa do topo fica em ../exemplos.css.
+   ===================================================================== */
+
+/* ---------- Letra: Geist (licença OFL, arquivo em fonts/) ----------
+   Um arquivo variável só, recortado para o que o site usa: peso de 400
+   a 600. Feito a partir de fontsource "geist:vf latin-wght-normal" com o
+   fontTools (instancer), para pesar 21 KB em vez de 29 KB. */
+@font-face {
+  font-family: "Geist";
+  font-style: normal;
+  font-weight: 400 600;
+  font-display: swap;
+  src: url(fonts/geist-variavel.woff2) format("woff2");
+}
+
+:root {
+  /* ---------- Cores ---------- */
+  --o-claro: #F2F2F0;          /* fundo do catálogo */
+  --o-branco: #FFFFFF;         /* cartões de produto */
+  --o-texto: #121316;          /* texto (16,6:1); faixas escuras */
+  --o-apoio: #5E6168;          /* texto de apoio (5,5:1) */
+  --o-vermelho: #C8322B;       /* "no ar": botões, filtro ativo (texto branco 5,3:1) */
+  --o-vermelho-forte: #A82822; /* botão ao passar o mouse */
+  --o-no-escuro: #F2F2F0;      /* texto nas faixas escuras */
+  --o-apoio-escuro: #A0A3AA;   /* apoio nas faixas escuras */
+  --o-luz: #FF6B61;            /* vermelho no escuro, só detalhes (6,7:1) */
+  --o-linha: #DDDDD8;
+  --o-linha-escura: rgba(242, 242, 240, 0.12);
+  --o-poco: #17181C;           /* fundo das fotos de produto */
+
+  /* ---------- Letra ---------- */
+  --o-fonte: "Geist", "Segoe UI", Arial, sans-serif;
+  --o-fs-h1: clamp(2.625rem, 1.3rem + 4.6vw, 5.5rem);
+  --o-fs-h2: clamp(2rem, 1.4rem + 2.2vw, 3.375rem);
+  --o-fs-h3: clamp(1.125rem, 1.05rem + 0.3vw, 1.3125rem);
+  --o-fs-texto: 1.0625rem;
+  --o-fs-abertura: clamp(1.0625rem, 0.98rem + 0.4vw, 1.3125rem);
+  --o-fs-pequeno: 0.875rem;
+
+  /* ---------- Espaço e forma ---------- */
+  --o-largura: 1280px;
+  --o-margem: clamp(1.25rem, 4vw, 2.5rem);
+  --o-respiro: clamp(4.5rem, 2.75rem + 5vw, 8rem);
+  --o-cabecalho: 64px;
+  --o-raio: 8px;          /* botões e fotos pequenas */
+  --o-raio-cartao: 14px;  /* cartões, fichas e diálogo */
+}
+
+@media (min-width: 1024px) {
+  :root { --o-cabecalho: 72px; }
+}
+
+/* ---------- Base ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+
+/* O que o JavaScript esconde (filtro, seção de reserva) usa o atributo
+   hidden. Esta regra garante que nenhum display do CSS desfaça isso. */
+[hidden] { display: none !important; }
+
+html {
+  color-scheme: light;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  /* âncoras param com o título visível abaixo da faixa e do cabeçalho */
+  scroll-padding-top: calc(var(--altura-faixa) + var(--o-cabecalho) + 16px);
+}
+
+body {
+  margin: 0;
+  background: var(--o-claro);
+  color: var(--o-texto);
+  font-family: var(--o-fonte);
+  font-size: var(--o-fs-texto);
+  font-weight: 400;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+img { display: block; max-width: 100%; height: auto; }
+h1, h2, h3, p, ol, ul, figure { margin: 0; }
+ol, ul { padding: 0; list-style: none; }
+a { color: inherit; }
+button { font: inherit; color: inherit; }
+
+::selection { background: var(--o-vermelho); color: var(--o-branco); }
+
+:focus-visible { outline: 2px solid var(--o-vermelho); outline-offset: 3px; }
+.topo :focus-visible,
+.destaque :focus-visible,
+.rodape :focus-visible { outline-color: var(--o-luz); }
+
+h1, h2, h3 { font-weight: 600; letter-spacing: -0.03em; overflow-wrap: break-word; }
+h2 { font-size: var(--o-fs-h2); line-height: 1.05; }
+h3 { font-size: var(--o-fs-h3); line-height: 1.3; letter-spacing: -0.015em; }
+
+.moldura {
+  width: 100%;
+  max-width: calc(var(--o-largura) + 2 * var(--o-margem));
+  margin: 0 auto;
+  padding: 0 var(--o-margem);
+}
+
+/* texto só para leitor de tela */
+.visualmente-escondido {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.pular {
+  position: absolute;
+  left: var(--o-margem);
+  top: 0;
+  z-index: 70;
+  padding: 12px 16px;
+  border-radius: 0 0 var(--o-raio) var(--o-raio);
+  background: var(--o-texto);
+  color: var(--o-branco);
+  font-weight: 500;
+  transform: translateY(-120%);
+}
+.pular:focus { transform: translateY(var(--altura-faixa)); }
+
+.nota {
+  margin-top: 14px;
+  color: var(--o-apoio);
+  font-size: var(--o-fs-pequeno);
+}
+
+/* ---------- A luz "no ar" ----------
+   Um ponto vermelho com um halo, como a lâmpada de "gravando" de um
+   estúdio. Aparece no sinal do topo e do destaque. */
+.luz {
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--o-luz);
+  box-shadow: 0 0 0 4px rgba(255, 107, 97, 0.16), 0 0 14px 2px rgba(255, 107, 97, 0.55);
+}
+.sinal {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 7px 14px 7px 12px;
+  border: 1px solid rgba(255, 107, 97, 0.35);
+  border-radius: 999px;
+  color: var(--o-luz);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+
+/* ---------- Botões ---------- */
+.botao {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 52px;
+  padding: 0 26px;
+  border: 0;
+  border-radius: var(--o-raio);
+  background: var(--o-vermelho);
+  color: var(--o-branco);
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 1.2;
+  text-align: center;
+  text-decoration: none;
+  transition: background-color 0.2s;
+}
+.botao:hover { background: var(--o-vermelho-forte); }
+
+.link-seta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  color: var(--o-texto);
+  font-weight: 500;
+  text-decoration: underline;
+  text-decoration-color: var(--o-vermelho);
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 6px;
+}
+.link-seta:hover { color: var(--o-vermelho); }
+.link-seta--claro { color: var(--o-no-escuro); text-decoration-color: var(--o-luz); }
+.link-seta--claro:hover { color: var(--o-luz); }
+
+/* ---------- Cabeçalho (branco, como na tela de exemplo do topo) ---------- */
+.cabecalho {
+  position: sticky;
+  top: var(--altura-faixa);
+  z-index: 50;
+  background: var(--o-branco);
+  border-bottom: 1px solid var(--o-linha);
+}
+.cabecalho__linha {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  height: var(--o-cabecalho);
+}
+
+/* O nome com a luz vermelha no alto, como um sinal de "no ar" */
+.marca {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 14px;
+  min-height: 44px;
+  padding-top: 10px;
+  color: var(--o-texto);
+  text-decoration: none;
+}
+.marca__nome {
+  display: inline-flex;
+  align-items: flex-start;
+  gap: 3px;
+  font-size: 1.4375rem;
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  line-height: 1.1;
+}
+.marca__nome::after {
+  content: "";
+  width: 7px;
+  height: 7px;
+  margin-top: 2px;
+  border-radius: 50%;
+  background: var(--o-vermelho);
+}
+.marca__ramo {
+  display: none;
+  padding-left: 14px;
+  border-left: 1px solid var(--o-linha);
+  color: var(--o-apoio);
+  font-size: var(--o-fs-pequeno);
+}
+@media (min-width: 600px) {
+  .marca__ramo { display: inline; }
+}
+
+/* Abaixo de 1024 px: os links ficam dentro de <details class="menu">,
+   que abre e fecha sem JavaScript. Do 1024 px para cima, os links ficam
+   à mostra (.cabecalho__nav) e o menu sai. */
+.cabecalho__nav { display: none; }
+
+.menu summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 0 14px;
+  border: 1px solid var(--o-linha);
+  border-radius: var(--o-raio);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  list-style: none;
+  cursor: pointer;
+  -webkit-user-select: none;
+  user-select: none;
+}
+.menu summary::-webkit-details-marker { display: none; }
+.menu[open] summary { background: var(--o-texto); border-color: var(--o-texto); color: var(--o-branco); }
+
+/* três traços que viram um X quando o menu abre */
+.menu__icone {
+  position: relative;
+  width: 16px;
+  height: 1.5px;
+  background: currentColor;
+}
+.menu__icone::before,
+.menu__icone::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  width: 16px;
+  height: 1.5px;
+  background: currentColor;
+  transition: transform 0.2s;
+}
+.menu__icone::before { transform: translateY(-5px); }
+.menu__icone::after { transform: translateY(5px); }
+.menu[open] .menu__icone { background: transparent; }
+.menu[open] .menu__icone::before { transform: rotate(45deg); }
+.menu[open] .menu__icone::after { transform: rotate(-45deg); }
+
+.menu__painel {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  max-height: calc(100svh - var(--altura-faixa) - var(--o-cabecalho));
+  overflow-y: auto;
+  padding: 8px var(--o-margem) 20px;
+  border-bottom: 1px solid var(--o-linha);
+  background: var(--o-branco);
+  box-shadow: 0 18px 32px -12px rgba(18, 19, 22, 0.25);
+}
+.menu__painel a {
+  display: flex;
+  align-items: center;
+  min-height: 56px;
+  border-bottom: 1px solid var(--o-linha);
+  font-size: 1.0625rem;
+  font-weight: 500;
+  text-decoration: none;
+}
+.menu__painel li:last-child a { border-bottom: 0; }
+.menu__painel a:hover { color: var(--o-vermelho); }
+
+/* Sem JavaScript, o <details> continua aberto depois do toque num link.
+   Enquanto ele estiver aberto, a âncora para abaixo do painel (5 links de
+   56 px + respiros), para o título aparecer inteiro. */
+@media (max-width: 1023px) {
+  html:has(.menu[open]) {
+    scroll-padding-top: calc(var(--altura-faixa) + var(--o-cabecalho) + 330px);
+  }
+}
+
+/* Celular estreito: o menu vira só o ícone (a palavra "Menu" continua
+   lá para leitor de tela). */
+@media (max-width: 419px) {
+  .menu summary { justify-content: center; width: 44px; padding: 0; }
+  /* mesma regra de .visualmente-escondido */
+  .visualmente-escondido-no-estreito {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}
+
+@media (min-width: 1024px) {
+  .menu { display: none; }
+  .cabecalho__nav { display: block; }
+  .cabecalho__nav ul { display: flex; gap: 2px; }
+  .cabecalho__nav a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 12px;
+    color: var(--o-apoio);
+    font-size: 0.9375rem;
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .cabecalho__nav a:hover { color: var(--o-texto); }
+  /* "Como pedir" fica separado das categorias por um traço */
+  .cabecalho__nav li:last-child {
+    margin-left: 10px;
+    padding-left: 10px;
+    border-left: 1px solid var(--o-linha);
+  }
+  .cabecalho__nav li:last-child a { color: var(--o-texto); font-weight: 500; }
+}
+
+/* ---------- Topo (faixa escura) ---------- */
+.topo {
+  position: relative;
+  overflow: hidden;
+  background: var(--o-texto);
+  color: var(--o-no-escuro);
+  color-scheme: dark;
+}
+.topo__grade {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+.topo__texto {
+  position: relative;
+  z-index: 1;
+  padding: clamp(2.5rem, 1.5rem + 3vw, 4rem) 0 0;
+}
+/* cada metade do título numa linha ("Som sem fio," / "do jeito certo.") */
+.topo__linha { display: block; }
+.topo__titulo {
+  max-width: 14ch;
+  margin-top: 26px;
+  font-size: var(--o-fs-h1);
+  line-height: 1;
+  letter-spacing: -0.045em;
+}
+.topo__abertura {
+  max-width: 38ch;
+  margin-top: clamp(1.25rem, 1rem + 1vw, 1.75rem);
+  color: var(--o-apoio-escuro);
+  font-size: var(--o-fs-abertura);
+  line-height: 1.55;
+}
+.topo__acoes {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 28px;
+  margin-top: clamp(1.75rem, 1.25rem + 1.5vw, 2.5rem);
+}
+
+/* A foto do fone, que se funde ao fundo escuro pelas bordas. */
+.topo__foto {
+  position: relative;
+  margin: 8px calc(-1 * var(--o-margem)) 0;
+}
+.topo__foto img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 22%, #000 78%, transparent 100%);
+  mask-image: linear-gradient(to bottom, transparent 0, #000 22%, #000 78%, transparent 100%);
+}
+
+/* Medidor de nível (enfeite): barras como as de uma mesa de som. As
+   últimas acendem em vermelho, como quando o som "bate no vermelho". */
+.medidor {
+  position: absolute;
+  left: var(--o-margem);
+  bottom: 28px;
+  display: flex;
+  align-items: flex-end;
+  gap: 4px;
+  height: 36px;
+}
+.medidor i {
+  width: 3px;
+  height: 100%;
+  border-radius: 1px;
+  background: rgba(242, 242, 240, 0.22);
+}
+.medidor i:nth-child(3n + 1) { height: 46%; }
+.medidor i:nth-child(3n + 2) { height: 78%; }
+.medidor i:nth-child(4n) { height: 62%; }
+.medidor i:nth-child(n + 15) { background: var(--o-luz); }
+
+@media (min-width: 600px) and (max-width: 899px) {
+  .topo__foto img { aspect-ratio: 16 / 9; }
+}
+@media (max-width: 599px) {
+  .topo .botao { flex: 1 1 100%; }
+  .topo__acoes { justify-content: center; }
+}
+
+@media (min-width: 900px) {
+  .topo__grade {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: 24px;
+    align-items: center;
+    min-height: clamp(540px, calc(100svh - var(--altura-faixa) - var(--o-cabecalho)), 760px);
+  }
+  .topo__texto { grid-column: 1 / span 6; grid-row: 1; padding: 56px 0 72px; }
+  /* a foto ocupa a metade direita e passa da margem até a borda da tela */
+  .topo__foto {
+    grid-column: 6 / -1;
+    grid-row: 1;
+    align-self: stretch;
+    margin: 0 calc(-1 * max(var(--o-margem), (100vw - var(--o-largura)) / 2)) 0 0;
+  }
+  .topo__foto img {
+    position: absolute;
+    inset: 0;
+    height: 100%;
+    aspect-ratio: auto;
+    object-position: 50% 52%;
+    -webkit-mask-image: linear-gradient(to right, transparent 0, #000 28%), linear-gradient(to bottom, #000 80%, transparent 100%);
+    -webkit-mask-composite: source-in;
+    mask-image: linear-gradient(to right, transparent 0, #000 28%), linear-gradient(to bottom, #000 80%, transparent 100%);
+    mask-composite: intersect;
+  }
+  .medidor { left: 30%; bottom: 40px; }
+}
+
+/* ---------- Seções claras ---------- */
+.secao { padding: var(--o-respiro) 0; }
+
+/* ---------- Catálogo ---------- */
+.catalogo__cabeca {
+  display: grid;
+  gap: 14px;
+}
+.catalogo__intro { max-width: 44ch; color: var(--o-apoio); font-size: var(--o-fs-abertura); line-height: 1.5; }
+
+.catalogo__barra {
+  display: grid;
+  gap: 14px;
+  margin: clamp(1.75rem, 1.25rem + 1.5vw, 2.75rem) 0 clamp(1.5rem, 1rem + 1vw, 2rem);
+}
+
+/* Filtros: no celular, uma linha que rola de lado dentro dela mesma. */
+.filtros {
+  position: relative; /* para o catalogo.js medir a posição dos botões */
+  display: flex;
+  gap: 8px;
+  margin: 0 calc(-1 * var(--o-margem));
+  padding: 4px var(--o-margem);
+  overflow-x: auto;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+.filtros::-webkit-scrollbar { display: none; }
+
+.filtro {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 0 18px;
+  border: 1px solid var(--o-linha);
+  border-radius: 999px;
+  background: var(--o-branco);
+  color: var(--o-texto);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.2s, border-color 0.2s, color 0.2s;
+}
+.filtro:hover { border-color: var(--o-texto); }
+/* Filtro ativo: vermelho "no ar" com a luz acesa (não depende só da cor) */
+.filtro[aria-pressed="true"] {
+  border-color: var(--o-vermelho);
+  background: var(--o-vermelho);
+  color: var(--o-branco);
+}
+.filtro[aria-pressed="true"]::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--o-branco);
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.25);
+}
+
+.catalogo__contagem {
+  color: var(--o-apoio);
+  font-size: var(--o-fs-pequeno);
+  font-variant-numeric: tabular-nums;
+}
+
+@media (min-width: 900px) {
+  .catalogo__cabeca {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: end;
+    gap: 24px;
+  }
+  .catalogo__intro { justify-self: end; text-align: right; }
+  .catalogo__barra {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    padding-top: 24px;
+    border-top: 1px solid var(--o-linha);
+  }
+  .filtros { margin: 0; padding: 4px; flex-wrap: wrap; overflow: visible; }
+}
+
+/* Grade de produtos.
+   Celular: cada produto numa linha (foto à esquerda, texto à direita).
+   560 px: 2 colunas. 900 px: 3. 1200 px: 4. */
+.produtos {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+}
+.produto {
+  position: relative;
+  display: grid;
+  grid-template-columns: 112px minmax(0, 1fr);
+  gap: 16px;
+  align-items: center;
+  padding: 8px;
+  border-radius: var(--o-raio-cartao);
+  background: var(--o-branco);
+  box-shadow: 0 1px 2px rgba(18, 19, 22, 0.06);
+  transition: box-shadow 0.25s, transform 0.25s;
+}
+.produto__foto {
+  overflow: hidden;
+  border-radius: var(--o-raio);
+  /* um brilho suave atrás do produto, como luz de estúdio */
+  background: radial-gradient(circle at 50% 40%, #2A2C31, var(--o-poco) 70%);
+}
+.produto__foto img {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  transition: transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.produto__texto { display: grid; gap: 4px; padding-right: 8px; }
+.produto__categoria {
+  color: var(--o-apoio);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.produto__nome { font-size: 1.0625rem; font-weight: 500; letter-spacing: -0.015em; }
+.produto__link { text-decoration: none; }
+/* o link do nome cobre o cartão inteiro (área de toque grande) */
+.produto__link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: var(--o-raio-cartao);
+}
+.produto__link:focus-visible { outline: none; }
+.produto:has(.produto__link:focus-visible) { outline: 2px solid var(--o-vermelho); outline-offset: 3px; }
+.produto__frase { color: var(--o-apoio); font-size: 0.875rem; line-height: 1.45; }
+.produto__acao {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 6px;
+  color: var(--o-vermelho);
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+.produto__acao::after {
+  content: "";
+  width: 14px;
+  height: 14px;
+  background: currentColor;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M13 6l6 6-6 6'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M13 6l6 6-6 6'/%3E%3C/svg%3E") center / contain no-repeat;
+  transition: transform 0.25s;
+}
+
+@media (hover: hover) {
+  .produto:hover { box-shadow: 0 18px 40px -18px rgba(18, 19, 22, 0.35); transform: translateY(-3px); }
+  .produto:hover .produto__foto img { transform: scale(1.04); }
+  .produto:hover .produto__acao::after { transform: translateX(3px); }
+}
+
+@media (min-width: 560px) {
+  .produtos { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  /* o "Ver detalhes" fica sempre no pé do cartão, alinhado na linha */
+  .produto {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+    align-items: stretch;
+    gap: 0;
+    padding: 10px;
+  }
+  .produto__texto { grid-template-rows: auto auto 1fr auto; padding: 18px 8px 10px; }
+  .produto__acao { align-self: end; }
+  .produto__nome { font-size: 1.125rem; }
+}
+@media (min-width: 900px) {
+  .produtos { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+}
+@media (min-width: 1200px) {
+  .produtos { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; }
+}
+
+/* Características do produto: quadradinhos vermelhos */
+.caracteristicas { display: grid; gap: 10px; }
+.caracteristicas li {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  font-weight: 500;
+}
+.caracteristicas li::before {
+  content: "";
+  flex: none;
+  width: 7px;
+  height: 7px;
+  border-radius: 2px;
+  background: var(--o-vermelho);
+  transform: translateY(-2px);
+}
+.caracteristicas--escuro li::before { background: var(--o-luz); }
+
+/* ---------- Detalhes dos produtos (reserva sem JavaScript) ---------- */
+.detalhes { background: var(--o-branco); }
+.detalhes__cabeca { display: grid; gap: 6px; margin-bottom: clamp(2rem, 1.5rem + 2vw, 3.5rem); }
+.fichas { display: grid; }
+.ficha {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 24px;
+  padding: 36px 0;
+  border-top: 1px solid var(--o-linha);
+}
+.ficha:first-child { padding-top: 0; border-top: 0; }
+.ficha__foto {
+  overflow: hidden;
+  max-width: 420px;
+  border-radius: var(--o-raio-cartao);
+  background: var(--o-poco);
+}
+.ficha__foto img { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; }
+.ficha__texto { display: grid; gap: 14px; align-content: start; justify-items: start; }
+.ficha__categoria,
+.detalhe__categoria {
+  color: var(--o-apoio);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.ficha__nome { font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem); font-weight: 500; letter-spacing: -0.03em; }
+.ficha__descricao { max-width: 52ch; color: var(--o-apoio); }
+.ficha__acoes { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 24px; margin-top: 8px; }
+
+@media (min-width: 560px) {
+  .ficha { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 40px; align-items: center; }
+}
+
+/* ---------- Em destaque (faixa escura) ---------- */
+.destaque {
+  background: var(--o-texto);
+  color: var(--o-no-escuro);
+  color-scheme: dark;
+}
+.destaque__grade {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 36px;
+  padding-top: var(--o-respiro);
+  padding-bottom: var(--o-respiro);
+}
+.destaque__foto {
+  overflow: hidden;
+  border-radius: var(--o-raio-cartao);
+  background: #050506;
+}
+.destaque__foto img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+.destaque__texto { display: grid; justify-items: start; align-content: center; }
+.destaque__titulo {
+  margin-top: 24px;
+  font-size: clamp(2.5rem, 1.5rem + 3.6vw, 4.75rem);
+  line-height: 1;
+  letter-spacing: -0.045em;
+}
+.destaque__abertura {
+  max-width: 40ch;
+  margin: 18px 0 26px;
+  color: var(--o-apoio-escuro);
+  font-size: var(--o-fs-abertura);
+  line-height: 1.55;
+}
+.destaque .caracteristicas { color: var(--o-no-escuro); }
+.destaque__acoes {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 28px;
+  margin-top: 32px;
+}
+.destaque .nota { color: var(--o-apoio-escuro); }
+
+@media (max-width: 599px) {
+  .destaque .botao { flex: 1 1 100%; }
+}
+@media (min-width: 900px) {
+  .destaque__grade { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; }
+  .destaque__foto { grid-column: 1 / span 7; }
+  .destaque__foto img { height: 100%; min-height: 480px; }
+  .destaque__texto { grid-column: 9 / span 4; }
+}
+
+/* ---------- Como pedir ---------- */
+.como-pedir__cabeca { display: grid; gap: 14px; margin-bottom: clamp(2.5rem, 1.75rem + 2.5vw, 4rem); }
+.como-pedir__cabeca p { max-width: 44ch; color: var(--o-apoio); font-size: var(--o-fs-abertura); line-height: 1.5; }
+
+/* Os três passos, ligados por uma linha (vertical no celular,
+   horizontal no computador), como um sinal que vai de um ponto a outro. */
+.passos { position: relative; display: grid; gap: 32px; }
+.passos::before {
+  content: "";
+  position: absolute;
+  top: 10px;
+  bottom: 10px;
+  left: 21px;
+  width: 1px;
+  background: var(--o-linha);
+}
+.passo {
+  position: relative;
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr);
+  align-content: start;
+  column-gap: 20px;
+}
+.passo > * { grid-column: 2; }
+.passo__numero {
+  grid-column: 1;
+  grid-row: 1 / span 2;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--o-texto);
+  color: var(--o-no-escuro);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+/* o passo do WhatsApp é o que fica "no ar" */
+.passo:nth-child(2) .passo__numero { background: var(--o-vermelho); color: var(--o-branco); }
+.passo h3 { padding-top: 9px; }
+.passo p { max-width: 34ch; margin-top: 8px; color: var(--o-apoio); }
+
+.como-pedir__rodape {
+  display: grid;
+  justify-items: start;
+  margin-top: clamp(2.5rem, 2rem + 2vw, 4rem);
+  padding-top: 32px;
+  border-top: 1px solid var(--o-linha);
+}
+.como-pedir__rodape .nota { margin-top: 12px; }
+
+@media (max-width: 599px) {
+  .como-pedir__rodape { justify-items: stretch; }
+}
+@media (min-width: 900px) {
+  .como-pedir__cabeca { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: end; gap: 24px; }
+  .como-pedir__cabeca p { justify-self: end; text-align: right; }
+  .passos { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; }
+  .passos::before { top: 22px; bottom: auto; left: 22px; right: 0; width: auto; height: 1px; }
+  .passo { grid-template-columns: minmax(0, 1fr); }
+  .passo > *,
+  .passo__numero { grid-column: 1; grid-row: auto; }
+  .passo h3 { padding-top: 28px; }
+  .como-pedir__rodape { grid-template-columns: auto minmax(0, 1fr); align-items: center; column-gap: 24px; }
+  .como-pedir__rodape .nota { margin-top: 0; }
+}
+
+/* ---------- Rodapé ---------- */
+.rodape {
+  background: var(--o-texto);
+  color: var(--o-apoio-escuro);
+  font-size: var(--o-fs-pequeno);
+}
+.rodape__grade {
+  display: grid;
+  gap: 28px;
+  padding-top: 48px;
+  padding-bottom: 48px;
+}
+.rodape .marca--rodape { min-height: 0; padding-top: 0; margin-bottom: 8px; color: var(--o-no-escuro); }
+.rodape .marca__nome::after { background: var(--o-luz); }
+.rodape__nav ul { display: flex; flex-wrap: wrap; gap: 0 22px; }
+.rodape__nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--o-no-escuro);
+  text-decoration: none;
+}
+.rodape__nav a:hover { color: var(--o-luz); }
+.rodape__nota {
+  max-width: 64ch;
+  padding-top: 24px;
+  border-top: 1px solid var(--o-linha-escura);
+}
+.rodape__nota a { color: var(--o-no-escuro); text-underline-offset: 3px; }
+
+@media (min-width: 900px) {
+  .rodape__grade { grid-template-columns: minmax(0, 1fr) auto; align-items: start; }
+  .rodape__nota { grid-column: 1 / -1; max-width: none; }
+}
+
+/* ---------- Detalhe do produto (<dialog>, aberto pelo catalogo.js) ---------- */
+html:has(.detalhe[open]) { overflow: hidden; }
+
+.detalhe {
+  width: min(980px, calc(100% - 48px));
+  max-width: none;
+  max-height: calc(100svh - 48px);
+  padding: 0;
+  border: 0;
+  border-radius: var(--o-raio-cartao);
+  background: var(--o-branco);
+  color: var(--o-texto);
+  box-shadow: 0 40px 80px -24px rgba(0, 0, 0, 0.5);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.detalhe::backdrop {
+  background: rgba(18, 19, 22, 0.74);
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
+}
+.detalhe__caixa {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+.detalhe__foto { background: var(--o-poco); }
+.detalhe__foto img { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; }
+.detalhe__texto {
+  display: grid;
+  gap: 16px;
+  align-content: center;
+  justify-items: start;
+  padding: 28px var(--o-margem) 36px;
+}
+.detalhe__nome {
+  font-size: clamp(1.75rem, 1.3rem + 1.6vw, 2.5rem);
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: -0.035em;
+}
+.detalhe__nome:focus { outline: none; }
+.detalhe__nome:focus-visible { outline: 2px solid var(--o-vermelho); outline-offset: 4px; }
+.detalhe__descricao { color: var(--o-apoio); }
+.detalhe .caracteristicas { margin: 4px 0 8px; }
+.detalhe__acoes { display: grid; justify-items: start; }
+
+.detalhe__fechar {
+  position: fixed;
+  top: 12px;
+  right: 12px;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--o-branco);
+  color: var(--o-texto);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+  cursor: pointer;
+}
+.detalhe__fechar svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+.detalhe__fechar:hover { background: var(--o-claro); }
+
+/* Celular: o detalhe ocupa a tela toda e rola por dentro. */
+@media (max-width: 759px) {
+  .detalhe {
+    width: 100%;
+    height: 100%;
+    max-height: none;
+    margin: 0;
+    border-radius: 0;
+  }
+  .detalhe__acoes,
+  .detalhe__acoes .botao { justify-self: stretch; }
+}
+@media (min-width: 760px) {
+  .detalhe__caixa { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .detalhe__foto img { height: 100%; }
+  .detalhe__texto { padding: 48px 44px; }
+  .detalhe__fechar { position: absolute; top: 16px; right: 16px; }
+}
+
+/* ---------- Quem pediu menos movimento ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; }
+  .produto:hover { transform: none; }
+}

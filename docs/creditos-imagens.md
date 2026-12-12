@@ -41,4 +41,32 @@ linha nesta tabela.
 | `ondalta-fone-estudio-200.webp` | Ondalta (catálogo): produto | Jason Leung | https://unsplash.com/photos/black-headphones-on-black-surface-LiyzkHF8M3Q |
 | `ondalta-caixa-som-200.webp` | Ondalta (catálogo): produto | Tariq Mahmud Naim | https://unsplash.com/photos/a-white-speaker-sitting-on-top-of-a-black-table-QTsrvfTHvpA |
 | `ondalta-relogio-200.webp` | Ondalta (catálogo): produto | Amanz | https://unsplash.com/photos/a-smartwatch-with-a-colorful-face-on-a-dark-background-z-sIt0N_YlY |
-| `ondalta-fones-intra-200.webp` | Ondalta (catálogo): produto | Arjun Anil | https://unsplash.com/photos/a-pair-of-black-earphones-sitting-on-top-of-a-table-ymfiokQznTo |
+| `ondalta-fones-intra-200.webp` | Ondalta (catálogo): produto Fone Leve (trocada em 2026-12-12: a foto antiga tinha a marca do fabricante nos fones) | TheRegisti | https://unsplash.com/photos/qt9_OfTaaeY |
+| `ondalta-topo-720.webp` | Ondalta (site de exemplo): topo | Jason Leung | https://unsplash.com/photos/xR4JHzr69Og |
+| `ondalta-topo-1400.webp` | Ondalta (site de exemplo): topo | Jason Leung | https://unsplash.com/photos/xR4JHzr69Og |
+| `ondalta-destaque-brasa-720.webp` | Ondalta (site de exemplo): Em destaque (Fone Brasa) | Suleman Serwar | https://unsplash.com/photos/f_NI_k72iOw |
+| `ondalta-destaque-brasa-1200.webp` | Ondalta (site de exemplo): Em destaque (Fone Brasa) | Suleman Serwar | https://unsplash.com/photos/f_NI_k72iOw |
+| `ondalta-produto-estudio-400.webp` | Ondalta (site de exemplo): produto Fone Estúdio | Jason Leung | https://unsplash.com/photos/LiyzkHF8M3Q |
+| `ondalta-produto-estudio-800.webp` | Ondalta (site de exemplo): produto Fone Estúdio | Jason Leung | https://unsplash.com/photos/LiyzkHF8M3Q |
+| `ondalta-produto-leve-400.webp` | Ondalta (site de exemplo): produto Fone Leve | TheRegisti | https://unsplash.com/photos/qt9_OfTaaeY |
+| `ondalta-produto-leve-800.webp` | Ondalta (site de exemplo): produto Fone Leve | TheRegisti | https://unsplash.com/photos/qt9_OfTaaeY |
+| `ondalta-produto-brasa-400.webp` | Ondalta (site de exemplo): produto Fone Brasa | Suleman Serwar | https://unsplash.com/photos/f_NI_k72iOw |
+| `ondalta-produto-brasa-800.webp` | Ondalta (site de exemplo): produto Fone Brasa | Suleman Serwar | https://unsplash.com/photos/f_NI_k72iOw |
+| `ondalta-produto-trilho-400.webp` | Ondalta (site de exemplo): produto Fone Trilho | YearOne | https://unsplash.com/photos/FgXBVIhr5Ik |
+| `ondalta-produto-trilho-800.webp` | Ondalta (site de exemplo): produto Fone Trilho | YearOne | https://unsplash.com/photos/FgXBVIhr5Ik |
+| `ondalta-produto-mini-400.webp` | Ondalta (site de exemplo): produto Caixa Mini | Tariq Mahmud Naim | https://unsplash.com/photos/QTsrvfTHvpA |
+| `ondalta-produto-mini-800.webp` | Ondalta (site de exemplo): produto Caixa Mini | Tariq Mahmud Naim | https://unsplash.com/photos/QTsrvfTHvpA |
+| `ondalta-produto-estante-400.webp` | Ondalta (site de exemplo): produto Caixa Estante | wu yi | https://unsplash.com/photos/nLRX1koA8Zo |
+| `ondalta-produto-estante-800.webp` | Ondalta (site de exemplo): produto Caixa Estante | wu yi | https://unsplash.com/photos/nLRX1koA8Zo |
+| `ondalta-produto-cubo-400.webp` | Ondalta (site de exemplo): produto Caixa Cubo | Jor Eg | https://unsplash.com/photos/w04ZbXbPn20 |
+| `ondalta-produto-cubo-800.webp` | Ondalta (site de exemplo): produto Caixa Cubo | Jor Eg | https://unsplash.com/photos/w04ZbXbPn20 |
+| `ondalta-produto-pulso-400.webp` | Ondalta (site de exemplo): produto Relógio Pulso | Amanz | https://unsplash.com/photos/z-sIt0N_YlY |
+| `ondalta-produto-pulso-800.webp` | Ondalta (site de exemplo): produto Relógio Pulso | Amanz | https://unsplash.com/photos/z-sIt0N_YlY |
+| `ondalta-produto-giro-400.webp` | Ondalta (site de exemplo): produto Relógio Giro | Al Amin Mir | https://unsplash.com/photos/jRM_bQIb_80 |
+| `ondalta-produto-giro-800.webp` | Ondalta (site de exemplo): produto Relógio Giro | Al Amin Mir | https://unsplash.com/photos/jRM_bQIb_80 |
+| `ondalta-produto-capa-400.webp` | Ondalta (site de exemplo): produto Capa Couro | John M. Smit | https://unsplash.com/photos/xfXiIq-PRC0 |
+| `ondalta-produto-capa-800.webp` | Ondalta (site de exemplo): produto Capa Couro | John M. Smit | https://unsplash.com/photos/xfXiIq-PRC0 |
+| `ondalta-produto-suporte-400.webp` | Ondalta (site de exemplo): produto Suporte Haste | Darius Cotoi | https://unsplash.com/photos/PziyxpG_D7c |
+| `ondalta-produto-suporte-800.webp` | Ondalta (site de exemplo): produto Suporte Haste | Darius Cotoi | https://unsplash.com/photos/PziyxpG_D7c |
+| `ondalta-produto-cabo-400.webp` | Ondalta (site de exemplo): produto Cabo Palco | Ksenia Pixelesse | https://unsplash.com/photos/oPRd3ID4aUw |
+| `ondalta-produto-cabo-800.webp` | Ondalta (site de exemplo): produto Cabo Palco | Ksenia Pixelesse | https://unsplash.com/photos/oPRd3ID4aUw |

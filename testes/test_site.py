@@ -207,10 +207,6 @@ class TestTodasAsPaginas(unittest.TestCase):
             for ref in refs:
                 if re.match(r"(https?:|mailto:|tel:|#|data:|javascript:)", ref):
                     continue
-                # O exemplo de catálogo nasce na Task 9. Até lá, o link para ele
-                # ainda não pode ser conferido. (Sai na Task 9.)
-                if ref.startswith("exemplos/catalogo/"):
-                    continue
                 alvo = (pag.parent / ref.split("#")[0].split("?")[0]).resolve()
                 self.assertTrue(alvo.exists(), f"{pag.name}: {ref} não existe")
             for css in {(pag.parent / r).resolve() for r in refs if r.endswith(".css")}:

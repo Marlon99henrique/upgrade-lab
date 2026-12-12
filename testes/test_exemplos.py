@@ -4,7 +4,7 @@ Rodar da raiz do projeto:
     python -m unittest discover -s testes -p "test_exemplos.py" -v
 
 Os mesmos testes valem para cada exemplo da lista EXEMPLOS. Ao criar um
-exemplo novo (Tasks 8 e 9), acrescente uma linha em EXEMPLOS: o teste
+exemplo novo, acrescente uma linha em EXEMPLOS: o teste
 test_todo_exemplo_esta_na_lista avisa se faltar.
 """
 import re
@@ -19,6 +19,7 @@ BASE = "https://marlon99henrique.github.io/upgrade-lab/"
 EXEMPLOS = {
     "arquitetura": ("exemploArquitetura", "## Exemplo: arquitetura"),
     "servicos": ("exemploServicos", "## Exemplo: serviços"),
+    "catalogo": ("exemploCatalogo", "## Exemplo: catálogo"),
 }
 
 
@@ -337,6 +338,168 @@ class TestServicos(unittest.TestCase):
         rodape = re.search(r"<footer\b.*?</footer>", self.html, re.S).group(0)
         self.assertIn("fictícia", rodape)
         self.assertIn('href="../../"', rodape)
+
+
+class TestCatalogo(unittest.TestCase):
+    """Ondalta: catálogo com filtro e detalhe do produto, sem carrinho nem preço."""
+
+    CATEGORIAS = [("todas", "Todas"), ("fones", "Fones"), ("caixas", "Caixas de som"),
+                  ("relogios", "Relógios"), ("acessorios", "Acessórios")]
+
+    @classmethod
+    def setUpClass(cls):
+        cls.html = ler("exemplos/catalogo/index.html")
+        cls.p = analisar("exemplos/catalogo/index.html")
+        cls.css = ler("exemplos/catalogo/estilo.css")
+        cls.js = ler("exemplos/catalogo/catalogo.js")
+
+    def secao(self, ident):
+        m = re.search(r'<section\b[^>]*id="%s".*?</section>' % ident, self.html, re.S)
+        self.assertIsNotNone(m, f"falta a seção #{ident}")
+        return m.group(0)
+
+    def produtos(self):
+        """[(id, categoria, html do li)] de cada li.produto da grade."""
+        grade = self.secao("catalogo")
+        return [(re.search(r'href="#produto-([\w-]+)"', corpo).group(1), cat, corpo)
+                for cat, corpo in re.findall(
+                    r'<li\b[^>]*class="produto"[^>]*data-categoria="([\w-]+)"[^>]*>(.*?)</li>\s*(?=<li\b[^>]*class="produto"|</ul>)',
+                    grade, re.S)]
+
+    def test_secoes(self):
+        ids = [a.get("id") for t, a in self.p.tags if t == "section"]
+        self.assertEqual(ids, ["inicio", "catalogo", "detalhes", "destaque", "como-pedir"])
+
+    def test_cabecalho(self):
+        cab = re.search(r"<header\b.*?</header>", self.html, re.S).group(0)
+        self.assertIn("Áudio e acessórios", cab)
+        nav = re.search(r'<nav\b[^>]*class="cabecalho__nav".*?</nav>', cab, re.S).group(0)
+        rotulos = [" ".join(x.split()) for x in re.findall(r"<a\b[^>]*>(.*?)</a>", nav, re.S)]
+        self.assertEqual(rotulos, ["Fones", "Caixas de som", "Relógios", "Acessórios", "Como pedir"])
+        # categorias levam ao catálogo (sem JS) e pedem o filtro (com JS)
+        for cat in ("fones", "caixas", "relogios", "acessorios"):
+            self.assertRegex(nav, r'<a\b[^>]*href="#catalogo"[^>]*data-filtro="%s"' % cat)
+
+    def test_menu_do_celular_sem_js(self):
+        cab = re.search(r"<header\b.*?</header>", self.html, re.S).group(0)
+        menu = re.search(r'<details\b[^>]*class="menu"[^>]*>.*?</details>', cab, re.S)
+        self.assertIsNotNone(menu, 'o cabeçalho precisa de <details class="menu">')
+        self.assertRegex(menu.group(0), r"<summary\b[^>]*>.*?Menu.*?</summary>")
+        self.assertEqual(len(re.findall(r"<a\b", menu.group(0))), 5)
+        self.assertRegex(self.css, r"\.menu summary\s*{[^}]*min-height:\s*44px")
+
+    def test_topo(self):
+        h1 = re.search(r"<h1\b[^>]*>(.*?)</h1>", self.html, re.S).group(1)
+        self.assertEqual(" ".join(re.sub(r"<[^>]+>", "", h1).split()), "Som sem fio, do jeito certo.")
+        topo = self.secao("inicio")
+        self.assertRegex(topo, r'<a\b[^>]*href="#catalogo"[^>]*>\s*Ver catálogo\s*</a>')
+
+    def test_filtros(self):
+        sec = self.secao("catalogo")
+        grupo = _abertura(sec, r'<div\b[^>]*role="group"[^>]*>')
+        self.assertIsNotNone(grupo, "os filtros ficam num grupo com role=group")
+        self.assertIn('aria-label="Filtrar por categoria"', grupo)
+        # sem JS os filtros não aparecem: o grupo nasce com hidden e o JS tira
+        self.assertRegex(grupo, r"\bhidden\b")
+        botoes = re.findall(r"(<button\b[^>]*>)\s*(.*?)\s*</button>", sec, re.S)
+        filtros = [(b, r) for b, r in botoes if "data-categoria" in b]
+        self.assertEqual([(re.search(r'data-categoria="([\w-]+)"', b).group(1), r) for b, r in filtros],
+                         self.CATEGORIAS)
+        for i, (b, _) in enumerate(filtros):
+            self.assertIn('type="button"', b)
+            self.assertIn('aria-pressed="%s"' % ("true" if i == 0 else "false"), b)
+        # contagem anunciada para o leitor de tela
+        self.assertRegex(sec, r'<p\b[^>]*aria-live="polite"[^>]*>\s*Mostrando todos os %d produtos\s*</p>'
+                         % len(self.produtos()))
+
+    def test_produtos(self):
+        produtos = self.produtos()
+        self.assertTrue(8 <= len(produtos) <= 12, len(produtos))
+        validas = {c for c, _ in self.CATEGORIAS} - {"todas"}
+        self.assertEqual({cat for _, cat, _ in produtos}, validas, "toda categoria tem produto")
+        ids = [i for i, _, _ in produtos]
+        self.assertEqual(len(ids), len(set(ids)))
+        for ident, _, corpo in produtos:
+            with self.subTest(ident):
+                self.assertEqual(len(re.findall(r"<img\b", corpo)), 1)
+                self.assertRegex(corpo, r"<h3\b")
+                # o link do detalhe tem o nome do produto como texto
+                link = re.search(r'<a\b[^>]*href="#produto-%s"[^>]*>(.*?)</a>' % ident, corpo, re.S)
+                self.assertIsNotNone(link)
+                self.assertIn('data-produto="%s"' % ident, link.group(0))
+                self.assertRegex(link.group(1),
+                                 r'<span class="visualmente-escondido">Ver detalhes de </span>\S')
+                self.assertNotIn("data-wa", corpo)
+
+    def test_detalhe_sem_js(self):
+        """Cada produto tem o detalhe escrito na página, na âncora #produto-<id>."""
+        sec = self.secao("detalhes")
+        self.assertIn("Neste exemplo, os botões falam com a Upgrade Lab.", " ".join(sec.split()))
+        for ident, _, corpo in self.produtos():
+            with self.subTest(ident):
+                art = re.search(r'<article\b[^>]*id="produto-%s".*?</article>' % ident, sec, re.S)
+                self.assertIsNotNone(art, f"falta #produto-{ident} em #detalhes")
+                art = art.group(0)
+                nome = " ".join(re.sub(r"<[^>]+>", "", re.search(r"<h3\b[^>]*>(.*?)</h3>", corpo, re.S).group(1)).split())
+                nome = nome.replace("Ver detalhes de ", "")
+                self.assertIn(nome, " ".join(re.sub(r"<[^>]+>", " ", art).split()))
+                self.assertEqual(len(re.findall(r"<li\b", art)), 3, "três características")
+                self.assertRegex(art, r'data-wa="exemploCatalogo"[^>]*>\s*Consultar disponibilidade\s*</a>')
+                self.assertRegex(art, r'<a\b[^>]*href="#catalogo"')
+
+    def test_dialogo(self):
+        dlg = re.search(r"<dialog\b[^>]*>.*?</dialog>", self.html, re.S)
+        self.assertIsNotNone(dlg, "o detalhe usa <dialog>")
+        dlg = dlg.group(0)
+        self.assertRegex(dlg, r'<dialog\b[^>]*aria-labelledby="detalhe-titulo"')
+        self.assertRegex(dlg, r'<h2\b[^>]*id="detalhe-titulo"[^>]*tabindex="-1"')
+        self.assertRegex(dlg, r'<button\b[^>]*aria-label="Fechar"')
+        self.assertRegex(dlg, r'data-wa="exemploCatalogo"[^>]*>\s*Consultar disponibilidade\s*</a>')
+        self.assertIn("Neste exemplo, o botão fala com a Upgrade Lab.", " ".join(dlg.split()))
+        self.assertNotRegex(dlg, r"<dialog\b[^>]*\bopen\b", "o diálogo nasce fechado")
+
+    def test_destaque(self):
+        sec = self.secao("destaque")
+        self.assertRegex(sec, r'<a\b[^>]*href="#produto-[\w-]+"[^>]*data-produto=')
+        self.assertRegex(sec, r'data-wa="exemploCatalogo"[^>]*>\s*Consultar disponibilidade\s*</a>')
+        self.assertIn("Neste exemplo, o botão fala com a Upgrade Lab.", " ".join(sec.split()))
+
+    def test_como_pedir(self):
+        sec = self.secao("como-pedir")
+        lista = re.search(r"<ol\b.*?</ol>", sec, re.S)
+        self.assertIsNotNone(lista)
+        passos = [" ".join(re.sub(r"<[^>]+>", "", x).split())
+                  for x in re.findall(r"<h3\b[^>]*>(.*?)</h3>", lista.group(0), re.S)]
+        self.assertEqual(passos, ["Escolha o produto", "Chame no WhatsApp", "Combine a entrega"])
+        self.assertIn('data-wa="exemploCatalogo"', sec)
+
+    def test_sem_carrinho(self):
+        pf = Pagina()
+        pf.feed(self.html)
+        texto = pf.texto_limpo.lower()
+        for proibido in ("carrinho", "comprar agora", "r$", "comprar", "preço", "frete", "estoque",
+                         "parcel", "pagamento", "desconto", "promoção", "avaliação", "★", "%", "loja"):
+            self.assertNotIn(proibido, texto, proibido)
+        # sem números técnicos inventados (horas de bateria, watts...) nem prazo
+        self.assertNotRegex(texto, r"\d+\s*(h|horas?|w|watts?|mah|db|dias?)\b")
+
+    def test_rodape_diz_que_e_ficticio(self):
+        rodape = re.search(r"<footer\b.*?</footer>", self.html, re.S).group(0)
+        self.assertIn("fictícia", rodape)
+        self.assertIn('href="../../"', rodape)
+
+    def test_script_proprio(self):
+        tags = re.findall(r"<script\b[^>]*\bsrc=[^>]*>", self.html)
+        fontes = [re.search(r'src="([^"]+)"', t).group(1) for t in tags]
+        self.assertEqual(fontes, ["../../js/config.js", "../../js/whatsapp.js", "../exemplos.js",
+                                  "catalogo.js"])
+        self.assertNotIn("innerHTML", self.js)
+        self.assertNotRegex(self.js, r"(?m)^\s*(import|export)\s")
+        self.assertIn("typeof module !== 'undefined'", self.js)
+
+    def test_escondido_esconde_mesmo(self):
+        """Produto filtrado usa o atributo hidden: o CSS não pode desfazer isso."""
+        self.assertRegex(self.css, r"\[hidden\]\s*{[^}]*display:\s*none\s*!important")
 
 
 if __name__ == "__main__":
