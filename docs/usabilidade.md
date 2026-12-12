@@ -26,14 +26,16 @@ Larguras de 320 a 599 px. Meta: o título e o botão "Quero meu site" aparecem s
 **Ordem (é a ordem do HTML, não mudar com `order` no CSS):**
 1. Cabeçalho: 64 px de altura. Logo à esquerda (símbolo 28 px + nome). À direita, só o botão "Menu" (44×44 px no mínimo, com `aria-expanded`). O botão "Solicitar orçamento" sai do cabeçalho no celular e entra dentro do menu aberto, no fim da lista.
 2. Selo "Estúdio de tecnologia": 12 px, 24 px abaixo do cabeçalho.
-3. Título h1: 38 px (o mínimo do `--fs-h1`), altura de linha 1.05, até 4 linhas. Em 320 px, pode ir a 5 linhas: tudo bem, não diminuir abaixo de 34 px.
+3. Título h1: **38 px em qualquer celular** (é o mínimo do `--fs-h1`; não existe tamanho menor), altura de linha 1.05. Até 4 linhas em 360 px ou mais; até 5 linhas em 320 px.
 4. Texto: 17 px, altura de linha 1.55, cor #667085.
 5. Botão "Quero meu site": largura total, 52 px de altura.
 6. Link "Conhecer projetos": logo abaixo, centralizado, com área de toque de 44 px de altura (padding vertical), 8 px de distância do botão.
 7. Telas: computador atrás, celular na frente (veja a direção de arte). Caixa de 100% da largura e proporção 4:3. Legenda "Exemplos criados pela Upgrade Lab" centralizada, embaixo.
 8. Diferenciais: um por linha, ícone 24 px à esquerda, título e frase à direita, divisórias horizontais de 1 px #E4E7EC.
 
-**Conta da altura (360×640):** 64 + 24 + 20 + 16 + 160 (título) + 16 + 130 (texto) + 24 + 52 (botão) = 506 px. O botão principal fica dentro da primeira tela, com folga para a barra do navegador.
+**Conta da altura (360×640):** 64 + 24 + 20 + 16 + 160 (título, 4 linhas) + 16 + 130 (texto) + 24 + 52 (botão) = 506 px. O botão principal fica dentro da primeira tela, com folga para a barra do navegador.
+
+**Abaixo de 360 px (ex.: 320×568), espaços compactos** para o botão continuar na primeira tela, sem diminuir o título: selo 16 px abaixo do cabeçalho, 12 px entre selo e título e entre título e texto, texto em 16 px com altura de linha 1.5, 20 px antes do botão. Conta: 64 + 16 + 20 + 12 + 200 (título, 5 linhas) + 12 + 144 (texto, 6 linhas) + 20 + 52 (botão) = 540 px ≤ 568 px. O `conferir.py` confere isso na largura de 360 (padrão do plano); 320 é a pior hipótese.
 
 **Regras:**
 - As telas vêm **depois** dos botões. Elas nunca empurram o título nem o botão para fora da primeira tela.
@@ -53,7 +55,7 @@ Larguras de 320 a 599 px. Meta: o título e o botão "Quero meu site" aparecem s
 - Tudo que se toca tem pelo menos 44×44 px: itens do menu, botões, opções do simulador, filtros do catálogo, perguntas (`summary`), botões de fechar.
 - Entre dois alvos de toque, pelo menos 8 px de espaço.
 - Nada depende de passar o mouse. O que acontece no "passar o mouse" (inclinar as telas, sombra que cresce) é enfeite; a informação já está visível.
-- **WhatsApp sempre a um toque:** o botão flutuante (56×56 px, canto inferior direito, 16 px da borda, ícone #101828 sobre #25D366) aparece depois do topo. Ele não cobre o botão do formulário: na seção Contato, ele some quando o botão "Enviar pelo WhatsApp" está na tela.
+- **WhatsApp sempre a um toque:** o botão flutuante (56×56 px, canto inferior direito, 16 px da borda, ícone #101828 sobre #25D366) é **visível por padrão** (sem JS, ele fica na tela o tempo todo). Com JS, o `main.js` o tira de cena enquanto o topo está na tela e na seção Contato, quando o botão "Enviar pelo WhatsApp" aparece (para não cobri-lo). Tirar de cena = `data-escondido` + `inert` no link e `transform` para fora da tela no CSS; nunca opacidade 0 nem `visibility: hidden` (veja "Regra de ouro" em `## Movimento` da direção de arte).
 - Menu aberto no celular: ocupa a tela abaixo do cabeçalho, itens de 56 px de altura, fecha com o botão "Menu", com a tecla Esc e ao tocar num item. O foco vai para o primeiro item ao abrir e volta para o botão "Menu" ao fechar.
 - Cabeçalho fixo: as âncoras param com o título visível abaixo dele (`scroll-margin-top: calc(var(--altura-cabecalho) + 16px)`).
 
@@ -159,3 +161,4 @@ O que se vende é uma assinatura, e isso pode assustar ("fidelidade", "contrato"
 - Vitrine 3D: os links dos projetos continuam tocáveis durante a rotação (a rotação é pequena) e cada cartão tem texto e link de verdade.
 - Transição de página: depois de abrir um exemplo, o foco começa no topo da nova página (comportamento normal do navegador; não mexer).
 - "Reduzir movimento": nada se mexe, nada fica escondido, rolagem nativa.
+- Conteúdo visível por padrão: títulos h2, cartões, telas e o botão flutuante aparecem sem JS e se a animação falhar. Estados iniciais escondidos só existem quando o `movimento.js` os coloca (GSAP na hora ou CSS debaixo de `html.movimento-ligado`).

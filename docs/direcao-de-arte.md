@@ -214,7 +214,7 @@ No HTML final, todas aparecem empilhadas e o resultado visível é o site pronto
 
 **Letra:** **Archivo** (Google Fonts, licença OFL), uma família só, com eixo de largura. Baixar `https://cdn.jsdelivr.net/fontsource/fonts/archivo:vf@latest/latin-wdth-normal.woff2` (pesos e larguras; ~90 KB) para `site/exemplos/arquitetura/fonts/archivo-variavel.woff2`. Títulos: peso 600, `font-stretch: 125%` (larga), caixa alta via CSS, +0.04em. Texto: peso 400, largura 100%. Se o arquivo não tiver o eixo de peso, usar o de peso (`latin-wght-normal.woff2`) para o texto e o de largura só nos títulos.
 
-**Seções:** cabeçalho (nome + Projetos, Sobre, Contato) · topo com foto de casa à noite em tela cheia, título "Projetos que nascem do terreno." e botão "Ver projetos" · Projetos (grade assimétrica de 5 projetos com nomes inventados, tipo e uma frase; sem área, sem valor, sem prêmio) · Sobre (seção clara: como o escritório trabalha em 3 passos — escuta, projeto, acompanhamento da obra) · O que fazemos (residencial, interiores, reforma) · Contato (texto e botão "Quero um site assim" com o `data-wa`; sem endereço, telefone ou e-mail) · rodapé.
+**Seções:** cabeçalho (nome + Projetos, Sobre, Contato) · topo com foto de casa à noite em tela cheia, título "Projetos que nascem do terreno." e botão "Ver projetos" · Projetos (grade assimétrica de 5 projetos com nomes inventados, tipo e uma frase; sem área, sem valor, sem prêmio) · Sobre (seção clara: como o escritório trabalha em 3 passos — escuta, projeto, acompanhamento da obra) · O que fazemos (residencial, interiores, reforma) · Contato (texto e botão com o rótulo visível "Quero um site assim" e `data-wa="exemploArquitetura"`; sem endereço, telefone ou e-mail) · rodapé.
 
 **Detalhe próprio:** linhas finas #C4CBA6 com 30% de opacidade que marcam os cantos das fotos, como cantoneiras de prancha.
 
@@ -243,7 +243,7 @@ No HTML final, todas aparecem empilhadas e o resultado visível é o site pronto
 
 **Letra:** **Lexend** (Google Fonts, OFL), uma família só, feita para leitura fácil. Baixar `https://cdn.jsdelivr.net/fontsource/fonts/lexend:vf@latest/latin-wght-normal.woff2` para `site/exemplos/servicos/fonts/lexend-variavel.woff2`. Títulos peso 600, -0.02em. Texto peso 300 a 400 (400 em telas pequenas).
 
-**Seções (página única, tudo leva ao WhatsApp):** cabeçalho com botão "Agendar avaliação" · topo com foto do estúdio, título "Seu corpo em prumo." e botão "Agendar avaliação" · Tratamentos (fisioterapia, pilates em aparelhos, pilates no solo; texto simples, sem prometer cura) · Como é a primeira avaliação (3 passos) · O espaço (2 fotos) · Horários (exemplo de horário de funcionamento, marcado como exemplo) · Perguntas (3) · chamada final escura com "Agendar avaliação". Todos os botões usam o `data-wa` "Quero um site assim" ou levam à âncora da chamada final.
+**Seções (página única, tudo leva ao WhatsApp):** cabeçalho com botão "Agendar avaliação" · topo com foto do estúdio, título "Seu corpo em prumo." e botão "Agendar avaliação" · Tratamentos (fisioterapia, pilates em aparelhos, pilates no solo; texto simples, sem prometer cura) · Como é a primeira avaliação (3 passos) · O espaço (2 fotos) · Horários (exemplo de horário de funcionamento, marcado como exemplo) · Perguntas (3) · chamada final escura com "Agendar avaliação". Os botões têm o rótulo visível "Agendar avaliação" e usam `data-wa="exemploServicos"` (abre o WhatsApp da Upgrade Lab) ou levam à âncora da chamada final.
 
 **Sem:** nomes de profissionais, registro profissional, antes e depois, preços, depoimentos.
 
@@ -272,7 +272,7 @@ No HTML final, todas aparecem empilhadas e o resultado visível é o site pronto
 
 **Letra:** **Geist** (Google Fonts, OFL), uma família só. Baixar `https://cdn.jsdelivr.net/fontsource/fonts/geist:vf@latest/latin-wght-normal.woff2` para `site/exemplos/catalogo/fonts/geist-variavel.woff2`. Títulos peso 600, -0.03em. Nome do produto peso 500. Texto 400.
 
-**Seções:** cabeçalho ("Ondalta" + categorias) · topo escuro com o fone em destaque, título "Som sem fio, do jeito certo." e botão "Ver catálogo" · Catálogo: filtros `Todas · Fones · Caixas de som · Relógios · Acessórios` (botões com `aria-pressed`; o ativo fica #C8322B com texto branco) e grade de 8 a 12 produtos (foto, nome inventado sem marca real, categoria, uma frase) · detalhe do produto em `<dialog>` (foto maior, três características em palavras, botão "Consultar disponibilidade" com o `data-wa` "Quero um site assim") · Como pedir (3 passos: escolher, chamar no WhatsApp, combinar a entrega) · rodapé.
+**Seções:** cabeçalho ("Ondalta" + categorias) · topo escuro com o fone em destaque, título "Som sem fio, do jeito certo." e botão "Ver catálogo" · Catálogo: filtros `Todas · Fones · Caixas de som · Relógios · Acessórios` (botões com `aria-pressed`; o ativo fica #C8322B com texto branco) e grade de 8 a 12 produtos (foto, nome inventado sem marca real, categoria, uma frase) · detalhe do produto em `<dialog>` (foto maior, três características em palavras, botão com o rótulo visível "Consultar disponibilidade" e `data-wa="exemploCatalogo"`) · Como pedir (3 passos: escolher, chamar no WhatsApp, combinar a entrega) · rodapé.
 
 **Sem:** "carrinho", "comprar agora", "R$", prazos de entrega, números técnicos inventados (horas de bateria, watts). Fotos sem logo de marca visível.
 
@@ -283,7 +283,7 @@ No HTML final, todas aparecem empilhadas e o resultado visível é o site pronto
 ## Faixa dos exemplos (compartilhada)
 
 - `aside.faixa-exemplo`, primeira coisa do `<body>` de cada exemplo. Fundo #101828, texto #F7F8FA em `0.875rem`, altura 44 px no computador.
-- Da esquerda para a direita: símbolo da Upgrade Lab (16 px, #315EF7), "Site de exemplo criado pela Upgrade Lab", link "Voltar para a Upgrade Lab" (#8FA8FF, sublinhado) e, à direita, botão "Quero um site assim" (#315EF7, texto branco, 36 px de altura; 44 px em toque).
+- Da esquerda para a direita: símbolo da Upgrade Lab (16 px, #315EF7), "Site de exemplo criado pela Upgrade Lab", link "Voltar para a Upgrade Lab" (#8FA8FF, sublinhado) e, à direita, o botão com o rótulo visível "Quero um site assim" e `data-wa="exemplo<Nome>"` (`exemploArquitetura`, `exemploServicos` ou `exemploCatalogo`) (#315EF7, texto branco, 36 px de altura; 44 px em toque).
 - No computador (600 px ou mais), `position: sticky; top: 0` e o cabeçalho do exemplo gruda logo abaixo dela. No celular, a faixa fica no alto, sem grudar, em duas linhas (texto em cima, link e botão embaixo).
 - A faixa usa a Manrope do site principal (`../../fonts/manrope-variavel.woff2`), não a fonte do exemplo, para ficar claro que é da Upgrade Lab.
 
@@ -291,7 +291,7 @@ No HTML final, todas aparecem empilhadas e o resultado visível é o site pronto
 
 ## Demonstrações e a mensagem do WhatsApp
 
-Cada demonstração termina numa conversa. As chaves ficam em `CONFIG.mensagens` (Task 3); o texto sugerido:
+Cada demonstração termina numa conversa. `exemploArquitetura`, `exemploServicos`, `exemploCatalogo` e `simulador` são **chaves** de `CONFIG.mensagens` (Task 3), usadas no atributo `data-wa`. "Quero um site assim", "Agendar avaliação" e "Consultar disponibilidade" são só **rótulos visíveis** dos botões: o rótulo muda, a chave não. O texto sugerido de cada chave:
 - Exemplo de arquitetura (`exemploArquitetura`): "Olá! Vi o site da Upgrade Lab e quero um site como o exemplo de arquitetura."
 - Exemplo de serviços (`exemploServicos`): "Olá! Vi o site da Upgrade Lab e quero um site como o exemplo de clínica de fisioterapia e pilates."
 - Exemplo de catálogo (`exemploCatalogo`): "Olá! Vi o site da Upgrade Lab e quero um site como o exemplo de catálogo de produtos."
@@ -319,7 +319,16 @@ Cada demonstração termina numa conversa. As chaves ficam em `CONFIG.mensagens`
 
 ## Movimento
 
-Bibliotecas: GSAP 3 + ScrollTrigger, Lenis, View Transitions. Tudo só depois de `html.movimento-ligado` (que o `movimento.js` só coloca se o GSAP carregou e "reduzir movimento" não está ligado). O título do topo (`h1`) **nunca** é animado. Nenhum texto espera a animação para poder ser lido.
+Bibliotecas: GSAP 3 + ScrollTrigger, Lenis, View Transitions. O título do topo (`h1`) **nunca** é animado. Nenhum texto espera a animação para poder ser lido.
+
+### Regra de ouro: visível por padrão
+- **Tudo aparece pronto por padrão**: telas do topo, camadas, títulos h2, cartões, linhas de planta, a tela de "Como funciona" e o botão flutuante do WhatsApp. Sem JS, com GSAP fora do ar ou com "reduzir movimento", o visitante vê tudo, parado.
+- **Nenhum estado inicial escondido fica no CSS solto.** Todo estado inicial escondido, cortado, deslocado ou transparente é colocado de um destes dois jeitos:
+  1. pelo GSAP na hora (`gsap.from()` / `gsap.fromTo()` com `immediateRender: true`, ou `gsap.set()`), dentro do `movimento.js`, depois de pôr `movimento-ligado` no `<html>`; ou
+  2. por uma regra de CSS cujo seletor começa com `html.movimento-ligado` (no `movimento.css`).
+- **Se a animação falhar depois de a classe entrar**, o conteúdo termina visível: o `movimento.js` monta cada parte dentro de `try/catch`; no `catch`, chama `gsap.set(alvos, { clearProps: "all" })` nos alvos daquela parte e, se o erro for geral, tira `movimento-ligado` do `<html>`. A linha do tempo do topo, se der erro, vai para o fim (`timeline.progress(1)`).
+- Elementos que já estão acima da tela quando a página abre (ex.: o visitante chegou por um link `#contato`) recebem o estado final na hora, sem animar (o ScrollTrigger com `once: true` já toca o que passou do ponto; conferir).
+- Coluna "Estado inicial" da tabela: quem coloca e onde. "—" quer dizer que nada é escondido.
 
 Curvas (nomes do GSAP; equivalentes em CSS entre parênteses):
 - **saída**: `expo.out` (`cubic-bezier(0.16, 1, 0.3, 1)`): entradas e revelações.
@@ -327,30 +336,53 @@ Curvas (nomes do GSAP; equivalentes em CSS entre parênteses):
 - **vai-e-volta**: `sine.inOut` (`cubic-bezier(0.37, 0, 0.63, 1)`): flutuação e rolagem do celular.
 - **traço**: `power2.inOut` (`cubic-bezier(0.45, 0, 0.55, 1)`): linhas de planta.
 
-| # | Animação | Onde | Duração | Curva | Detalhe |
+### Montagem das telas do topo (linha do tempo exata)
+O tempo 0 é 150 ms depois do `DOMContentLoaded`. As fases **se sobrepõem** (cada uma começa antes de a anterior acabar). Cada tela tem um atraso: computador +0,00 s, navegador +0,15 s, celular +0,30 s. Os tempos abaixo são **dentro de cada tela** (somar o atraso da tela):
+
+| Camada | Começa | Dura | Termina | Curva | O que acontece |
 |---|---|---|---|---|---|
-| 1 | Montagem das telas | topo, ao abrir, uma vez | 2,4 s no total | por fase | começa 150 ms depois do `DOMContentLoaded`. Computador, depois navegador (+0,15 s), depois celular (+0,30 s) |
-| 1a | ↳ rascunho | camada `rascunho` | 0,6 s | traço | o tracejado se desenha (`stroke-dashoffset` ou largura da borda de 0 a 100%) |
-| 1b | ↳ blocos | camada `blocos` | 0,6 s, intervalo 0,05 s entre blocos | saída | cada bloco cresce de baixo para cima (`scaleY` 0→1, origem embaixo) |
-| 1c | ↳ cores | camada `cores` | 0,5 s | suave | a camada aparece (opacidade 0→1) e o rascunho some |
-| 1d | ↳ conteúdo | camada `conteudo` | 0,7 s | saída | fotos revelam por máscara de baixo para cima; textos sobem 8 px |
-| 2 | Linhas de planta do topo | topo | 1,2 s, começam em 0,2 s | traço | desenham junto com a montagem; o quadradinho azul aparece no fim (0,2 s) |
-| 3 | Flutuação | as três telas, depois da montagem | 6 s / 7 s / 5,5 s, vai e volta sem parar | vai-e-volta | sobe e desce 6 px, cada tela num tempo diferente |
-| 4 | Celular rola sozinho | conteúdo da tela do celular | 14 s para descer, pausa 2 s, volta | vai-e-volta | para quando o mouse está em cima da tela |
-| 5 | Inclinar com o mouse | `div.telas`, só com `(pointer: fine)` e 1024 px ou mais | 0,8 s (`gsap.quickTo`) | suave | no máximo 4° em Y e 3° em X; volta ao normal quando o mouse sai |
-| 6 | Entradas de seção | `[data-entrada="mascara"]` (títulos h2) | 0,9 s | saída | revela de baixo para cima (`clip-path: inset(100% 0 0 0)` → `inset(0)`), uma vez, ao chegar a 85% da tela |
-| 7 | Entradas de seção | `[data-entrada="subir"]` (cartões, listas, imagens) | 0,8 s, intervalo 0,08 s | saída | sobe 24 px, desfoque 6 px → 0, opacidade 0 → 1, uma vez |
-| 8 | Linhas de planta das seções | `[data-linha]` | 1,2 s | traço | desenham quando a seção chega a 80% da tela |
-| 9 | Como funciona preso | `div.tela-montagem`, 900 px ou mais | presa durante as 6 etapas, `scrub: 0.6` | — | cada etapa troca o estado da tela em 0,4 s (suave): rascunho → cores → conteúdo → pronto → selo "no ar" → indicador "cuidado todo mês" |
-| 10 | Vitrine 3D | `div.vitrine` em Projetos | ligada à rolagem, `scrub: 1` | — | notebook e celular giram de -12° a 12° em Y e de 6° a 0° em X; nunca passam da largura da tela |
-| 11 | Transição de página | índice ↔ exemplos | 450 ms | saída | `@view-transition { navigation: auto; }` dentro de `(prefers-reduced-motion: no-preference)`. A tela do topo e o cabeçalho do exemplo dividem o `view-transition-name` (`tela-arquitetura`, `tela-servicos`, `tela-catalogo`). A página que sai some em 200 ms |
-| 12 | Rolagem suave | página toda (Lenis) | `duration: 1.1` | padrão do Lenis | só com ponteiro fino; no toque, rolagem nativa. Âncoras param abaixo do cabeçalho (`--altura-cabecalho`) |
-| 13 | Botões e links | toda a página (CSS) | 180 ms | suave | cor do fundo e seta 3 px para a direita. Funciona mesmo sem GSAP; em "reduzir movimento", só a cor muda |
-| 14 | Botão flutuante | aparece depois do topo | 250 ms | suave | sobe 16 px e aparece |
-| 15 | Simulador | tela do simulador | 300 ms | suave | troca de cor e de tema (CSS). O nome digitado aparece na hora, sem animação |
+| `rascunho` | 0,00 s | 0,50 s | 0,50 s | traço | o tracejado se desenha (`stroke-dashoffset` ou largura da borda de 0 a 100%) |
+| `blocos` | 0,35 s | 0,55 s (cada bloco 0,40 s, intervalo 0,05 s, até 4 blocos) | 0,90 s | saída | cada bloco cresce de baixo para cima (`scaleY` 0→1, origem embaixo) |
+| `cores` | 0,80 s | 0,45 s | 1,25 s | suave | a camada aparece (opacidade 0→1); o `rascunho` some junto (opacidade 1→0) |
+| `conteudo` | 1,15 s | 0,65 s | 1,80 s | saída | fotos revelam por máscara de baixo para cima; textos sobem 8 px e aparecem |
+
+Fim de cada tela: computador 1,80 s, navegador 1,95 s, **celular 2,10 s**. Total: **2,10 s** depois do tempo 0, ou seja, **2,25 s depois do `DOMContentLoaded`** (dentro dos ~2,5 s da spec). As linhas de planta do topo (linha 2 da tabela) terminam em 1,60 s, antes disso. A flutuação (linha 3) começa quando cada tela termina.
+
+**No celular (até 599 px, só computador e celular aparecem):** mesmas fases, tempos menores. Atrasos: computador +0,00 s, celular +0,15 s.
+
+| Camada | Começa | Dura | Termina |
+|---|---|---|---|
+| `rascunho` | 0,00 s | 0,35 s | 0,35 s |
+| `blocos` | 0,25 s | 0,40 s | 0,65 s |
+| `cores` | 0,55 s | 0,30 s | 0,85 s |
+| `conteudo` | 0,80 s | 0,50 s | 1,30 s |
+
+Total no celular: **1,45 s** depois do tempo 0 (1,60 s depois do `DOMContentLoaded`).
+
+**Estado inicial da montagem:** colocado pelo GSAP na hora (`gsap.set` no começo da linha do tempo): `rascunho` com o traço em 0, `blocos` com `scaleY: 0`, `cores` e `conteudo` com opacidade 0. Nada disso existe no CSS. Sem JS, as quatro camadas aparecem empilhadas e o site pronto fica por cima.
+
+### Tabela do movimento
+
+| # | Animação | Onde | Duração | Curva | Estado inicial | Detalhe |
+|---|---|---|---|---|---|---|
+| 1 | Montagem das telas | topo, ao abrir, uma vez | 2,10 s (1,45 s no celular) | por fase | GSAP na hora (veja acima) | linha do tempo exata acima |
+| 2 | Linhas de planta do topo | topo | 1,2 s, de 0,2 s a 1,4 s | traço | GSAP na hora (`strokeDashoffset` = comprimento) | desenham junto com a montagem; o quadradinho azul aparece no fim (0,2 s) |
+| 3 | Flutuação | as três telas, depois da montagem | 6 s / 7 s / 5,5 s, vai e volta sem parar | vai-e-volta | — | sobe e desce 6 px, cada tela num tempo diferente |
+| 4 | Celular rola sozinho | conteúdo da tela do celular | 14 s para descer, pausa 2 s, volta | vai-e-volta | — | para quando o mouse está em cima da tela |
+| 5 | Inclinar com o mouse | `div.telas`, só com `(pointer: fine)` e 1024 px ou mais | 0,8 s (`gsap.quickTo`) | suave | — | no máximo 4° em Y e 3° em X; volta ao normal quando o mouse sai |
+| 6 | Entradas de seção | `[data-entrada="mascara"]` (títulos h2) | 0,9 s | saída | GSAP na hora (`gsap.fromTo` com `immediateRender: true`), só depois de `movimento-ligado`. **Nenhum CSS** com `clip-path` no h2; sem JS ou com falha, o h2 aparece inteiro | revela de baixo para cima (`clip-path: inset(100% 0 0 0)` → `inset(0)`), uma vez, ao chegar a 85% da tela |
+| 7 | Entradas de seção | `[data-entrada="subir"]` (cartões, listas, imagens) | 0,8 s, intervalo 0,08 s | saída | GSAP na hora (`gsap.from` com `immediateRender: true`). Nenhum CSS com opacidade 0 | sobe 24 px, desfoque 6 px → 0, opacidade 0 → 1, uma vez |
+| 8 | Linhas de planta das seções | `[data-linha]` | 1,2 s | traço | GSAP na hora (`strokeDashoffset`) | desenham quando a seção chega a 80% da tela |
+| 9 | Como funciona preso | `div.tela-montagem`, 900 px ou mais | presa durante as 6 etapas, `scrub: 0.6` | — | GSAP na hora; o HTML mostra o estado "pronto" | cada etapa troca o estado da tela em 0,4 s (suave): rascunho → cores → conteúdo → pronto → selo "no ar" → indicador "cuidado todo mês" |
+| 10 | Vitrine 3D | `div.vitrine` em Projetos | ligada à rolagem, `scrub: 1` | — | — (só giro, nada some) | notebook e celular giram de -12° a 12° em Y e de 6° a 0° em X; nunca passam da largura da tela |
+| 11 | Transição de página | índice ↔ exemplos | 450 ms | saída | — (o navegador cuida; sem suporte, abre normal) | `@view-transition { navigation: auto; }` dentro de `(prefers-reduced-motion: no-preference)`. A tela do topo e o cabeçalho do exemplo dividem o `view-transition-name` (`tela-arquitetura`, `tela-servicos`, `tela-catalogo`). A página que sai some em 200 ms |
+| 12 | Rolagem suave | página toda (Lenis) | `duration: 1.1` | padrão do Lenis | — | só com ponteiro fino; no toque, rolagem nativa. Âncoras param abaixo do cabeçalho (`--altura-cabecalho`) |
+| 13 | Botões e links | toda a página (CSS) | 180 ms | suave | — | cor do fundo e seta 3 px para a direita. Funciona mesmo sem GSAP; em "reduzir movimento", só a cor muda |
+| 14 | Botão flutuante | aparece depois do topo | 250 ms | suave | **Visível por padrão.** Só o `main.js` o tira de cena enquanto o topo está na tela: põe `data-escondido` e `inert` no link; o CSS `.flutuante[data-escondido]` só o desloca (`transform: translateY(calc(100% + 24px))` e `pointer-events: none`), sem opacidade 0 nem `visibility: hidden`. Sem JS, o botão fica visível o tempo todo | volta subindo 16 px quando o topo sai da tela; em "reduzir movimento", troca sem transição |
+| 15 | Simulador | tela do simulador | 300 ms | suave | — | troca de cor e de tema (CSS). O nome digitado aparece na hora, sem animação |
 
 **Regras do movimento**
-- No celular (sem ponteiro fino): sem inclinação, sem Lenis. A montagem do topo e as entradas continuam, mais curtas (montagem em 1,8 s).
-- "Reduzir movimento" ou GSAP fora do ar: nada disso acontece e tudo aparece pronto e parado (o CSS nunca esconde nada sem `.movimento-ligado`).
+- No celular (sem ponteiro fino): sem inclinação, sem Lenis. A montagem do topo usa a linha do tempo do celular (1,45 s, veja acima) e as entradas continuam com os mesmos tempos.
+- "Reduzir movimento" ou GSAP fora do ar: nada disso acontece e tudo aparece pronto e parado (veja "Regra de ouro"). A única mudança que continua é o botão flutuante sair do topo, que é comportamento do `main.js`, sem transição.
 - Nada pisca, nada gira sem parar, nada anima em laço além da flutuação (6 px) e da rolagem do celular.
 - A montagem do topo roda **uma vez** por visita à página.
