@@ -59,7 +59,8 @@ strong, b { font-weight: 600; }
 
 [hidden] { display: none !important; }
 
-.destaque-azul { color: var(--cor-azul); white-space: nowrap; }
+/* "à altura." do título: azul e sem quebrar no meio */
+.destaque { color: var(--cor-azul); white-space: nowrap; }
 
 .visualmente-escondido {
   position: absolute !important;
@@ -103,8 +104,7 @@ section[id] { scroll-margin-top: calc(var(--altura-cabecalho) + 16px); }
 .secao--escura :focus-visible,
 .rodape :focus-visible { outline-color: var(--cor-azul-claro); }
 
-/* Topo (início): o espaço de cima é menor, porque o cabeçalho já abre a página */
-.inicio { padding-top: var(--espaco-8); }
+/* Topo (início): fica no fim deste arquivo, em "TOPO COM AS TRÊS TELAS". */
 
 /* ---------- Cabeçalho ---------- */
 .topo {
@@ -477,7 +477,7 @@ section[id] { scroll-margin-top: calc(var(--altura-cabecalho) + 16px); }
 .assinatura__nota { margin: 0; color: var(--cor-cinza); font-size: var(--fs-pequeno); }
 
 /* ---------- Projetos (escura) ---------- */
-.vitrine { display: grid; gap: var(--espaco-7); margin-top: var(--espaco-7); }
+.vitrine { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--espaco-7); margin-top: var(--espaco-7); }
 @media (min-width: 900px) { .vitrine { grid-template-columns: 1fr 1fr; gap: var(--espaco-6); } }
 .projeto__tela {
   margin: 0; overflow: hidden; border-radius: var(--raio-grande);
@@ -566,3 +566,113 @@ section[id] { scroll-margin-top: calc(var(--altura-cabecalho) + 16px); }
   border-radius: var(--raio-grande) var(--raio-grande) 2px var(--raio-grande); overflow-wrap: anywhere;
 }
 .previa__vazio { color: var(--cor-cinza); font-style: normal; border-bottom: 1px dashed var(--cor-cinza); }
+
+/* =====================================================================
+   TOPO COM AS TRÊS TELAS (Task 5)
+   Texto à esquerda, telas à direita, diferenciais embaixo e o corte
+   diagonal para o navy. As telas e os mini-sites ficam em telas.css.
+   ===================================================================== */
+.inicio {
+  position: relative;
+  padding-top: clamp(1.5rem, 0.6rem + 3vw, 4rem);
+  padding-bottom: 0;
+  overflow-x: clip; /* as telas passam da margem direita sem criar rolagem */
+}
+/* Grade técnica: só à direita, atrás das telas, e some para a esquerda */
+.inicio::before {
+  content: ""; position: absolute; top: 0; right: 0; bottom: 120px; width: 64%;
+  background-image:
+    linear-gradient(to right, rgba(228, 231, 236, 0.4) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(228, 231, 236, 0.4) 1px, transparent 1px);
+  background-size: 48px 48px;
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 45%);
+  mask-image: linear-gradient(to right, transparent, #000 45%);
+  pointer-events: none;
+}
+
+.inicio__grade { display: grid; gap: var(--espaco-7); }
+
+.selo {
+  display: flex; align-items: center; gap: 12px;
+  margin: 0 0 var(--espaco-5);
+  font-size: var(--fs-pequeno); font-weight: 600; line-height: 1.2;
+  color: var(--cor-cinza); text-transform: uppercase; letter-spacing: var(--ls-selo);
+}
+.selo::before { content: ""; flex: none; width: 10px; height: 10px; background: var(--cor-azul); }
+
+.inicio h1 { max-width: 16ch; text-wrap: balance; } /* 16ch: duas linhas no tablet */
+.inicio__apoio {
+  margin: var(--espaco-5) 0 0; max-width: 34ch;
+  font-size: var(--fs-destaque); line-height: 1.55; color: var(--cor-cinza);
+}
+.inicio__acoes {
+  display: flex; flex-wrap: wrap; align-items: center; gap: var(--espaco-3) var(--espaco-6);
+  margin-top: var(--espaco-6);
+}
+
+/* Legenda honesta das telas, com o quadradinho azul antes */
+.telas__legenda {
+  display: flex; align-items: center; justify-content: flex-end; gap: 8px;
+  max-width: none; margin: var(--espaco-4) 0 0;
+  font-size: var(--fs-pequeno); color: var(--cor-cinza);
+}
+.telas__legenda::before { content: ""; flex: none; width: 6px; height: 6px; background: var(--cor-azul); }
+
+/* Diferenciais: três colunas com traço vertical entre elas */
+.diferenciais { display: grid; margin: 0; padding: 0; list-style: none; }
+.diferenciais li { display: flex; align-items: flex-start; gap: var(--espaco-4); }
+.diferenciais svg { flex: none; width: 28px; height: 28px; color: var(--cor-azul); }
+.diferenciais strong { display: block; font-weight: 600; line-height: 1.35; color: var(--cor-grafite); }
+.diferenciais p { margin: 2px 0 0; font-size: var(--fs-pequeno); line-height: 1.5; color: var(--cor-cinza); }
+
+/* Corte diagonal: o navy da seção seguinte sobe em "V" raso */
+.corte { display: block; width: 100%; height: 120px; margin-top: var(--espaco-7); }
+
+/* Computador: texto à esquerda (5 colunas), telas nas outras 7, passando
+   um pouco da margem direita. Com 6/6 as telas ficavam pequenas demais. */
+@media (min-width: 1024px) {
+  .inicio__grade {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    column-gap: var(--espaco-6); row-gap: var(--espaco-6); align-items: center;
+  }
+  .inicio__vitrine { margin-right: calc(-1 * min(4vw, 56px)); }
+  .diferenciais { grid-column: 1 / -1; }
+}
+
+@media (min-width: 900px) {
+  .diferenciais { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .diferenciais li { position: relative; padding-inline: var(--espaco-6); }
+  .diferenciais li:first-child { padding-left: 0; }
+  .diferenciais li + li::before {
+    content: ""; position: absolute; left: 0; top: 50%; width: 1px; height: 48px;
+    margin-top: -24px; background: var(--cor-borda);
+  }
+}
+
+/* Celular: a ordem é a do HTML (texto, botões, telas, diferenciais) */
+@media (max-width: 899px) {
+  .diferenciais li { padding-block: var(--espaco-4); border-top: 1px solid var(--cor-borda); }
+  .diferenciais li:last-child { border-bottom: 1px solid var(--cor-borda); }
+}
+@media (max-width: 1023px) {
+  .telas__legenda { justify-content: center; }
+}
+@media (max-width: 599px) {
+  .inicio { padding-top: var(--espaco-5); }
+  .inicio__grade { gap: var(--espaco-6); }
+  .selo { font-size: 0.75rem; margin-bottom: var(--espaco-4); }
+  .inicio h1 { line-height: 1.05; }
+  .inicio__apoio { margin-top: var(--espaco-4); font-size: 1.0625rem; }
+  .inicio__acoes { flex-direction: column; align-items: stretch; gap: var(--espaco-2); margin-top: var(--espaco-5); }
+  .inicio__acoes .botao { width: 100%; min-height: 52px; }
+  .inicio__acoes .link-secundario { align-self: center; }
+  .diferenciais svg { width: 24px; height: 24px; }
+  .corte { height: 48px; margin-top: var(--espaco-6); }
+}
+/* Abaixo de 360 px: espaços compactos, o título continua do mesmo tamanho */
+@media (max-width: 359px) {
+  .inicio { padding-top: var(--espaco-4); }
+  .selo { margin-bottom: var(--espaco-3); }
+  .inicio__apoio { margin-top: var(--espaco-3); font-size: 1rem; line-height: 1.5; }
+  .inicio__acoes { margin-top: 20px; }
+}

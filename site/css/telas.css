@@ -1,0 +1,375 @@
+/* =====================================================================
+   TELAS: as três telas do topo e os mini-sites que vão dentro delas.
+   Valores de docs/direcao-de-arte.md ("## Topo").
+
+   Como funciona:
+   - div.telas é a caixa (16:11 no computador). Cada a.tela fica num
+     ponto da caixa, em %, com uma leve inclinação 3D.
+   - Dentro de cada tela, .tela__tela é a "janela" do site. Ela é um
+     container: tudo do mini-site é medido em cqw (1cqw = 1% da largura
+     da janela). Assim o mini-site encolhe inteiro, como uma foto, mas
+     continua sendo HTML de verdade.
+   - Cada mini-site tem 4 camadas empilhadas (data-camada): rascunho,
+     blocos, cores e conteudo. O conteudo fica por cima; sem JS, o que se
+     vê é o site pronto. A animação (Task 11) mostra uma de cada vez.
+     As caixas das 3 primeiras camadas usam --x, --y, --l (largura) e
+     --a (altura), em cqw, escritas no próprio HTML. Os botões da camada
+     "cores" são um pouco menores que os de verdade, para ficarem
+     escondidos atrás deles no site pronto.
+   Regra de ouro: nada aqui esconde conteúdo por padrão.
+   O simulador (Task 10) reaproveita as partes .tela e .ms.
+   ===================================================================== */
+
+/* ---------- A caixa das telas ---------- */
+.telas {
+  /* Posição e tamanho das três telas, em % da caixa */
+  --pc-l: 74%;                        /* computador: largura */
+  --nav-l: 62%; --nav-y: 24%;         /* navegador: largura e topo */
+  /* O celular fica entre os dois, na faixa em que só o computador aparece.
+     (A direção de arte pedia 38% / topo 30%: assim ele cobria o título do
+     catálogo. Veja o relatório da Task 5.) */
+  --cel-x: 15%; --cel-l: 23%; --cel-y: 42%; /* celular: esquerda, largura, topo */
+  position: relative;
+  container-type: inline-size;
+  /* Em notebook de tela baixa, a caixa encolhe; o título nunca. */
+  width: min(100%, calc((100vh - 220px) * 16 / 11));
+  margin-left: auto;
+  aspect-ratio: 16 / 11;
+  perspective: 1600px;
+}
+
+/* Linhas de planta atrás das telas (o desenho passa um pouco da caixa) */
+.telas__linhas {
+  position: absolute; left: -20%; top: -25%; width: 132%; height: 130%;
+  max-width: none; overflow: visible; pointer-events: none;
+}
+.telas__linhas path {
+  fill: none; stroke: var(--cor-linha-planta); stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}
+.telas__linhas rect { fill: var(--cor-azul); }
+
+/* ---------- Cada tela (é um link) ---------- */
+.tela {
+  position: absolute; display: block;
+  color: inherit; text-decoration: none;
+  border-radius: var(--raio-grande);
+  transform-style: preserve-3d;
+  transition: translate 300ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.tela:focus-visible { outline: 2px solid var(--cor-azul); outline-offset: 4px; }
+.tela__corpo {
+  position: relative; overflow: hidden;
+  border-radius: var(--raio-grande);
+  background: var(--cor-branco);
+  box-shadow: var(--sombra-tela);
+  transition: box-shadow 300ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.tela__tela {
+  position: relative; overflow: hidden;
+  container-type: inline-size;
+}
+/* Passar o mouse: a tela sobe 6 px e a sombra cresce um pouco */
+@media (hover: hover) and (pointer: fine) {
+  .tela:hover { translate: 0 -6px; }
+  .tela:hover .tela__corpo {
+    box-shadow: 0 36px 64px -20px rgba(16, 24, 40, 0.34), 0 12px 24px -10px rgba(16, 24, 40, 0.16);
+  }
+  .tela--celular:hover .tela__corpo {
+    box-shadow: 0 36px 64px -20px rgba(16, 24, 40, 0.34), 0 4px 10px rgba(16, 24, 40, 0.18);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tela, .tela__corpo { transition: none; }
+}
+
+/* Barra da janela (bolinhas neutras, nunca vermelha/amarela/verde) */
+.tela__barra {
+  display: flex; align-items: center; gap: 0.9cqw;
+  height: max(3.6cqw, 14px); padding: 0 1.6cqw;
+}
+.tela__barra i { flex: none; width: max(1.1cqw, 5px); height: max(1.1cqw, 5px); border-radius: 50%; }
+
+/* Computador (arquitetura): janela escura, atrás e à esquerda */
+.tela--computador {
+  left: 0; top: 0; width: var(--pc-l); z-index: 1;
+  transform: rotateY(-9deg) rotateX(2deg);
+}
+.tela--computador .tela__corpo { background: #1B1E22; }
+.tela--computador .tela__barra i { background: #3A3F46; }
+.tela--computador .tela__tela { aspect-ratio: 100 / 62; }
+
+/* Navegador (catálogo): janela clara, à direita e mais embaixo */
+.tela--navegador {
+  right: 0; top: var(--nav-y); width: var(--nav-l); z-index: 2;
+  transform: rotateY(-9deg) rotateX(2deg);
+}
+.tela--navegador .tela__barra { background: #F2F2F0; }
+.tela--navegador .tela__barra i { background: #D5D7DC; }
+.tela__endereco {
+  display: flex; align-items: center;
+  flex: 0 1 58%; min-width: 0; height: 2.3cqw; margin-left: 1.6cqw; padding: 0 1.4cqw;
+  overflow: hidden; white-space: nowrap; text-overflow: ellipsis;
+  font-size: 1.15cqw; color: var(--cor-cinza);
+  background: var(--cor-branco); border: 1px solid var(--cor-borda); border-radius: 99px;
+}
+.tela--navegador .tela__tela { aspect-ratio: 100 / 66; }
+
+/* Celular (serviços): na frente, entre os dois */
+.tela--celular {
+  left: var(--cel-x); top: var(--cel-y); width: var(--cel-l); bottom: 0; z-index: 3;
+  border-radius: 28px;
+  transform: rotateY(-5deg);
+}
+.tela--celular .tela__corpo {
+  height: 100%; padding: 7px;
+  background: var(--cor-navy); border-radius: 28px;
+  box-shadow: var(--sombra-tela), 0 4px 10px rgba(16, 24, 40, 0.18);
+}
+/* A "ilha" no alto da tela */
+.tela--celular .tela__corpo::before {
+  content: ""; position: absolute; z-index: 2; left: 50%; top: 13px;
+  width: 24px; height: 6px; margin-left: -12px;
+  border-radius: 3px; background: var(--cor-navy);
+}
+.tela--celular .tela__tela { height: 100%; border-radius: 21px; background: var(--cor-branco); }
+
+/* Tablet: mesma composição, numa caixa de até 520 px, centralizada.
+   (Maior que isso, a foto da casa passa o título em área e vira o LCP.) */
+@media (max-width: 1023px) {
+  .telas { width: min(100%, 520px); margin-inline: auto; aspect-ratio: 16 / 10; }
+}
+
+/* Celular: computador atrás, celular na frente, sem 3D. Sem navegador. */
+@media (max-width: 599px) {
+  .telas {
+    aspect-ratio: 4 / 3; perspective: none;
+    overflow: clip; overflow-clip-margin: 24px;
+  }
+  .telas__linha-extra { display: none; }
+  .tela { transform: none; }
+  .tela--computador { top: 0; bottom: 16px; width: 88%; }
+  .tela--computador .tela__corpo { display: flex; flex-direction: column; height: 100%; }
+  .tela--computador .tela__tela { flex: 1; aspect-ratio: auto; background: #141613; }
+  .tela--navegador { display: none; }
+  .tela--celular {
+    left: auto; right: 0; top: auto; bottom: 0;
+    width: max(36%, 120px); height: max(82%, 200px);
+  }
+  .tela--celular .tela__corpo { padding: 5px; border-radius: 22px; }
+  .tela--celular .tela__corpo::before { top: 10px; width: 20px; height: 5px; margin-left: -10px; }
+  .tela--celular .tela__tela { border-radius: 17px; }
+}
+
+/* =====================================================================
+   MINI-SITES (medidas em cqw da janela)
+   ===================================================================== */
+.ms {
+  position: relative;
+  font-family: var(--fonte); line-height: 1.2; text-align: left;
+  -webkit-font-smoothing: antialiased;
+}
+.ms ul { margin: 0; padding: 0; list-style: none; }
+.ms figure { margin: 0; }
+.ms img { display: block; max-width: none; }
+.ms em { font-style: normal; }
+
+/* Camadas de baixo: rascunho, blocos e cores */
+.ms__camada { position: absolute; inset: 0; pointer-events: none; }
+.ms__caixa {
+  position: absolute; display: block;
+  left: calc(var(--x) * 1cqw); top: calc(var(--y) * 1cqw);
+  width: calc(var(--l) * 1cqw); height: calc(var(--a) * 1cqw);
+  border-radius: 0.4cqw;
+}
+[data-camada="rascunho"] .ms__caixa { border: 1px dashed #C9D3E3; }
+[data-camada="blocos"] .ms__caixa { background: #E4E7EC; }
+.ms__cores { background: var(--ms-fundo); }
+/* Camada de cima: o site pronto */
+.ms__conteudo { position: relative; }
+
+/* ---------- Talude Arquitetura (computador) ---------- */
+.ms--talude { --ms-fundo: #141613; height: 100%; color: #ECEDE8; }
+.ms--talude [data-camada="rascunho"] .ms__caixa { border-color: #3A3F46; }
+.ms--talude [data-camada="blocos"] .ms__caixa { background: #2A2E33; }
+.ms--talude .ms__caixa--superficie { background: #1F221E; border-radius: 0; }
+.ms--talude .ms__caixa--botao { border: 1px solid #C4CBA6; border-radius: 0; }
+
+.talude { display: flex; flex-direction: column; height: 62cqw; }
+.talude__menu {
+  display: flex; align-items: center; gap: 2.6cqw;
+  height: 7cqw; padding: 0 5cqw;
+  font-size: 1.25cqw; color: #9EA39A;
+}
+.talude__menu b {
+  margin-right: auto;
+  font-size: 1.6cqw; font-weight: 700; letter-spacing: 0.24em; text-transform: uppercase; color: #ECEDE8;
+}
+.talude__topo { position: relative; height: 37cqw; }
+/* A foto fica à direita e se apaga para a esquerda, atrás do título.
+   Ela é menor que o título do topo da Upgrade Lab, para nunca virar o LCP. */
+.talude__topo img {
+  position: absolute; left: 42cqw; top: 0; width: 58cqw; height: 31cqw;
+  object-fit: cover; object-position: 55% 88%;
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 32%);
+  mask-image: linear-gradient(to right, transparent, #000 32%);
+}
+.talude__chamada {
+  position: relative; z-index: 1;
+  display: flex; flex-direction: column; align-items: flex-start; gap: 1.5cqw;
+  max-width: 40cqw; padding: 6cqw 0 0 5cqw;
+}
+.talude__chamada strong {
+  font-size: 3.5cqw; font-weight: 700; line-height: 1.08;
+  letter-spacing: 0.04em; text-transform: uppercase; color: #ECEDE8;
+}
+.talude__chamada span { font-size: 1.3cqw; color: #9EA39A; }
+.talude__chamada em {
+  margin-top: 1cqw; padding: 1.1cqw 2cqw;
+  border: 1px solid #C4CBA6; color: #C4CBA6; background: #1F221E;
+  font-size: 1.05cqw; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase;
+}
+.talude__faixa {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2.4cqw;
+  flex: 1; padding: 3cqw 5cqw 0;
+}
+/* Cantoneiras: linhas finas nos cantos das fotos, como numa prancha */
+.talude__faixa figure { position: relative; }
+.talude__faixa figure::before,
+.talude__faixa figure::after {
+  content: ""; position: absolute; width: 1.6cqw; height: 1.6cqw;
+  border: 0 solid rgba(196, 203, 166, 0.3);
+}
+.talude__faixa figure::before { left: -0.8cqw; top: -0.8cqw; border-left-width: 1px; border-top-width: 1px; }
+.talude__faixa figure::after { right: -0.8cqw; top: 8.6cqw; border-right-width: 1px; border-bottom-width: 1px; }
+.talude__faixa img { width: 100%; height: 9cqw; object-fit: cover; }
+.talude__faixa figcaption {
+  margin-top: 0.9cqw; font-size: 1cqw; letter-spacing: 0.1em; text-transform: uppercase; color: #9EA39A;
+}
+.talude__faixa li {
+  padding: 0.85cqw 0; border-top: 1px solid rgba(196, 203, 166, 0.3);
+  font-size: 1.1cqw; letter-spacing: 0.12em; text-transform: uppercase;
+}
+
+/* ---------- Ondalta (navegador) ---------- */
+.ms--ondalta { --ms-fundo: #F2F2F0; height: 100%; color: #121316; }
+.ms--ondalta .ms__caixa--cabecalho { background: #FFFFFF; border-radius: 0; }
+.ms--ondalta .ms__caixa--faixa { background: #121316; border-radius: 0; }
+.ms--ondalta .ms__caixa--botao { background: #C8322B; border-radius: 0.5cqw; }
+
+.ondalta { display: flex; flex-direction: column; height: 66cqw; }
+.ondalta__menu {
+  display: flex; align-items: center; gap: 2.4cqw;
+  height: 8cqw; padding: 0 5cqw;
+  font-size: 1.3cqw; color: #5E6168;
+}
+.ondalta__menu b {
+  display: flex; align-items: flex-start; gap: 0.4cqw; margin-right: auto;
+  font-size: 2.2cqw; font-weight: 700; letter-spacing: -0.03em; color: #121316;
+}
+.ondalta__menu b::after {
+  content: ""; width: 0.7cqw; height: 0.7cqw; margin-top: 0.2cqw;
+  border-radius: 50%; background: #C8322B;
+}
+.ondalta__topo {
+  display: grid; grid-template-columns: 50fr 50fr; align-items: center;
+  height: 30cqw; overflow: hidden;
+}
+.ondalta__chamada {
+  display: flex; flex-direction: column; align-items: flex-start; gap: 1.3cqw;
+  padding-left: 5cqw; color: #F2F2F0;
+}
+.ondalta__chamada small {
+  display: flex; align-items: center; gap: 0.7cqw;
+  font-size: 1.05cqw; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: #FF6B61;
+}
+.ondalta__chamada small::before {
+  content: ""; width: 0.8cqw; height: 0.8cqw; border-radius: 50%; background: #FF6B61;
+  box-shadow: 0 0 0 0.45cqw rgba(255, 107, 97, 0.18);
+}
+.ondalta__chamada strong {
+  font-size: 3.7cqw; font-weight: 700; line-height: 1.04; letter-spacing: -0.03em;
+}
+.ondalta__chamada span { max-width: 32cqw; font-size: 1.3cqw; line-height: 1.4; color: #A0A3AA; }
+.ondalta__chamada em {
+  margin-top: 0.6cqw; padding: 1.2cqw 2.2cqw; border-radius: 0.5cqw;
+  font-size: 1.25cqw; font-weight: 600; color: #FFFFFF; background: #C8322B;
+}
+.ondalta__topo img {
+  width: 100%; height: 30cqw; object-fit: cover;
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 22%);
+  mask-image: linear-gradient(to right, transparent, #000 22%);
+}
+.ondalta__catalogo { flex: 1; padding: 2.4cqw 4cqw 0; }
+.ondalta__filtros { display: flex; gap: 1cqw; margin-bottom: 1.8cqw; }
+.ondalta__filtros i {
+  padding: 0.6cqw 1.5cqw; border: 1px solid #D9DAD6; border-radius: 99px;
+  font-size: 1.05cqw; font-style: normal; color: #5E6168;
+}
+.ondalta__filtros i:first-child { color: #FFFFFF; background: #C8322B; border-color: #C8322B; }
+.ondalta__grade { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.8cqw; }
+.ondalta__grade li {
+  display: flex; flex-direction: column; gap: 0.35cqw; padding: 1cqw;
+  background: #FFFFFF; border-radius: 0.8cqw;
+  box-shadow: 0 1px 2px rgba(18, 19, 22, 0.06);
+}
+.ondalta__grade img {
+  width: 100%; aspect-ratio: 4 / 3; margin-bottom: 0.6cqw;
+  object-fit: cover; border-radius: 0.5cqw; background: #121316;
+}
+.ondalta__grade b { font-size: 1.2cqw; font-weight: 600; }
+.ondalta__grade span { font-size: 1cqw; color: #5E6168; }
+
+/* ---------- Prumo Fisioterapia e Pilates (celular) ---------- */
+.ms--prumo { --ms-fundo: #F4F7F6; color: #0F3D3A; }
+.ms--prumo .ms__caixa--botao { background: #1E7A68; border-radius: 2cqw; }
+
+.prumo { display: flex; flex-direction: column; align-items: flex-start; padding: 14cqw 7cqw 0; }
+.prumo__menu { display: flex; align-items: center; justify-content: space-between; width: 100%; }
+.prumo__menu b {
+  padding-left: 2.4cqw; border-left: 1cqw solid #1E7A68;
+  font-size: 7cqw; font-weight: 700; letter-spacing: -0.02em; line-height: 1;
+}
+.prumo__menu i {
+  width: 7cqw; height: 5cqw;
+  background:
+    linear-gradient(#0F3D3A, #0F3D3A) top / 100% 0.8cqw no-repeat,
+    linear-gradient(#0F3D3A, #0F3D3A) center / 100% 0.8cqw no-repeat,
+    linear-gradient(#0F3D3A, #0F3D3A) bottom / 100% 0.8cqw no-repeat;
+}
+.prumo__titulo {
+  display: block; margin-top: 11cqw;
+  font-size: 12cqw; font-weight: 700; line-height: 1.02; letter-spacing: -0.035em;
+}
+.prumo__texto { display: block; margin-top: 4cqw; font-size: 5cqw; line-height: 1.45; color: #4F6662; }
+.prumo__botao {
+  display: block; width: 100%; margin-top: 6cqw; padding: 4cqw 0; border-radius: 2cqw;
+  font-size: 5cqw; font-weight: 600; text-align: center; color: #FFFFFF; background: #1E7A68;
+}
+.prumo img {
+  width: 100%; aspect-ratio: 6 / 5; margin-top: 6cqw;
+  object-fit: cover; border-radius: 3cqw;
+}
+.prumo__secao { margin-top: 9cqw; font-size: 6.5cqw; font-weight: 700; letter-spacing: -0.02em; }
+.ms .prumo__lista { width: 100%; margin-top: 3cqw; }
+.prumo__lista li {
+  display: flex; align-items: center; gap: 3cqw;
+  padding: 3.4cqw 0; border-top: 1px solid #DCEAE4; font-size: 5cqw;
+}
+.prumo__lista li::before { content: ""; flex: none; width: 2.2cqw; height: 2.2cqw; border-radius: 0.5cqw; background: #1E7A68; }
+.prumo__horarios {
+  display: grid; gap: 1.5cqw; width: 100%; margin-top: 6cqw; padding: 5cqw;
+  border-radius: 3cqw; background: #DCEAE4;
+}
+.prumo__horarios b { font-size: 5.5cqw; }
+.prumo__horarios span { font-size: 4.6cqw; line-height: 1.4; }
+.prumo__final {
+  display: grid; gap: 4cqw;
+  width: calc(100% + 14cqw); margin: 8cqw -7cqw 0; padding: 9cqw 7cqw 14cqw;
+  color: #FFFFFF; background: #0F3D3A;
+}
+.prumo__final b { font-size: 8cqw; letter-spacing: -0.02em; }
+.prumo__final em {
+  padding: 3.6cqw 0; border-radius: 2cqw;
+  font-size: 5cqw; font-weight: 600; text-align: center; background: #1E7A68;
+}

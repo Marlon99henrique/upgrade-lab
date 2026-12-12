@@ -39,6 +39,7 @@
   <link rel="preload" href="fonts/manrope-variavel.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/cores-e-fontes.css">
   <link rel="stylesheet" href="css/estilo.css">
+  <link rel="stylesheet" href="css/telas.css">
 </head>
 <body>
   <a class="pular" href="#conteudo">Pular para o conteúdo</a>
@@ -74,9 +75,185 @@
 
     <!-- ===== SEÇÃO: INICIO ===== -->
     <section class="secao inicio" id="inicio">
-      <div class="container">
-        <h1>Seu negócio merece um site <span class="destaque-azul">à altura.</span></h1>
+      <div class="container inicio__grade">
+        <div class="inicio__texto">
+          <p class="selo">Estúdio de tecnologia</p>
+          <h1>Seu negócio merece um site <span class="destaque">à altura.</span></h1>
+          <p class="inicio__apoio">Criamos sites profissionais, rápidos e estratégicos para transformar sua presença digital em novas oportunidades.</p>
+          <div class="inicio__acoes">
+            <a class="botao" href="#contato">Quero meu site <svg class="botao__seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+            <a class="link-secundario" href="#projetos" data-depende="projetos">Conhecer projetos</a>
+          </div>
+        </div>
+
+        <!-- As três telas: sites de exemplo de verdade, em miniatura (css/telas.css).
+             Cada tela é um link só; o que vai dentro é enfeite (aria-hidden).
+             As camadas data-camada (rascunho, blocos, cores, conteudo) ficam
+             empilhadas e o site pronto aparece por cima. A animação (Task 11)
+             monta uma camada depois da outra. Sem JS, tudo aparece pronto. -->
+        <div class="inicio__vitrine">
+          <div class="telas">
+            <svg class="telas__linhas" viewBox="0 0 2112 1430" aria-hidden="true" focusable="false">
+              <path data-linha d="M1880 180 V300 H1720 V520"/>
+              <rect x="1714" y="514" width="12" height="12"/>
+              <path class="telas__linha-extra" data-linha d="M1260 1110 H150 V1400"/>
+              <rect class="telas__linha-extra" x="144" y="1394" width="12" height="12"/>
+              <path class="telas__linha-extra" data-linha d="M1932 900 H1990 V620 H2112"/>
+              <rect class="telas__linha-extra" x="1926" y="894" width="12" height="12"/>
+            </svg>
+
+            <a class="tela tela--computador" data-exemplo="arquitetura" href="exemplos/arquitetura/" aria-label="Ver o site de exemplo de arquitetura">
+              <div class="tela__corpo" aria-hidden="true">
+                <div class="tela__barra"><i></i><i></i><i></i></div>
+                <div class="tela__tela">
+                  <div class="ms ms--talude">
+                    <div class="ms__camada" data-camada="rascunho">
+                      <i class="ms__caixa" style="--x:5;--y:2.5;--l:90;--a:2"></i>
+                      <i class="ms__caixa" style="--x:5;--y:13;--l:35;--a:11.5"></i>
+                      <i class="ms__caixa" style="--x:44;--y:9;--l:52;--a:27"></i>
+                      <i class="ms__caixa" style="--x:5;--y:30;--l:13.5;--a:4"></i>
+                      <i class="ms__caixa" style="--x:5;--y:47;--l:90;--a:12"></i>
+                    </div>
+                    <div class="ms__camada" data-camada="blocos">
+                      <i class="ms__caixa" style="--x:5;--y:13;--l:35;--a:11.5"></i>
+                      <i class="ms__caixa" style="--x:44;--y:9;--l:52;--a:27"></i>
+                      <i class="ms__caixa" style="--x:5;--y:30;--l:13.5;--a:4"></i>
+                      <i class="ms__caixa" style="--x:5;--y:47;--l:90;--a:12"></i>
+                    </div>
+                    <div class="ms__camada ms__cores" data-camada="cores">
+                      <i class="ms__caixa ms__caixa--superficie" style="--x:0;--y:7;--l:100;--a:37"></i>
+                      <i class="ms__caixa ms__caixa--botao" style="--x:5.3;--y:30.2;--l:13;--a:3.4"></i>
+                    </div>
+                    <div class="ms__conteudo talude" data-camada="conteudo">
+                      <div class="talude__menu"><b>Talude</b><span>Projetos</span><span>Sobre</span><span>Contato</span></div>
+                      <div class="talude__topo">
+                        <img src="img/exemplos/talude-casa-noite-640.webp" width="640" height="593" alt="" fetchpriority="low" decoding="async">
+                        <div class="talude__chamada">
+                          <strong>Projetos que nascem do terreno.</strong>
+                          <span>Arquitetura residencial e interiores.</span>
+                          <em>Ver projetos</em>
+                        </div>
+                      </div>
+                      <div class="talude__faixa">
+                        <figure><img src="img/exemplos/talude-sala-concreto-360.webp" width="360" height="266" alt="" fetchpriority="low" decoding="async"><figcaption>01 Casa Encosta</figcaption></figure>
+                        <figure><img src="img/exemplos/talude-cozinha-concreto-360.webp" width="360" height="270" alt="" fetchpriority="low" decoding="async"><figcaption>02 Casa Pátio</figcaption></figure>
+                        <ul><li>Residencial</li><li>Interiores</li><li>Reforma</li></ul>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </a>
+
+            <a class="tela tela--navegador" data-exemplo="catalogo" href="exemplos/catalogo/" aria-label="Ver o site de exemplo de catálogo de produtos">
+              <div class="tela__corpo" aria-hidden="true">
+                <div class="tela__barra"><i></i><i></i><i></i><span class="tela__endereco">upgrade-lab/exemplos/catalogo</span></div>
+                <div class="tela__tela">
+                  <div class="ms ms--ondalta">
+                    <div class="ms__camada" data-camada="rascunho">
+                      <i class="ms__caixa" style="--x:5;--y:2.7;--l:9;--a:2.6"></i>
+                      <i class="ms__caixa" style="--x:68;--y:3.2;--l:27;--a:1.6"></i>
+                      <i class="ms__caixa" style="--x:5;--y:16;--l:38;--a:7.7"></i>
+                      <i class="ms__caixa" style="--x:52;--y:10;--l:44;--a:26"></i>
+                      <i class="ms__caixa" style="--x:5;--y:28.7;--l:12;--a:4"></i>
+                      <i class="ms__caixa" style="--x:4;--y:45;--l:92;--a:20.5"></i>
+                    </div>
+                    <div class="ms__camada" data-camada="blocos">
+                      <i class="ms__caixa" style="--x:5;--y:16;--l:38;--a:7.7"></i>
+                      <i class="ms__caixa" style="--x:52;--y:10;--l:44;--a:26"></i>
+                      <i class="ms__caixa" style="--x:5;--y:28.7;--l:12;--a:4"></i>
+                      <i class="ms__caixa" style="--x:4;--y:45;--l:92;--a:20.5"></i>
+                    </div>
+                    <div class="ms__camada ms__cores" data-camada="cores">
+                      <i class="ms__caixa ms__caixa--cabecalho" style="--x:0;--y:0;--l:100;--a:8"></i>
+                      <i class="ms__caixa ms__caixa--faixa" style="--x:0;--y:8;--l:100;--a:30"></i>
+                      <i class="ms__caixa ms__caixa--botao" style="--x:5.2;--y:28.9;--l:11.5;--a:3.5"></i>
+                    </div>
+                    <div class="ms__conteudo ondalta" data-camada="conteudo">
+                      <div class="ondalta__menu"><b>Ondalta</b><span>Fones</span><span>Caixas</span><span>Relógios</span><span>Acessórios</span></div>
+                      <div class="ondalta__topo">
+                        <div class="ondalta__chamada">
+                          <small>No ar</small>
+                          <strong>Som sem fio, do jeito certo.</strong>
+                          <span>Fones, caixas e acessórios escolhidos a dedo.</span>
+                          <em>Ver catálogo</em>
+                        </div>
+                        <img src="img/exemplos/ondalta-fone-destaque-480.webp" width="480" height="471" alt="" fetchpriority="low" loading="lazy" decoding="async">
+                      </div>
+                      <div class="ondalta__catalogo">
+                        <div class="ondalta__filtros"><i>Todas</i><i>Fones</i><i>Caixas</i><i>Relógios</i></div>
+                        <ul class="ondalta__grade">
+                          <li><img src="img/exemplos/ondalta-fone-estudio-200.webp" width="200" height="135" alt="" fetchpriority="low" loading="lazy" decoding="async"><b>Fone Estúdio</b><span>Fones</span></li>
+                          <li><img src="img/exemplos/ondalta-caixa-som-200.webp" width="200" height="208" alt="" fetchpriority="low" loading="lazy" decoding="async"><b>Caixa Mini</b><span>Caixas de som</span></li>
+                          <li><img src="img/exemplos/ondalta-fones-intra-200.webp" width="200" height="144" alt="" fetchpriority="low" loading="lazy" decoding="async"><b>Fone Leve</b><span>Fones</span></li>
+                          <li><img src="img/exemplos/ondalta-relogio-200.webp" width="200" height="245" alt="" fetchpriority="low" loading="lazy" decoding="async"><b>Relógio Pulso</b><span>Relógios</span></li>
+                        </ul>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </a>
+
+            <a class="tela tela--celular" data-exemplo="servicos" href="exemplos/servicos/" aria-label="Ver o site de exemplo de clínica de fisioterapia e pilates">
+              <div class="tela__corpo" aria-hidden="true">
+                <div class="tela__tela">
+                  <div class="ms ms--prumo">
+                    <div class="ms__camada" data-camada="rascunho">
+                      <i class="ms__caixa" style="--x:7;--y:14;--l:86;--a:7"></i>
+                      <i class="ms__caixa" style="--x:7;--y:32;--l:80;--a:24.5"></i>
+                      <i class="ms__caixa" style="--x:7;--y:81;--l:86;--a:14"></i>
+                      <i class="ms__caixa" style="--x:7;--y:101;--l:86;--a:72"></i>
+                    </div>
+                    <div class="ms__camada" data-camada="blocos">
+                      <i class="ms__caixa" style="--x:7;--y:14;--l:86;--a:7"></i>
+                      <i class="ms__caixa" style="--x:7;--y:32;--l:80;--a:24.5"></i>
+                      <i class="ms__caixa" style="--x:7;--y:81;--l:86;--a:14"></i>
+                      <i class="ms__caixa" style="--x:7;--y:101;--l:86;--a:72"></i>
+                    </div>
+                    <div class="ms__camada ms__cores" data-camada="cores">
+                      <i class="ms__caixa ms__caixa--botao" style="--x:7.3;--y:81.3;--l:85.4;--a:13.4"></i>
+                    </div>
+                    <div class="ms__conteudo prumo" data-camada="conteudo">
+                      <div class="prumo__menu"><b>Prumo</b><i></i></div>
+                      <strong class="prumo__titulo">Seu corpo em prumo.</strong>
+                      <span class="prumo__texto">Fisioterapia e pilates com atenção a cada movimento.</span>
+                      <em class="prumo__botao">Agendar avaliação</em>
+                      <img src="img/exemplos/prumo-estudio-pilates-360.webp" width="360" height="300" alt="" fetchpriority="low" decoding="async">
+                      <b class="prumo__secao">Tratamentos</b>
+                      <ul class="prumo__lista"><li>Fisioterapia</li><li>Pilates em aparelhos</li><li>Pilates no solo</li></ul>
+                      <div class="prumo__horarios"><b>Horários</b><span>Segunda a sábado, com hora marcada.</span></div>
+                      <div class="prumo__final"><b>Vamos começar?</b><em>Agendar avaliação</em></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </a>
+          </div>
+          <p class="telas__legenda">Exemplos criados pela Upgrade Lab</p>
+        </div>
+
+        <ul class="diferenciais">
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 3h12l4 6-10 13L2 9Z"/><path d="M11 3 8 9l4 13 4-13-3-6"/><path d="M2 9h20"/></svg>
+            <div><strong>Design sob medida</strong><p>Um site único para o seu negócio.</p></div>
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+            <div><strong>Rápido e responsivo</strong><p>Performance em todos os dispositivos.</p></div>
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m8 11 2 2 4-4"/><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            <div><strong>Pronto para o Google</strong><p>Estrutura preparada para mecanismos de busca.</p></div>
+          </li>
+        </ul>
       </div>
+
+      <svg class="corte" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+        <polygon points="0,40 520,120 1440,20 1440,120 0,120" fill="#101828"/>
+        <path d="M0 98 H150 L172 120" fill="none" stroke="#2A3650" stroke-width="1" vector-effect="non-scaling-stroke"/>
+        <path d="M1440 62 H1330 L1300 92 V120" fill="none" stroke="#2A3650" stroke-width="1" vector-effect="non-scaling-stroke"/>
+      </svg>
     </section>
     <!-- ===== FIM: INICIO ===== -->
 

@@ -38,8 +38,56 @@ def checar_rolagem_horizontal(page, url):
     return []
 
 
-# As Tasks 5 e 11 acrescentam outras funções aqui.
-CHECAGENS = [checar_rolagem_horizontal]
+_MEDIR_TOPO = """() => {
+  const sec = document.querySelector('#inicio');
+  if (!sec) return null;
+  const caixa = (el) => { if (!el) return null; const r = el.getBoundingClientRect();
+    return {top: r.top, bottom: r.bottom, left: r.left, right: r.right}; };
+  const texto = [...sec.querySelectorAll('p')].find(p => p.textContent.includes('Criamos sites'));
+  return {
+    h1: caixa(sec.querySelector('h1')),
+    texto: caixa(texto),
+    botao: caixa(sec.querySelector('a.botao[href="#contato"]')),
+    link: caixa(sec.querySelector('a.link-secundario[href="#projetos"]')),
+    telas: caixa(sec.querySelector('.telas')),
+  };
+}"""
+
+
+def checar_topo_cabe(page, url):
+    """No índice: em 1366x768, título, texto e os dois botões aparecem sem
+    rolar e não ficam embaixo das telas. Em 360 px, o título e o botão
+    principal cabem num celular de 640 px de altura."""
+    if not url.endswith("/index.html"):
+        return []
+    largura = page.evaluate("window.innerWidth")
+    if largura not in (1366, 360):
+        return []
+    medidas = page.evaluate(_MEDIR_TOPO)
+    if not medidas:
+        return ["o índice não tem a seção #inicio"]
+    falhas = [f"#inicio sem {nome}" for nome, caixa in medidas.items() if caixa is None]
+    if falhas:
+        return falhas
+    if largura == 360:
+        for nome in ("h1", "botao"):
+            if medidas[nome]["bottom"] > 640:
+                falhas.append(f"topo: {nome} termina em {medidas[nome]['bottom']:.0f}px (> 640)")
+        return falhas
+    telas = medidas["telas"]
+    for nome in ("h1", "texto", "botao", "link"):
+        caixa = medidas[nome]
+        if caixa["bottom"] > 768:
+            falhas.append(f"topo: {nome} termina em {caixa['bottom']:.0f}px (> 768)")
+        cruza = (caixa["left"] < telas["right"] and caixa["right"] > telas["left"]
+                 and caixa["top"] < telas["bottom"] and caixa["bottom"] > telas["top"])
+        if cruza:
+            falhas.append(f"topo: {nome} fica embaixo das telas")
+    return falhas
+
+
+# A Task 11 acrescenta outras funções aqui.
+CHECAGENS = [checar_rolagem_horizontal, checar_topo_cabe]
 
 
 class _Silencioso(http.server.SimpleHTTPRequestHandler):

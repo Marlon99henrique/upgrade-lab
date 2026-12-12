@@ -482,6 +482,122 @@ class TestConteudo(unittest.TestCase):
         self.assertNotIn("Brasília", resto)
 
 
+# ---------------------------------------------------------------- Task 5
+TOPO_TEXTO = ("Criamos sites profissionais, rápidos e estratégicos para transformar "
+              "sua presença digital em novas oportunidades.")
+DIFERENCIAIS = [
+    ("Design sob medida", "Um site único para o seu negócio."),
+    ("Rápido e responsivo", "Performance em todos os dispositivos."),
+    ("Pronto para o Google", "Estrutura preparada para mecanismos de busca."),
+]
+TELAS = [
+    # (classe, data-exemplo, aria-label)
+    ("tela--computador", "arquitetura", "Ver o site de exemplo de arquitetura"),
+    ("tela--navegador", "catalogo", "Ver o site de exemplo de catálogo de produtos"),
+    ("tela--celular", "servicos", "Ver o site de exemplo de clínica de fisioterapia e pilates"),
+]
+CAMADAS = ("rascunho", "blocos", "cores", "conteudo")
+
+
+def _limpar(html):
+    """Tira as tags e junta os espaços."""
+    return " ".join(re.sub(r"<[^>]+>", " ", html).split())
+
+
+def _telas(sec):
+    """Devolve {data-exemplo: (tag de abertura, conteúdo)} de cada a.tela."""
+    achadas = {}
+    for abertura, corpo in re.findall(r'(<a\b[^>]*class="tela [^"]*"[^>]*>)(.*?)</a>', sec, re.S):
+        nome = re.search(r'data-exemplo="([^"]+)"', abertura).group(1)
+        achadas[nome] = (abertura, corpo)
+    return achadas
+
+
+class TestTopo(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.html = ler("index.html")
+        cls.sec = _secao_html(cls.html, "inicio")
+        cls.p = _secao("inicio")
+
+    def test_textos_exatos(self):
+        h1 = re.search(r"<h1\b[^>]*>(.*?)</h1>", self.sec, re.S).group(1)
+        self.assertEqual(" ".join(h1.split()),
+                         'Seu negócio merece um site <span class="destaque">à altura.</span>')
+        self.assertRegex(self.sec, r'class="selo"[^>]*>\s*Estúdio de tecnologia\s*<')
+        paragrafos = [_limpar(t) for t in re.findall(r"<p\b[^>]*>(.*?)</p>", self.sec, re.S)]
+        self.assertIn(TOPO_TEXTO, paragrafos)
+        botao = re.search(r'<a\b[^>]*class="botao"[^>]*>(.*?)</a>', self.sec, re.S)
+        self.assertIsNotNone(botao, "falta o botão principal")
+        self.assertIn('href="#contato"', botao.group(0))
+        self.assertEqual(_limpar(botao.group(1)), "Quero meu site")
+        link = re.search(r'<a\b[^>]*class="link-secundario"[^>]*>(.*?)</a>', self.sec, re.S)
+        self.assertIsNotNone(link, "falta o link secundário")
+        self.assertIn('href="#projetos"', link.group(0))
+        self.assertEqual(_limpar(link.group(1)), "Conhecer projetos")
+
+    def test_diferenciais(self):
+        ul = re.search(r'<ul\b[^>]*class="diferenciais"[^>]*>(.*?)</ul>', self.sec, re.S)
+        self.assertIsNotNone(ul, "falta ul.diferenciais")
+        itens = re.findall(r"<li\b[^>]*>(.*?)</li>", ul.group(1), re.S)
+        self.assertEqual(len(itens), 3)
+        for (titulo, frase), item in zip(DIFERENCIAIS, itens):
+            # Título em <strong>: um h3 logo depois do h1 pularia um nível
+            self.assertEqual(_limpar(re.search(r"<strong\b[^>]*>(.*?)</strong>", item, re.S).group(1)), titulo)
+            self.assertEqual(_limpar(re.search(r"<p\b[^>]*>(.*?)</p>", item, re.S).group(1)), frase)
+
+    def test_tres_telas(self):
+        self.assertIn('<div class="telas"', self.sec)
+        telas = _telas(self.sec)
+        self.assertEqual(list(telas), [t[1] for t in TELAS])  # ordem do HTML
+        for classe, nome, rotulo in TELAS:
+            abertura, corpo = telas[nome]
+            self.assertRegex(abertura, r'class="tela %s"' % classe)
+            self.assertIn(f'href="exemplos/{nome}/"', abertura)
+            self.assertIn(f'aria-label="{rotulo}"', abertura)
+            # Tudo de dentro é enfeite: um bloco só, escondido do leitor de tela
+            self.assertRegex(corpo.strip(), r'^<div\b[^>]*aria-hidden="true"', nome)
+            self.assertNotRegex(corpo, r"<(a|button|input|select|textarea)\b", nome)
+
+    def test_legenda_exemplo(self):
+        legenda = re.search(r'<p\b[^>]*class="telas__legenda"[^>]*>(.*?)</p>', self.sec, re.S)
+        self.assertIsNotNone(legenda)
+        self.assertEqual(_limpar(legenda.group(1)), "Exemplos criados pela Upgrade Lab")
+
+    def test_camadas(self):
+        for nome, (_, corpo) in _telas(self.sec).items():
+            achadas = set(re.findall(r'data-camada="([^"]+)"', corpo))
+            self.assertEqual(achadas, set(CAMADAS), nome)
+
+    def test_sem_brasilia_no_topo(self):
+        self.assertNotIn("Brasília", self.p.texto_limpo)
+        self.assertNotIn("Brasília", self.sec)
+
+    def test_fotos_das_telas(self):
+        fotos = [a for a in self.p.todas("img") if a.get("src", "").startswith("img/exemplos/")]
+        self.assertGreaterEqual(len(fotos), 3)
+        for a in fotos:
+            self.assertEqual(a.get("alt"), "", a["src"])          # a tela inteira já tem aria-label
+            self.assertEqual(a.get("fetchpriority"), "low", a["src"])  # o LCP é o h1
+            self.assertTrue(a["src"].endswith(".webp"), a["src"])
+        self.assertIn('href="css/telas.css"', self.html)
+
+    def test_creditos(self):
+        pasta = SITE / "img" / "exemplos"
+        fotos = sorted(pasta.glob("*.*")) if pasta.exists() else []
+        self.assertTrue(fotos, "site/img/exemplos/ está vazia")
+        creditos = (SITE.parent / "docs" / "creditos-imagens.md").read_text(encoding="utf-8")
+        for f in fotos:
+            linha = next((l for l in creditos.splitlines() if f.name in l), None)
+            self.assertIsNotNone(linha, f"{f.name} sem crédito em docs/creditos-imagens.md")
+            self.assertRegex(linha, r"https://(unsplash\.com|www\.pexels\.com)/", f.name)
+
+    def test_imagens_tem_tamanho(self):
+        for pag in paginas_html():
+            for a in analisar(pag.relative_to(SITE).as_posix()).todas("img"):
+                self.assertTrue(a.get("width") and a.get("height"),
+                                f"{pag.name}: <img src={a.get('src')}> sem width/height")
+
 
 if __name__ == "__main__":
     unittest.main()
