@@ -61,7 +61,7 @@
           <li><a href="#inicio">Início</a></li>
           <li><a href="#servicos">Serviços</a></li>
           <li><a href="#como-funciona">Como funciona</a></li>
-          <li><a href="#projetos">Projetos</a></li>
+          <li><a href="#projetos" data-depende="projetos">Projetos</a></li>
           <li><a href="#contato">Contato</a></li>
         </ul>
         <a class="botao botao--pequeno" href="#contato">Solicitar orçamento</a>
@@ -83,7 +83,21 @@
     <!-- ===== SEÇÃO: POR-QUE ===== -->
     <section class="secao secao--escura" id="por-que">
       <div class="container">
-      <h2>Por que ter um site</h2>
+        <svg class="linha-planta linha-planta--esquerda" viewBox="0 0 200 120" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path data-linha d="M0 20 H60 V100" fill="none" stroke="currentColor" stroke-width="1" vector-effect="non-scaling-stroke"/><rect x="57.5" y="97.5" width="5" height="5" fill="#315EF7"/></svg>
+        <div class="porque__grade">
+          <div>
+            <h2 data-entrada="mascara">Quem procura o seu negócio precisa te achar</h2>
+          </div>
+          <div class="porque__texto" data-entrada="subir">
+            <p class="texto-destaque">Hoje, quase todo cliente começa a busca no Google. Se ele procura a sua empresa e não encontra nada, ele segue para quem aparece.</p>
+            <p>Só ter Instagram ajuda, mas sozinho não passa confiança. Falta um lugar que seja seu: com o que você faz, como te chamar e tudo no ar, organizado, a qualquer hora.</p>
+          </div>
+        </div>
+        <ul class="porque__pontos">
+          <li data-entrada="subir"><h3>Aparecer na busca</h3><p>Um site bem feito dá ao Google o que ele precisa para mostrar o seu negócio.</p></li>
+          <li data-entrada="subir"><h3>Passar confiança</h3><p>Quem pesquisa quer ver quem você é, o que faz e se vale chamar.</p></li>
+          <li data-entrada="subir"><h3>Receber pedidos</h3><p>Cada página leva a um botão de WhatsApp com a mensagem já escrita.</p></li>
+        </ul>
       </div>
     </section>
     <!-- ===== FIM: POR-QUE ===== -->
@@ -91,7 +105,33 @@
     <!-- ===== SEÇÃO: SERVICOS ===== -->
     <section class="secao " id="servicos">
       <div class="container">
-      <h2>Tipos de site</h2>
+        <h2 data-entrada="mascara">Qual site combina com o seu negócio?</h2>
+        <p class="texto-destaque servicos__intro">São três formatos. Se ficar na dúvida, a gente conversa e escolhe junto.</p>
+        <div class="servicos__grade">
+          <article class="tipo cartao" data-exemplo="servicos" data-entrada="subir">
+            <div class="mini mini--unica" aria-hidden="true"><i class="mini__barra"></i><i class="mini__titulo"></i><i class="mini__linha"></i><i class="mini__botao"></i><i class="mini__bloco"></i></div>
+            <h3>Página única</h3>
+            <p class="tipo__para">Para quem presta serviços e quer ser chamado.</p>
+            <p>Tudo em uma página só: o que você faz, como funciona e um botão para chamar no WhatsApp. Simples e direto.</p>
+            <a class="link-secundario" href="exemplos/servicos/">Ver site de exemplo</a>
+          </article>
+          <article class="tipo cartao" data-exemplo="arquitetura" data-entrada="subir">
+            <div class="mini mini--inst" aria-hidden="true"><i class="mini__barra"></i><i class="mini__titulo"></i><i class="mini__linha"></i><span class="mini__colunas"><i></i><i></i><i></i></span><i class="mini__bloco"></i></div>
+            <h3>Institucional</h3>
+            <p class="tipo__para">Para quem precisa mostrar a empresa com mais profundidade.</p>
+            <p>Várias seções: quem somos, trabalhos, diferenciais e contato. Passa a seriedade de um negócio estabelecido.</p>
+            <a class="link-secundario" href="exemplos/arquitetura/">Ver site de exemplo</a>
+          </article>
+          <article class="tipo cartao" data-exemplo="catalogo" data-entrada="subir">
+            <div class="mini mini--catalogo" aria-hidden="true"><i class="mini__barra"></i><i class="mini__titulo"></i><span class="mini__filtros"><i></i><i></i><i></i></span><span class="mini__grade"><i></i><i></i><i></i><i></i><i></i><i></i></span></div>
+            <h3>Catálogo</h3>
+            <p class="tipo__para">Para quem tem produtos para mostrar.</p>
+            <p>Os produtos organizados por categoria, cada um com a sua página de detalhes. O cliente escolhe e fecha pelo WhatsApp.</p>
+            <a class="link-secundario" href="exemplos/catalogo/">Ver site de exemplo</a>
+          </article>
+        </div>
+        <p class="servicos__nota">Os sites de exemplo foram criados pela Upgrade Lab para mostrar o estilo de cada formato. Não são clientes.</p>
+        <p class="servicos__fecho"><a class="botao" data-wa="servicos" href="https://wa.me/5561981788041?text=Ol%C3%A1!%20Vi%20o%20site%20da%20Upgrade%20Lab%20e%20quero%20um%20site%20para%20o%20meu%20neg%C3%B3cio." target="_blank" rel="noopener">Quero um site para o meu negócio <svg class="botao__seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a></p>
       </div>
     </section>
     <!-- ===== FIM: SERVICOS ===== -->
@@ -107,7 +147,56 @@
     <!-- ===== SEÇÃO: COMO-FUNCIONA ===== -->
     <section class="secao secao--escura" id="como-funciona">
       <div class="container">
-      <h2>Como funciona</h2>
+        <svg class="linha-planta linha-planta--direita" viewBox="0 0 200 120" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path data-linha d="M200 20 H140 V100" fill="none" stroke="currentColor" stroke-width="1" vector-effect="non-scaling-stroke"/><rect x="137.5" y="97.5" width="5" height="5" fill="#315EF7"/></svg>
+        <h2 data-entrada="mascara">Como o seu site sai do papel</h2>
+        <div class="metodo">
+          <ol class="etapas">
+            <li data-etapa="1">
+              <span class="etapas__numero" aria-hidden="true">01</span>
+              <div><h3>Diagnóstico</h3><p>Conversamos sobre o seu negócio, o seu público e o que o site precisa fazer. Você envia logotipo, textos, fotos e o que mais tiver.</p></div>
+            </li>
+            <li data-etapa="2">
+              <span class="etapas__numero" aria-hidden="true">02</span>
+              <div><h3>Versão beta</h3><p>Montamos uma primeira versão para você abrir no celular e no computador e ver como está ficando.</p></div>
+            </li>
+            <li data-etapa="3">
+              <span class="etapas__numero" aria-hidden="true">03</span>
+              <div><h3>Testes</h3><p>Conferimos em várias telas, a velocidade, os links e o botão do WhatsApp, antes de você precisar pedir.</p></div>
+            </li>
+            <li data-etapa="4">
+              <span class="etapas__numero" aria-hidden="true">04</span>
+              <div><h3>Aprovação</h3><p>Você olha, pede os ajustes e só seguimos quando disser que está bom.</p></div>
+            </li>
+            <li data-etapa="5">
+              <span class="etapas__numero" aria-hidden="true">05</span>
+              <div><h3>No ar</h3><p>Publicamos o site. O prazo é de até 10 dias corridos depois que recebemos todos os materiais.</p></div>
+            </li>
+            <li data-etapa="6">
+              <span class="etapas__numero" aria-hidden="true">06</span>
+              <div><h3>Cuidado todo mês</h3><p>O site continua com a gente: ajustes de texto e foto, pequenas melhorias e suporte técnico.</p></div>
+            </li>
+          </ol>
+          <div class="tela-montagem" role="img" aria-label="Desenho de um site já pronto, com o título, uma imagem, um botão e o selo No ar">
+            <div class="tela-montagem__barra" aria-hidden="true"><span><i></i><i></i><i></i></span><b>seusite</b></div>
+            <div class="tela-montagem__pagina" aria-hidden="true">
+              <!-- Camadas que a animação (Task 12) monta etapa por etapa.
+                   Aqui ficam no estado final, "pronto". O rascunho (tracejado)
+                   fica com hidden: a animação o mostra no começo. -->
+              <div class="tm-rascunho" data-camada="rascunho" hidden></div>
+              <div class="tm-topo" data-camada="blocos"><i class="tm-logo" data-camada="cores"></i><span data-camada="conteudo"><i></i><i></i><i></i></span></div>
+              <div class="tm-hero" data-camada="blocos">
+                <div class="tm-texto">
+                  <i class="tm-titulo" data-camada="conteudo"></i><i class="tm-titulo tm-titulo--curto" data-camada="conteudo"></i>
+                  <i class="tm-linha" data-camada="conteudo"></i><i class="tm-linha tm-linha--curta" data-camada="conteudo"></i>
+                  <i class="tm-botao" data-camada="cores"></i>
+                </div>
+                <i class="tm-imagem" data-camada="cores"></i>
+              </div>
+              <div class="tm-cards" data-camada="blocos"><i data-camada="conteudo"></i><i data-camada="conteudo"></i><i data-camada="conteudo"></i></div>
+              <div class="tm-faixa"><span class="tm-selo" data-selo>No ar</span><span class="tm-cuidado" data-cuidado><i></i>Cuidado todo mês</span></div>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
     <!-- ===== FIM: COMO-FUNCIONA ===== -->
@@ -115,15 +204,74 @@
     <!-- ===== SEÇÃO: ASSINATURA ===== -->
     <section class="secao " id="assinatura">
       <div class="container">
-      <h2>Como contratar</h2>
+        <svg class="linha-planta linha-planta--esquerda" viewBox="0 0 200 120" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path data-linha d="M0 20 H60 V100" fill="none" stroke="currentColor" stroke-width="1" vector-effect="non-scaling-stroke"/><rect x="57.5" y="97.5" width="5" height="5" fill="#315EF7"/></svg>
+        <h2 data-entrada="mascara">Como contratar</h2>
+        <p class="texto-destaque assinatura__abertura">Seu site é contratado como uma assinatura: uma adesão reduzida e uma mensalidade fixa.</p>
+        <p>É uma assinatura de desenvolvimento e manutenção de sites. Não é só hospedagem: o seu site é criado e, depois, continua sendo cuidado por nós.</p>
+        <ol class="passos">
+            <li data-entrada="subir"><span class="passos__numero" aria-hidden="true">1</span><h3>Adesão</h3><p>Você começa com uma adesão reduzida, sem pagar um valor alto de uma vez.</p></li>
+            <li data-entrada="subir"><span class="passos__numero" aria-hidden="true">2</span><h3>Site no ar</h3><p>Com os materiais em mãos, o seu site fica pronto em até 10 dias corridos.</p></li>
+            <li data-entrada="subir"><span class="passos__numero" aria-hidden="true">3</span><h3>Cuidado todo mês</h3><p>Pagando a mensalidade fixa, o site fica no ar e a gente cuida de tudo.</p></li>
+            <li data-entrada="subir"><span class="passos__numero" aria-hidden="true">4</span><h3>Depois de 12 meses</h3><p>Segue mês a mês, sem nova fidelidade.</p></li>
+        </ol>
+        <div class="assinatura__duas">
+          <div class="assinatura__cobre" data-entrada="subir">
+            <h3>O que a mensalidade cobre</h3>
+            <ul class="lista-visto">
+              <li><svg class="icone-visto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg>O site no ar o tempo todo</li>
+              <li><svg class="icone-visto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg>Domínio (o endereço do site)</li>
+              <li><svg class="icone-visto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg>Ajustes de texto e foto</li>
+              <li><svg class="icone-visto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg>Pequenas melhorias</li>
+              <li><svg class="icone-visto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg>Suporte técnico quando você precisar</li>
+            </ul>
+          </div>
+          <div class="assinatura__vantagens" data-entrada="subir">
+            <h3>Por que assinar</h3>
+            <p><strong>Fácil de começar.</strong> Sem investir um valor alto de uma vez.</p>
+            <p><strong>Custo previsível.</strong> O valor é fixo todo mês.</p>
+            <p><strong>Tranquilidade.</strong> Você tem suporte técnico e não se preocupa com a parte técnica.</p>
+          </div>
+        </div>
+        <p class="assinatura__regra">O primeiro contrato é de <strong>12 meses</strong>. Depois, segue <strong>mês a mês</strong>, sem fidelidade. Se precisar cancelar antes, valem as condições de rescisão do contrato.</p>
+        <p class="assinatura__fecho"><a class="botao" data-wa="assinatura" href="https://wa.me/5561981788041?text=Ol%C3%A1!%20Vi%20o%20site%20da%20Upgrade%20Lab%20e%20quero%20saber%20os%20valores%20da%20assinatura." target="_blank" rel="noopener">Quero saber os valores <svg class="botao__seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a></p>
+        <p class="assinatura__nota">Os valores são passados na conversa, sem compromisso.</p>
       </div>
     </section>
     <!-- ===== FIM: ASSINATURA ===== -->
 
     <!-- ===== SEÇÃO: PROJETOS ===== -->
     <section class="secao secao--escura" id="projetos" hidden>
+      <!-- Fica escondida (hidden) até o config.js liberar: mostrarPortfolio.
+           Só trabalho real, no ar. NUNCA coloque números ou clientes inventados aqui. -->
       <div class="container">
-      <h2>Projetos</h2>
+        <h2 data-entrada="mascara">Trabalhos reais, no ar</h2>
+        <p class="texto-destaque">Sites que você pode abrir e conferir agora.</p>
+        <div class="vitrine">
+          <article class="projeto" data-entrada="subir">
+            <figure class="projeto__tela">
+              <div class="navegador__barra" aria-hidden="true"><span class="navegador__bolinhas"><i></i><i></i><i></i></span><span class="navegador__endereco">marlon99henrique.github.io/reforlar</span></div>
+              <img src="img/projeto-reforlar.webp" width="960" height="600" style="--projeto-fundo: #15110F" alt="Página inicial do site da Reforlar, com o título Casa nova, sem mudar de casa e uma sala com sanca iluminada" loading="lazy">
+            </figure>
+            <div class="projeto__corpo">
+              <h3>Site da Reforlar</h3>
+              <p class="projeto__ramo">Reformas de casa: pintura, elétrica e gesso</p>
+              <p>Um site de uma página com visual próprio, demonstrações de cada serviço, o passo a passo da obra e um formulário que abre o WhatsApp com o pedido de orçamento pronto.</p>
+              <a class="link-secundario" href="https://marlon99henrique.github.io/reforlar/" target="_blank" rel="noopener">Ver o site no ar</a>
+            </div>
+          </article>
+          <article class="projeto" data-entrada="subir">
+            <figure class="projeto__tela">
+              <div class="navegador__barra" aria-hidden="true"><span class="navegador__bolinhas"><i></i><i></i><i></i></span><span class="navegador__endereco">marlon99henrique.github.io</span></div>
+              <img src="img/projeto-portfolio-marlon.webp" width="960" height="600" style="--projeto-fundo: #0C101C" alt="Página inicial do portfólio de Marlon Henrique, com foto e o título Cientista de Dados" loading="lazy">
+            </figure>
+            <div class="projeto__corpo">
+              <h3>Portfólio de Ciência de Dados</h3>
+              <p class="projeto__ramo">Site pessoal de Marlon Henrique</p>
+              <p>Um site de uma página que reúne apresentação, projetos, certificados e contato, com opção de alto contraste.</p>
+              <a class="link-secundario" href="https://marlon99henrique.github.io/" target="_blank" rel="noopener">Ver o site no ar</a>
+            </div>
+          </article>
+        </div>
       </div>
     </section>
     <!-- ===== FIM: PROJETOS ===== -->
@@ -131,7 +279,25 @@
     <!-- ===== SEÇÃO: SOBRE ===== -->
     <section class="secao secao--branca" id="sobre">
       <div class="container">
-      <h2>Quem está por trás</h2>
+        <div class="sobre__grade">
+          <figure class="sobre__retrato" data-entrada="subir">
+            <img class="sobre__foto" src="img/foto.webp" width="320" height="380" alt="Foto de Marlon, fundador da Upgrade Lab" loading="lazy">
+            <figcaption>
+              <strong>Marlon Henrique</strong>
+              <span>Fundador da Upgrade Lab</span>
+            </figcaption>
+          </figure>
+          <div class="sobre__texto">
+            <h2 data-entrada="mascara">Quem está por trás</h2>
+            <p class="sobre__lead">Sou Marlon Henrique. Antes de trabalhar com tecnologia, passei anos no varejo de celulares.</p>
+            <p>Comecei como funcionário, me tornei sócio e cheguei a montar minha própria loja. Conheço de perto a rotina de quem atende clientes, prepara orçamentos, controla estoque, negocia com fornecedores e fecha o caixa. Já estive do outro lado do balcão e sei como o excesso de tarefas pode consumir o tempo de quem empreende.</p>
+            <p>Minha relação com a tecnologia e a ciência começou antes mesmo da faculdade. Sempre tive afinidade com exatas e participei de um programa de <strong>iniciação científica júnior</strong> em um laboratório da <strong>Universidade Católica de Brasília</strong>. Foi ali que desenvolvi uma maneira de pensar que continua presente no meu trabalho: observar, investigar, experimentar e buscar soluções baseadas em resultados.</p>
+            <p>Em <strong>2016</strong>, entrei na faculdade de Análise e Desenvolvimento de Sistemas e, desde então, continuo estudando e explorando novas tecnologias. Atualmente, estudo Ciência de Dados, aprofundando meus conhecimentos em Python, automação, análise de dados e inteligência artificial.</p>
+            <p>Além disso, meu trabalho no iFood me proporciona contato frequente com diferentes estabelecimentos e empreendedores. Essa vivência reforça uma percepção: muitos negócios têm potencial para crescer, mas ainda perdem tempo com processos manuais, tarefas repetitivas e atendimentos que poderiam ser automatizados.</p>
+            <p>Foi dessa combinação de experiências que nasceu a Upgrade Lab: a união entre conhecimento tecnológico e compreensão das necessidades reais de uma empresa.</p>
+            <p>Meu objetivo é desenvolver soluções que simplifiquem processos, economizem tempo e ajudem negócios a evoluir. Sempre seguindo o mesmo princípio: entender, testar, validar e evoluir sempre.</p>
+          </div>
+        </div>
       </div>
     </section>
     <!-- ===== FIM: SOBRE ===== -->
@@ -139,7 +305,37 @@
     <!-- ===== SEÇÃO: PERGUNTAS ===== -->
     <section class="secao " id="perguntas">
       <div class="container">
-      <h2>Perguntas frequentes</h2>
+        <h2 data-entrada="mascara">Perguntas frequentes</h2>
+        <div class="perguntas__lista">
+          <details>
+            <summary>Quanto custa?</summary>
+            <p>Você paga uma adesão reduzida para começar e uma mensalidade fixa. Os valores são passados no orçamento, sem compromisso, depois que a gente entende o que o seu negócio precisa. É só chamar no WhatsApp.</p>
+          </details>
+          <details>
+            <summary>Quanto tempo leva para ficar pronto?</summary>
+            <p>Até 10 dias corridos, contados a partir do momento em que recebemos todos os materiais: informações, imagens, textos e logotipo. O prazo pode variar conforme a complexidade do projeto ou se algum material atrasar.</p>
+          </details>
+          <details>
+            <summary>Preciso entender de tecnologia?</summary>
+            <p>Não. Você conta como o seu negócio funciona; a parte técnica fica com a gente e tudo é explicado em linguagem simples.</p>
+          </details>
+          <details>
+            <summary>Vocês atendem fora da minha cidade?</summary>
+            <p>Sim. O trabalho é todo online e a conversa é pelo WhatsApp, então atendemos empresas de qualquer cidade.</p>
+          </details>
+          <details>
+            <summary>O que a mensalidade cobre?</summary>
+            <p>Não é só hospedagem. A mensalidade inclui o desenvolvimento do site, o site no ar, o domínio, ajustes de texto e foto, pequenas melhorias e suporte técnico. A Upgrade Lab cuida de tudo.</p>
+          </details>
+          <details>
+            <summary>Tem fidelidade?</summary>
+            <p>O primeiro contrato é de <strong>12 meses</strong>. Depois, segue <strong>mês a mês</strong>, sem fidelidade. Se precisar cancelar antes, valem as condições de rescisão do contrato.</p>
+          </details>
+          <details>
+            <summary>Meus dados e os dos meus clientes ficam seguros?</summary>
+            <p>Sim. Usamos os dados só para fazer o serviço combinado, não repassamos para ninguém e seguimos a LGPD. Os detalhes estão na <a href="privacidade.html">Política de Privacidade</a>.</p>
+          </details>
+        </div>
       </div>
     </section>
     <!-- ===== FIM: PERGUNTAS ===== -->
@@ -147,7 +343,38 @@
     <!-- ===== SEÇÃO: CONTATO ===== -->
     <section class="secao secao--escura" id="contato">
       <div class="container">
-      <h2>Solicitar orçamento</h2>
+        <svg class="linha-planta linha-planta--esquerda" viewBox="0 0 200 120" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path data-linha d="M0 20 H60 V100" fill="none" stroke="currentColor" stroke-width="1" vector-effect="non-scaling-stroke"/><rect x="57.5" y="97.5" width="5" height="5" fill="#315EF7"/></svg>
+        <div class="contato__grade">
+          <div class="contato__texto">
+            <h2 data-entrada="mascara">Solicitar orçamento</h2>
+            <p class="texto-destaque">Conte rapidinho sobre a sua empresa. O formulário abre o WhatsApp com a mensagem já escrita e você só aperta enviar.</p>
+            <p>O orçamento é sem compromisso.</p>
+            <p><a class="link-secundario" data-wa="final" href="https://wa.me/5561981788041?text=Ol%C3%A1!%20Vi%20o%20site%20da%20Upgrade%20Lab%20e%20quero%20um%20or%C3%A7amento%20sem%20compromisso." target="_blank" rel="noopener">Prefere chamar direto? Abrir o WhatsApp</a></p>
+          </div>
+          <form class="formulario" id="form-contato" novalidate>
+            <div class="campo">
+              <label for="campo-nome">Seu nome</label>
+              <input id="campo-nome" name="nome" type="text" autocomplete="name" required>
+            </div>
+            <div class="campo">
+              <label for="campo-negocio">Nome da empresa</label>
+              <input id="campo-negocio" name="negocio" type="text" autocomplete="organization" required>
+            </div>
+            <div class="campo">
+              <label for="campo-precisa">O que você precisa no site? <span class="campo__opcional">(opcional)</span></label>
+              <textarea id="campo-precisa" name="precisa" rows="3" placeholder="Ex.: mostrar meus serviços e receber pedidos de orçamento"></textarea>
+            </div>
+            <p class="form-erro" aria-live="polite"></p>
+            <button class="botao" type="submit">Enviar pelo WhatsApp <svg class="botao__seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></button>
+            <p class="formulario__nota">Nada fica guardado no site: o formulário só abre o WhatsApp.</p>
+          </form>
+          <!-- Prévia da mensagem: se atualiza enquanto a pessoa digita (main.js).
+               É uma cópia do formulário, por isso fica fora da leitura do leitor de tela. -->
+          <div class="previa" aria-hidden="true">
+            <p class="previa__rotulo">A mensagem vai chegar assim no WhatsApp:</p>
+            <p class="previa__balao" data-previa>Olá! Meu nome é <span class="previa__vazio">seu nome</span>. Minha empresa: <span class="previa__vazio">sua empresa</span>.</p>
+          </div>
+        </div>
       </div>
     </section>
     <!-- ===== FIM: CONTATO ===== -->

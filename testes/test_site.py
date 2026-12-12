@@ -207,6 +207,10 @@ class TestTodasAsPaginas(unittest.TestCase):
             for ref in refs:
                 if re.match(r"(https?:|mailto:|tel:|#|data:|javascript:)", ref):
                     continue
+                # Os 3 sites de exemplo nascem nas Tasks 7 a 9. Até a pasta
+                # exemplos/ existir, os links para ela ainda não podem ser conferidos.
+                if ref.startswith("exemplos/") and not (SITE / "exemplos").exists():
+                    continue
                 alvo = (pag.parent / ref.split("#")[0].split("?")[0]).resolve()
                 self.assertTrue(alvo.exists(), f"{pag.name}: {ref} não existe")
             for css in {(pag.parent / r).resolve() for r in refs if r.endswith(".css")}:
@@ -262,27 +266,221 @@ class TestTodasAsPaginas(unittest.TestCase):
                 self.assertFalse(achou, f"{css.name}: {proibido}")
 
 
+def _regras_css(texto):
+    """Devolve (seletor, corpo) de cada regra, inclusive as dentro de @media.
+
+    Tira os comentários e, de cada bloco @algo { ... }, tira a "abertura"
+    (@media (...) {) e olha as regras de dentro como regras comuns.
+    """
+    texto = re.sub(r"/\*.*?\*/", "", texto, flags=re.S)
+    texto = re.sub(r"@(?:media|supports|layer|container)\b[^{};]*\{", "{", texto)
+    regras = []
+    for sel, corpo in re.findall(r"([^{}]*)\{([^{}]*)\}", texto):
+        if sel.strip():
+            regras.append((sel, corpo))
+    return regras
+
+
+def _problemas_de_css(nome, texto):
+    problemas = []
+    for seletor, corpo in _regras_css(texto):
+        esconde = re.search(
+            r"(?<![-\w])(opacity\s*:\s*0\s*(;|$)|visibility\s*:\s*hidden|clip-path\s*:)",
+            corpo.strip())
+        if not esconde:
+            continue
+        for parte in seletor.split(","):
+            parte = " ".join(parte.split())
+            if parte.startswith((".movimento-ligado", "html.movimento-ligado")):
+                continue
+            if "[hidden]" in parte or ".visualmente-escondido" in parte:
+                continue
+            if parte.startswith("html:not(.sem-js)") and "menu" in parte:
+                continue
+            problemas.append(f"{nome}: {parte} {{ {corpo.strip()} }}")
+    return problemas
+
+
 class TestMovimentoSeguro(unittest.TestCase):
     def test_css_nao_esconde_conteudo(self):
         problemas = []
         for css in SITE.rglob("*.css"):
-            texto = re.sub(r"/\*.*?\*/", "", css.read_text(encoding="utf-8"), flags=re.S)
-            for seletor, corpo in re.findall(r"([^{}]+)\{([^{}]*)\}", texto):
-                esconde = re.search(
-                    r"(?<![-\w])(opacity\s*:\s*0\s*(;|$)|visibility\s*:\s*hidden|clip-path\s*:)",
-                    corpo.strip())
-                if not esconde:
-                    continue
-                for parte in seletor.split(","):
-                    parte = " ".join(parte.split())
-                    if parte.startswith((".movimento-ligado", "html.movimento-ligado")):
-                        continue
-                    if "[hidden]" in parte or ".visualmente-escondido" in parte:
-                        continue
-                    if parte.startswith("html:not(.sem-js)") and "menu" in parte:
-                        continue
-                    problemas.append(f"{css.name}: {parte} {{ {corpo.strip()} }}")
+            problemas += _problemas_de_css(css.name, css.read_text(encoding="utf-8"))
         self.assertEqual(problemas, [])
+
+    def test_autoteste_do_verificador(self):
+        ok = "@media (min-width: 900px) { .movimento-ligado .x { opacity: 0; } }"
+        self.assertEqual(_problemas_de_css("t.css", ok), [])
+        ok2 = "@media (min-width: 900px) { html.movimento-ligado .x { opacity: 0 } .y { color: red } }"
+        self.assertEqual(_problemas_de_css("t.css", ok2), [])
+        ruim = "@media (min-width: 900px) { .x { opacity: 0; } }"
+        self.assertEqual(len(_problemas_de_css("t.css", ruim)), 1)
+        ruim2 = "@media (min-width: 900px) { .y { color: red } .x { visibility: hidden } }"
+        self.assertEqual(len(_problemas_de_css("t.css", ruim2)), 1)
+
+
+# ---------------------------------------------------------------- Task 4
+SOBRE_PARAGRAFOS = [
+    "Sou Marlon Henrique. Antes de trabalhar com tecnologia, passei anos no varejo de celulares.",
+    "Comecei como funcionário, me tornei sócio e cheguei a montar minha própria loja. Conheço de perto a rotina de quem atende clientes, prepara orçamentos, controla estoque, negocia com fornecedores e fecha o caixa. Já estive do outro lado do balcão e sei como o excesso de tarefas pode consumir o tempo de quem empreende.",
+    "Minha relação com a tecnologia e a ciência começou antes mesmo da faculdade. Sempre tive afinidade com exatas e participei de um programa de <strong>iniciação científica júnior</strong> em um laboratório da <strong>Universidade Católica de Brasília</strong>. Foi ali que desenvolvi uma maneira de pensar que continua presente no meu trabalho: observar, investigar, experimentar e buscar soluções baseadas em resultados.",
+    "Em <strong>2016</strong>, entrei na faculdade de Análise e Desenvolvimento de Sistemas e, desde então, continuo estudando e explorando novas tecnologias. Atualmente, estudo Ciência de Dados, aprofundando meus conhecimentos em Python, automação, análise de dados e inteligência artificial.",
+    "Além disso, meu trabalho no iFood me proporciona contato frequente com diferentes estabelecimentos e empreendedores. Essa vivência reforça uma percepção: muitos negócios têm potencial para crescer, mas ainda perdem tempo com processos manuais, tarefas repetitivas e atendimentos que poderiam ser automatizados.",
+    "Foi dessa combinação de experiências que nasceu a Upgrade Lab: a união entre conhecimento tecnológico e compreensão das necessidades reais de uma empresa.",
+    "Meu objetivo é desenvolver soluções que simplifiquem processos, economizem tempo e ajudem negócios a evoluir. Sempre seguindo o mesmo princípio: entender, testar, validar e evoluir sempre.",
+]
+
+
+def _secao_html(html, sid):
+    m = re.search(r'<section\b[^>]*\bid="%s"[^>]*>(.*?)</section>' % re.escape(sid), html, re.S)
+    assert m, f"seção {sid} não encontrada"
+    return m.group(0)
+
+
+def _secao(sid):
+    from comum import Pagina
+    p = Pagina()
+    p.feed(_secao_html(ler("index.html"), sid))
+    return p
+
+
+def _texto_fora_do_sobre():
+    html = ler("index.html")
+    html = html.replace(_secao_html(html, "sobre"), "")
+    html = re.sub(r"<script\b.*?</script>", "", html, flags=re.S)
+    from comum import Pagina
+    p = Pagina()
+    p.feed(html)
+    return p.texto_limpo
+
+
+class TestConteudo(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.html = ler("index.html")
+
+    def test_tipos_de_site(self):
+        sec = _secao_html(self.html, "servicos")
+        artigos = re.findall(r'<article\b[^>]*class="[^"]*\btipo\b[^"]*"[^>]*>(.*?)</article>', sec, re.S)
+        self.assertEqual(len(artigos), 3)
+        exemplos = re.findall(r'<article\b[^>]*class="[^"]*\btipo\b[^"]*"[^>]*data-exemplo="([^"]+)"', sec)
+        self.assertEqual(exemplos, ["servicos", "arquitetura", "catalogo"])  # mesma ordem dos títulos
+        titulos = [re.sub(r"<[^>]+>", "", re.search(r"<h3[^>]*>(.*?)</h3>", a, re.S).group(1)).strip()
+                   for a in artigos]
+        self.assertEqual(titulos, ["Página única", "Institucional", "Catálogo"])
+        for nome, a in zip(["servicos", "arquitetura", "catalogo"], artigos):
+            self.assertRegex(a, r'<a\b[^>]*href="exemplos/%s/"[^>]*>\s*Ver site de exemplo' % nome)
+        p = _secao("servicos")
+        wa = [a for t, a in p.tags if t == "a" and a.get("data-wa") == "servicos"]
+        self.assertEqual(len(wa), 1)
+
+    def test_etapas(self):
+        sec = _secao_html(self.html, "como-funciona")
+        self.assertIn('<ol class="etapas"', sec)
+        itens = re.findall(r'<li\b[^>]*data-etapa[^>]*>(.*?)</li>', sec, re.S)
+        nomes = [re.sub(r"<[^>]+>", "", re.search(r"<h3[^>]*>(.*?)</h3>", i, re.S).group(1)).strip()
+                 for i in itens]
+        self.assertEqual(nomes, ["Diagnóstico", "Versão beta", "Testes", "Aprovação",
+                                 "No ar", "Cuidado todo mês"])
+        self.assertIn('class="tela-montagem"', sec)
+
+    def test_assinatura(self):
+        p = _secao("assinatura")
+        texto = p.texto_limpo.lower()
+        for t in ("assinatura", "adesão", "mensalidade fixa", "12 meses", "mês a mês",
+                  "suporte técnico"):
+            self.assertIn(t, texto, t)
+        for frase in re.split(r"(?<=[.!?])\s+", texto):
+            if "hospedagem" in frase:
+                self.assertIn("não é só", frase)
+        wa = [a for t, a in p.tags if t == "a" and a.get("data-wa") == "assinatura"]
+        self.assertEqual(len(wa), 1)
+
+    def test_por_que(self):
+        p = _secao("por-que")
+        self.assertTrue(p.todas("h2"))
+        self.assertNotRegex(p.texto_limpo, r"\d\s*%")
+        self.assertGreater(len(p.texto_limpo), 200)
+
+    def test_ctas_whatsapp(self):
+        p = analisar("index.html")
+        for chave in ("servicos", "assinatura", "final", "flutuante"):
+            achados = [a for a in p.todas("a") if a.get("data-wa") == chave]
+            self.assertTrue(achados, chave)
+            for a in achados:
+                self.assertTrue(a["href"].startswith("https://wa.me/5561981788041?text=Ol%C3%A1!%20Vi%20o%20site%20da%20Upgrade%20Lab"), chave)
+                self.assertEqual(a.get("target"), "_blank")
+                self.assertIn("noopener", a.get("rel", ""))
+
+    def test_perguntas(self):
+        sec = _secao_html(self.html, "perguntas")
+        blocos = re.findall(r"<details\b[^>]*>\s*<summary[^>]*>(.*?)</summary>(.*?)</details>", sec, re.S)
+        mapa = {re.sub(r"<[^>]+>", "", q).strip(): re.sub(r"<[^>]+>", " ", r) for q, r in blocos}
+        def achar(parte):
+            for q, r in mapa.items():
+                if parte.lower() in q.lower():
+                    return r
+            self.fail(f"pergunta com '{parte}' não encontrada: {list(mapa)}")
+        achar("Quanto custa?")
+        self.assertIn("10 dias corridos", achar("Quanto tempo leva"))
+        self.assertIn("materiais", achar("Quanto tempo leva"))
+        fid = achar("fidelidade")
+        self.assertIn("12 meses", fid)
+        self.assertIn("mês a mês", fid)
+        achar("mensalidade")
+
+    def test_sem_preco(self):
+        texto = analisar("index.html").texto_limpo
+        self.assertNotIn("R$", texto)
+        self.assertNotRegex(texto, r"\d\s*reais")
+
+    def test_sem_servicos_fora_da_oferta(self):
+        texto = _texto_fora_do_sobre().lower()
+        for t in ("automação", "automações", "inteligência artificial", "chatbot",
+                  "agente de ia", "loja virtual"):
+            self.assertNotIn(t, texto, t)
+
+    def test_sobre_texto_do_marlon(self):
+        sec = _secao_html(self.html, "sobre")
+        achados = re.findall(r"<p\b[^>]*>(.*?)</p>", sec, re.S)
+        achados = [" ".join(a.split()) for a in achados]
+        self.assertEqual(achados, SOBRE_PARAGRAFOS)
+
+    def test_sobre_foto_com_alt(self):
+        p = _secao("sobre")
+        fotos = [a for a in p.todas("img") if a.get("src") == "img/foto.webp"]
+        self.assertEqual(len(fotos), 1)
+        self.assertTrue(fotos[0].get("alt", "").strip())
+        self.assertIn("Fundador da Upgrade Lab", p.texto_limpo)
+
+    def test_projetos_escondido_e_cartoes(self):
+        self.assertRegex(self.html, r'<section[^>]*id="projetos"[^>]*\bhidden\b')
+        sec = _secao_html(self.html, "projetos")
+        self.assertIn('class="vitrine"', sec)
+        self.assertEqual(len(re.findall(r'<article\b[^>]*class="[^"]*\bprojeto\b', sec)), 2)
+        for href, img in (("https://marlon99henrique.github.io/reforlar/", "img/projeto-reforlar.webp"),
+                          ("https://marlon99henrique.github.io/", "img/projeto-portfolio-marlon.webp")):
+            self.assertIn(f'href="{href}"', sec)
+            self.assertIn(f'src="{img}"', sec)
+        nav = re.search(r'<nav[^>]*id="menu-principal"[^>]*>(.*?)</nav>', self.html, re.S).group(1)
+        self.assertRegex(nav, r'<a\b(?=[^>]*href="#projetos")(?=[^>]*data-depende="projetos")[^>]*>')
+
+    def test_form_labels(self):
+        sec = _secao_html(self.html, "contato")
+        self.assertIn('id="form-contato"', sec)
+        for campo in ("campo-nome", "campo-negocio", "campo-precisa"):
+            self.assertIn(f'id="{campo}"', sec)
+            self.assertRegex(sec, r'<label\b[^>]*for="%s"' % campo)
+        self.assertRegex(sec, r"O que você precisa no site\?\s*<span[^>]*>\(opcional\)</span>")
+        self.assertIn('class="previa"', sec)
+        p = _secao("contato")
+        self.assertTrue([a for a in p.todas("a") if a.get("data-wa") == "final"])
+
+    def test_sem_brasilia_como_limite(self):
+        html = ler("index.html")
+        resto = html.replace(_secao_html(html, "sobre"), "")
+        self.assertNotIn("Brasília", resto)
+
 
 
 if __name__ == "__main__":
