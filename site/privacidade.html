@@ -1,46 +1,44 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-BR" class="sem-js">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Política de Privacidade | Upgrade Lab</title>
   <meta name="description" content="Como a Upgrade Lab trata os seus dados, de acordo com a LGPD.">
-  <link rel="canonical" href="https://upgradelabdf.com.br/privacidade.html">
-  <meta name="theme-color" content="#050C18">
+  <link rel="canonical" href="https://marlon99henrique.github.io/upgrade-lab/privacidade.html">
+  <meta name="theme-color" content="#F7F8FA">
   <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+  <link rel="preload" href="fonts/manrope-variavel.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/cores-e-fontes.css">
   <link rel="stylesheet" href="css/estilo.css">
-  <script src="js/config.js" defer></script>
-  <script src="js/whatsapp.js" defer></script>
-  <script src="js/main.js" defer></script>
 </head>
 <body>
   <a class="pular" href="#conteudo">Pular para o conteúdo</a>
 
-  <!-- Fundo igual ao da página inicial (malha de pontos e luzes),
-       sem os sinais que andam: aqui o importante é ler o texto. -->
-  <div class="fundo-pagina" aria-hidden="true">
-    <span class="fundo-pagina__luz fundo-pagina__luz--azul"></span>
-    <span class="fundo-pagina__luz fundo-pagina__luz--laranja"></span>
-    <span class="fundo-pagina__luz fundo-pagina__luz--verde"></span>
-  </div>
-
   <!-- ===== SEÇÃO: TOPO ===== -->
-  <header class="topo topo--simples" id="topo">
+  <header class="topo" id="topo">
     <div class="container topo__linha">
       <a class="marca" href="index.html" aria-label="Upgrade Lab, voltar à página inicial">
-        <svg class="marca__icone" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
-          <defs>
-            <linearGradient id="degrade-marca-topo" x1="0" y1="1" x2="1" y2="0">
-              <stop offset="0" stop-color="#FF8A2B"/>
-              <stop offset="1" stop-color="#2ED3A0"/>
-            </linearGradient>
-          </defs>
-          <path d="M4 26h8v-7h8v-7h8" fill="none" stroke="url(#degrade-marca-topo)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
-        </svg>
-        <span class="marca__nome">Upgrade Lab</span>
-      </a>
-      <a class="botao botao--pequeno botao--contorno" href="index.html">Voltar ao site</a>
+          <svg class="marca__simbolo" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><rect x="0" y="18" width="11" height="22" fill="#315EF7"/><rect x="14" y="29" width="11" height="11" fill="#315EF7"/><polygon points="28,6 39,0 39,40 28,40" fill="#315EF7"/></svg>
+          <span class="marca__nome"><b>Upgrade</b> Lab</span>
+        </a>
+
+      <button class="topo__menu-botao" type="button" aria-expanded="false" aria-controls="menu-principal">
+        <span class="topo__menu-icone" aria-hidden="true"></span>
+        Menu
+      </button>
+
+      <nav class="topo__nav" id="menu-principal" aria-label="Principal">
+        <ul>
+          <li><a href="index.html#inicio">Início</a></li>
+          <li><a href="index.html#servicos">Serviços</a></li>
+          <li><a href="index.html#como-funciona">Como funciona</a></li>
+          <li><a href="index.html#projetos">Projetos</a></li>
+          <li><a href="index.html#contato">Contato</a></li>
+        </ul>
+        <a class="botao botao--pequeno" href="index.html#contato">Solicitar orçamento</a>
+      </nav>
     </div>
   </header>
   <!-- ===== FIM: TOPO ===== -->
@@ -48,21 +46,20 @@
   <main id="conteudo" class="secao texto-legal">
     <div class="container">
       <h1>Política de Privacidade</h1>
-      <p class="texto-legal__data">Atualizada em 7 de dezembro de 2026.</p>
+      <p class="texto-legal__data">Atualizada em 12 de dezembro de 2026.</p>
 
       <p>Esta página explica, em linguagem simples, quais dados a Upgrade Lab usa, para quê e quais são os seus direitos, de acordo com a Lei Geral de Proteção de Dados (LGPD, Lei nº 13.709/2018).</p>
 
       <h2>Quem é o responsável pelos dados</h2>
-      <p>Upgrade Lab, de Brasília-DF. Responsável: Marlon, fundador da Upgrade Lab. Para assuntos de privacidade, fale com a gente pelo WhatsApp deste site.</p>
+      <p>Upgrade Lab. Responsável: Marlon, fundador da Upgrade Lab. Para assuntos de privacidade, fale com a gente pelo WhatsApp deste site.</p>
 
       <h2>Este site não guarda os seus dados</h2>
-      <p>O site não tem cadastro, não usa cookies de rastreamento e não grava nada do que você digita. O formulário de contato só abre o WhatsApp com a sua mensagem já escrita: nada é enviado para nenhum servidor nosso. Você decide se envia ou não a mensagem.</p>
-      <p>Como qualquer site, a empresa que hospeda as páginas (GitHub, da Microsoft) pode registrar dados técnicos de acesso, como endereço IP e tipo de navegador, para segurança e funcionamento.</p>
+      <p>O site não tem cadastro, não usa cookies de rastreamento e não grava nada do que você digita. O formulário de contato e o simulador só abrem o WhatsApp com a sua mensagem já escrita: nada é enviado para nenhum servidor nosso. Você decide se envia ou não a mensagem.</p>
+      <p>Como qualquer site, a empresa que hospeda as páginas (GitHub, da Microsoft) pode registrar dados técnicos de acesso, como endereço IP e tipo de navegador, para segurança e funcionamento. As letras do site ficam no próprio site: não são baixadas de nenhum serviço externo.</p>
 
       <h2>Quando você conversa com a gente no WhatsApp</h2>
       <p>Se você mandar mensagem, vamos receber o seu nome, o seu número de WhatsApp e o que você escrever. Usamos esses dados só para responder, preparar o seu orçamento e, se você virar cliente, prestar o serviço contratado.</p>
-      <p>As conversas passam pelo WhatsApp, da Meta. Quando o atendimento automático com IA estiver funcionando, ele vai usar um serviço de inteligência artificial para entender e responder as mensagens, e o nome desse serviço vai aparecer aqui.</p>
-      <p>Guardamos as conversas e os dados de orçamento só pelo tempo necessário para responder você e prestar o serviço. Depois disso, eles são apagados, a não ser que a lei exija guardar por mais tempo.</p>
+      <p>As conversas passam pelo WhatsApp, da Meta. Guardamos as conversas e os dados de orçamento só pelo tempo necessário para responder você e prestar o serviço. Depois disso, eles são apagados, a não ser que a lei exija guardar por mais tempo.</p>
 
       <h2>Com quem os dados são compartilhados</h2>
       <p>Só com os serviços necessários para o atendimento (citados acima). Não vendemos nem passamos os seus dados para ninguém fazer propaganda.</p>
@@ -79,20 +76,13 @@
   <footer class="rodape" id="rodape">
     <div class="container rodape__grade">
       <div>
-        <a class="marca" href="index.html">
-          <svg class="marca__icone" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
-            <defs>
-              <linearGradient id="degrade-marca-rodape" x1="0" y1="1" x2="1" y2="0">
-                <stop offset="0" stop-color="#FF8A2B"/>
-                <stop offset="1" stop-color="#2ED3A0"/>
-              </linearGradient>
-            </defs>
-            <path d="M4 26h8v-7h8v-7h8" fill="none" stroke="url(#degrade-marca-rodape)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
-          </svg>
-          <span class="marca__nome">Upgrade Lab</span>
+        <a class="marca" href="index.html" aria-label="Upgrade Lab, voltar à página inicial">
+          <svg class="marca__simbolo" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><rect x="0" y="18" width="11" height="22" fill="#315EF7"/><rect x="14" y="29" width="11" height="11" fill="#315EF7"/><polygon points="28,6 39,0 39,40 28,40" fill="#315EF7"/></svg>
+          <span class="marca__nome"><b>Upgrade</b> Lab</span>
         </a>
-        <p class="rodape__slogan">Seu laboratório de automação e inovação.</p>
-        <p>Sites, atendente de IA no WhatsApp e automações para pequenas e médias empresas. <span class="sem-quebra">Brasília-DF</span>.</p>
+        <p class="rodape__slogan">Tecnologia que impulsiona negócios.</p>
+        <p>Estúdio de tecnologia que cria sites profissionais para pequenas e médias empresas.</p>
+        <p><a data-wa="padrao" href="https://wa.me/5561981788041?text=Ol%C3%A1!%20Vi%20o%20site%20da%20Upgrade%20Lab%20e%20quero%20saber%20mais." target="_blank" rel="noopener">Falar pelo WhatsApp</a></p>
       </div>
       <ul class="rodape__links">
         <li><a href="privacidade.html">Política de Privacidade</a></li>
@@ -104,5 +94,9 @@
     </div>
   </footer>
   <!-- ===== FIM: RODAPE ===== -->
+
+  <script src="js/config.js" defer></script>
+  <script src="js/whatsapp.js" defer></script>
+  <script src="js/main.js" defer></script>
 </body>
 </html>

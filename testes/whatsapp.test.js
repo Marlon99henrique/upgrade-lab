@@ -13,6 +13,8 @@ const {
   partesDaPrevia,
 } = require(path.join(SITE, 'js', 'whatsapp.js'));
 const CONFIG = require(path.join(SITE, 'js', 'config.js'));
+const CHAVES = ['padrao', 'flutuante', 'servicos', 'assinatura', 'simulador', 'final',
+  'exemploArquitetura', 'exemploServicos', 'exemploCatalogo'];
 
 test('limparNumero: número com parênteses e traço ganha o 55', () => {
   assert.equal(limparNumero('(61) 99999-9999'), '5561999999999');
@@ -76,16 +78,21 @@ test('montarMensagemFormulario: negócio vazio é recusado', () => {
 });
 
 test('CONFIG tem as partes geral, mensagens e upgradeLab', () => {
-  // Confere a FORMA do config, não os valores: assim o teste continua
-  // passando depois que você coloca o seu número e liga as chaves.
   assert.equal(typeof CONFIG.geral.nomeEmpresa, 'string');
   assert.ok(String(CONFIG.geral.whatsapp).trim().length > 0, 'número do WhatsApp vazio');
-  assert.equal(typeof CONFIG.upgradeLab.demoAoVivo, 'boolean');
+  assert.equal(CONFIG.geral.endereco, 'https://marlon99henrique.github.io/upgrade-lab/');
   assert.equal(typeof CONFIG.upgradeLab.mostrarPortfolio, 'boolean');
-  for (const chave of ['padrao', 'hero', 'flutuante', 'sites', 'automacoes', 'whatsappIA', 'demo', 'final']) {
+  for (const chave of CHAVES) {
     assert.equal(typeof CONFIG.mensagens[chave], 'string', chave);
     assert.ok(CONFIG.mensagens[chave].length > 10, chave);
   }
+});
+
+test('todas as mensagens começam com "Olá! Vi o site da Upgrade Lab"', () => {
+  for (const [chave, texto] of Object.entries(CONFIG.mensagens)) {
+    assert.ok(texto.startsWith('Olá! Vi o site da Upgrade Lab'), chave);
+  }
+  for (const chave of CHAVES) assert.ok(chave in CONFIG.mensagens, chave);
 });
 
 test('toda chave data-wa do index.html existe em CONFIG.mensagens', () => {
@@ -132,30 +139,4 @@ test('partesDaPrevia: campo vazio vira marcador "seu nome" / "sua empresa"', () 
 test('partesDaPrevia: o que a pessoa digita fica num pedaço só (nunca vira HTML)', () => {
   const partes = partesDaPrevia({ nome: '<b>Ana</b>', negocio: 'x', precisa: '' });
   assert.ok(partes.some((p) => p.texto === '<b>Ana</b>' && !p.vazio));
-});
-
-// ---------- Exemplos da máquina da primeira tela ----------
-test('CONFIG.upgradeLab.cenarios: pelo menos 3 exemplos completos', () => {
-  const cenarios = CONFIG.upgradeLab.cenarios;
-  assert.ok(Array.isArray(cenarios) && cenarios.length >= 3);
-  for (const c of cenarios) {
-    for (const campo of ['hora', 'cliente', 'servico', 'bairro', 'visita', 'resumoHora', 'resumo']) {
-      assert.equal(typeof c[campo], 'string', campo);
-      assert.ok(c[campo].trim().length > 0, campo);
-    }
-    assert.match(c.hora, /^\d\d:\d\d$/);
-    assert.equal(c.conversa.length, 4, 'quatro mensagens cabem na tela do exemplo');
-    c.conversa.forEach((m, i) => {
-      assert.equal(m.de, i % 2 === 0 ? 'cliente' : 'ia', 'cliente e atendente se alternam');
-      assert.ok(m.texto.length <= 60, 'mensagem curta: ' + m.texto);
-    });
-  }
-});
-
-test('o primeiro exemplo da máquina é o que aparece parado no HTML (sem JavaScript)', () => {
-  const html = fs.readFileSync(path.join(SITE, 'index.html'), 'utf8');
-  const c = CONFIG.upgradeLab.cenarios[0];
-  for (const m of c.conversa) assert.ok(html.includes(m.texto), 'falta no HTML: ' + m.texto);
-  assert.ok(html.includes(c.resumo), 'falta no HTML: ' + c.resumo);
-  assert.ok(html.includes('<td>' + c.cliente + '</td>'), 'falta a linha da planilha no HTML');
 });
