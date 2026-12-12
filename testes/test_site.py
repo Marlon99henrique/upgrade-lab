@@ -655,7 +655,7 @@ class TestScriptsEPrevia(unittest.TestCase):
         for tag in re.findall(r"<script\b[^>]*\bsrc=[^>]*>", html):
             self.assertNotIn("module", tag)
             self.assertIn("defer", tag)
-        for nome in ("js/main.js", "js/whatsapp.js", "js/config.js"):
+        for nome in ("js/main.js", "js/whatsapp.js", "js/config.js", "js/simulador.js"):
             js = ler(nome)
             self.assertNotRegex(js, r"(?m)^\s*(import|export)\s")
 
@@ -663,6 +663,59 @@ class TestScriptsEPrevia(unittest.TestCase):
         js = ler("js/main.js")
         self.assertIn("data-escondido", js)
         self.assertIn("inert", js)
+
+
+# ---------------------------------------------------------------- Task 10
+class TestSimulador(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.sec = _secao("simulador")
+
+    def _um(self, tag, **attrs):
+        achados = [e for e in self.sec.todas(tag) if all(e.get(k) == v for k, v in attrs.items())]
+        self.assertEqual(len(achados), 1, f"{tag} {attrs}: achei {len(achados)}")
+        return achados[0]
+
+    def test_simulador_html(self):
+        form = [f for f in self.sec.todas("form") if "simulador" in f.get("class", "").split()]
+        self.assertEqual(len(form), 1)
+        nome = self._um("input", id="sim-nome")
+        self.assertEqual(nome.get("maxlength"), "40")
+        self.assertEqual(nome.get("autocomplete"), "organization")
+        self._um("select", id="sim-ramo")
+        fors = {l.get("for") for l in self.sec.todas("label")}
+        self.assertTrue({"sim-nome", "sim-ramo"} <= fors)
+        estilos = [i for i in self.sec.todas("input") if i.get("name") == "sim-estilo"]
+        cores = [i for i in self.sec.todas("input") if i.get("name") == "sim-cor"]
+        self.assertEqual([i.get("value") for i in estilos], ["claro", "escuro"])
+        self.assertEqual([i.get("value") for i in cores], ["azul", "verde", "vinho", "dourado", "grafite"])
+        for i in estilos + cores:
+            self.assertEqual(i.get("type"), "radio")
+            self.assertIn(i.get("id"), fors, "rádio sem label ligado por for")
+        self.assertEqual(len([i for i in estilos + cores if "checked" in i]), 2)
+        for nome_cor in ("Azul", "Verde", "Vinho", "Dourado", "Grafite"):
+            self.assertIn(nome_cor, self.sec.texto_limpo)
+        self.assertEqual(len(self.sec.todas("fieldset")), 2)
+        self.assertEqual(len(self.sec.todas("option")), 5)
+
+    def test_simulador_tela_e_botao(self):
+        tela = [d for d in self.sec.todas("div") if "simulador__tela" in d.get("class", "").split()]
+        self.assertEqual(len(tela), 1)
+        self.assertEqual(tela[0].get("aria-label"), "Prévia do seu site")
+        self.assertIn("Sua empresa", self.sec.texto_limpo)
+        botao = self._um("a", **{"data-wa": "simulador"})
+        self.assertTrue(botao["href"].startswith("https://wa.me/55"))
+        self.assertEqual(botao.get("target"), "_blank")
+        self.assertIn("noopener", botao.get("rel", ""))
+        self.assertIn("Quero um site assim", self.sec.texto_limpo)
+
+    def test_simulador_js_sem_innerhtml(self):
+        js = ler("js/simulador.js")
+        self.assertNotIn("innerHTML", js)
+        self.assertNotIn("insertAdjacentHTML", js)
+
+    def test_main_chama_o_simulador(self):
+        self.assertIn("iniciarSimulador", ler("js/main.js"))
 
 
 if __name__ == "__main__":

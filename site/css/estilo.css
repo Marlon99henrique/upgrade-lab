@@ -680,3 +680,83 @@ section[id] { scroll-margin-top: calc(var(--altura-cabecalho) + 16px); }
   .inicio__apoio { margin-top: var(--espaco-3); font-size: 1rem; line-height: 1.5; }
   .inicio__acoes { margin-top: 20px; }
 }
+
+/* =====================================================================
+   SIMULADOR (Task 10): controles e painel. A tela (mini-site) fica em
+   telas.css. Valores de docs/direcao-de-arte.md ("## Simulador").
+   ===================================================================== */
+.simulador__painel {
+  display: grid; gap: var(--espaco-5); margin-top: var(--espaco-6); padding: 20px;
+  background: var(--cor-branco); border: 1px solid var(--cor-borda); border-radius: var(--raio-grande);
+}
+@media (min-width: 900px) {
+  .simulador__painel {
+    grid-template-columns: 5fr 7fr; gap: var(--espaco-7); align-items: start; padding: var(--espaco-6);
+  }
+  .simulador__palco { grid-column: 2; grid-row: 1; }
+  .simulador { grid-column: 1; grid-row: 1; }
+}
+/* A tela fica presa enquanto os controles rolam */
+.simulador__palco {
+  position: sticky; top: calc(var(--altura-cabecalho) + 8px); z-index: 2;
+  padding-block: var(--espaco-2); background: var(--cor-branco);
+}
+@media (min-width: 900px) {
+  .simulador__palco { top: calc(var(--altura-cabecalho) + var(--espaco-5)); padding-block: 0; }
+}
+/* Teclado aberto (pouca altura): a tela solta para não cobrir o campo */
+@media (max-height: 500px) {
+  .simulador__palco { position: static; }
+}
+.simulador { display: grid; gap: var(--espaco-5); min-width: 0; }
+.simulador .botao { width: 100%; }
+.campo__dica { margin: 0; color: var(--cor-cinza); font-size: var(--fs-pequeno); }
+.simulador .campo select {
+  width: 100%; min-height: 48px; padding: 10px 14px;
+  font: inherit; font-size: 1rem; color: var(--cor-grafite);
+  background: var(--cor-branco); border: 1px solid #98A2B3; border-radius: var(--raio);
+}
+.simulador .campo select:focus-visible { outline: 2px solid var(--cor-azul); outline-offset: 2px; }
+.simulador__aviso { display: none; margin: 0; color: var(--cor-cinza); font-size: var(--fs-pequeno); }
+.sem-js .simulador__aviso { display: block; }
+.simulador__icones { position: absolute; width: 0; height: 0; overflow: hidden; }
+
+.simulador__grupo { margin: 0; padding: 0; border: 0; min-width: 0; }
+.simulador__grupo legend { padding: 0; margin-bottom: var(--espaco-2); font-weight: 600; }
+.simulador__opcoes { display: flex; flex-wrap: wrap; gap: var(--espaco-2); position: relative; }
+.simulador__opcoes label {
+  display: inline-flex; align-items: center; gap: var(--espaco-3);
+  min-height: 44px; padding: 0 var(--espaco-4) 0 var(--espaco-3);
+  background: var(--cor-branco); border: 1px solid #98A2B3; border-radius: var(--raio);
+  font-weight: 600; cursor: pointer;
+}
+.simulador__opcoes--estilo label { flex: 1 1 130px; }
+.simulador__opcoes input:checked + label {
+  border-color: var(--cor-grafite); background: var(--cor-azul-gelo);
+  box-shadow: 0 0 0 2px var(--cor-branco), 0 0 0 4px var(--cor-grafite);
+}
+.simulador__opcoes input:focus-visible + label { outline: 2px solid var(--cor-azul); outline-offset: 5px; }
+
+/* Miniatura do estilo (40x28) */
+.miniatura {
+  flex: none; position: relative; width: 40px; height: 28px;
+  border: 1px solid #98A2B3; border-radius: 4px; background: var(--cor-branco);
+}
+.miniatura::before { content: ""; position: absolute; left: 5px; top: 6px; width: 18px; height: 3px; border-radius: 2px; background: var(--cor-grafite); }
+.miniatura::after { content: ""; position: absolute; left: 5px; top: 13px; width: 28px; height: 3px; border-radius: 2px; background: var(--cor-linha-planta); }
+.miniatura--escuro { background: var(--cor-navy); border-color: var(--cor-navy); }
+.miniatura--escuro::before { background: var(--cor-off-white); }
+.miniatura--escuro::after { background: #3B4A68; }
+
+/* Amostra de cor (28 px, com check quando marcada) */
+.amostra {
+  flex: none; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%;
+  color: var(--cor-branco);
+}
+.amostra svg { display: none; width: 16px; height: 16px; }
+.simulador__opcoes input:checked + label .amostra svg { display: block; }
+.amostra--azul { background: #315EF7; }
+.amostra--verde { background: #0F9D6E; color: var(--cor-navy); }
+.amostra--vinho { background: #9B2C4A; }
+.amostra--dourado { background: #B8892B; color: var(--cor-navy); }
+.amostra--grafite { background: #343A46; }

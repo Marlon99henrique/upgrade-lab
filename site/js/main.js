@@ -12,8 +12,11 @@ document.addEventListener('DOMContentLoaded', iniciar);
 
 function iniciar() {
   // Cada parte roda protegida: se uma der erro, as outras continuam.
+  // O simulador vem do simulador.js (só a página inicial carrega). Fica depois
+  // de aplicarLinksWhatsApp, porque troca o href do botão do simulador.
   const partes = [aplicarLinksWhatsApp, iniciarMenu, iniciarBotaoFlutuante,
-                  iniciarPortfolio, iniciarFormulario, iniciarPrevia, preencherAno];
+                  iniciarPortfolio, iniciarFormulario, iniciarPrevia, ligarSimulador,
+                  preencherAno];
   let tudoCerto = true;
   for (const parte of partes) {
     try {
@@ -186,6 +189,12 @@ function iniciarPrevia() {
 
   form.addEventListener('input', atualizar);
   atualizar();
+}
+
+/* Chama iniciarSimulador (simulador.js). As páginas sem simulador não carregam
+   esse arquivo, então só chama se ele existir. */
+function ligarSimulador() {
+  if (typeof iniciarSimulador === 'function') iniciarSimulador();
 }
 
 /* Coloca o ano atual no rodapé (© 2027, 2028...). */
