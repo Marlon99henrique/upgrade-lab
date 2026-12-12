@@ -1,6 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 64" width="300" height="64" role="img" aria-labelledby="t">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 212 40" width="212" height="40" role="img" aria-labelledby="t">
   <title id="t">Upgrade Lab</title>
-  <!-- Logo PROVISÓRIO: degrau laranja + nome. Trocar quando a logo final ficar pronta. -->
-  <path d="M6 52h14V38h14V24h14" fill="none" stroke="#FF8A2B" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
-  <text x="64" y="43" font-family="Sora, system-ui, sans-serif" font-weight="700" font-size="30" letter-spacing="-0.6" fill="#0B1B33">Upgrade Lab</text>
+  <rect x="0" y="18" width="11" height="22" fill="#315EF7"/>
+  <rect x="14" y="29" width="11" height="11" fill="#315EF7"/>
+  <polygon points="28,6 39,0 39,40 28,40" fill="#315EF7"/>
+  <text x="54" y="28" font-family="Manrope, Arial, sans-serif" font-size="21" letter-spacing="0.21" fill="#172033"><tspan font-weight="800">UPGRADE</tspan> <tspan font-weight="500">LAB</tspan></text>
 </svg>

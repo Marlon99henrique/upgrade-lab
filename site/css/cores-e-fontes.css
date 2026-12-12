@@ -1,79 +1,87 @@
 /* =====================================================================
-   CORES E FONTES — a "identidade" do site.
-   Para fazer o site de um cliente, troque os valores DAQUI e o resto
-   do site muda junto (o estilo.css só usa estas variáveis).
+   CORES E FONTES: a identidade do site (Upgrade Lab, estúdio de tecnologia).
+   Os valores vêm de docs/direcao-de-arte.md. O resto do CSS só usa
+   estas variáveis. Para mudar uma cor, mude aqui.
    ===================================================================== */
 
-/* ---------- Fontes (arquivos ficam em site/fonts/) ----------
-   font-display: swap = mostra o texto na hora com uma fonte do sistema
-   e troca quando a fonte carregar. Assim ninguém fica olhando tela vazia. */
+/* ---------- Fonte (arquivo em site/fonts/) ----------
+   Uma família só, variável: do peso 200 ao 800 num arquivo.
+   font-display: swap mostra o texto na hora com a fonte do sistema e
+   troca quando a Manrope chegar. */
 @font-face {
-  font-family: "Sora";
-  font-weight: 600;
+  font-family: "Manrope";
   font-style: normal;
+  font-weight: 200 800;
   font-display: swap;
-  src: url("../fonts/sora-600.woff2") format("woff2");
-}
-@font-face {
-  font-family: "Sora";
-  font-weight: 700;
-  font-style: normal;
-  font-display: swap;
-  src: url("../fonts/sora-700.woff2") format("woff2");
-}
-@font-face {
-  font-family: "Inter";
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
-  src: url("../fonts/inter-400.woff2") format("woff2");
-}
-@font-face {
-  font-family: "Inter";
-  font-weight: 600;
-  font-style: normal;
-  font-display: swap;
-  src: url("../fonts/inter-600.woff2") format("woff2");
+  src: url(../fonts/manrope-variavel.woff2) format("woff2");
 }
 
 :root {
-  /* ---------- Cores da marca ----------
-     As cores têm função, como as luzes de uma máquina:
-     laranja = "esperando" (e o botão principal), verde = "feito". */
-  --cor-tinta: #050C18;       /* fundo mais fundo: base da página e rodapé */
-  --cor-azul-noite: #0B1B33;  /* azul da marca */
-  --cor-azul-tela: #0E203B;   /* fundo das telas de exemplo (WhatsApp, planilha) */
-  --cor-laranja: #FF8A2B;     /* botões e "esperando"; texto em cima dele: SEMPRE escuro */
-  --cor-verde: #2ED3A0;       /* "feito", vistos e o "melhorado" */
-  --cor-gelo: #EEF3FA;        /* títulos no fundo escuro */
-  --cor-texto-claro: #B8C5DA; /* texto corrido no fundo escuro */
-  --cor-nevoa: #8D9BB5;       /* texto de apoio no fundo escuro (legendas, horários) */
-  --cor-linha: rgba(148, 178, 230, 0.16);       /* linhas finas e bordas no escuro */
-  --cor-linha-forte: rgba(148, 178, 230, 0.32); /* linhas que precisam aparecer mais */
+  /* ---------- Paleta ---------- */
+  --cor-navy: #101828;        /* seções escuras */
+  --cor-off-white: #F7F8FA;   /* fundo claro principal */
+  --cor-azul: #315EF7;        /* botão principal, links, indicadores */
+  --cor-azul-royal: #2447C7;  /* botão ao passar o mouse; link visitado */
+  --cor-azul-gelo: #E9EFFF;   /* fundos suaves */
+  --cor-grafite: #172033;     /* texto principal no claro */
+  --cor-cinza: #667085;       /* texto de apoio (só sobre off-white ou branco) */
+  --cor-borda: #E4E7EC;       /* bordas e divisórias */
+  --cor-branco: #FFFFFF;      /* cartões e painéis */
+  --cor-whatsapp: #25D366;    /* só o botão flutuante (ícone em navy) */
 
-  /* ---------- Cores claras (o site de exemplo dentro da demonstração) ---------- */
-  --cor-fundo: #F7F8FB;
-  --cor-texto: #1A2233;
-  --cor-cinza: #55607A;
-  --cor-borda: #E3E7EF;
-  --cor-branco: #FFFFFF;
-  --cor-whatsapp: #25D366;    /* botões de WhatsApp */
+  /* Derivados (definidos na direção de arte) */
+  --cor-azul-claro: #8FA8FF;    /* links e destaques sobre navy */
+  --cor-apoio-escuro: #A4AEC0;  /* texto de apoio sobre navy */
+  --cor-linha-planta: #C9D3E3;  /* linhas de planta no claro */
+  --cor-linha-escura: #2A3650;  /* linhas de planta e divisórias sobre navy */
 
-  /* ---------- Fontes ---------- */
-  --fonte-titulo: "Sora", system-ui, sans-serif;
-  --fonte-texto: "Inter", system-ui, sans-serif;
-  /* Letra "de máquina" das telas de exemplo (horários, planilha, registro).
-     É a do próprio aparelho: nenhum arquivo a mais para baixar. */
-  --fonte-maquina: ui-monospace, "SF Mono", "Cascadia Mono", "Segoe UI Mono", Consolas, "Roboto Mono", monospace;
+  /* ---------- Letra ---------- */
+  --fonte: "Manrope", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+  --fs-h1: clamp(2.375rem, 0.9rem + 3.3vw, 4.5rem);
+  --fs-h2: clamp(1.875rem, 1.2rem + 2.2vw, 3rem);
+  --fs-h3: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+  --fs-destaque: clamp(1.0625rem, 0.95rem + 0.45vw, 1.3125rem);
+  --fs-corpo: clamp(1rem, 0.96rem + 0.2vw, 1.0625rem);
+  --fs-pequeno: 0.875rem;
 
-  /* ---------- Espaçamentos (de pequeno a grande) ---------- */
-  --espaco-1: 0.5rem;
-  --espaco-2: 1rem;
-  --espaco-3: 1.5rem;
-  --espaco-4: 2.5rem;
-  --espaco-5: 4rem;
-  --espaco-6: 6rem;
+  --lh-h1: 1.02;
+  --lh-h2: 1.1;
+  --lh-h3: 1.25;
+  --lh-texto: 1.6;
 
-  --raio: 16px;          /* arredondamento das telas e janelas */
-  --largura-max: 1240px; /* largura máxima do conteúdo em telas grandes */
+  --ls-h1: -0.035em;
+  --ls-h2: -0.025em;
+  --ls-h3: -0.01em;
+  --ls-selo: 0.16em;
+
+  --medida-texto: 65ch;  /* largura máxima de uma linha de texto */
+  --medida-titulo: 20ch; /* largura máxima de um h2 */
+
+  /* ---------- Espaços (base de 4 px) ---------- */
+  --espaco-1: 0.25rem;  /*   4 */
+  --espaco-2: 0.5rem;   /*   8 */
+  --espaco-3: 0.75rem;  /*  12 */
+  --espaco-4: 1rem;     /*  16 */
+  --espaco-5: 1.5rem;   /*  24 */
+  --espaco-6: 2rem;     /*  32 */
+  --espaco-7: 3rem;     /*  48 */
+  --espaco-8: 4rem;     /*  64 */
+  --espaco-9: 6rem;     /*  96 */
+  --espaco-10: 8rem;    /* 128 */
+  --respiro-secao: clamp(4rem, 3rem + 5vw, 8rem); /* em cima e embaixo de cada seção */
+
+  /* ---------- Forma ---------- */
+  --largura: 1200px;                          /* largura do conteúdo */
+  --margem-lateral: clamp(1.25rem, 4vw, 2.5rem);
+  --raio: 6px;           /* botões, campos, cartões */
+  --raio-grande: 10px;   /* janelas das telas, painel do simulador */
+  --altura-cabecalho: 72px;
+
+  /* ---------- Sombras discretas ---------- */
+  --sombra-leve: 0 1px 2px rgba(16, 24, 40, 0.05), 0 1px 3px rgba(16, 24, 40, 0.06);
+  --sombra-tela: 0 28px 56px -20px rgba(16, 24, 40, 0.30), 0 10px 20px -10px rgba(16, 24, 40, 0.14);
+}
+
+@media (max-width: 640px) {
+  :root { --altura-cabecalho: 64px; }
 }
