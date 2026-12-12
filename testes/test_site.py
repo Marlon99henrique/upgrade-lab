@@ -162,8 +162,7 @@ class TestIndice(unittest.TestCase):
                     "js/vendor/lenis.min.js", "js/movimento.js"]
         scripts = re.findall(r"<script\b([^>]*\bsrc=[^>]*)>", self.html)
         srcs = [re.search(r'src="([^"]+)"', s).group(1) for s in scripts]
-        self.assertEqual(srcs, esperado[:len(srcs)])
-        self.assertGreaterEqual(len(srcs), 3)
+        self.assertEqual(srcs, esperado)
         for s in scripts:
             self.assertIn("defer", s)
             self.assertNotIn("module", s)
@@ -313,6 +312,21 @@ class TestMovimentoSeguro(unittest.TestCase):
         self.assertEqual(len(_problemas_de_css("t.css", ruim)), 1)
         ruim2 = "@media (min-width: 900px) { .y { color: red } .x { visibility: hidden } }"
         self.assertEqual(len(_problemas_de_css("t.css", ruim2)), 1)
+
+    def test_autoteste_transicao_de_pagina(self):
+        # A transição de página (Task 11) não esconde conteúdo: o navegador
+        # cuida dela e, sem suporte, a página abre normal.
+        ok = ("@media (prefers-reduced-motion: no-preference) {"
+              " @view-transition { navigation: auto; }"
+              " ::view-transition-old(root) { animation-duration: 200ms; }"
+              " ::view-transition-group(*) { animation-duration: 450ms; }"
+              " .tela--computador { view-transition-name: tela-arquitetura; } }")
+        self.assertEqual(_problemas_de_css("t.css", ok), [])
+        # Mas uma regra comum escondendo algo continua sendo pega, mesmo
+        # junto da transição.
+        ruim = ("@media (prefers-reduced-motion: no-preference) {"
+                " @view-transition { navigation: auto; } .x { opacity: 0 } }")
+        self.assertEqual(len(_problemas_de_css("t.css", ruim)), 1)
 
 
 # ---------------------------------------------------------------- Task 4
@@ -655,7 +669,8 @@ class TestScriptsEPrevia(unittest.TestCase):
         for tag in re.findall(r"<script\b[^>]*\bsrc=[^>]*>", html):
             self.assertNotIn("module", tag)
             self.assertIn("defer", tag)
-        for nome in ("js/main.js", "js/whatsapp.js", "js/config.js", "js/simulador.js"):
+        for nome in ("js/main.js", "js/whatsapp.js", "js/config.js", "js/simulador.js",
+                     "js/movimento.js"):
             js = ler(nome)
             self.assertNotRegex(js, r"(?m)^\s*(import|export)\s")
 
@@ -716,6 +731,162 @@ class TestSimulador(unittest.TestCase):
 
     def test_main_chama_o_simulador(self):
         self.assertIn("iniciarSimulador", ler("js/main.js"))
+
+
+# ---------------------------------------------------------------- Task 11
+VENDOR = {
+    "gsap.min.js": ("gsap", "standard-license"),
+    "ScrollTrigger.min.js": ("gsap", "standard-license"),
+    "lenis.min.js": ("lenis", "MIT"),
+}
+
+
+def _blocos_que_contem(texto, marca):
+    """Para cada `marca` no CSS, devolve a lista das aberturas de bloco
+    (o texto antes de cada "{") que a envolvem, de fora para dentro."""
+    texto = re.sub(r"/\*.*?\*/", "", texto, flags=re.S)
+    achados = []
+    pilha = []
+    inicio = 0
+    i = 0
+    while i < len(texto):
+        if texto.startswith(marca, i):
+            achados.append([" ".join(a.split()) for a in pilha])
+        c = texto[i]
+        if c == "{":
+            pilha.append(texto[inicio:i].strip().split(";")[-1].split("}")[-1])
+            inicio = i + 1
+        elif c == "}":
+            if pilha:
+                pilha.pop()
+            inicio = i + 1
+        elif c == ";":
+            inicio = i + 1
+        i += 1
+    return achados
+
+
+class TestMovimento(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.html = ler("index.html")
+        cls.p = analisar("index.html")
+        cls.js = ler("js/movimento.js")
+        cls.css = ler("css/movimento.css")
+
+    def test_vendor_local(self):
+        for nome, (pacote, licenca) in VENDOR.items():
+            caminho = SITE / "js" / "vendor" / nome
+            self.assertTrue(caminho.exists(), nome)
+            topo = caminho.read_text(encoding="utf-8")[:600]
+            self.assertTrue(topo.lstrip().startswith("/*"), f"{nome}: falta o comentário no topo")
+            self.assertIn(pacote, topo.lower(), nome)
+            self.assertRegex(topo, r"\b\d+\.\d+\.\d+\b", f"{nome}: falta a versão")
+            self.assertIn(licenca, topo, f"{nome}: falta a licença")
+            self.assertNotIn("sourceMappingURL", caminho.read_text(encoding="utf-8"), nome)
+        srcs = [s.get("src", "") for s in self.p.todas("script") if s.get("src")]
+        for nome in VENDOR:
+            self.assertIn("js/vendor/" + nome, srcs)
+        # Nenhuma página carrega script de fora (CDN).
+        for pag in paginas_html():
+            for s in analisar(pag.relative_to(SITE).as_posix()).todas("script"):
+                self.assertFalse(re.match(r"(https?:)?//", s.get("src", "")),
+                                 f"{pag.name}: {s.get('src')}")
+
+    def test_movimento_css_linkado(self):
+        folhas = [a["href"] for a in self.p.todas("link") if a.get("rel") == "stylesheet"]
+        self.assertEqual(folhas[-1], "css/movimento.css")
+
+    def test_movimento_respeita_reducao(self):
+        self.assertIn("prefers-reduced-motion", self.js)
+        self.assertIn("movimento-ligado", self.js)
+        self.assertIn("function iniciarMovimento", self.js)
+        for parte in ("montarTelasDoTopo", "animarEntradas", "inclinarComMouse"):
+            self.assertIn("function " + parte, self.js)
+        # Se der erro, tudo volta a aparecer.
+        self.assertIn("catch", self.js)
+        self.assertIn("clearProps", self.js)
+        self.assertIn("progress(1)", self.js)
+        # Inclinação só com ponteiro fino; nunca apaga o style inteiro
+        # (as caixas do topo guardam --x, --y, --l e --a no style).
+        self.assertIn("(pointer: fine)", self.js)
+        self.assertNotRegex(self.js, r"clearProps\s*:\s*['\"]all['\"]")
+        self.assertNotRegex(self.js, r"clearProps\s*:\s*true")
+
+    def test_lenis_respeita_cabecalho(self):
+        self.assertIn("--altura-cabecalho", self.js)
+        self.assertIn("new Lenis", self.js)
+        # Lenis precisa da rolagem do navegador sem "smooth" por cima.
+        self.assertRegex(self.css, r"html\.lenis[^{]*\{[^}]*scroll-behavior\s*:\s*auto")
+
+    def test_view_transition_so_sem_reducao(self):
+        for nome in ("css/movimento.css", "exemplos/exemplos.css"):
+            texto = ler(nome)
+            for marca in ("@view-transition", "view-transition-name", "::view-transition"):
+                blocos = _blocos_que_contem(texto, marca)
+                if marca == "@view-transition":
+                    self.assertEqual(len(blocos), 1, f"{nome}: um @view-transition")
+                for envolve in blocos:
+                    self.assertTrue(
+                        any(b.startswith("@media") and "prefers-reduced-motion: no-preference" in b
+                            for b in envolve),
+                        f"{nome}: {marca} fora de @media (prefers-reduced-motion: no-preference)")
+            self.assertRegex(texto, r"@view-transition\s*\{\s*navigation\s*:\s*auto\s*;?\s*\}")
+
+    def test_view_transition_nomes(self):
+        pares = {"arquitetura": "tela--computador", "servicos": "tela--celular",
+                 "catalogo": "tela--navegador"}
+        for exemplo, classe in pares.items():
+            nome_vt = "tela-" + exemplo
+            # No índice: a tela certa leva o nome, e só ela.
+            regras = [sel for sel, corpo in _regras_css(self.css)
+                      if re.search(r"view-transition-name\s*:\s*" + nome_vt + r"\b", corpo)]
+            self.assertEqual(len(regras), 1, nome_vt)
+            self.assertIn(classe, regras[0])
+            # No exemplo: o topo leva o mesmo nome, por data-transicao.
+            html = ler(f"exemplos/{exemplo}/index.html")
+            self.assertEqual(html.count(f'data-transicao="{nome_vt}"'), 1, exemplo)
+            self.assertRegex(html, r'<section\b[^>]*class="topo"[^>]*data-transicao="%s"' % nome_vt)
+        css_ex = ler("exemplos/exemplos.css")
+        for exemplo in pares:
+            self.assertRegex(css_ex, r'\[data-transicao="tela-%s"\]\s*\{[^}]*view-transition-name\s*:\s*tela-%s'
+                             % (exemplo, exemplo))
+
+    def test_h1_sem_data_entrada(self):
+        self.assertNotRegex(self.html, r"<h1\b[^>]*data-entrada")
+        # Nenhum pai do h1 é animado na entrada.
+        sec = _secao_html(self.html, "inicio")
+        antes_do_h1 = sec.split("<h1")[0]
+        self.assertNotIn("data-entrada", antes_do_h1)
+        # O movimento.js nunca mira o h1.
+        sem_comentarios = re.sub(r"/\*.*?\*/|//[^\n]*", "", self.js, flags=re.S)
+        for texto in re.findall(r"(['\"`])(.*?)\1", sem_comentarios):
+            self.assertNotRegex(texto[1], r"\bh1\b", "o movimento.js não pode mirar o h1")
+
+    def test_mascara_so_nos_titulos(self):
+        for tag, attrs in self.p.tags:
+            if attrs.get("data-entrada") == "mascara":
+                self.assertEqual(tag, "h2", attrs)
+            if "data-entrada" in attrs:
+                self.assertIn(attrs["data-entrada"], ("mascara", "subir"))
+        h2s = self.p.todas("h2")
+        self.assertTrue(all(h.get("data-entrada") == "mascara" for h in h2s))
+
+    def test_conferir_tem_as_checagens(self):
+        import importlib.util
+        from comum import RAIZ
+        spec = importlib.util.spec_from_file_location("conferir", RAIZ / "scripts" / "conferir.py")
+        conferir = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(conferir)
+        nomes = [f.__name__ for f in conferir.CHECAGENS]
+        self.assertIn("checar_ancora_visivel", nomes)
+        self.assertIn("checar_sem_esconder", nomes)
+
+    def test_autoteste_blocos(self):
+        css = "@media (x) { a { b: c } @media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } } }"
+        blocos = _blocos_que_contem(css, "@view-transition")
+        self.assertEqual(blocos, [["@media (x)", "@media (prefers-reduced-motion: no-preference)"]])
+        self.assertEqual(_blocos_que_contem("@view-transition { navigation: auto; }", "@view-transition"), [[]])
 
 
 if __name__ == "__main__":

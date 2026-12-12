@@ -40,6 +40,7 @@
   <link rel="stylesheet" href="css/cores-e-fontes.css">
   <link rel="stylesheet" href="css/estilo.css">
   <link rel="stylesheet" href="css/telas.css">
+  <link rel="stylesheet" href="css/movimento.css">
 </head>
 <body>
   <a class="pular" href="#conteudo">Pular para o conteúdo</a>
@@ -318,7 +319,7 @@
       <div class="container">
         <h2 data-entrada="mascara">Monte a prévia do seu site</h2>
         <p class="texto-destaque">Escreva o nome da sua empresa e veja como o site pode ficar.</p>
-        <div class="simulador__painel">
+        <div class="simulador__painel" data-entrada="subir">
           <div class="simulador__palco">
             <div class="simulador__tela" role="group" aria-label="Prévia do seu site" data-tema="claro" data-ramo="restaurante" data-cor="azul">
               <div class="simulador__barra" aria-hidden="true"><i></i><i></i><i></i></div>
@@ -551,7 +552,7 @@
     <section class="secao " id="perguntas">
       <div class="container">
         <h2 data-entrada="mascara">Perguntas frequentes</h2>
-        <div class="perguntas__lista">
+        <div class="perguntas__lista" data-entrada="subir">
           <details>
             <summary>Quanto custa?</summary>
             <p>Você paga uma adesão reduzida para começar e uma mensalidade fixa. Os valores são passados no orçamento, sem compromisso, depois que a gente entende o que o seu negócio precisa. É só chamar no WhatsApp.</p>
@@ -658,5 +659,12 @@
   <script src="js/whatsapp.js" defer></script>
   <script src="js/main.js" defer></script>
   <script src="js/simulador.js" defer></script>
+  <!-- Movimento (Task 11): GSAP, ScrollTrigger e Lenis guardados no projeto
+       (js/vendor/), nunca de CDN. O movimento.js não faz nada se eles faltarem
+       ou se a pessoa pediu "reduzir movimento". -->
+  <script src="js/vendor/gsap.min.js" defer></script>
+  <script src="js/vendor/ScrollTrigger.min.js" defer></script>
+  <script src="js/vendor/lenis.min.js" defer></script>
+  <script src="js/movimento.js" defer></script>
 </body>
 </html>

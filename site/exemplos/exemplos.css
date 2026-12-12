@@ -113,3 +113,33 @@
 @media (min-width: 720px) and (pointer: coarse) {
   .faixa-exemplo__botao { min-height: 44px; }
 }
+
+/* =====================================================================
+   TRANSIÇÃO DE PÁGINA (Task 11)
+   Ao abrir um exemplo pela tela do topo da Upgrade Lab (e ao voltar), a
+   tela "vira" o topo do exemplo. O topo de cada exemplo leva
+   data-transicao com o mesmo nome da tela (css/movimento.css). O
+   navegador cuida de tudo; sem suporte ou com "reduzir movimento", a
+   página abre normal. 450 ms (curva de saída); a página que sai some em
+   200 ms. Nada aqui esconde conteúdo.
+   ===================================================================== */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+
+  [data-transicao="tela-arquitetura"] { view-transition-name: tela-arquitetura; }
+  [data-transicao="tela-catalogo"] { view-transition-name: tela-catalogo; }
+  [data-transicao="tela-servicos"] { view-transition-name: tela-servicos; }
+
+  ::view-transition-group(*) {
+    animation-duration: 450ms;
+    animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  ::view-transition-old(root) { animation-duration: 200ms; }
+  ::view-transition-old(tela-arquitetura), ::view-transition-new(tela-arquitetura),
+  ::view-transition-old(tela-catalogo), ::view-transition-new(tela-catalogo),
+  ::view-transition-old(tela-servicos), ::view-transition-new(tela-servicos) {
+    height: 100%;
+    object-fit: cover;
+    object-position: top;
+  }
+}

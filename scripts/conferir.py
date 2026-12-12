@@ -87,8 +87,148 @@ def checar_topo_cabe(page, url):
     return falhas
 
 
-# A Task 11 acrescenta outras funções aqui.
-CHECAGENS = [checar_rolagem_horizontal, checar_topo_cabe]
+# ---------- Movimento (Task 11) ----------
+
+# Mede a opacidade "de verdade" (a do elemento vezes a de todos os pais),
+# o corte (clip-path) e o traço das linhas de cada alvo. Devolve só os que
+# estão escondidos, cortados ou com a linha por desenhar.
+_ESCONDIDOS = """() => {
+  const visivel = (el) => el.getClientRects().length > 0;
+  const opacidade = (el) => {
+    let o = 1;
+    for (let e = el; e && e.nodeType === 1; e = e.parentElement) {
+      o *= parseFloat(getComputedStyle(e).opacity);
+    }
+    return o;
+  };
+  const nome = (el) => {
+    const id = el.closest('[id]');
+    return el.tagName.toLowerCase() + (el.className && el.className.baseVal === undefined
+      ? '.' + String(el.className).trim().split(/\\s+/).join('.') : '')
+      + (id ? ' em #' + id.id : '') + ' "' + (el.textContent || '').trim().slice(0, 30) + '"';
+  };
+  const ruins = [];
+  const alvos = new Set([...document.querySelectorAll(
+    'h2, .tela, .tela [data-camada], .tela [data-camada] img, [data-entrada]')]);
+  for (const el of alvos) {
+    if (!visivel(el)) continue;
+    const o = opacidade(el);
+    const cs = getComputedStyle(el);
+    if (o < 0.999) ruins.push(nome(el) + ' com opacidade ' + o.toFixed(2));
+    else if (cs.clipPath && cs.clipPath !== 'none' && !/inset\\(0(px|%)?\\)/.test(cs.clipPath))
+      ruins.push(nome(el) + ' cortado (' + cs.clipPath + ')');
+    else if (/scale\\(|matrix\\(/.test(cs.transform) && el.getBoundingClientRect().height < 1)
+      ruins.push(nome(el) + ' achatado (' + cs.transform + ')');
+  }
+  for (const linha of document.querySelectorAll('[data-linha]')) {
+    if (!visivel(linha)) continue;
+    const cs = getComputedStyle(linha);
+    if (cs.strokeDasharray !== 'none' && parseFloat(cs.strokeDashoffset) > 0.5)
+      ruins.push('linha de planta por desenhar em #' + (linha.closest('[id]') || {}).id);
+  }
+  return ruins;
+}"""
+
+# Desce a página inteira aos poucos (para cada entrada ter a sua vez) e
+# espera as animações acabarem.
+_DESCER_TUDO = """async () => {
+  const dormir = (ms) => new Promise((r) => setTimeout(r, ms));
+  const passo = Math.max(200, Math.round(innerHeight * 0.6));
+  // "instant": sem a rolagem suave do CSS, cada passo chega na hora.
+  for (let y = 0; y < document.documentElement.scrollHeight; y += passo) {
+    window.scrollTo({ top: y, behavior: 'instant' });
+    await dormir(90);
+  }
+  window.scrollTo({ top: document.documentElement.scrollHeight, behavior: 'instant' });
+  await dormir(2000);
+}"""
+
+
+def _movimento_ligado(page):
+    return page.evaluate("document.documentElement.classList.contains('movimento-ligado')")
+
+
+def checar_sem_esconder(page, url):
+    """Todo h2, toda tela do topo (com as suas camadas) e todo [data-entrada]
+    terminam visíveis: opacidade 1, sem corte e linhas desenhadas.
+    - Com --js off ou --movimento off: confere na hora (nada pode começar
+      escondido).
+    - Com o movimento ligado: desce a página inteira, espera e confere
+      (nenhuma animação pode deixar algo escondido para trás)."""
+    if _movimento_ligado(page):
+        page.evaluate(_DESCER_TUDO)
+    ruins = page.evaluate(_ESCONDIDOS)
+    if _movimento_ligado(page):
+        page.evaluate("window.scrollTo({ top: 0, behavior: 'instant' })")
+        page.wait_for_timeout(300)
+    return [f"escondido: {r}" for r in ruins]
+
+
+_LINKS_DO_MENU = """() => [...document.querySelectorAll('#menu-principal ul a[href^="#"]')]
+  .filter((a) => !a.closest('[hidden]')).map((a) => a.getAttribute('href'))"""
+
+
+def _esperar_parar(page):
+    """Espera a rolagem parar (scrollY igual por 4 olhadas seguidas).
+    A espera fica no Python: com --js off, o setTimeout da página não roda."""
+    antes, parado = -1, 0
+    for _ in range(60):
+        if parado >= 4:
+            break
+        page.wait_for_timeout(100)
+        agora = page.evaluate("scrollY")
+        parado = parado + 1 if agora == antes else 0
+        antes = agora
+
+
+_MEDIR_TITULO = """(alvo) => {
+  const sec = document.querySelector(alvo);
+  const titulo = sec && sec.querySelector('h1, h2');
+  if (!titulo) return null;
+  const r = titulo.getBoundingClientRect();
+  // Onde o cabeçalho termina na tela. Preso no alto, é a altura dele; sem
+  // JS ele não gruda (rola junto) e pode já ter saído da tela (0).
+  const topo = document.querySelector('.topo');
+  const fim = topo ? Math.max(0, topo.getBoundingClientRect().bottom) : 0;
+  return { top: r.top, bottom: r.bottom, altura: innerHeight, cabecalho: Math.round(fim) };
+}"""
+
+
+def checar_ancora_visivel(page, url):
+    """No índice (1366 e 390 px): clica em cada link do menu. O título da
+    seção para abaixo do cabeçalho e dentro da tela."""
+    if urlparse(url).path != "/index.html":
+        return []
+    if page.evaluate("window.innerWidth") not in (1366, 390):
+        return []
+    falhas = []
+    for alvo in page.evaluate(_LINKS_DO_MENU):
+        link = page.locator(f'#menu-principal ul a[href="{alvo}"]')
+        if not link.is_visible():
+            botao = page.locator(".topo__menu-botao")
+            if botao.is_visible():
+                botao.click()
+        if not link.is_visible():
+            falhas.append(f"âncora {alvo}: link do menu não aparece")
+            continue
+        link.click()
+        _esperar_parar(page)
+        m = page.evaluate(_MEDIR_TITULO, alvo)
+        if m is None:
+            falhas.append(f"âncora {alvo}: seção sem título")
+            continue
+        if m["top"] < m["cabecalho"] - 1:
+            falhas.append(f"âncora {alvo}: título em {m['top']:.0f}px, embaixo do "
+                          f"cabeçalho ({m['cabecalho']}px)")
+        if m["bottom"] > m["altura"]:
+            falhas.append(f"âncora {alvo}: título termina em {m['bottom']:.0f}px, "
+                          f"fora da tela ({m['altura']}px)")
+    page.evaluate("window.scrollTo({ top: 0, behavior: 'instant' })")
+    return falhas
+
+
+CHECAGENS = [checar_rolagem_horizontal, checar_topo_cabe,
+             checar_sem_esconder, checar_ancora_visivel]
 
 
 class _Silencioso(http.server.SimpleHTTPRequestHandler):
@@ -134,7 +274,12 @@ def main():
                 page.on("console", lambda m: erros.append(f"erro no console: {m.text}")
                         if m.type == "error" else None)
                 page.goto(url, wait_until="load")
+                # Com o movimento ligado, espera a montagem do topo acabar
+                # (2,25 s depois do DOMContentLoaded), para a captura mostrar
+                # o site pronto.
                 page.wait_for_timeout(300)
+                if args.js == "on" and _movimento_ligado(page):
+                    page.wait_for_timeout(2300)
                 page.screenshot(path=str(CAPTURAS / f"{nome}-{largura}.png"))
                 achados = list(erros)
                 for checar in CHECAGENS:

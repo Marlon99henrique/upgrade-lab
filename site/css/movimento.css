@@ -1,0 +1,51 @@
+/* =====================================================================
+   MOVIMENTO: o CSS das animações (Task 11).
+   Valores de docs/direcao-de-arte.md, seção "## Movimento".
+
+   Regra de ouro: este arquivo NUNCA esconde conteúdo por padrão. Os
+   estados iniciais das animações são postos pelo movimento.js (GSAP), na
+   hora. Uma regra que esconda alguma coisa só pode existir aqui se o
+   seletor começar com html.movimento-ligado.
+   ===================================================================== */
+
+/* ---------- Rolagem suave (Lenis) ----------
+   Regras do lenis.css 1.3.30 (MIT). Só valem com a classe "lenis", que o
+   Lenis põe no <html> quando liga. */
+html.lenis, html.lenis body { height: auto; }
+/* O Lenis faz a rolagem; o "smooth" do navegador por cima deixaria travado. */
+html.lenis.lenis-smooth { scroll-behavior: auto !important; }
+html.lenis.lenis-stopped { overflow: clip; }
+.lenis [data-lenis-prevent] { overscroll-behavior: contain; }
+.lenis.lenis-smooth iframe { pointer-events: none; }
+
+/* Alvo de âncora que recebeu o foco pelo movimento.js (tabindex="-1"):
+   o foco vai para a seção só para o Tab continuar dali, sem contorno
+   em volta da seção inteira. */
+html.movimento-ligado [data-alvo-ancora]:focus { outline: none; }
+
+/* ---------- Transição de página (índice <-> exemplos) ----------
+   O navegador cuida dela; sem suporte, a página abre normal. Cada tela do
+   topo divide o nome com o topo do seu exemplo (exemplos.css), e a tela
+   "vira" o site. 450 ms (curva de saída); a página que sai some em 200 ms. */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+
+  .tela--computador { view-transition-name: tela-arquitetura; }
+  .tela--navegador { view-transition-name: tela-catalogo; }
+  .tela--celular { view-transition-name: tela-servicos; }
+
+  ::view-transition-group(*) {
+    animation-duration: 450ms;
+    animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  ::view-transition-old(root) { animation-duration: 200ms; }
+  /* A tela e o topo do exemplo têm proporções diferentes: as duas fotos
+     preenchem a caixa que cresce, sem esticar. */
+  ::view-transition-old(tela-arquitetura), ::view-transition-new(tela-arquitetura),
+  ::view-transition-old(tela-catalogo), ::view-transition-new(tela-catalogo),
+  ::view-transition-old(tela-servicos), ::view-transition-new(tela-servicos) {
+    height: 100%;
+    object-fit: cover;
+    object-position: top;
+  }
+}
