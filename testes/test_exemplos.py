@@ -18,6 +18,7 @@ BASE = "https://marlon99henrique.github.io/upgrade-lab/"
 # pasta -> (chave da mensagem em CONFIG.mensagens, título da seção na direção de arte)
 EXEMPLOS = {
     "arquitetura": ("exemploArquitetura", "## Exemplo: arquitetura"),
+    "servicos": ("exemploServicos", "## Exemplo: serviços"),
 }
 
 
@@ -239,6 +240,88 @@ class TestArquitetura(unittest.TestCase):
         self.assertRegex(sec, r'data-wa="exemploArquitetura"[^>]*>\s*Quero um site assim')
         self.assertIn("Neste exemplo, o botão fala com a Upgrade Lab.", " ".join(sec.split()))
         self.assertNotRegex(sec, r"@|\(\d{2}\)|\d{4,5}-\d{4}")
+
+
+class TestServicos(unittest.TestCase):
+    """Prumo Fisioterapia e Pilates: página única que leva ao WhatsApp."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.html = ler("exemplos/servicos/index.html")
+        cls.p = analisar("exemplos/servicos/index.html")
+
+    def secao(self, ident):
+        m = re.search(r'<section\b[^>]*id="%s".*?</section>' % ident, self.html, re.S)
+        self.assertIsNotNone(m, f"falta a seção #{ident}")
+        return m.group(0)
+
+    def test_secoes(self):
+        ids = [a.get("id") for t, a in self.p.tags if t == "section"]
+        self.assertEqual(ids, ["inicio", "tratamentos", "avaliacao", "espaco",
+                               "horarios", "perguntas", "agendar"])
+
+    def test_cabecalho_com_botao(self):
+        cab = re.search(r"<header\b.*?</header>", self.html, re.S).group(0)
+        self.assertRegex(cab, r"<a\b[^>]*>\s*Agendar avaliação\s*</a>")
+
+    def test_topo(self):
+        h1 = re.search(r"<h1\b[^>]*>(.*?)</h1>", self.html, re.S).group(1)
+        self.assertEqual(" ".join(h1.split()), "Seu corpo em prumo.")
+        topo = self.secao("inicio")
+        self.assertRegex(topo, r'data-wa="exemploServicos"[^>]*>\s*Agendar avaliação\s*</a>')
+        # ao lado do primeiro botão que abre o WhatsApp, o aviso
+        self.assertIn("Neste exemplo, o botão fala com a Upgrade Lab.", " ".join(topo.split()))
+
+    def test_botoes_agendar_levam_ao_whatsapp_ou_a_ancora(self):
+        abertos = re.findall(r"(<a\b[^>]*>)\s*Agendar avaliação\s*</a>", self.html)
+        self.assertGreaterEqual(len(abertos), 3)
+        for tag in abertos:
+            self.assertTrue('data-wa="exemploServicos"' in tag or 'href="#agendar"' in tag, tag)
+
+    def test_tratamentos(self):
+        itens = re.findall(r"<h3\b[^>]*>(.*?)</h3>", self.secao("tratamentos"), re.S)
+        self.assertEqual([" ".join(x.split()) for x in itens],
+                         ["Fisioterapia", "Pilates em aparelhos", "Pilates no solo"])
+
+    def test_avaliacao_tres_passos(self):
+        sec = self.secao("avaliacao")
+        lista = re.search(r"<ol\b.*?</ol>", sec, re.S)
+        self.assertIsNotNone(lista, "os passos são uma lista ordenada")
+        self.assertEqual(len(re.findall(r"<li\b", lista.group(0))), 3)
+
+    def test_espaco_duas_fotos(self):
+        self.assertEqual(len(re.findall(r"<img\b", self.secao("espaco"))), 2)
+
+    def test_horarios_marcados_como_exemplo(self):
+        sec = self.secao("horarios")
+        pf = Pagina()
+        pf.feed(sec)
+        self.assertIn("exemplo", pf.texto_limpo.lower())
+        self.assertIn('data-wa="exemploServicos"', sec)
+
+    def test_tres_perguntas(self):
+        sec = self.secao("perguntas")
+        self.assertEqual(len(re.findall(r"<details\b", sec)), 3)
+        self.assertEqual(len(re.findall(r"<summary\b", sec)), 3)
+
+    def test_chamada_final(self):
+        sec = self.secao("agendar")
+        self.assertRegex(sec, r'data-wa="exemploServicos"[^>]*>\s*Agendar avaliação\s*</a>')
+
+    def test_nada_inventado(self):
+        pf = Pagina()
+        pf.feed(self.html)
+        texto = pf.texto_limpo.lower()
+        for proibido in ("r$", "crefito", "depoimento", "antes e depois", "garant",
+                         "pacientes atendidos", "anos de experiência", "★", "%"):
+            self.assertNotIn(proibido, texto)
+        # sem prometer cura e sem nome de profissional
+        self.assertNotRegex(texto, r"\bcura(r|mos)?\b|\bdra?\.\s")
+
+    def test_rodape_diz_que_e_ficticio(self):
+        rodape = re.search(r"<footer\b.*?</footer>", self.html, re.S).group(0)
+        self.assertIn("fictícia", rodape)
+        self.assertIn('href="../../"', rodape)
 
 
 if __name__ == "__main__":

@@ -29,6 +29,14 @@ linha nesta tabela.
 | `talude-sobre-prancheta-640.webp` | Talude (site de exemplo): Sobre | Jonathan Borba | https://unsplash.com/photos/architectural-blueprints-and-a-laptop-on-a-marble-desk-rn00OVh0gEI |
 | `talude-sobre-prancheta-980.webp` | Talude (site de exemplo): Sobre | Jonathan Borba | https://unsplash.com/photos/architectural-blueprints-and-a-laptop-on-a-marble-desk-rn00OVh0gEI |
 | `prumo-estudio-pilates-360.webp` | Prumo (fisioterapia e pilates): topo | Ahmet Kurt | https://unsplash.com/photos/a-room-filled-with-lots-of-different-types-of-equipment-2sXYx7sd-kg |
+| `prumo-topo-720.webp` | Prumo (site de exemplo): topo | Ahmet Kurt | https://unsplash.com/photos/a-room-filled-with-lots-of-different-types-of-equipment-2sXYx7sd-kg |
+| `prumo-topo-1200.webp` | Prumo (site de exemplo): topo | Ahmet Kurt | https://unsplash.com/photos/a-room-filled-with-lots-of-different-types-of-equipment-2sXYx7sd-kg |
+| `prumo-fisioterapia-640.webp` | Prumo (site de exemplo): Tratamentos | yury kirillov | https://unsplash.com/photos/a-man-getting-his-leg-examined-by-a-doctor-pbUWW-CBoqY |
+| `prumo-fisioterapia-1000.webp` | Prumo (site de exemplo): Tratamentos | yury kirillov | https://unsplash.com/photos/a-man-getting-his-leg-examined-by-a-doctor-pbUWW-CBoqY |
+| `prumo-espaco-acessorios-640.webp` | Prumo (site de exemplo): O espaço | Caroline Badran | https://unsplash.com/photos/gym-equipment-neatly-organized-on-a-wooden-wall-m56-PAdMhM0 |
+| `prumo-espaco-acessorios-1000.webp` | Prumo (site de exemplo): O espaço | Caroline Badran | https://unsplash.com/photos/gym-equipment-neatly-organized-on-a-wooden-wall-m56-PAdMhM0 |
+| `prumo-espaco-solo-640.webp` | Prumo (site de exemplo): O espaço | Jan Suchánek | https://unsplash.com/photos/three-women-doing-bridge-pose-yoga-Mlnt5avLxaY |
+| `prumo-espaco-solo-1000.webp` | Prumo (site de exemplo): O espaço | Jan Suchánek | https://unsplash.com/photos/three-women-doing-bridge-pose-yoga-Mlnt5avLxaY |
 | `ondalta-fone-destaque-480.webp` | Ondalta (catálogo): topo | Jason Leung | https://unsplash.com/photos/black-wireless-headphones-on-black-surface-xR4JHzr69Og |
 | `ondalta-fone-estudio-200.webp` | Ondalta (catálogo): produto | Jason Leung | https://unsplash.com/photos/black-headphones-on-black-surface-LiyzkHF8M3Q |
 | `ondalta-caixa-som-200.webp` | Ondalta (catálogo): produto | Tariq Mahmud Naim | https://unsplash.com/photos/a-white-speaker-sitting-on-top-of-a-black-table-QTsrvfTHvpA |
