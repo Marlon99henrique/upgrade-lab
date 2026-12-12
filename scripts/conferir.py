@@ -20,6 +20,7 @@ import sys
 import threading
 from functools import partial
 from pathlib import Path
+from urllib.parse import urlparse
 
 RAIZ = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(RAIZ / "testes"))
@@ -58,7 +59,7 @@ def checar_topo_cabe(page, url):
     """No índice: em 1366x768, título, texto e os dois botões aparecem sem
     rolar e não ficam embaixo das telas. Em 360 px, o título e o botão
     principal cabem num celular de 640 px de altura."""
-    if not url.endswith("/index.html"):
+    if urlparse(url).path != "/index.html":  # só o índice principal (não os exemplos)
         return []
     largura = page.evaluate("window.innerWidth")
     if largura not in (1366, 360):

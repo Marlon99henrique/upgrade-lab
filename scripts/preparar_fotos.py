@@ -9,7 +9,8 @@ Cada foto vem do Unsplash (licença livre). A lista FOTOS diz:
 - o nome do arquivo (sem o tamanho),
 - o endereço da imagem original,
 - as larguras que o site usa (o arquivo sai como <nome>-<largura>.webp),
-- o recorte opcional (esquerda, cima, direita, baixo, em fração da foto).
+- o recorte opcional (esquerda, cima, direita, baixo, em fração da foto),
+- a qualidade opcional do webp (padrão 78; 70 nas fotos de 1400 px ou mais).
 
 As larguras são o dobro do maior tamanho na tela (para telas retina).
 Para usar uma foto maior num site de exemplo (Tasks 7 a 9), some a
@@ -26,6 +27,8 @@ from PIL import Image
 RAIZ = Path(__file__).resolve().parent.parent
 PASTA = RAIZ / "site" / "img" / "exemplos"
 QUALIDADE = 78
+# Fotos grandes (topo do exemplo em tela cheia) saem um pouco mais leves.
+QUALIDADE_GRANDE = 70
 
 U = "https://images.unsplash.com/photo-"
 FOTOS = [
@@ -36,6 +39,23 @@ FOTOS = [
      "larguras": [360], "recorte": (0.0, 0.30, 1.0, 0.82)},
     {"nome": "talude-cozinha-concreto", "url": U + "1758565811430-3423f31396f9",
      "larguras": [360], "recorte": (0.0, 0.40, 1.0, 0.90)},
+    # Talude: o site de exemplo completo (site/exemplos/arquitetura/)
+    {"nome": "talude-topo", "url": U + "1748063578185-3d68121b11ff",
+     "larguras": [1600, 2400]},
+    {"nome": "talude-topo-retrato", "url": U + "1748063578185-3d68121b11ff",
+     "larguras": [800], "recorte": (0.30, 0.04, 0.88, 1.0)},
+    {"nome": "talude-projeto-encosta", "url": U + "1758565811178-6341e9999f48",
+     "larguras": [640, 1160], "recorte": (0.0, 0.06, 1.0, 0.94)},
+    {"nome": "talude-projeto-mirante", "url": U + "1774516534068-77422d9226e6",
+     "larguras": [640, 980]},
+    {"nome": "talude-projeto-varanda", "url": U + "1757524492552-d47a66a2b63e",
+     "larguras": [800, 1600], "recorte": (0.0, 0.10, 1.0, 0.944), "qualidade": 64},
+    {"nome": "talude-projeto-patio", "url": U + "1758565811430-3423f31396f9",
+     "larguras": [640, 980], "recorte": (0.0, 0.10, 1.0, 0.933)},
+    {"nome": "talude-projeto-ripa", "url": U + "1759435530019-10b2c9f0f315",
+     "larguras": [640, 980], "recorte": (0.05, 0.0, 0.5833, 1.0), "qualidade": 60},
+    {"nome": "talude-sobre-prancheta", "url": U + "1781888688940-5730c3fd5baf",
+     "larguras": [640, 980], "recorte": (0.0, 0.05, 1.0, 0.883)},
     # Prumo Fisioterapia e Pilates (exemplo de serviços)
     {"nome": "prumo-estudio-pilates", "url": U + "1717500252709-05a73fc4f1da",
      "larguras": [360], "recorte": (0.10, 0.0, 0.90, 1.0)},
@@ -53,8 +73,8 @@ FOTOS = [
 ]
 
 
-def baixar(url):
-    pedido = urllib.request.Request(url + "?w=2000&q=85&fm=jpg",
+def baixar(url, largura=2000):
+    pedido = urllib.request.Request(url + f"?w={max(2000, largura)}&q=85&fm=jpg",
                                     headers={"User-Agent": "Mozilla/5.0"})
     with urllib.request.urlopen(pedido, timeout=60) as resposta:
         return Image.open(io.BytesIO(resposta.read())).convert("RGB")
@@ -70,7 +90,7 @@ def main():
         destinos = [PASTA / f"{foto['nome']}-{w}.webp" for w in foto["larguras"]]
         if not args.refazer and all(d.exists() for d in destinos):
             continue
-        imagem = baixar(foto["url"])
+        imagem = baixar(foto["url"], max(foto["larguras"]) * 2)
         if foto.get("recorte"):
             e, c, d, b = foto["recorte"]
             w, h = imagem.size
@@ -78,7 +98,8 @@ def main():
         for largura, destino in zip(foto["larguras"], destinos):
             altura = round(imagem.height * largura / imagem.width)
             menor = imagem.resize((largura, altura), Image.LANCZOS)
-            menor.save(destino, "WEBP", quality=QUALIDADE, method=6)
+            qualidade = foto.get("qualidade") or (QUALIDADE_GRANDE if largura >= 1400 else QUALIDADE)
+            menor.save(destino, "WEBP", quality=qualidade, method=6)
             print(f"{destino.name}: {largura}x{altura}, {destino.stat().st_size // 1024} KB")
 
 

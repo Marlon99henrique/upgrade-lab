@@ -1,0 +1,115 @@
+/* =====================================================================
+   FAIXA DOS SITES DE EXEMPLO (compartilhada pelos três exemplos)
+   "Site de exemplo criado pela Upgrade Lab" + voltar + "Quero um site assim".
+   Usa a letra e as cores da Upgrade Lab (não as do exemplo), para ficar
+   claro que a faixa é nossa. Valores de docs/direcao-de-arte.md,
+   seção "Faixa dos exemplos (compartilhada)".
+   Sempre visível: nada aqui começa escondido.
+   ===================================================================== */
+
+@font-face {
+  font-family: "Manrope";
+  font-style: normal;
+  font-weight: 200 800;
+  font-display: swap;
+  src: url(../fonts/manrope-variavel.woff2) format("woff2");
+}
+
+/* Altura da faixa quando ela gruda no alto. O cabeçalho de cada exemplo
+   gruda logo abaixo dela: top: var(--altura-faixa). */
+:root { --altura-faixa: 0px; }
+
+.faixa-exemplo {
+  position: relative;
+  z-index: 60;
+  background: #101828;
+  color: #F7F8FA;
+  font-family: "Manrope", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+  font-size: 0.875rem;
+  font-weight: 400;
+  line-height: 1.4;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.faixa-exemplo__linha {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 16px;
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 10px clamp(1.25rem, 4vw, 2.5rem) 6px;
+}
+
+.faixa-exemplo__texto {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 1 1 100%;
+  margin: 0;
+}
+
+.faixa-exemplo__simbolo { flex: none; width: 16px; height: 16px; }
+
+.faixa-exemplo__acoes {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex: 1 1 100%;
+}
+
+.faixa-exemplo__voltar {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: #8FA8FF;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+.faixa-exemplo__voltar:hover { color: #F7F8FA; }
+
+.faixa-exemplo__botao {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 16px;
+  border-radius: 6px;
+  background: #315EF7;
+  color: #FFFFFF;
+  font-weight: 500;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.faixa-exemplo__botao:hover { background: #2447C7; }
+
+.faixa-exemplo a:focus-visible {
+  outline: 2px solid #8FA8FF;
+  outline-offset: 3px;
+}
+
+/* Computador e tablet largo: uma linha só, presa no alto. */
+@media (min-width: 720px) {
+  :root { --altura-faixa: 44px; }
+
+  .faixa-exemplo {
+    position: sticky;
+    top: 0;
+    height: 44px;
+  }
+  .faixa-exemplo__linha {
+    flex-wrap: nowrap;
+    height: 44px;
+    padding-block: 0;
+  }
+  .faixa-exemplo__texto { flex: 0 1 auto; }
+  .faixa-exemplo__acoes { flex: 1 1 auto; }
+  .faixa-exemplo__botao { min-height: 36px; }
+}
+
+/* Em tela de toque, o botão volta a ter 44 px. */
+@media (min-width: 720px) and (pointer: coarse) {
+  .faixa-exemplo__botao { min-height: 44px; }
+}

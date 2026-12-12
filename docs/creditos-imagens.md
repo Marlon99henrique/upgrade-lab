@@ -13,6 +13,21 @@ linha nesta tabela.
 | `talude-casa-noite-640.webp` | Talude (arquitetura): topo | Arthur BAUDRY | https://unsplash.com/photos/modern-house-exterior-glows-with-lights-4vioYQ9Nn9Y |
 | `talude-sala-concreto-360.webp` | Talude (arquitetura): projetos | Caroline Badran | https://unsplash.com/photos/modern-living-room-with-large-windows-overlooking-nature-aDtv0uDomA0 |
 | `talude-cozinha-concreto-360.webp` | Talude (arquitetura): projetos | Caroline Badran | https://unsplash.com/photos/modern-kitchen-and-dining-area-with-concrete-ceiling-z6IUJy2dnpg |
+| `talude-topo-1600.webp` | Talude (site de exemplo): topo, computador | Arthur BAUDRY | https://unsplash.com/photos/modern-house-exterior-glows-with-lights-4vioYQ9Nn9Y |
+| `talude-topo-2400.webp` | Talude (site de exemplo): topo, computador | Arthur BAUDRY | https://unsplash.com/photos/modern-house-exterior-glows-with-lights-4vioYQ9Nn9Y |
+| `talude-topo-retrato-800.webp` | Talude (site de exemplo): topo, celular | Arthur BAUDRY | https://unsplash.com/photos/modern-house-exterior-glows-with-lights-4vioYQ9Nn9Y |
+| `talude-projeto-encosta-640.webp` | Talude (site de exemplo): projeto Casa Encosta | Caroline Badran | https://unsplash.com/photos/modern-living-room-with-large-windows-overlooking-nature-aDtv0uDomA0 |
+| `talude-projeto-encosta-1160.webp` | Talude (site de exemplo): projeto Casa Encosta | Caroline Badran | https://unsplash.com/photos/modern-living-room-with-large-windows-overlooking-nature-aDtv0uDomA0 |
+| `talude-projeto-mirante-640.webp` | Talude (site de exemplo): projeto Casa Mirante | Neon Wang | https://unsplash.com/photos/modern-concrete-interior-with-large-windows-overlooking-landscape-vDubGhodBV8 |
+| `talude-projeto-mirante-980.webp` | Talude (site de exemplo): projeto Casa Mirante | Neon Wang | https://unsplash.com/photos/modern-concrete-interior-with-large-windows-overlooking-landscape-vDubGhodBV8 |
+| `talude-projeto-varanda-800.webp` | Talude (site de exemplo): projeto Casa Varanda | Michael Brown | https://unsplash.com/photos/modern-house-with-large-windows-at-dusk-cUoXTLVFQ9M |
+| `talude-projeto-varanda-1600.webp` | Talude (site de exemplo): projeto Casa Varanda | Michael Brown | https://unsplash.com/photos/modern-house-with-large-windows-at-dusk-cUoXTLVFQ9M |
+| `talude-projeto-patio-640.webp` | Talude (site de exemplo): projeto Casa Pátio | Caroline Badran | https://unsplash.com/photos/modern-kitchen-and-dining-area-with-concrete-ceiling-z6IUJy2dnpg |
+| `talude-projeto-patio-980.webp` | Talude (site de exemplo): projeto Casa Pátio | Caroline Badran | https://unsplash.com/photos/modern-kitchen-and-dining-area-with-concrete-ceiling-z6IUJy2dnpg |
+| `talude-projeto-ripa-640.webp` | Talude (site de exemplo): projeto Casa Ripa | Davide Russo | https://unsplash.com/photos/modern-wooden-house-with-a-large-window-and-car-Pg1H2LuUnG8 |
+| `talude-projeto-ripa-980.webp` | Talude (site de exemplo): projeto Casa Ripa | Davide Russo | https://unsplash.com/photos/modern-wooden-house-with-a-large-window-and-car-Pg1H2LuUnG8 |
+| `talude-sobre-prancheta-640.webp` | Talude (site de exemplo): Sobre | Jonathan Borba | https://unsplash.com/photos/architectural-blueprints-and-a-laptop-on-a-marble-desk-rn00OVh0gEI |
+| `talude-sobre-prancheta-980.webp` | Talude (site de exemplo): Sobre | Jonathan Borba | https://unsplash.com/photos/architectural-blueprints-and-a-laptop-on-a-marble-desk-rn00OVh0gEI |
 | `prumo-estudio-pilates-360.webp` | Prumo (fisioterapia e pilates): topo | Ahmet Kurt | https://unsplash.com/photos/a-room-filled-with-lots-of-different-types-of-equipment-2sXYx7sd-kg |
 | `ondalta-fone-destaque-480.webp` | Ondalta (catálogo): topo | Jason Leung | https://unsplash.com/photos/black-wireless-headphones-on-black-surface-xR4JHzr69Og |
 | `ondalta-fone-estudio-200.webp` | Ondalta (catálogo): produto | Jason Leung | https://unsplash.com/photos/black-headphones-on-black-surface-LiyzkHF8M3Q |

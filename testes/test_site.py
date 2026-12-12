@@ -207,9 +207,10 @@ class TestTodasAsPaginas(unittest.TestCase):
             for ref in refs:
                 if re.match(r"(https?:|mailto:|tel:|#|data:|javascript:)", ref):
                     continue
-                # Os 3 sites de exemplo nascem nas Tasks 7 a 9. Até a pasta
-                # exemplos/ existir, os links para ela ainda não podem ser conferidos.
-                if ref.startswith("exemplos/") and not (SITE / "exemplos").exists():
+                # Os 3 sites de exemplo nascem nas Tasks 7 a 9. Enquanto a pasta
+                # de um exemplo não existir, o link para ele ainda não pode ser
+                # conferido. (Sai na Task 9, quando os três existirem.)
+                if ref.startswith("exemplos/") and not (SITE / ref.split("/")[0] / ref.split("/")[1]).exists():
                     continue
                 alvo = (pag.parent / ref.split("#")[0].split("?")[0]).resolve()
                 self.assertTrue(alvo.exists(), f"{pag.name}: {ref} não existe")
