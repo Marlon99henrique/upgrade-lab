@@ -264,6 +264,21 @@ class TestServicos(unittest.TestCase):
         cab = re.search(r"<header\b.*?</header>", self.html, re.S).group(0)
         self.assertRegex(cab, r"<a\b[^>]*>\s*Agendar avaliação\s*</a>")
 
+    def test_menu_do_celular_sem_js(self):
+        """Abaixo de 1024 px: <details class="menu"> com <summary> e as cinco âncoras."""
+        cab = re.search(r"<header\b.*?</header>", self.html, re.S).group(0)
+        menu = re.search(r'<details\b[^>]*class="menu"[^>]*>.*?</details>', cab, re.S)
+        self.assertIsNotNone(menu, 'o cabeçalho precisa de <details class="menu">')
+        menu = menu.group(0)
+        self.assertRegex(menu, r"<summary\b[^>]*>.*?Menu.*?</summary>", )
+        alvos = re.findall(r'<a\b[^>]*href="(#[^"]+)"', menu)
+        self.assertEqual(alvos, ["#tratamentos", "#avaliacao", "#espaco", "#horarios", "#perguntas"])
+        # o botão de agendar continua na barra, fora do menu
+        fora = cab.replace(menu, "")
+        self.assertRegex(fora, r"<a\b[^>]*>\s*Agendar avaliação\s*</a>")
+        css = ler("exemplos/servicos/estilo.css")
+        self.assertRegex(css, r"\.menu summary\s*{[^}]*min-height:\s*44px")
+
     def test_topo(self):
         h1 = re.search(r"<h1\b[^>]*>(.*?)</h1>", self.html, re.S).group(1)
         self.assertEqual(" ".join(h1.split()), "Seu corpo em prumo.")

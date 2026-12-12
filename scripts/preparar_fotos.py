@@ -65,7 +65,7 @@ FOTOS = [
     {"nome": "prumo-fisioterapia", "url": U + "1649751361457-01d3a696c7e6",
      "larguras": [640, 1000], "recorte": (0.0, 0.0, 0.94, 1.0)},
     {"nome": "prumo-espaco-acessorios", "url": U + "1771270786606-f5a0e57db762",
-     "larguras": [640, 1000], "recorte": (0.0, 0.0, 1.0, 0.80)},
+     "larguras": [640, 1000], "recorte": (0.28, 0.24, 0.97, 0.80)},
     {"nome": "prumo-espaco-solo", "url": U + "1763403921315-f2ef8697199f",
      "larguras": [640, 1000], "recorte": (0.0, 0.05, 1.0, 0.95)},
     # Ondalta (exemplo de catálogo)
