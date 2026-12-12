@@ -1,7 +1,9 @@
 /* =====================================================================
    FUNÇÕES DO WHATSAPP
-   Montam o link wa.me e a mensagem do formulário. Não mexem na página;
-   quem usa estas funções é o main.js.
+   Montam o link wa.me e a mensagem do formulário. As funções de texto
+   não mexem na página. Só aplicarLinksWhatsApp mexe no DOM: troca o href
+   de todo a[data-wa] usando o CONFIG (o main.js e os sites de exemplo
+   chamam).
    ===================================================================== */
 
 /**
@@ -36,8 +38,8 @@ function montarMensagemFormulario({ nome = '', negocio = '', precisa = '' }) {
   if (!nome || !negocio) return null;
   // Se a pessoa já terminou com ponto, não repete o ponto.
   const fimEmpresa = /[.!?]$/.test(negocio) ? '' : '.';
-  let mensagem = `Olá! Meu nome é ${nome}. Minha empresa: ${negocio}${fimEmpresa}`;
-  if (precisa) mensagem += ` O que está tomando o meu tempo: ${precisa}`;
+  let mensagem = `Olá! Vi o site da Upgrade Lab. Meu nome é ${nome}. Minha empresa: ${negocio}${fimEmpresa}`;
+  if (precisa) mensagem += ` O que preciso no site: ${precisa}`;
   return mensagem;
 }
 
@@ -51,17 +53,30 @@ function partesDaPrevia({ nome = '', negocio = '', precisa = '' }) {
   nome = nome.trim();
   negocio = negocio.trim();
   precisa = precisa.trim();
-  const partes = [{ texto: 'Olá! Meu nome é ' }];
+  const partes = [{ texto: 'Olá! Vi o site da Upgrade Lab. Meu nome é ' }];
   partes.push(nome ? { texto: nome } : { texto: 'seu nome', vazio: true });
   partes.push({ texto: '. Minha empresa: ' });
   partes.push(negocio ? { texto: negocio } : { texto: 'sua empresa', vazio: true });
   // Mesmo cuidado da mensagem: se a pessoa já terminou com ponto, não repete.
   if (!negocio || !/[.!?]$/.test(negocio)) partes.push({ texto: '.' });
-  if (precisa) partes.push({ texto: ' O que está tomando o meu tempo: ' + precisa });
+  if (precisa) partes.push({ texto: ' O que preciso no site: ' + precisa });
   return partes;
+}
+
+/**
+ * Troca o href de todo a[data-wa] dentro de `raiz` pelo link montado com
+ * CONFIG (número e mensagem). Chave sem mensagem usa a mensagem "padrao".
+ */
+function aplicarLinksWhatsApp(raiz = document) {
+  raiz.querySelectorAll('a[data-wa]').forEach((link) => {
+    const mensagem = CONFIG.mensagens[link.dataset.wa] || CONFIG.mensagens.padrao;
+    link.href = montarLinkWhatsApp(CONFIG.geral.whatsapp, mensagem);
+    link.target = '_blank';
+    link.rel = 'noopener';
+  });
 }
 
 // Linha usada só pelos testes (no navegador ela não faz nada).
 if (typeof module !== 'undefined') {
-  module.exports = { limparNumero, montarLinkWhatsApp, montarMensagemFormulario, partesDaPrevia };
+  module.exports = { limparNumero, montarLinkWhatsApp, montarMensagemFormulario, partesDaPrevia, aplicarLinksWhatsApp };
 }

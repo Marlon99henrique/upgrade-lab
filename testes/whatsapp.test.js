@@ -11,6 +11,7 @@ const {
   montarLinkWhatsApp,
   montarMensagemFormulario,
   partesDaPrevia,
+  aplicarLinksWhatsApp,
 } = require(path.join(SITE, 'js', 'whatsapp.js'));
 const CONFIG = require(path.join(SITE, 'js', 'config.js'));
 const CHAVES = ['padrao', 'flutuante', 'servicos', 'assinatura', 'simulador', 'final',
@@ -51,21 +52,21 @@ test('montarLinkWhatsApp: codifica acentos, &, ? e emoji', () => {
 test('montarMensagemFormulario: sem "precisa", termina na empresa', () => {
   assert.equal(
     montarMensagemFormulario({ nome: ' Ana ', negocio: 'clínica odontológica', precisa: '' }),
-    'Olá! Meu nome é Ana. Minha empresa: clínica odontológica.'
+    'Olá! Vi o site da Upgrade Lab. Meu nome é Ana. Minha empresa: clínica odontológica.'
   );
 });
 
-test('montarMensagemFormulario: com "precisa", conta o que toma o tempo', () => {
+test('montarMensagemFormulario: com "precisa", conta o que precisa no site', () => {
   assert.equal(
     montarMensagemFormulario({ nome: 'Ana', negocio: 'clínica odontológica', precisa: ' demoro para confirmar consultas no WhatsApp ' }),
-    'Olá! Meu nome é Ana. Minha empresa: clínica odontológica. O que está tomando o meu tempo: demoro para confirmar consultas no WhatsApp'
+    'Olá! Vi o site da Upgrade Lab. Meu nome é Ana. Minha empresa: clínica odontológica. O que preciso no site: demoro para confirmar consultas no WhatsApp'
   );
 });
 
 test('montarMensagemFormulario: não repete o ponto se a pessoa já digitou', () => {
   assert.equal(
     montarMensagemFormulario({ nome: 'Ana', negocio: 'Reforlar.', precisa: '' }),
-    'Olá! Meu nome é Ana. Minha empresa: Reforlar.'
+    'Olá! Vi o site da Upgrade Lab. Meu nome é Ana. Minha empresa: Reforlar.'
   );
 });
 
@@ -133,10 +134,39 @@ test('partesDaPrevia: sem "precisa", termina na empresa, igual à mensagem', () 
 test('partesDaPrevia: campo vazio vira marcador "seu nome" / "sua empresa"', () => {
   const partes = partesDaPrevia({ nome: '', negocio: '  ', precisa: '' });
   assert.deepEqual(partes.filter((p) => p.vazio).map((p) => p.texto), ['seu nome', 'sua empresa']);
-  assert.equal(juntar(partes), 'Olá! Meu nome é seu nome. Minha empresa: sua empresa.');
+  assert.equal(juntar(partes), 'Olá! Vi o site da Upgrade Lab. Meu nome é seu nome. Minha empresa: sua empresa.');
 });
 
 test('partesDaPrevia: o que a pessoa digita fica num pedaço só (nunca vira HTML)', () => {
   const partes = partesDaPrevia({ nome: '<b>Ana</b>', negocio: 'x', precisa: '' });
   assert.ok(partes.some((p) => p.texto === '<b>Ana</b>' && !p.vazio));
+});
+
+test('montarMensagemFormulario: HTML digitado sai literal; o link codifica', () => {
+  const m = montarMensagemFormulario({ nome: '<b>Ana</b>', negocio: 'x', precisa: '' });
+  assert.ok(m.includes('<b>Ana</b>'));
+  assert.ok(montarLinkWhatsApp('61981788041', m).includes(encodeURIComponent('<b>Ana</b>')));
+});
+
+test('partesDaPrevia juntada é igual à mensagem em 5 combinações', () => {
+  const combos = [
+    { nome: 'Ana', negocio: 'Loja', precisa: '' },
+    { nome: 'Ana', negocio: 'Loja.', precisa: 'um site' },
+    { nome: ' Ana ', negocio: ' Loja ', precisa: ' um site bonito ' },
+    { nome: 'Ana', negocio: 'Loja!', precisa: '' },
+    { nome: '<i>A</i>', negocio: 'B?', precisa: 'x. y' },
+  ];
+  for (const c of combos) assert.equal(juntar(partesDaPrevia(c)), montarMensagemFormulario(c));
+});
+
+test('aplicarLinksWhatsApp: troca href, target e rel de cada a[data-wa]', () => {
+  const link = (chave) => ({ dataset: { wa: chave }, href: '', target: '', rel: '' });
+  const a = link('final');
+  const b = link('chave-que-nao-existe');
+  globalThis.CONFIG = CONFIG;
+  aplicarLinksWhatsApp({ querySelectorAll: (sel) => (sel === 'a[data-wa]' ? [a, b] : []) });
+  assert.equal(a.href, montarLinkWhatsApp(CONFIG.geral.whatsapp, CONFIG.mensagens.final));
+  assert.equal(b.href, montarLinkWhatsApp(CONFIG.geral.whatsapp, CONFIG.mensagens.padrao));
+  assert.equal(a.target, '_blank');
+  assert.equal(a.rel, 'noopener');
 });

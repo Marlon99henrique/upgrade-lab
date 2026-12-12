@@ -134,7 +134,7 @@ class TestIndice(unittest.TestCase):
             self.assertIn(ini, self.html, ini)
             self.assertIn(fim, self.html, fim)
             self.assertLess(self.html.index(ini), self.html.index(fim), x)
-        self.assertRegex(self.html, r'<section[^>]*id="projetos"[^>]*\bhidden\b')
+        self.assertNotRegex(self.html, r'<section[^>]*id="projetos"[^>]*\bhidden\b')
 
     def test_menu(self):
         nav = re.search(r'<nav[^>]*id="menu-principal"[^>]*>(.*?)</nav>', self.html, re.S).group(1)
@@ -401,6 +401,7 @@ class TestConteudo(unittest.TestCase):
         self.assertTrue(p.todas("h2"))
         self.assertNotRegex(p.texto_limpo, r"\d\s*%")
         self.assertGreater(len(p.texto_limpo), 200)
+        self.assertNotIn("quase todo", p.texto_limpo)
 
     def test_ctas_whatsapp(self):
         p = analisar("index.html")
@@ -453,8 +454,14 @@ class TestConteudo(unittest.TestCase):
         self.assertTrue(fotos[0].get("alt", "").strip())
         self.assertIn("Fundador da Upgrade Lab", p.texto_limpo)
 
-    def test_projetos_escondido_e_cartoes(self):
-        self.assertRegex(self.html, r'<section[^>]*id="projetos"[^>]*\bhidden\b')
+    def test_projetos_visivel_e_cartoes(self):
+        # Sem JS a seção aparece (o link do menu não pode ser um beco sem saída);
+        # o main.js só a esconde quando mostrarPortfolio é false.
+        self.assertNotRegex(self.html, r'<section[^>]*id="projetos"[^>]*\bhidden\b')
+        js = ler("js/main.js")
+        self.assertIn("mostrarPortfolio", js)
+        self.assertIn("data-depende", js)
+        self.assertIn("hidden", js)
         sec = _secao_html(self.html, "projetos")
         self.assertIn('class="vitrine"', sec)
         self.assertEqual(len(re.findall(r'<article\b[^>]*class="[^"]*\bprojeto\b', sec)), 2)
@@ -475,6 +482,18 @@ class TestConteudo(unittest.TestCase):
         self.assertIn('class="previa"', sec)
         p = _secao("contato")
         self.assertTrue([a for a in p.todas("a") if a.get("data-wa") == "final"])
+
+    def test_previa_estatica_comeca_com_vi_o_site(self):
+        sec = _secao_html(self.html, "contato")
+        m = re.search(r'<p class="previa__balao" data-previa>(.*?)</p>', sec, re.S)
+        self.assertTrue(m)
+        self.assertTrue(m.group(1).startswith("Olá! Vi o site da Upgrade Lab. Meu nome é"), m.group(1))
+
+    def test_erros_por_campo_com_aria_describedby(self):
+        sec = _secao_html(self.html, "contato")
+        for campo, erro in (("campo-nome", "erro-nome"), ("campo-negocio", "erro-negocio")):
+            self.assertRegex(sec, r'<input\b(?=[^>]*id="%s")(?=[^>]*aria-describedby="%s")[^>]*>' % (campo, erro))
+            self.assertRegex(sec, r'<p\b(?=[^>]*id="%s")(?=[^>]*class="form-erro")[^>]*></p>' % erro)
 
     def test_sem_brasilia_como_limite(self):
         html = ler("index.html")
@@ -597,6 +616,57 @@ class TestTopo(unittest.TestCase):
             for a in analisar(pag.relative_to(SITE).as_posix()).todas("img"):
                 self.assertTrue(a.get("width") and a.get("height"),
                                 f"{pag.name}: <img src={a.get('src')}> sem width/height")
+
+
+# ---------------------------------------------------------------- Task 6
+class TestSemJavaScript(unittest.TestCase):
+    """O site precisa continuar usável se o JavaScript falhar."""
+
+    def test_topo_nao_fica_fixo_sem_js_no_celular(self):
+        css = ler("css/estilo.css")
+        self.assertRegex(css, r"\.sem-js \.topo\s*{[^}]*position:\s*(static|absolute)")
+        self.assertRegex(css, r"\.sem-js \.topo__linha\s*{[^}]*flex-wrap:\s*wrap")
+
+    def test_formulario_escondido_sem_js_e_link_direto_visivel(self):
+        css = ler("css/estilo.css")
+        self.assertRegex(css, r"\.sem-js \.formulario\s*{[^}]*display:\s*none")
+        self.assertRegex(css, r"\.sem-js \.previa\s*{[^}]*display:\s*none")
+        sec = _secao_html(ler("index.html"), "contato")
+        link = re.search(r'<a\b[^>]*data-wa="final"[^>]*>', sec).group(0)
+        self.assertNotIn("hidden", link)
+        self.assertNotRegex(css, r"\.sem-js[^{]*\[data-wa\][^{]*{[^}]*display:\s*none")
+
+    def test_sem_js_so_sai_depois_de_tudo_iniciar(self):
+        js = ler("js/main.js")
+        corpo = js[js.index("function iniciar()"):]
+        corpo = corpo[:corpo.index(chr(10) + "}" + chr(10))]
+        self.assertGreater(corpo.index("remove('sem-js')"), corpo.index("preencherAno"),
+                           "a classe sem-js deve sair só no fim do iniciar()")
+        self.assertIn("try", corpo, "cada parte deve rodar protegida (try/catch)")
+        for parte in ("aplicarLinksWhatsApp", "iniciarMenu", "iniciarBotaoFlutuante",
+                      "iniciarPortfolio", "iniciarFormulario", "iniciarPrevia"):
+            self.assertIn(parte, corpo)
+
+
+class TestScriptsEPrevia(unittest.TestCase):
+    def test_previa_usa_textContent(self):
+        js = ler("js/main.js")
+        self.assertNotIn("innerHTML", js)
+        self.assertNotIn("insertAdjacentHTML", js)
+
+    def test_scripts_classicos(self):
+        html = ler("index.html")
+        for tag in re.findall(r"<script\b[^>]*\bsrc=[^>]*>", html):
+            self.assertNotIn("module", tag)
+            self.assertIn("defer", tag)
+        for nome in ("js/main.js", "js/whatsapp.js", "js/config.js"):
+            js = ler(nome)
+            self.assertNotRegex(js, r"(?m)^\s*(import|export)\s")
+
+    def test_flutuante_so_se_desloca(self):
+        js = ler("js/main.js")
+        self.assertIn("data-escondido", js)
+        self.assertIn("inert", js)
 
 
 if __name__ == "__main__":

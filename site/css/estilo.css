@@ -559,6 +559,10 @@ section[id] { scroll-margin-top: calc(var(--altura-cabecalho) + 16px); }
 .form-erro { min-height: 0; color: #B42318 !important; font-weight: 600; }
 .form-erro:empty { display: none; }
 .previa { color: var(--cor-off-white); }
+/* Sem JavaScript o formulário e a prévia não funcionam: fica só o link direto do WhatsApp */
+.sem-js .formulario { display: none; }
+.sem-js .previa { display: none; }
+.campo input[aria-invalid="true"] { border-color: #B42318; }
 .previa__rotulo { margin-bottom: var(--espaco-3); color: var(--cor-apoio-escuro); font-size: var(--fs-pequeno); }
 .previa__balao {
   margin: 0; padding: var(--espaco-4) var(--espaco-5); max-width: 46ch;

@@ -266,7 +266,7 @@
             <h2 data-entrada="mascara">Quem procura o seu negócio precisa te achar</h2>
           </div>
           <div class="porque__texto" data-entrada="subir">
-            <p class="texto-destaque">Hoje, quase todo cliente começa a busca no Google. Se ele procura a sua empresa e não encontra nada, ele segue para quem aparece.</p>
+            <p class="texto-destaque">Hoje, muita gente começa a busca no Google. Se ele procura a sua empresa e não encontra nada, ele segue para quem aparece.</p>
             <p>Só ter Instagram ajuda, mas sozinho não passa confiança. Falta um lugar que seja seu: com o que você faz, como te chamar e tudo no ar, organizado, a qualquer hora.</p>
           </div>
         </div>
@@ -417,9 +417,9 @@
     <!-- ===== FIM: ASSINATURA ===== -->
 
     <!-- ===== SEÇÃO: PROJETOS ===== -->
-    <section class="secao secao--escura" id="projetos" hidden>
-      <!-- Fica escondida (hidden) até o config.js liberar: mostrarPortfolio.
-           Só trabalho real, no ar. NUNCA coloque números ou clientes inventados aqui. -->
+    <section class="secao secao--escura" id="projetos">
+      <!-- Aparece por padrão (sem JS também). O main.js a esconde só se
+           CONFIG.upgradeLab.mostrarPortfolio for false. Só trabalho real, no ar. NUNCA coloque números ou clientes inventados aqui. -->
       <div class="container">
         <h2 data-entrada="mascara">Trabalhos reais, no ar</h2>
         <p class="texto-destaque">Sites que você pode abrir e conferir agora.</p>
@@ -531,17 +531,18 @@
           <form class="formulario" id="form-contato" novalidate>
             <div class="campo">
               <label for="campo-nome">Seu nome</label>
-              <input id="campo-nome" name="nome" type="text" autocomplete="name" required>
+              <input id="campo-nome" name="nome" type="text" autocomplete="name" required aria-describedby="erro-nome">
+              <p class="form-erro" id="erro-nome" aria-live="polite"></p>
             </div>
             <div class="campo">
               <label for="campo-negocio">Nome da empresa</label>
-              <input id="campo-negocio" name="negocio" type="text" autocomplete="organization" required>
+              <input id="campo-negocio" name="negocio" type="text" autocomplete="organization" required aria-describedby="erro-negocio">
+              <p class="form-erro" id="erro-negocio" aria-live="polite"></p>
             </div>
             <div class="campo">
               <label for="campo-precisa">O que você precisa no site? <span class="campo__opcional">(opcional)</span></label>
               <textarea id="campo-precisa" name="precisa" rows="3" placeholder="Ex.: mostrar meus serviços e receber pedidos de orçamento"></textarea>
             </div>
-            <p class="form-erro" aria-live="polite"></p>
             <button class="botao" type="submit">Enviar pelo WhatsApp <svg class="botao__seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></button>
             <p class="formulario__nota">Nada fica guardado no site: o formulário só abre o WhatsApp.</p>
           </form>
@@ -549,7 +550,7 @@
                É uma cópia do formulário, por isso fica fora da leitura do leitor de tela. -->
           <div class="previa" aria-hidden="true">
             <p class="previa__rotulo">A mensagem vai chegar assim no WhatsApp:</p>
-            <p class="previa__balao" data-previa>Olá! Meu nome é <span class="previa__vazio">seu nome</span>. Minha empresa: <span class="previa__vazio">sua empresa</span>.</p>
+            <p class="previa__balao" data-previa>Olá! Vi o site da Upgrade Lab. Meu nome é <span class="previa__vazio">seu nome</span>. Minha empresa: <span class="previa__vazio">sua empresa</span>.</p>
           </div>
         </div>
       </div>

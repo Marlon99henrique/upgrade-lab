@@ -26,7 +26,7 @@ sys.path.insert(0, str(RAIZ / "testes"))
 from comum import SITE, paginas_html  # noqa: E402
 
 CAPTURAS = RAIZ / "testes" / "capturas"
-LARGURAS = [(360, 800), (390, 800), (768, 800), (1366, 768), (1440, 900), (1920, 900)]
+LARGURAS = [(320, 800), (360, 800), (390, 800), (768, 800), (1366, 768), (1440, 900), (1920, 900)]
 
 
 def checar_rolagem_horizontal(page, url):
