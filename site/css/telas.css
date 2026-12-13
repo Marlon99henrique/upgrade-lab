@@ -398,8 +398,8 @@
   --sim-fundo: #101828; --sim-texto: #F7F8FA; --sim-apoio: #A4AEC0;
   --sim-bloco: rgba(255, 255, 255, 0.07); --sim-barra: #1D2639; --sim-icone: #F7F8FA;
 }
-/* Branco não passa no verde nem no dourado: texto navy */
-.simulador__tela[data-cor="verde"], .simulador__tela[data-cor="dourado"] { --sim-botao-texto: #101828; }
+/* Branco não passa no verde: texto navy */
+.simulador__tela[data-cor="verde"] { --sim-botao-texto: #101828; }
 .simulador__tela[data-tema="escuro"][data-cor="vinho"],
 .simulador__tela[data-tema="escuro"][data-cor="grafite"] { --sim-botao-borda: rgba(247, 248, 250, 0.35); }
 

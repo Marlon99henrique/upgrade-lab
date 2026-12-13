@@ -133,6 +133,9 @@ section[id] { scroll-margin-top: calc(var(--altura-cabecalho) + 16px); }
 .topo__menu-botao { display: none; }
 .topo__nav {
   display: flex; align-items: center; gap: var(--espaco-6);
+  /* zera o visual padrão do popover (no computador a lista fica em linha) */
+  position: static; inset: auto; width: auto; height: auto; margin: 0; padding: 0;
+  border: 0; background: none; color: inherit; overflow: visible;
 }
 .topo__nav ul {
   display: flex; align-items: center; gap: var(--espaco-5);
@@ -144,66 +147,54 @@ section[id] { scroll-margin-top: calc(var(--altura-cabecalho) + 16px); }
 }
 .topo__nav ul a:hover { color: var(--cor-azul); }
 
-/* Menu do celular: botão "Menu" e lista que abre debaixo do cabeçalho */
+/* Menu do celular: botão "Menu" e lista que abre debaixo do cabeçalho.
+   Usa o atributo nativo popover: o próprio navegador abre e fecha a lista
+   (botão, Esc e toque fora), sem precisar do main.js. Se o navegador não
+   conhece popover, o botão some e os links ficam sempre visíveis, em linha. */
 @media (max-width: 899px) {
-  .topo__menu-botao {
-    display: inline-flex; align-items: center; gap: var(--espaco-2);
-    min-width: 44px; min-height: 44px; padding: 0 var(--espaco-4);
-    font: inherit; font-weight: 500; color: var(--cor-grafite);
-    background: none; border: 1px solid var(--cor-borda); border-radius: var(--raio);
-    cursor: pointer;
-  }
-  .topo__menu-icone,
-  .topo__menu-icone::before,
-  .topo__menu-icone::after {
-    display: block; width: 18px; height: 2px; background: currentColor;
-    border-radius: 1px;
-  }
-  .topo__menu-icone { position: relative; }
-  .topo__menu-icone::before, .topo__menu-icone::after { content: ""; position: absolute; left: 0; }
-  .topo__menu-icone::before { top: -6px; }
-  .topo__menu-icone::after { top: 6px; }
-
+  .topo__linha { flex-wrap: wrap; padding-block: var(--espaco-3); }
   .topo__nav {
-    position: absolute; left: 0; right: 0; top: 100%;
-    flex-direction: column; align-items: stretch; gap: 0;
-    padding: var(--espaco-2) var(--margem-lateral) var(--espaco-5);
-    background: var(--cor-off-white);
-    border-bottom: 1px solid var(--cor-borda);
-    max-height: calc(100vh - var(--altura-cabecalho)); overflow-y: auto;
+    flex-basis: 100%; flex-wrap: wrap; gap: var(--espaco-3) var(--espaco-5);
   }
-  .topo__nav ul { flex-direction: column; align-items: stretch; gap: 0; }
-  .topo__nav ul li { border-bottom: 1px solid var(--cor-borda); }
-  .topo__nav ul a { display: flex; align-items: center; min-height: 56px; padding-block: 0; }
-  .topo__nav .botao { margin-top: var(--espaco-5); }
-
-  /* Menu fechado só existe com JavaScript: sem ele, a lista fica aberta */
-  html:not(.sem-js) .topo__nav:not(.aberto) { display: none; }
+  .topo__nav ul { flex-wrap: wrap; gap: 0 var(--espaco-5); }
+  .topo__nav ul a { min-height: 44px; }
 }
+@supports selector(:popover-open) {
+  @media (max-width: 899px) {
+    .topo__linha { flex-wrap: nowrap; padding-block: 0; }
+    .topo__menu-botao {
+      display: inline-flex; align-items: center; gap: var(--espaco-2);
+      min-width: 44px; min-height: 44px; padding: 0 var(--espaco-4);
+      font: inherit; font-weight: 500; color: var(--cor-grafite);
+      background: none; border: 1px solid var(--cor-borda); border-radius: var(--raio);
+      cursor: pointer;
+    }
+    .topo__menu-icone,
+    .topo__menu-icone::before,
+    .topo__menu-icone::after {
+      display: block; width: 18px; height: 2px; background: currentColor;
+      border-radius: 1px;
+    }
+    .topo__menu-icone { position: relative; }
+    .topo__menu-icone::before, .topo__menu-icone::after { content: ""; position: absolute; left: 0; }
+    .topo__menu-icone::before { top: -6px; }
+    .topo__menu-icone::after { top: 6px; }
 
-/* Sem JavaScript: cabeçalho comum (não fixa), menu aberto e em linha */
-.sem-js .topo { position: static; }
-.sem-js .topo__menu-botao { display: none; }
-@media (max-width: 899px) {
-  .sem-js .topo__linha { flex-wrap: wrap; padding-block: var(--espaco-3); }
-  .sem-js .topo__nav {
-    position: static; flex-direction: row; flex-wrap: wrap; align-items: center;
-    flex-basis: 100%; padding: 0; border: 0; gap: var(--espaco-3) var(--espaco-5);
-    max-height: none; overflow: visible; background: none;
+    .topo__nav {
+      position: fixed; inset: var(--altura-cabecalho) 0 auto 0;
+      width: auto; height: auto; margin: 0; flex-basis: auto;
+      flex-direction: column; align-items: stretch; gap: 0;
+      padding: var(--espaco-2) var(--margem-lateral) var(--espaco-5);
+      background: var(--cor-off-white); color: inherit;
+      border: 0; border-bottom: 1px solid var(--cor-borda);
+      max-height: calc(100vh - var(--altura-cabecalho)); overflow-y: auto;
+    }
+    .topo__nav:not(:popover-open) { display: none; }
+    .topo__nav ul { flex-direction: column; align-items: stretch; gap: 0; }
+    .topo__nav ul li { border-bottom: 1px solid var(--cor-borda); }
+    .topo__nav ul a { display: flex; align-items: center; min-height: 56px; padding-block: 0; }
+    .topo__nav .botao { margin-top: var(--espaco-5); }
   }
-  .sem-js .topo__nav ul { flex-direction: row; flex-wrap: wrap; gap: 0 var(--espaco-5); }
-  .sem-js .topo__nav ul li { border: 0; }
-  .sem-js .topo__nav ul a { min-height: 44px; }
-  .sem-js .topo__nav .botao { margin-top: 0; }
-}
-/* Com o JavaScript ligado no navegador, o menu já nasce fechado, antes do
-   main.js tirar o sem-js. Assim o topo não "pula" 160 px quando a página
-   termina de carregar (era o único salto de layout do celular).
-   Com o JavaScript desligado (scripting: none), vale o bloco acima. */
-@media (max-width: 899px) and (scripting: enabled) {
-  .topo__nav:not(.aberto) { display: none; }
-  .sem-js .topo__menu-botao { display: inline-flex; }
-  .sem-js .topo__linha { flex-wrap: nowrap; padding-block: 0; }
 }
 
 /* ---------- Botões e links ---------- */
@@ -768,5 +759,5 @@ section[id] { scroll-margin-top: calc(var(--altura-cabecalho) + 16px); }
 .amostra--azul { background: #315EF7; }
 .amostra--verde { background: #0F9D6E; color: var(--cor-navy); }
 .amostra--vinho { background: #9B2C4A; }
-.amostra--dourado { background: #B8892B; color: var(--cor-navy); }
+.amostra--petroleo { background: #0E7490; }
 .amostra--grafite { background: #343A46; }

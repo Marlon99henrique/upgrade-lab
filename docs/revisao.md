@@ -98,3 +98,7 @@ A skill `impeccable` não está instalada nesta máquina. A revisão foi feita c
 - `node --test testes/`: `fail 0`.
 - `python scripts/conferir.py` (normal, `--movimento off` e `--js off`), de 320 a 1920 px, agora com 1280: `Tudo certo.` nos três.
 - Capturas olhadas: índice em 390 e 1366, catálogo em 390, vitrine em 1280. Nenhum erro no console.
+
+## Correções finais (2026-12-12)
+- "Dourado" #B8892B trocado por "Petróleo" #0E7490 (azul-esverdeado; branco sobre ele dá 5,4:1). Vinho já existia no simulador, por isso não foi repetido.
+- Menu do celular agora é nativo (atributo popover): abre e fecha sem o main.js.

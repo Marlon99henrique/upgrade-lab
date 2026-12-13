@@ -179,3 +179,22 @@ html.movimento-ligado .etapa-mini .etapa-mini__tela {
    largura, para nunca haver rolagem para o lado. */
 html.movimento-ligado #projetos { overflow-x: clip; }
 html.movimento-ligado .vitrine .projeto__tela { backface-visibility: hidden; }
+
+/* ---------- Impressão ----------
+   Ao imprimir (Ctrl+P), tudo que a animação deixou escondido aparece. Os
+   estados iniciais da animação ficam em estilo "inline", por isso o !important. */
+@media print {
+  html.movimento-ligado main *,
+  html.movimento-ligado footer * {
+    opacity: 1 !important; visibility: visible !important;
+    clip-path: none !important; filter: none !important;
+  }
+  html.movimento-ligado [data-entrada],
+  html.movimento-ligado .telas__linhas [data-linha],
+  html.movimento-ligado .tela-montagem * {
+    transform: none !important;
+  }
+  html.movimento-ligado .telas__linhas [data-linha] {
+    stroke-dasharray: none !important; stroke-dashoffset: 0 !important;
+  }
+}

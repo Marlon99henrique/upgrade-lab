@@ -47,35 +47,25 @@ function criar(tag, classe, texto) {
   return elemento;
 }
 
-/* Menu do celular: o botão "Menu" abre e fecha a lista de links.
-   Fecha com o botão, com Esc e ao tocar num item. Ao abrir, o foco vai
-   para o primeiro item; ao fechar pelo botão ou pelo Esc, volta ao botão. */
+/* Menu do celular. Quem abre e fecha a lista é o próprio navegador
+   (atributo popover no <nav>, botão com popovertarget): funciona mesmo
+   se este arquivo não carregar. Aqui só fica o acabamento: o foco vai para
+   o primeiro item ao abrir e volta ao botão ao fechar, e tocar num item fecha. */
 function iniciarMenu() {
   const botao = document.querySelector('.topo__menu-botao');
   const menu = document.getElementById('menu-principal');
-  if (!botao || !menu) return;
+  if (!botao || !menu || typeof menu.hidePopover !== 'function') return;
 
-  function definirAberto(aberto) {
+  menu.addEventListener('toggle', (evento) => {
+    const aberto = evento.newState === 'open';
     botao.setAttribute('aria-expanded', String(aberto));
-    menu.classList.toggle('aberto', aberto);
-  }
-
-  botao.addEventListener('click', () => {
-    const abrir = botao.getAttribute('aria-expanded') !== 'true';
-    definirAberto(abrir);
-    if (abrir) {
+    if (aberto) {
       const primeiro = menu.querySelector('a');
       if (primeiro) primeiro.focus();
     }
   });
   menu.addEventListener('click', (evento) => {
-    if (evento.target.closest('a')) definirAberto(false);
-  });
-  document.addEventListener('keydown', (evento) => {
-    if (evento.key === 'Escape' && botao.getAttribute('aria-expanded') === 'true') {
-      definirAberto(false);
-      botao.focus();
-    }
+    if (evento.target.closest('a')) menu.hidePopover();
   });
 }
 

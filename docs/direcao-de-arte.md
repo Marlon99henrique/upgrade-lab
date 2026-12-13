@@ -305,12 +305,12 @@ Cada demonstração termina numa conversa. `exemploArquitetura`, `exemploServico
 
 - **Fundo da seção:** faixa #E9EFFF; o simulador fica num painel #FFFFFF com borda #E4E7EC, raio 10 px, padding 32 px (20 no celular).
 - **Computador (900 px ou mais):** controles nas colunas 1 a 5, tela nas colunas 6 a 12. A tela fica presa (`position: sticky`) enquanto os controles rolam, se os controles forem mais altos.
-- **Controles, nesta ordem:** "Nome da sua empresa" (campo, até 40 letras) · "Ramo" (lista) · "Estilo" (dois botões de opção grandes: Claro / Escuro, cada um com uma miniatura de 40×28 px) · "Cor de destaque" (cinco amostras redondas de 28 px **com o nome escrito ao lado**: Azul, Verde, Vinho, Dourado, Grafite) · botão "Quero um site assim".
-- **Cores do simulador** (fixadas no plano, `CORES` do `simulador.js`): azul #315EF7, verde #0F9D6E, vinho #9B2C4A, dourado #B8892B, grafite #343A46.
+- **Controles, nesta ordem:** "Nome da sua empresa" (campo, até 40 letras) · "Ramo" (lista) · "Estilo" (dois botões de opção grandes: Claro / Escuro, cada um com uma miniatura de 40×28 px) · "Cor de destaque" (cinco amostras redondas de 28 px **com o nome escrito ao lado**: Azul, Verde, Vinho, Petróleo, Grafite) · botão "Quero um site assim".
+- **Cores do simulador** (fixadas no plano, `CORES` do `simulador.js`): azul #315EF7, verde #0F9D6E, vinho #9B2C4A, petróleo #0E7490, grafite #343A46.
 - **A tela (mini-site em `telas.css`):**
   - Tema claro: fundo #FFFFFF, texto #172033, apoio #667085. Tema escuro: fundo #101828, texto #F7F8FA, apoio #A4AEC0.
   - Menu com um quadradinho na cor de destaque + o nome da empresa (peso 700). Título grande = o nome da empresa (Manrope 800, `clamp(1.5rem, 1rem + 1.6vw, 2.25rem)`, quebra palavra longa com `overflow-wrap: anywhere`, no máximo 2 linhas). Subtítulo = o `subtitulo` do ramo. Botão na cor de destaque. Três blocos embaixo com ícones Lucide do ramo: restaurante `utensils`, saúde `heart-pulse`, reformas `hammer`, comércio `shopping-bag`, escritório `briefcase`.
-  - **Cor do texto no botão** (contraste): branco sobre azul (5,2), vinho (7,4) e grafite (11,4); **#101828 sobre verde (5,1) e dourado (5,6)**, porque branco não passa nesses dois (3,5 e 3,2).
+  - **Cor do texto no botão** (contraste): branco sobre azul (5,2), vinho (7,4) e grafite (11,4); **#101828 sobre verde (5,1)**; branco sobre petróleo (5,4), porque branco não passa nesses dois (3,5 e 3,2).
   - No tema escuro, a cor de destaque **não** vira texto (vinho e grafite somem no navy). Destaques de texto ficam brancos com um traço de 3 px na cor escolhida embaixo. Se a cor for vinho ou grafite no escuro, o botão ganha borda 1 px `rgba(247,248,250,.35)`.
   - Troca de cor e de tema: transição de 300 ms nas variáveis (`--sim-cor`, `data-tema`).
 - **Estado inicial (e sem JS):** "Sua empresa", ramo restaurante, claro, azul. É uma prévia pronta e bonita, não um formulário vazio.

@@ -70,7 +70,7 @@ Conferi todos os pares da direção de arte (valores na seção "Cores" dela). T
 
 Nos exemplos: Talude, Prumo e Ondalta passam em todos os pares listados. Atenção na Prumo: #1E7A68 sobre #DCEAE4 dá 4,19:1, então nas faixas #DCEAE4 o texto é sempre #0F3D3A.
 
-No simulador: texto do botão em #101828 quando a cor for verde ou dourado (veja a direção de arte).
+No simulador: texto do botão em #101828 quando a cor for verde (veja a direção de arte).
 
 ---
 
@@ -85,7 +85,7 @@ No simulador: texto do botão em #101828 quando a cor for verde ou dourado (veja
 - `label for="sim-nome"` "Nome da sua empresa". Sem usar o placeholder como rótulo. `maxlength="40"`, `autocomplete="organization"`, letra de 16 px, altura 48 px. Abaixo, uma dica pequena: "Até 40 letras."
 - `label for="sim-ramo"` "Ramo". `select` nativo, 48 px de altura.
 - Estilo e cor: cada grupo dentro de `fieldset` com `legend` ("Estilo", "Cor de destaque"). Rádios nativos (escondidos com `.visualmente-escondido`, nunca `display: none`) e o `label` inteiro é a área de toque: 44 px de altura no mínimo.
-- Cada cor tem o **nome escrito** ao lado da amostra (Azul, Verde, Vinho, Dourado, Grafite). Quem não distingue cores escolhe pelo nome.
+- Cada cor tem o **nome escrito** ao lado da amostra (Azul, Verde, Vinho, Petróleo, Grafite). Quem não distingue cores escolhe pelo nome.
 - Opção marcada: anel de 2 px #172033 afastado 2 px + ícone de "check" dentro da amostra. Não depender só da cor.
 
 **Teclado:**

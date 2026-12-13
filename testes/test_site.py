@@ -278,11 +278,34 @@ def _regras_css(texto):
     return regras
 
 
+# display:none que são de propósito (seletor exato -> motivo). Qualquer outro
+# display:none fora de html.movimento-ligado reprova o teste.
+DISPLAY_NONE_PERMITIDO = {
+    ".topo__menu-botao": "botão do menu: só aparece no celular",
+    ".topo__nav:not(:popover-open)": "menu fechado do celular (popover nativo, não depende de JS)",
+    ".perguntas__lista summary::-webkit-details-marker": "troca a seta padrão do <details>",
+    ".form-erro:empty": "aviso de erro vazio",
+    ".sem-js .formulario": "sem JS o formulário sai e fica o link direto do WhatsApp",
+    ".sem-js .previa": "sem JS a prévia do formulário sai",
+    ".simulador__aviso": "aviso mostrado só sem JS (.sem-js .simulador__aviso)",
+    ".amostra svg": "marca de seleção, só aparece na cor escolhida",
+    ".telas__linha-extra": "linha extra das telas, só em tela larga",
+    ".tela--navegador": "moldura extra escondida em tela estreita (decoração)",
+    # Páginas de exemplo: o menu em linha e o menu <details> se revezam por largura.
+    ".marca__ramo": "exemplos: subtítulo da marca some em tela estreita",
+    ".cabecalho__nav": "exemplos: menu em linha some no celular (o <details> .menu assume)",
+    ".menu": "exemplos: <details> do celular some no computador (a .cabecalho__nav assume)",
+    ".menu summary::-webkit-details-marker": "exemplos: troca a seta padrão do <details>",
+    ".pergunta summary::-webkit-details-marker": "exemplos: troca a seta padrão do <details>",
+    ".filtros::-webkit-scrollbar": "exemplos: esconde só a barra de rolagem, não o conteúdo",
+}
+
+
 def _problemas_de_css(nome, texto):
     problemas = []
     for seletor, corpo in _regras_css(texto):
         esconde = re.search(
-            r"(?<![-\w])(opacity\s*:\s*0\s*(;|$)|visibility\s*:\s*hidden|clip-path\s*:)",
+            r"(?<![-\w])(opacity\s*:\s*0\s*(;|$)|visibility\s*:\s*hidden|clip-path\s*:|display\s*:\s*none)",
             corpo.strip())
         if not esconde:
             continue
@@ -292,7 +315,7 @@ def _problemas_de_css(nome, texto):
                 continue
             if "[hidden]" in parte or ".visualmente-escondido" in parte:
                 continue
-            if parte.startswith("html:not(.sem-js)") and "menu" in parte:
+            if parte in DISPLAY_NONE_PERMITIDO:
                 continue
             problemas.append(f"{nome}: {parte} {{ {corpo.strip()} }}")
     return problemas
@@ -314,6 +337,12 @@ class TestMovimentoSeguro(unittest.TestCase):
         self.assertEqual(len(_problemas_de_css("t.css", ruim)), 1)
         ruim2 = "@media (min-width: 900px) { .y { color: red } .x { visibility: hidden } }"
         self.assertEqual(len(_problemas_de_css("t.css", ruim2)), 1)
+        # display:none também reprova (com ou sem espaço), como o menu antigo.
+        for decl in ("display:none", "display: none"):
+            self.assertEqual(len(_problemas_de_css("t.css", f".x {{ {decl} }}")), 1)
+        antigo = "@media (max-width: 899px) and (scripting: enabled) { .topo__nav:not(.aberto) { display: none; } }"
+        self.assertEqual(len(_problemas_de_css("t.css", antigo)), 1)
+        self.assertEqual(_problemas_de_css("t.css", "html.movimento-ligado .x { display: none }"), [])
 
     def test_autoteste_transicao_de_pagina(self):
         # A transição de página (Task 11) não esconde conteúdo: o navegador
@@ -636,10 +665,30 @@ class TestTopo(unittest.TestCase):
 class TestSemJavaScript(unittest.TestCase):
     """O site precisa continuar usável se o JavaScript falhar."""
 
-    def test_topo_nao_fica_fixo_sem_js_no_celular(self):
+    def test_menu_do_celular_funciona_sem_main_js(self):
+        html = ler("index.html")
+        self.assertRegex(html, r'<button[^>]*class="topo__menu-botao"[^>]*popovertarget="menu-principal"')
+        self.assertRegex(html, r'<nav[^>]*id="menu-principal"[^>]*\bpopover\b')
         css = ler("css/estilo.css")
-        self.assertRegex(css, r"\.sem-js \.topo\s*{[^}]*position:\s*(static|absolute)")
-        self.assertRegex(css, r"\.sem-js \.topo__linha\s*{[^}]*flex-wrap:\s*wrap")
+        self.assertNotRegex(css, r"\.topo__nav:not\(\.aberto\)")
+        self.assertNotRegex(css, r"\.sem-js \.topo")
+
+    def test_impressao_mostra_o_conteudo_animado(self):
+        css = ler("css/movimento.css")
+        m = re.search(r"@media print\s*{(.*)}\s*$", css, re.S)
+        self.assertTrue(m, "falta @media print no movimento.css")
+        for item in ("opacity: 1", "clip-path: none", "visibility: visible", "transform: none"):
+            self.assertIn(item, m.group(1))
+
+    def test_privacidade_cita_o_aviso_na_aba(self):
+        self.assertIn("sessionStorage", ler("privacidade.html"))
+
+    def test_prazo_de_10_dias_sempre_com_ressalva(self):
+        html = ler("index.html")
+        trechos = re.findall(r"<(?:p|li)\b[^>]*>(?:(?!</(?:p|li)>).)*?10 dias corridos.*?</(?:p|li)>", html, re.S)
+        self.assertGreaterEqual(len(trechos), 3)
+        for t in trechos:
+            self.assertIn("variar", t, t)
 
     def test_formulario_escondido_sem_js_e_link_direto_visivel(self):
         css = ler("css/estilo.css")
@@ -707,12 +756,12 @@ class TestSimulador(unittest.TestCase):
         estilos = [i for i in self.sec.todas("input") if i.get("name") == "sim-estilo"]
         cores = [i for i in self.sec.todas("input") if i.get("name") == "sim-cor"]
         self.assertEqual([i.get("value") for i in estilos], ["claro", "escuro"])
-        self.assertEqual([i.get("value") for i in cores], ["azul", "verde", "vinho", "dourado", "grafite"])
+        self.assertEqual([i.get("value") for i in cores], ["azul", "verde", "vinho", "petroleo", "grafite"])
         for i in estilos + cores:
             self.assertEqual(i.get("type"), "radio")
             self.assertIn(i.get("id"), fors, "rádio sem label ligado por for")
         self.assertEqual(len([i for i in estilos + cores if "checked" in i]), 2)
-        for nome_cor in ("Azul", "Verde", "Vinho", "Dourado", "Grafite"):
+        for nome_cor in ("Azul", "Verde", "Vinho", "Petróleo", "Grafite"):
             self.assertIn(nome_cor, self.sec.texto_limpo)
         self.assertEqual(len(self.sec.todas("fieldset")), 2)
         self.assertEqual(len(self.sec.todas("option")), 5)

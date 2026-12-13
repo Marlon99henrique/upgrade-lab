@@ -28,7 +28,7 @@ const RAMOS = [
     blocos: ['Serviços', 'Sobre nós', 'Contato'] },
 ];
 
-const CORES = { azul: '#315EF7', verde: '#0F9D6E', vinho: '#9B2C4A', dourado: '#B8892B', grafite: '#343A46' };
+const CORES = { azul: '#315EF7', verde: '#0F9D6E', vinho: '#9B2C4A', petroleo: '#0E7490', grafite: '#343A46' };
 const ESTILOS = ['claro', 'escuro'];
 
 const LIMITE_NOME = 40;
@@ -50,6 +50,11 @@ function escolhas({ ramo, estilo, cor } = {}) {
     estilo: ESTILOS.includes(estilo) ? estilo : ESTILOS[0],
     cor: temChave(CORES, cor) ? cor : 'azul',
   };
+}
+
+/* Diz se a pessoa escreveu algum nome (o "Sua empresa" da tela não conta). */
+function nomeInformado(nome) {
+  return String(nome == null ? '' : nome).trim() !== '';
 }
 
 /* Nome sem espaços nas pontas, até 40 letras (conta emoji como uma letra). */
@@ -75,7 +80,8 @@ function estadoDaPrevia(dados = {}) {
 function montarMensagemSimulador(dados = {}) {
   const { estilo, cor } = escolhas(dados);
   const estado = estadoDaPrevia(dados);
-  return `Olá! Vi o site da Upgrade Lab e montei uma prévia: empresa ${estado.titulo}, ` +
+  const empresa = nomeInformado(dados.nome) ? `empresa ${estado.titulo}, ` : '';
+  return `Olá! Vi o site da Upgrade Lab e montei uma prévia: ${empresa}` +
     `ramo ${estado.ramoNome}, estilo ${estilo}, cor ${cor}. Quero um site assim.`;
 }
 
@@ -83,7 +89,8 @@ function montarMensagemSimulador(dados = {}) {
 function resumoDaPrevia(dados = {}) {
   const { estilo, cor } = escolhas(dados);
   const estado = estadoDaPrevia(dados);
-  return `Prévia: empresa ${estado.titulo}, ramo ${estado.ramoNome}, estilo ${estilo}, cor ${cor}.`;
+  const empresa = nomeInformado(dados.nome) ? `empresa ${estado.titulo}, ` : '';
+  return `Prévia: ${empresa}ramo ${estado.ramoNome}, estilo ${estilo}, cor ${cor}.`;
 }
 
 /* ---------- Liga na página ---------- */

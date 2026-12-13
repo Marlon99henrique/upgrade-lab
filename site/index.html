@@ -53,12 +53,12 @@
           <span class="marca__nome"><b>Upgrade</b> Lab</span>
         </a>
 
-      <button class="topo__menu-botao" type="button" aria-expanded="false" aria-controls="menu-principal">
+      <button class="topo__menu-botao" type="button" popovertarget="menu-principal" aria-expanded="false" aria-controls="menu-principal">
         <span class="topo__menu-icone" aria-hidden="true"></span>
         Menu
       </button>
 
-      <nav class="topo__nav" id="menu-principal" aria-label="Principal">
+      <nav class="topo__nav" id="menu-principal" aria-label="Principal" popover>
         <ul>
           <li><a href="#inicio">Início</a></li>
           <li><a href="#servicos">Serviços</a></li>
@@ -267,7 +267,7 @@
             <h2 data-entrada="mascara">Quem procura o seu negócio precisa te achar</h2>
           </div>
           <div class="porque__texto" data-entrada="subir">
-            <p class="texto-destaque">Hoje, muita gente começa a busca no Google. Se ele procura a sua empresa e não encontra nada, ele segue para quem aparece.</p>
+            <p class="texto-destaque">Hoje, muita gente começa a busca no Google. Se o cliente procura a sua empresa e não encontra nada, ele segue para quem aparece.</p>
             <p>Só ter Instagram ajuda, mas sozinho não passa confiança. Falta um lugar que seja seu: com o que você faz, como te chamar e tudo no ar, organizado, a qualquer hora.</p>
           </div>
         </div>
@@ -368,8 +368,8 @@
             <label for="sim-cor-verde"><span class="amostra amostra--verde" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg></span>Verde</label>
             <input class="visualmente-escondido" type="radio" name="sim-cor" id="sim-cor-vinho" value="vinho">
             <label for="sim-cor-vinho"><span class="amostra amostra--vinho" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg></span>Vinho</label>
-            <input class="visualmente-escondido" type="radio" name="sim-cor" id="sim-cor-dourado" value="dourado">
-            <label for="sim-cor-dourado"><span class="amostra amostra--dourado" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg></span>Dourado</label>
+            <input class="visualmente-escondido" type="radio" name="sim-cor" id="sim-cor-petroleo" value="petroleo">
+            <label for="sim-cor-petroleo"><span class="amostra amostra--petroleo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg></span>Petróleo</label>
             <input class="visualmente-escondido" type="radio" name="sim-cor" id="sim-cor-grafite" value="grafite">
             <label for="sim-cor-grafite"><span class="amostra amostra--grafite" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg></span>Grafite</label>
               </div>
@@ -415,7 +415,7 @@
             </li>
             <li data-etapa="5">
               <span class="etapas__numero" aria-hidden="true">05</span>
-              <div><h3>No ar</h3><p>Publicamos o site. O prazo é de até 10 dias corridos depois que recebemos todos os materiais.</p></div>
+              <div><h3>No ar</h3><p>Publicamos o site. O prazo é de até 10 dias corridos depois que recebemos todos os materiais (pode variar conforme o projeto).</p></div>
             </li>
             <li data-etapa="6">
               <span class="etapas__numero" aria-hidden="true">06</span>
@@ -456,7 +456,7 @@
         <p>É uma assinatura de desenvolvimento e manutenção de sites. Não é só hospedagem: o seu site é criado e, depois, continua sendo cuidado por nós.</p>
         <ol class="passos">
             <li data-entrada="subir"><span class="passos__numero" aria-hidden="true">1</span><h3>Adesão</h3><p>Você começa com uma adesão reduzida, sem pagar um valor alto de uma vez.</p></li>
-            <li data-entrada="subir"><span class="passos__numero" aria-hidden="true">2</span><h3>Site no ar</h3><p>Com os materiais em mãos, o seu site fica pronto em até 10 dias corridos.</p></li>
+            <li data-entrada="subir"><span class="passos__numero" aria-hidden="true">2</span><h3>Site no ar</h3><p>Com todos os materiais em mãos, o seu site fica pronto em até 10 dias corridos (pode variar conforme o projeto).</p></li>
             <li data-entrada="subir"><span class="passos__numero" aria-hidden="true">3</span><h3>Cuidado todo mês</h3><p>Pagando a mensalidade fixa, o site fica no ar e a gente cuida de tudo.</p></li>
             <li data-entrada="subir"><span class="passos__numero" aria-hidden="true">4</span><h3>Depois de 12 meses</h3><p>Segue mês a mês, sem nova fidelidade.</p></li>
         </ol>
@@ -464,11 +464,11 @@
           <div class="assinatura__cobre" data-entrada="subir">
             <h3>O que a mensalidade cobre</h3>
             <ul class="lista-visto">
-              <li><svg class="icone-visto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg>O site no ar o tempo todo</li>
+              <li><svg class="icone-visto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg>O site no ar</li>
               <li><svg class="icone-visto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg>Domínio (o endereço do site)</li>
               <li><svg class="icone-visto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg>Ajustes de texto e foto</li>
               <li><svg class="icone-visto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg>Pequenas melhorias</li>
-              <li><svg class="icone-visto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg>Suporte técnico quando você precisar</li>
+              <li><svg class="icone-visto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg>Suporte técnico</li>
             </ul>
           </div>
           <div class="assinatura__vantagens" data-entrada="subir">
