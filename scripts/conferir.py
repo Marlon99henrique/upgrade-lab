@@ -31,12 +31,23 @@ LARGURAS = [(320, 800), (360, 800), (390, 800), (768, 800), (1366, 768), (1440, 
 
 
 def checar_rolagem_horizontal(page, url):
-    """Falha se a página rola para o lado."""
-    largura = page.evaluate("document.documentElement.scrollWidth")
-    janela = page.evaluate("window.innerWidth")
-    if largura > janela:
-        return [f"rolagem horizontal ({largura}px de conteúdo para {janela}px de janela)"]
-    return []
+    """Falha se a página rola para o lado. Com o movimento ligado, mede
+    também no fim da página, com as telas da vitrine 3D giradas para o
+    outro lado (no alto da página elas estão em -12°; no fim, em 12°)."""
+    def medir(onde):
+        largura = page.evaluate("document.documentElement.scrollWidth")
+        janela = page.evaluate("window.innerWidth")
+        if largura > janela:
+            return [f"rolagem horizontal{onde} ({largura}px de conteúdo para {janela}px de janela)"]
+        return []
+    falhas = medir("")
+    if not falhas and _movimento_ligado(page) and page.query_selector(".vitrine"):
+        page.evaluate("window.scrollTo({ top: document.documentElement.scrollHeight, behavior: 'instant' })")
+        page.wait_for_timeout(1200)  # o scrub da vitrine leva ~1 s para chegar
+        falhas = medir(" no fim da página")
+        page.evaluate("window.scrollTo({ top: 0, behavior: 'instant' })")
+        page.wait_for_timeout(300)
+    return falhas
 
 
 _MEDIR_TOPO = """() => {
@@ -108,8 +119,13 @@ _ESCONDIDOS = """() => {
       + (id ? ' em #' + id.id : '') + ' "' + (el.textContent || '').trim().slice(0, 30) + '"';
   };
   const ruins = [];
+  // A tela de "Como funciona" (sem o rascunho, que some no estado
+  // "pronto") e as mini-telas do celular também terminam visíveis.
   const alvos = new Set([...document.querySelectorAll(
-    'h2, .tela, .tela [data-camada], .tela [data-camada] img, [data-entrada]')]);
+    'h2, .tela, .tela [data-camada], .tela [data-camada] img, [data-entrada], ' +
+    '.tela-montagem:not(.etapa-mini__tela) [data-camada]:not([data-camada="rascunho"]), ' +
+    '.tela-montagem:not(.etapa-mini__tela) [data-selo], ' +
+    '.tela-montagem:not(.etapa-mini__tela) [data-cuidado], .etapa-mini')]);
   for (const el of alvos) {
     if (!visivel(el)) continue;
     const o = opacidade(el);
@@ -227,8 +243,104 @@ def checar_ancora_visivel(page, url):
     return falhas
 
 
+# ---------- Como funciona (Task 12) ----------
+
+_LER_COMO_FUNCIONA = """() => {
+  const sec = document.querySelector('#como-funciona');
+  const etapas = [...sec.querySelectorAll('li[data-etapa]')];
+  const tela = sec.querySelector('.tela-montagem:not(.etapa-mini__tela)');
+  const rascunho = tela.querySelector('.tm-rascunho');
+  const opacidade = (el) => {
+    let o = 1;
+    for (let e = el; e && e.nodeType === 1; e = e.parentElement) o *= parseFloat(getComputedStyle(e).opacity);
+    return o;
+  };
+  return {
+    atuais: etapas.map((li, i) => li.getAttribute('aria-current') === 'step' ? i : -1).filter((i) => i >= 0),
+    outros: etapas.filter((li) => li.hasAttribute('aria-current') && li.getAttribute('aria-current') !== 'step').length,
+    total: etapas.length,
+    estado: tela.getAttribute('data-estado'),
+    rascunhoEscondido: rascunho ? rascunho.hidden : true,
+    telaTopo: tela.getBoundingClientRect().top,
+    selo: opacidade(tela.querySelector('[data-selo]')),
+    cuidado: opacidade(tela.querySelector('[data-cuidado]')),
+  };
+}"""
+
+# Rola até a etapa `i` passar do meio da tela (+ `mais` px) ou, com i = -1,
+# até o fim da seção (o fim dela encosta no fim da tela).
+_ROLAR_COMO_FUNCIONA = """([i, mais]) => {
+  const sec = document.querySelector('#como-funciona');
+  const etapas = sec.querySelectorAll('li[data-etapa]');
+  const alvo = i < 0
+    ? sec.getBoundingClientRect().bottom + scrollY - innerHeight
+    : etapas[i].getBoundingClientRect().top + scrollY - innerHeight * 0.5 + 40 + mais;
+  window.scrollTo({ top: Math.max(0, alvo), behavior: 'instant' });
+}"""
+
+ESTADOS = ["rascunho", "cores", "conteudo", "pronto", "no-ar", "cuidado"]
+
+
+def checar_como_funciona(page, url):
+    """No índice, em 1366 px. Com o movimento ligado:
+    - no meio da seção, a tela fica presa (não se mexe ao rolar 120 px),
+      só uma etapa tem aria-current="step" e a tela está no estado dela;
+    - rolando até o fim da seção, a última etapa fica com
+      aria-current="step" e a tela termina pronta, com o selo "No ar" e o
+      indicador "Cuidado todo mês" visíveis.
+    Sem JS ou com "reduzir movimento": a tela fica como no HTML (pronta,
+    sem data-estado, rascunho escondido) e nenhuma etapa é marcada."""
+    if urlparse(url).path != "/index.html":
+        return []
+    if page.evaluate("window.innerWidth") != 1366:
+        return []
+    if not page.query_selector("#como-funciona .tela-montagem"):
+        return ["#como-funciona sem a tela-montagem"]
+    falhas = []
+    if not _movimento_ligado(page):
+        m = page.evaluate(_LER_COMO_FUNCIONA)
+        if m["estado"] is not None:
+            falhas.append(f"como funciona: tela com data-estado={m['estado']} sem movimento")
+        if m["atuais"] or m["outros"]:
+            falhas.append("como funciona: etapa marcada com aria-current sem movimento")
+        if not m["rascunhoEscondido"]:
+            falhas.append("como funciona: rascunho aparecendo sem movimento")
+        return falhas
+
+    def ir(i, mais=0):
+        page.evaluate(_ROLAR_COMO_FUNCIONA, [i, mais])
+        _esperar_parar(page)
+        page.wait_for_timeout(600)  # a troca leva 0,4 s
+        return page.evaluate(_LER_COMO_FUNCIONA)
+
+    # Meio da seção: a 3ª etapa (Testes) está ativa e a tela, presa.
+    antes = ir(2)
+    depois = ir(2, 120)
+    if antes["atuais"] != [2]:
+        falhas.append(f"como funciona: no meio, aria-current em {antes['atuais']} (esperado [2])")
+    if antes["estado"] != ESTADOS[2]:
+        falhas.append(f"como funciona: no meio, a tela está em {antes['estado']} (esperado {ESTADOS[2]})")
+    if abs(antes["telaTopo"] - depois["telaTopo"]) > 1:
+        falhas.append(f"como funciona: a tela não ficou presa ({antes['telaTopo']:.0f}px → "
+                      f"{depois['telaTopo']:.0f}px)")
+    # Fim da seção: a última etapa é a atual e a tela termina pronta.
+    fim = ir(-1)
+    ultima = fim["total"] - 1
+    if fim["atuais"] != [ultima]:
+        falhas.append(f"como funciona: no fim, aria-current em {fim['atuais']} (esperado [{ultima}])")
+    if fim["outros"]:
+        falhas.append("como funciona: aria-current com valor diferente de step")
+    if fim["estado"] != ESTADOS[-1]:
+        falhas.append(f"como funciona: no fim, a tela está em {fim['estado']} (esperado {ESTADOS[-1]})")
+    if fim["selo"] < 0.999 or fim["cuidado"] < 0.999:
+        falhas.append(f"como funciona: no fim, selo {fim['selo']:.2f} e indicador {fim['cuidado']:.2f}")
+    page.evaluate("window.scrollTo({ top: 0, behavior: 'instant' })")
+    page.wait_for_timeout(300)
+    return falhas
+
+
 CHECAGENS = [checar_rolagem_horizontal, checar_topo_cabe,
-             checar_sem_esconder, checar_ancora_visivel]
+             checar_sem_esconder, checar_ancora_visivel, checar_como_funciona]
 
 
 class _Silencioso(http.server.SimpleHTTPRequestHandler):

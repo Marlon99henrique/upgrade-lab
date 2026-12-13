@@ -10,7 +10,7 @@
    - o GSAP não carregou (arquivo faltando, erro);
    - a pessoa pediu "reduzir movimento" (prefers-reduced-motion: reduce).
 
-   O que se mexe e como desligar cada parte (tire o nome da lista PARTES,
+   O que se mexe e como desligar cada parte (tire o nome das listas,
    lá embaixo, em iniciarMovimento):
    - ligarRolagemSuave:  rolagem suave do Lenis (só mouse/touchpad).
    - montarTelasDoTopo:  as telas do topo se montam uma vez; depois
@@ -19,6 +19,9 @@
    - animarEntradas:     títulos, cartões e linhas de planta ao rolar.
    - ligarTransicaoDePagina: ajuste da transição entre o índice e os
                          exemplos (a transição em si é CSS, movimento.css).
+   - fixarComoFunciona:  a tela de "Como funciona" se monta etapa por
+                         etapa (presa no computador; mini-telas no celular).
+   - vitrine3D:          as telas de Projetos giram com a rolagem.
    O título do topo (h1) nunca é animado: ele é o maior elemento da
    primeira tela e precisa aparecer na hora.
    ===================================================================== */
@@ -85,6 +88,46 @@ function deveMontar(fcpMs, agoraMs, jaMontou) {
   if (jaMontou) return false;
   if (typeof fcpMs !== 'number' || Number.isNaN(fcpMs)) return true;
   return agoraMs - fcpMs <= 150;
+}
+
+/* "Como funciona" (Task 12): a tela que se monta etapa por etapa.
+   estados: o que a tela mostra em cada etapa, na ordem das 6 etapas
+   (os nomes são os do data-estado, usados no movimento.css).
+   troca: quanto dura cada troca de estado, em segundos (o CSS usa a
+   mesma medida em --troca-etapa). scrub: atraso da barra de carregar.
+   largo: a partir de que largura a tela fica presa ao lado das etapas.
+   linha: a etapa ativa é a última cujo topo passou desta altura da tela
+   (0,5 = o meio). */
+const COMO_FUNCIONA = {
+  estados: ['rascunho', 'cores', 'conteudo', 'pronto', 'no-ar', 'cuidado'],
+  troca: 0.4,
+  scrub: 0.6,
+  largo: '(min-width: 900px)',
+  linha: 0.5,
+};
+
+/* Vitrine 3D de Projetos (Task 12): as telas giram de -12° a 12° em Y e
+   de 6° a 0° em X enquanto passam pela tela, presas à rolagem (scrub 1).
+   perspectiva: a distância (px) de quem olha; quanto maior, mais calmo. */
+const VITRINE = { giroY: [-12, 12], giroX: [6, 0], scrub: 1, perspectiva: 1200 };
+
+/* Qual etapa está ativa: a última cujo topo (px a partir do alto da
+   tela) já passou da linha. Antes da primeira passar, é a primeira.
+   Sem etapas, -1. */
+function etapaAtiva(topos, linha) {
+  if (!topos.length) return -1;
+  let ativa = 0;
+  topos.forEach((topo, i) => { if (topo <= linha) ativa = i; });
+  return ativa;
+}
+
+/* Largura que uma tela de `largura` px ocupa girada `graus` em Y, com a
+   perspectiva dada: o lado que chega mais perto cresce um pouco. Conta
+   os dois lados como o lado maior (o pior caso). */
+function larguraGirada(largura, graus, perspectiva) {
+  const rad = (Math.abs(graus) * Math.PI) / 180;
+  const meia = largura / 2;
+  return 2 * ((meia * Math.cos(rad) * perspectiva) / (perspectiva - meia * Math.sin(rad)));
 }
 
 /* Comprimento de uma linha passando pelos pontos (em pixels da tela). */
@@ -451,6 +494,8 @@ function inclinarComMouse() {
    Linhas de planta (data-linha): se desenham.
    Só esconde o que ainda está abaixo da tela. O que já está na tela ou
    acima dela (quem chegou por um link #contato, por exemplo) fica pronto. */
+const gatilhosDasEntradas = [];
+
 function animarEntradas() {
   if (!window.ScrollTrigger) return;
   gsap.registerPlugin(ScrollTrigger);
@@ -465,7 +510,8 @@ function animarEntradas() {
         paused: true, onComplete: () => limpar(titulo) });
     const revelar = () => { pendentes.delete(titulo); tween.play(); };
     pendentes.set(titulo, revelar);
-    ScrollTrigger.create({ trigger: titulo, start: 'top 85%', once: true, onEnter: revelar });
+    gatilhosDasEntradas.push(
+      ScrollTrigger.create({ trigger: titulo, start: 'top 85%', once: true, onEnter: revelar }));
   });
 
   // Cartões e listas: sobem juntos, com 0,08 s entre um e outro.
@@ -480,7 +526,8 @@ function animarEntradas() {
   if (subir.length) {
     gsap.set(subir, { opacity: 0, y: 24, filter: 'blur(6px)' });
     subir.forEach((el) => pendentes.set(el, () => revelarLote([el])));
-    ScrollTrigger.batch(subir, { start: 'top 85%', once: true, onEnter: revelarLote });
+    gatilhosDasEntradas.push(
+      ...ScrollTrigger.batch(subir, { start: 'top 85%', once: true, onEnter: revelarLote }));
   }
 
   // Linhas de planta das seções: 1,2 s quando a seção chega a 80% da tela.
@@ -499,9 +546,9 @@ function animarEntradas() {
       { opacity: 1, duration: 0.2, ease: CURVAS.suave, immediateRender: true }, 1.2);
     const revelar = () => { pendentes.delete(desenho); linhaDoTempo.play(); };
     pendentes.set(desenho, revelar);
-    ScrollTrigger.create({
+    gatilhosDasEntradas.push(ScrollTrigger.create({
       trigger: desenho.closest('section') || desenho, start: 'top 80%', once: true, onEnter: revelar,
-    });
+    }));
   });
 
   // Rede de segurança: o que já passou do ponto e não apareceu, aparece.
@@ -516,6 +563,221 @@ function animarEntradas() {
   }, 1500);
   if (document.readyState === 'complete') depoisDeCarregar();
   else window.addEventListener('load', depoisDeCarregar);
+}
+
+/* ---------- Como funciona: a tela que se monta ---------- */
+/* Computador (900 px ou mais): a tela-montagem fica presa ao lado das
+   etapas (position: sticky, no estilo.css: nada de "pin" do GSAP, então
+   as âncoras e o Tab seguem normais). Cada etapa que passa do meio da
+   tela troca o estado da tela em 0,4 s: rascunho → cores → conteúdo →
+   pronto → selo "No ar" → indicador "Cuidado todo mês". Uma barra de
+   carregar, na barra do navegador desenhado, enche junto (scrub 0,6).
+   Celular e tablet (até 899 px): nada fica preso. Cada etapa ganha a
+   própria mini-tela (uma cópia pequena da tela, no estado daquela
+   etapa), que entra quando a etapa chega a 85% da tela.
+   Nos dois: a etapa ativa ganha aria-current="step".
+   O HTML parado mostra o estado "pronto" (sem data-estado). Os estados
+   ficam no movimento.css, todos debaixo de html.movimento-ligado.
+   O gsap.matchMedia troca de um jeito para o outro ao mudar a largura
+   e desfaz tudo sozinho. */
+let comoFunciona = null; // o gsap.matchMedia desta parte
+let conferirComoFunciona = null; // ouvinte da rede de segurança
+let versaoDaMontagem = 0; // muda a cada montagem e desmontagem: o que
+                          // sobrou da montagem antiga (timer, gatilho) para
+
+function fixarComoFunciona() {
+  if (!window.ScrollTrigger || typeof gsap.matchMedia !== 'function') return;
+  const secao = document.querySelector('#como-funciona');
+  const lista = secao && secao.querySelector('ol.etapas');
+  const tela = secao && secao.querySelector('.tela-montagem');
+  if (!lista || !tela || !aparece(lista)) return;
+  const etapas = [...lista.querySelectorAll('li[data-etapa]')];
+  const C = COMO_FUNCIONA;
+  if (etapas.length !== C.estados.length) return;
+  gsap.registerPlugin(ScrollTrigger);
+
+  comoFunciona = gsap.matchMedia();
+  comoFunciona.add({ largo: C.largo, estreito: '(max-width: 899.98px)' }, (contexto) => {
+    try {
+      montarComoFunciona(contexto.conditions.largo, lista, etapas, tela);
+    } catch (erro) {
+      console.error('Erro no movimento (fixarComoFunciona):', erro);
+      desmontarComoFunciona();
+    }
+    return desmontarComoFunciona;
+  });
+
+  // As posições mudam quando a fonte chega: o ScrollTrigger mede de novo.
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(() => { if (comoFunciona) ScrollTrigger.refresh(); });
+  }
+}
+
+function montarComoFunciona(largo, lista, etapas, tela) {
+  const C = COMO_FUNCIONA;
+  const versao = ++versaoDaMontagem;
+  let ativa = -1;
+  lista.setAttribute('data-montagem', largo ? 'largo' : 'estreito');
+
+  function marcar(indice) {
+    if (indice === ativa || indice < 0) return;
+    ativa = indice;
+    etapas.forEach((li, i) => {
+      if (i === indice) li.setAttribute('aria-current', 'step');
+      else li.removeAttribute('aria-current');
+      li.toggleAttribute('data-feita', i <= indice);
+    });
+    if (largo) tela.setAttribute('data-estado', C.estados[indice]);
+  }
+  const atualizar = () => {
+    if (versao !== versaoDaMontagem) return;
+    const linha = window.innerHeight * C.linha;
+    marcar(etapaAtiva(etapas.map((li) => li.getBoundingClientRect().top), linha));
+  };
+
+  if (largo) {
+    // O rascunho tracejado só existe com o movimento (no HTML, hidden).
+    const rascunho = tela.querySelector('.tm-rascunho');
+    if (rascunho) rascunho.hidden = false;
+    // Barra de carregar na barra do navegador desenhado.
+    const barra = tela.querySelector('.tela-montagem__barra');
+    if (barra) {
+      const progresso = document.createElement('i');
+      progresso.className = 'tm-progresso';
+      barra.appendChild(progresso);
+      gsap.fromTo(progresso, { scaleX: 0 }, {
+        scaleX: 1, ease: 'none', immediateRender: true,
+        scrollTrigger: {
+          trigger: etapas[0], start: 'top 85%',
+          endTrigger: etapas[etapas.length - 1], end: `top ${C.linha * 100}%`,
+          scrub: C.scrub,
+        },
+      });
+    }
+  } else {
+    montarMiniTelas(etapas, tela);
+  }
+
+  // Um gatilho para a lista toda: a cada passo da rolagem, confere qual
+  // etapa passou do meio da tela (as contas ficam em etapaAtiva).
+  ScrollTrigger.create({
+    trigger: lista, start: 'top bottom', end: 'bottom top',
+    onUpdate: atualizar, onToggle: atualizar, onRefresh: atualizar,
+  });
+  atualizar();
+
+  // Rede de segurança: depois que a rolagem para, confere de novo (se
+  // algum gatilho não rodou, a tela não fica parada num estado errado).
+  let espera;
+  conferirComoFunciona = () => { clearTimeout(espera); espera = setTimeout(atualizar, 250); };
+  window.addEventListener('scroll', conferirComoFunciona, { passive: true });
+  window.addEventListener('resize', conferirComoFunciona);
+}
+
+/* Mini-telas do celular: uma cópia da tela em cada etapa, pequena e
+   escondida dos leitores de tela (a lista já diz tudo em texto). */
+function montarMiniTelas(etapas, tela) {
+  const C = COMO_FUNCIONA;
+  const abaixoDaTela = (el) => el.getBoundingClientRect().top > window.innerHeight;
+  etapas.forEach((li, i) => {
+    const mini = document.createElement('div');
+    mini.className = 'etapa-mini';
+    mini.setAttribute('aria-hidden', 'true');
+    const copia = tela.cloneNode(true);
+    copia.removeAttribute('role');
+    copia.removeAttribute('aria-label');
+    copia.classList.add('etapa-mini__tela');
+    copia.querySelectorAll('[hidden]').forEach((el) => { el.hidden = false; });
+    mini.appendChild(copia);
+    li.appendChild(mini);
+
+    const estado = C.estados[i];
+    if (!abaixoDaTela(li)) {
+      copia.setAttribute('data-estado', estado);
+      return;
+    }
+    // Entra: a mini-tela sobe e, logo depois, troca do estado da etapa
+    // anterior para o desta (a troca em si é a transição do CSS).
+    copia.setAttribute('data-estado', i ? C.estados[i - 1] : 'vazio');
+    gsap.set(mini, { opacity: 0, y: 12 });
+    const revelar = () => {
+      pendentes.delete(mini);
+      gsap.to(mini, {
+        opacity: 1, y: 0, duration: 0.6, ease: CURVAS.saida, overwrite: true,
+        onComplete: () => limpar(mini),
+      });
+      gsap.delayedCall(0.2, () => copia.setAttribute('data-estado', estado));
+    };
+    pendentes.set(mini, revelar);
+    ScrollTrigger.create({ trigger: li, start: 'top 85%', once: true, onEnter: revelar });
+  });
+  // A altura da mini-tela acompanha a da cópia (que muda com a largura).
+  const primeira = etapas[0].querySelector('.etapa-mini');
+  const copia = primeira && primeira.firstElementChild;
+  if (copia && copia.offsetWidth) {
+    const escala = primeira.offsetWidth / copia.offsetWidth;
+    etapas[0].parentElement.style.setProperty('--mini-escala', escala.toFixed(4));
+    etapas[0].parentElement.style.setProperty('--mini-altura', `${Math.ceil(copia.offsetHeight * escala)}px`);
+  }
+}
+
+/* Volta o Como funciona ao HTML parado. Serve para o matchMedia (ao
+   mudar a largura), para erro e para o DESFAZER. Pode rodar várias vezes. */
+function desmontarComoFunciona() {
+  versaoDaMontagem += 1;
+  if (conferirComoFunciona) {
+    window.removeEventListener('scroll', conferirComoFunciona);
+    window.removeEventListener('resize', conferirComoFunciona);
+    conferirComoFunciona = null;
+  }
+  const secao = document.querySelector('#como-funciona');
+  if (!secao) return;
+  secao.querySelectorAll('.etapa-mini').forEach((mini) => {
+    pendentes.delete(mini);
+    gsap.killTweensOf(mini);
+    mini.remove();
+  });
+  secao.querySelectorAll('.tm-progresso').forEach((barra) => { gsap.killTweensOf(barra); barra.remove(); });
+  secao.querySelectorAll('ol.etapas').forEach((lista) => {
+    lista.removeAttribute('data-montagem');
+    lista.style.removeProperty('--mini-escala');
+    lista.style.removeProperty('--mini-altura');
+    if (lista.getAttribute('style') === '') lista.removeAttribute('style');
+  });
+  secao.querySelectorAll('li[data-etapa]').forEach((li) => {
+    li.removeAttribute('aria-current');
+    li.removeAttribute('data-feita');
+  });
+  secao.querySelectorAll('.tela-montagem').forEach((tela) => {
+    tela.removeAttribute('data-estado');
+    const rascunho = tela.querySelector('.tm-rascunho');
+    if (rascunho) rascunho.hidden = true;
+  });
+}
+
+/* ---------- Vitrine 3D de Projetos ---------- */
+/* As telas dos projetos giram devagar enquanto passam pela tela: de -12°
+   a 12° em Y e de 6° a 0° em X (no meio da tela, quase de frente). Só
+   giram: nada some, o texto e os links ficam parados ao lado. A conta
+   de larguraGirada mostra que a tela girada cresce poucos pixels, menos
+   que a margem; e a seção ainda corta o que passar (overflow-x: clip,
+   no movimento.css), para nunca haver rolagem para o lado. */
+const giroDaVitrine = [];
+
+function vitrine3D() {
+  if (!window.ScrollTrigger) return;
+  const telas = [...document.querySelectorAll('.vitrine .projeto__tela')].filter(aparece);
+  if (!telas.length) return;
+  gsap.registerPlugin(ScrollTrigger);
+  const V = VITRINE;
+  telas.forEach((tela) => {
+    giroDaVitrine.push(gsap.fromTo(tela,
+      { rotationY: V.giroY[0], rotationX: V.giroX[0], transformPerspective: V.perspectiva },
+      {
+        rotationY: V.giroY[1], rotationX: V.giroX[1], ease: 'none', immediateRender: true,
+        scrollTrigger: { trigger: tela, start: 'top bottom', end: 'bottom top', scrub: V.scrub },
+      }));
+  });
 }
 
 /* ---------- Transição de página ---------- */
@@ -553,13 +815,27 @@ const DESFAZER = {
     if (caixa) { gsap.killTweensOf(caixa); limpar(caixa); }
   },
   animarEntradas() {
-    if (window.ScrollTrigger) ScrollTrigger.getAll().forEach((gatilho) => gatilho.kill());
-    pendentes.clear();
+    // Só os gatilhos desta parte: os do Como funciona e da vitrine seguem.
+    gatilhosDasEntradas.splice(0).forEach((gatilho) => gatilho.kill());
+    pendentes.forEach((revelar, el) => {
+      if (el.matches('[data-entrada], .linha-planta')) pendentes.delete(el);
+    });
     const alvos = document.querySelectorAll('[data-entrada], .linha-planta [data-linha], .linha-planta rect');
     gsap.killTweensOf(alvos);
     limpar(alvos);
   },
   ligarTransicaoDePagina() {},
+  fixarComoFunciona() {
+    if (comoFunciona) { comoFunciona.revert(); comoFunciona = null; }
+    desmontarComoFunciona();
+  },
+  vitrine3D() {
+    giroDaVitrine.splice(0).forEach((giro) => {
+      if (giro.scrollTrigger) giro.scrollTrigger.kill();
+      giro.kill();
+    });
+    limpar(document.querySelectorAll('.vitrine .projeto__tela'));
+  },
 };
 
 /* Erro geral: desliga tudo e tira a classe movimento-ligado. */
@@ -593,7 +869,12 @@ function iniciarMovimento() {
     const quandoDer = window.requestIdleCallback
       ? (fn) => window.requestIdleCallback(fn, { timeout: 800 })
       : (fn) => window.setTimeout(fn, 100);
-    quandoDer(() => { if (html.classList.contains('movimento-ligado')) rodar(animarEntradas); });
+    // O Como funciona e a vitrine vêm antes das entradas: as mini-telas
+    // mudam a altura das etapas, e as entradas medem depois disso.
+    quandoDer(() => {
+      if (!html.classList.contains('movimento-ligado')) return;
+      [fixarComoFunciona, vitrine3D, animarEntradas].forEach(rodar);
+    });
   } catch (erro) {
     console.error('Erro no movimento:', erro);
     desligarTudo();
@@ -607,5 +888,5 @@ if (typeof document !== 'undefined') {
 // Linha usada só pelos testes (no navegador ela não faz nada).
 if (typeof module !== 'undefined') {
   module.exports = { TEMPOS, fimDaMontagem, inclinacao, deslocamentoDaAncora, comprimentoNaTela,
-                     deveMontar };
+                     deveMontar, COMO_FUNCIONA, VITRINE, etapaAtiva, larguraGirada };
 }

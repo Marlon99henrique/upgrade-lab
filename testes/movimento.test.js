@@ -80,3 +80,43 @@ test('deveMontar: só monta se ainda não montou e se a página não foi pintada
   assert.equal(deveMontar(null, 200, true), false);
   assert.equal(deveMontar(180, 200, true), false);
 });
+
+// ---------- Task 12: Como funciona e vitrine 3D ----------
+const mv = require(path.join(SITE, 'js', 'movimento.js'));
+
+test('COMO_FUNCIONA: 6 estados, 0,4 s por troca, presa só a partir de 900 px', () => {
+  const c = mv.COMO_FUNCIONA;
+  assert.deepEqual(c.estados, ['rascunho', 'cores', 'conteudo', 'pronto', 'no-ar', 'cuidado']);
+  assert.equal(c.troca, 0.4);
+  assert.equal(c.largo, '(min-width: 900px)');
+  // A linha que decide a etapa ativa fica no meio da tela (fração da altura).
+  assert.ok(c.linha > 0.3 && c.linha < 0.7);
+});
+
+test('etapaAtiva: a última etapa cujo topo passou da linha; antes, a primeira', () => {
+  const { etapaAtiva } = mv;
+  // topos das etapas, em px a partir do alto da tela; linha em 400 px.
+  assert.equal(etapaAtiva([500, 700, 900], 400), 0);     // nenhuma passou: a primeira
+  assert.equal(etapaAtiva([400, 600, 800], 400), 0);     // encostou: conta
+  assert.equal(etapaAtiva([100, 399, 800], 400), 1);
+  assert.equal(etapaAtiva([-900, -700, -500], 400), 2);  // todas passaram: a última
+  assert.equal(etapaAtiva([], 400), -1);                 // sem etapas
+});
+
+test('VITRINE: gira de -12° a 12° em Y e de 6° a 0° em X, scrub 1', () => {
+  const v = mv.VITRINE;
+  assert.deepEqual(v.giroY, [-12, 12]);
+  assert.deepEqual(v.giroX, [6, 0]);
+  assert.equal(v.scrub, 1);
+  for (const g of [...v.giroY, ...v.giroX]) assert.ok(Math.abs(g) <= 12);
+});
+
+test('larguraGirada: a tela girada nunca passa da largura que ela tem', () => {
+  const { larguraGirada, VITRINE } = mv;
+  // Uma tela de 280 px (celular de 320 px), girada 12° com a perspectiva da vitrine.
+  const l = larguraGirada(280, 12, VITRINE.perspectiva);
+  assert.ok(l > 280 && l < 280 + 2 * 20, `${l}`); // cresce menos que a margem de 20 px
+  assert.equal(Math.round(larguraGirada(280, 0, VITRINE.perspectiva)), 280);
+  // O giro da vitrine é calculado para caber: a sobra de cada lado é pequena.
+  assert.ok((larguraGirada(1200, 12, VITRINE.perspectiva) - 1200) / 2 < 83);
+});

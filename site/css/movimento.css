@@ -49,3 +49,133 @@ html.movimento-ligado [data-alvo-ancora]:focus { outline: none; }
     object-position: top;
   }
 }
+
+/* ---------- Como funciona: a tela que se monta (Task 12) ----------
+   O movimento.js põe data-estado na tela (e nas mini-telas do celular):
+   vazio → rascunho → cores → conteudo → pronto → no-ar → cuidado.
+   Sem data-estado (sem JS, "reduzir movimento", erro), a tela fica como
+   no HTML: pronta. Cada troca dura --troca-etapa, na curva suave. */
+html.movimento-ligado #como-funciona {
+  --troca-etapa: 400ms;
+  --curva-suave: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* As etapas ganham espaço no computador: a tela fica presa (sticky, no
+   estilo.css) enquanto elas passam, e cada uma tem tempo de tela. */
+@media (min-width: 900px) {
+  html.movimento-ligado #como-funciona .etapas li { min-height: 38vh; }
+}
+
+/* A etapa ativa (aria-current="step") fica em branco; as outras, no
+   cinza de apoio (contraste 8:1 no navy, continuam fáceis de ler). Um
+   traço azul enche a borda de cada etapa já vista, como um progresso. */
+html.movimento-ligado #como-funciona .etapas li { position: relative; }
+html.movimento-ligado #como-funciona .etapas li::before {
+  content: ""; position: absolute; left: 0; right: 0; top: -1px; height: 1px;
+  background: var(--cor-azul-claro); transform: scaleX(0); transform-origin: 0 50%;
+  transition: transform 600ms var(--curva-suave);
+}
+html.movimento-ligado #como-funciona .etapas li[data-feita]::before { transform: scaleX(1); }
+html.movimento-ligado #como-funciona .etapas h3 { transition: color var(--troca-etapa) var(--curva-suave); }
+html.movimento-ligado #como-funciona .etapas[data-montagem] li:not([aria-current]) h3 { color: var(--cor-apoio-escuro); }
+
+/* Barra de carregar, embaixo da barra do navegador desenhado. */
+html.movimento-ligado .tela-montagem__barra { position: relative; }
+html.movimento-ligado .tela-montagem .tm-progresso {
+  position: absolute; left: 0; right: 0; bottom: -1px; height: 2px;
+  background: var(--cor-azul); transform-origin: 0 50%;
+}
+
+/* O que se mexe em cada troca. */
+html.movimento-ligado .tela-montagem[data-estado] .tm-rascunho,
+html.movimento-ligado .tela-montagem[data-estado] [data-camada],
+html.movimento-ligado .tela-montagem[data-estado] [data-selo],
+html.movimento-ligado .tela-montagem[data-estado] [data-cuidado] {
+  transition:
+    opacity var(--troca-etapa) var(--curva-suave),
+    transform var(--troca-etapa) var(--curva-suave),
+    outline-color var(--troca-etapa) var(--curva-suave);
+}
+html.movimento-ligado .tela-montagem[data-estado] .tm-texto [data-camada] { transform-origin: 0 50%; }
+/* Os pedaços entram um pouco depois um do outro. */
+html.movimento-ligado .tela-montagem[data-estado] .tm-titulo--curto { transition-delay: 40ms; }
+html.movimento-ligado .tela-montagem[data-estado] .tm-linha { transition-delay: 80ms; }
+html.movimento-ligado .tela-montagem[data-estado] .tm-linha--curta { transition-delay: 120ms; }
+html.movimento-ligado .tela-montagem[data-estado] .tm-imagem { transition-delay: 80ms; }
+html.movimento-ligado .tela-montagem[data-estado] .tm-botao { transition-delay: 160ms; }
+html.movimento-ligado .tela-montagem[data-estado] .tm-cards i:nth-child(2) { transition-delay: 60ms; }
+html.movimento-ligado .tela-montagem[data-estado] .tm-cards i:nth-child(3) { transition-delay: 120ms; }
+
+/* 1. rascunho: o contorno tracejado da página e de cada bloco. Some no
+   "pronto". */
+html.movimento-ligado .tela-montagem[data-estado] .tm-rascunho { opacity: 0; }
+html.movimento-ligado .tela-montagem[data-estado] [data-camada="blocos"] {
+  outline: 1px dashed transparent; outline-offset: 4px;
+}
+html.movimento-ligado .tela-montagem[data-estado="rascunho"] .tm-rascunho,
+html.movimento-ligado .tela-montagem[data-estado="cores"] .tm-rascunho,
+html.movimento-ligado .tela-montagem[data-estado="conteudo"] .tm-rascunho { opacity: 1; }
+html.movimento-ligado .tela-montagem[data-estado="rascunho"] [data-camada="blocos"],
+html.movimento-ligado .tela-montagem[data-estado="cores"] [data-camada="blocos"],
+html.movimento-ligado .tela-montagem[data-estado="conteudo"] [data-camada="blocos"] {
+  outline-color: var(--cor-linha-planta);
+}
+
+/* 2. cores: logo, imagem e botão. Antes disso, ainda não existem. */
+html.movimento-ligado .tela-montagem[data-estado="vazio"] [data-camada="cores"],
+html.movimento-ligado .tela-montagem[data-estado="rascunho"] [data-camada="cores"] {
+  opacity: 0; transform: scale(0.92);
+}
+
+/* 3. conteúdo: títulos e linhas "se escrevem" da esquerda; o menu e os
+   cartões sobem 6 px. */
+html.movimento-ligado .tela-montagem[data-estado="vazio"] [data-camada="conteudo"],
+html.movimento-ligado .tela-montagem[data-estado="rascunho"] [data-camada="conteudo"],
+html.movimento-ligado .tela-montagem[data-estado="cores"] [data-camada="conteudo"] {
+  opacity: 0; transform: translateY(6px);
+}
+html.movimento-ligado .tela-montagem[data-estado="vazio"] .tm-texto [data-camada="conteudo"],
+html.movimento-ligado .tela-montagem[data-estado="rascunho"] .tm-texto [data-camada="conteudo"],
+html.movimento-ligado .tela-montagem[data-estado="cores"] .tm-texto [data-camada="conteudo"] {
+  transform: scaleX(0.3);
+}
+
+/* 4. pronto: o tracejado sai (regras do passo 1).
+   5. no ar: o selo aparece. 6. cuidado: o indicador aparece. */
+html.movimento-ligado .tela-montagem[data-estado="vazio"] [data-selo],
+html.movimento-ligado .tela-montagem[data-estado="rascunho"] [data-selo],
+html.movimento-ligado .tela-montagem[data-estado="cores"] [data-selo],
+html.movimento-ligado .tela-montagem[data-estado="conteudo"] [data-selo],
+html.movimento-ligado .tela-montagem[data-estado="pronto"] [data-selo],
+html.movimento-ligado .tela-montagem[data-estado="vazio"] [data-cuidado],
+html.movimento-ligado .tela-montagem[data-estado="rascunho"] [data-cuidado],
+html.movimento-ligado .tela-montagem[data-estado="cores"] [data-cuidado],
+html.movimento-ligado .tela-montagem[data-estado="conteudo"] [data-cuidado],
+html.movimento-ligado .tela-montagem[data-estado="pronto"] [data-cuidado],
+html.movimento-ligado .tela-montagem[data-estado="no-ar"] [data-cuidado] {
+  opacity: 0; transform: translateY(6px) scale(0.9);
+}
+
+/* Mini-telas do celular e do tablet (até 899 px): a coluna do número
+   fica mais larga e a mini-tela vai embaixo dele. A cópia da tela é
+   desenhada em 320 px e reduzida (--mini-escala, medida pelo JS). */
+@media (max-width: 899.98px) {
+  html.movimento-ligado #como-funciona .etapas li { grid-template-columns: 4.5rem 1fr; grid-template-rows: auto 1fr; }
+  html.movimento-ligado #como-funciona .etapas li > div:not(.etapa-mini) { grid-row: span 2; }
+}
+html.movimento-ligado .etapa-mini {
+  grid-column: 1; grid-row: 2; position: relative; align-self: start;
+  width: 4.5rem; height: var(--mini-altura, 4.5rem);
+  pointer-events: none;
+}
+html.movimento-ligado .etapa-mini .etapa-mini__tela {
+  position: absolute; left: 0; top: 0; width: 320px;
+  transform: scale(var(--mini-escala, 0.225)); transform-origin: 0 0;
+  box-shadow: 0 18px 30px -12px rgba(0, 0, 0, 0.5);
+}
+
+/* ---------- Vitrine 3D de Projetos (Task 12) ----------
+   As telas giram pelo movimento.js. A seção corta o que passar da
+   largura, para nunca haver rolagem para o lado. */
+html.movimento-ligado #projetos { overflow-x: clip; }
+html.movimento-ligado .vitrine .projeto__tela { backface-visibility: hidden; }

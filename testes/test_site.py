@@ -889,5 +889,72 @@ class TestMovimento(unittest.TestCase):
         self.assertEqual(_blocos_que_contem("@view-transition { navigation: auto; }", "@view-transition"), [[]])
 
 
+# ---------------------------------------------------------------- Task 12
+class TestMovimentoII(unittest.TestCase):
+    """Como funciona que se monta e vitrine 3D dos projetos."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.html = ler("index.html")
+        cls.sec = _secao_html(cls.html, "como-funciona")
+        cls.js = ler("js/movimento.js")
+        cls.css = ler("css/movimento.css")
+
+    def test_como_funciona_estado_final_no_html(self):
+        """Sem JS, a tela-montagem mostra o estado "pronto": nenhum estado
+        de montagem no HTML, o rascunho escondido, o selo e o indicador
+        no lugar, e nenhuma etapa marcada como a atual."""
+        self.assertRegex(self.sec, r'<div class="tela-montagem"[^>]*role="img"')
+        self.assertNotIn("data-estado", self.sec)
+        self.assertRegex(self.sec, r'<div class="tm-rascunho"[^>]*\bhidden\b')
+        self.assertRegex(self.sec, r'<span class="tm-selo" data-selo>No ar</span>')
+        self.assertRegex(self.sec, r'data-cuidado><i></i>Cuidado todo mês</span>')
+        self.assertNotIn("aria-current", self.sec)
+        # As camadas que a animação esconde estão no HTML, sem hidden.
+        for camada in ("blocos", "cores", "conteudo"):
+            self.assertNotRegex(self.sec, r'data-camada="%s"[^>]*\bhidden\b' % camada)
+
+    def test_estados_da_montagem_so_com_movimento(self):
+        """Toda regra de CSS dos estados da montagem, das mini-telas e da
+        vitrine começa com html.movimento-ligado (sem JS, nada disso vale)."""
+        for nome in ("css/estilo.css", "css/cores-e-fontes.css", "css/telas.css"):
+            self.assertNotIn("data-estado", ler(nome), nome)
+            self.assertNotIn("etapa-mini", ler(nome), nome)
+        achou = False
+        for seletor, _ in _regras_css(self.css):
+            for parte in seletor.split(","):
+                parte = " ".join(parte.split())
+                if re.search(r"data-estado|etapa-mini|data-feita|aria-current|vitrine|projeto__tela", parte):
+                    achou = True
+                    self.assertTrue(parte.startswith("html.movimento-ligado"), parte)
+        self.assertTrue(achou, "movimento.css sem os estados da montagem")
+        # Cada etapa troca o estado da tela em 0,4 s, na curva suave.
+        self.assertIn("--troca-etapa: 400ms", self.css)
+        self.assertIn("cubic-bezier(0.22, 1, 0.36, 1)", self.css)
+
+    def test_partes_novas_no_movimento(self):
+        for parte in ("fixarComoFunciona", "vitrine3D"):
+            self.assertIn("function " + parte, self.js)
+            self.assertRegex(self.js, r"DESFAZER\s*=\s*\{[\s\S]*\b%s\(\)\s*\{" % parte)
+        # Presa só no computador; o matchMedia do GSAP desfaz ao mudar a largura.
+        self.assertIn("gsap.matchMedia", self.js)
+        self.assertIn("(min-width: 900px)", self.js)
+        self.assertIn("aria-current", self.js)
+        self.assertIn("'step'", self.js)
+        # O rascunho só aparece com o movimento ligado e volta ao hidden.
+        self.assertIn("hidden", self.js)
+        # Atualiza as posições depois das fontes.
+        self.assertIn("document.fonts", self.js)
+
+    def test_conferir_tem_checar_como_funciona(self):
+        import importlib.util
+        from comum import RAIZ
+        spec = importlib.util.spec_from_file_location("conferir", RAIZ / "scripts" / "conferir.py")
+        conferir = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(conferir)
+        self.assertIn("checar_como_funciona", [f.__name__ for f in conferir.CHECAGENS])
+        # A rolagem horizontal é conferida desde 320 px.
+        self.assertIn((320, 800), conferir.LARGURAS)
+
 if __name__ == "__main__":
     unittest.main()
