@@ -152,6 +152,8 @@ section[id] { scroll-margin-top: calc(var(--altura-cabecalho) + 16px); }
    (botão, Esc e toque fora), sem precisar do main.js. Se o navegador não
    conhece popover, o botão some e os links ficam sempre visíveis, em linha. */
 @media (max-width: 899px) {
+  /* sem popover o cabeçalho fica alto (links à mostra): não prende no alto */
+  .topo { position: static; }
   .topo__linha { flex-wrap: wrap; padding-block: var(--espaco-3); }
   .topo__nav {
     flex-basis: 100%; flex-wrap: wrap; gap: var(--espaco-3) var(--espaco-5);
@@ -161,6 +163,7 @@ section[id] { scroll-margin-top: calc(var(--altura-cabecalho) + 16px); }
 }
 @supports selector(:popover-open) {
   @media (max-width: 899px) {
+    .topo { position: sticky; }
     .topo__linha { flex-wrap: nowrap; padding-block: 0; }
     .topo__menu-botao {
       display: inline-flex; align-items: center; gap: var(--espaco-2);

@@ -666,9 +666,11 @@ class TestSemJavaScript(unittest.TestCase):
     """O site precisa continuar usável se o JavaScript falhar."""
 
     def test_menu_do_celular_funciona_sem_main_js(self):
-        html = ler("index.html")
-        self.assertRegex(html, r'<button[^>]*class="topo__menu-botao"[^>]*popovertarget="menu-principal"')
-        self.assertRegex(html, r'<nav[^>]*id="menu-principal"[^>]*\bpopover\b')
+        for pagina in ("index.html", "privacidade.html", "termos.html"):
+            html = ler(pagina)
+            self.assertRegex(html, r'<button[^>]*class="topo__menu-botao"[^>]*popovertarget="menu-principal"', pagina)
+            self.assertRegex(html, r'<nav[^>]*id="menu-principal"[^>]*\bpopover\b', pagina)
+            self.assertNotRegex(html, r'<button[^>]*class="topo__menu-botao"[^>]*aria-expanded', pagina)
         css = ler("css/estilo.css")
         self.assertNotRegex(css, r"\.topo__nav:not\(\.aberto\)")
         self.assertNotRegex(css, r"\.sem-js \.topo")

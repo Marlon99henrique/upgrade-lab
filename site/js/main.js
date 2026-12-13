@@ -55,6 +55,7 @@ function iniciarMenu() {
   const botao = document.querySelector('.topo__menu-botao');
   const menu = document.getElementById('menu-principal');
   if (!botao || !menu || typeof menu.hidePopover !== 'function') return;
+  botao.setAttribute('aria-expanded', 'false');
 
   menu.addEventListener('toggle', (evento) => {
     const aberto = evento.newState === 'open';
