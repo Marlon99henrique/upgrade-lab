@@ -108,6 +108,9 @@ function iniciarCatalogo() {
 
   document.querySelectorAll('a[data-produto]').forEach((link) => {
     link.addEventListener('click', (evento) => {
+      // Ctrl, Shift, Cmd ou botão do meio: deixa o navegador abrir o link
+      // (ficha do produto) em outra aba, como a pessoa pediu.
+      if (evento.ctrlKey || evento.metaKey || evento.shiftKey || evento.altKey || evento.button !== 0) return;
       if (abrir(link.dataset.produto, link)) evento.preventDefault();
     });
   });

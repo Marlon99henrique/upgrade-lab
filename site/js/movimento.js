@@ -113,9 +113,12 @@ const VITRINE = { giroY: [-12, 12], giroX: [6, 0], scrub: 1, perspectiva: 1200 }
 
 /* Qual etapa está ativa: a última cujo topo (px a partir do alto da
    tela) já passou da linha. Antes da primeira passar, é a primeira.
-   Sem etapas, -1. */
-function etapaAtiva(topos, linha) {
+   fimNaTela: o fim da lista já apareceu na tela. Aí a última etapa é a
+   ativa, mesmo sem ter chegado à linha (em tela alta, como 1920x1080, a
+   seção acaba antes de a última etapa chegar ao meio). Sem etapas, -1. */
+function etapaAtiva(topos, linha, fimNaTela = false) {
   if (!topos.length) return -1;
+  if (fimNaTela) return topos.length - 1;
   let ativa = 0;
   topos.forEach((topo, i) => { if (topo <= linha) ativa = i; });
   return ativa;
@@ -632,7 +635,10 @@ function montarComoFunciona(largo, lista, etapas, tela) {
   const atualizar = () => {
     if (versao !== versaoDaMontagem) return;
     const linha = window.innerHeight * C.linha;
-    marcar(etapaAtiva(etapas.map((li) => li.getBoundingClientRect().top), linha));
+    // Só no computador: no celular as etapas são curtas e o fim da lista
+    // aparece cedo demais.
+    const fimNaTela = largo && lista.getBoundingClientRect().bottom <= window.innerHeight;
+    marcar(etapaAtiva(etapas.map((li) => li.getBoundingClientRect().top), linha, fimNaTela));
   };
 
   if (largo) {

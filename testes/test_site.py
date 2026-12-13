@@ -49,8 +49,10 @@ class TestIdentidade(unittest.TestCase):
 
     def test_tokens_sem_cores_antigas(self):
         css = ler("css/cores-e-fontes.css")
-        for proibido in ("#ff8a2b", "#2ed3a0", "Sora", "Inter"):
+        for proibido in ("#ff8a2b", "#2ed3a0"):
             self.assertNotIn(proibido.lower(), css.lower(), proibido)
+        for fonte in ("Sora", "Inter"):  # palavra inteira (não pega "interno")
+            self.assertNotRegex(css, rf"(?i)\b{fonte}\b", fonte)
 
     def test_fontes_antigas_removidas(self):
         antigas = [p.name for p in (SITE / "fonts").glob("*")
@@ -444,6 +446,8 @@ class TestConteudo(unittest.TestCase):
         texto = analisar("index.html").texto_limpo
         self.assertNotIn("R$", texto)
         self.assertNotRegex(texto, r"\d\s*reais")
+        self.assertNotRegex(texto, r"(?i)\bmil\s+reais\b")
+        self.assertNotRegex(texto, r"(?<![A-Za-z])\$\s*\d")
 
     def test_sem_servicos_fora_da_oferta(self):
         texto = _texto_fora_do_sobre().lower()
@@ -955,6 +959,69 @@ class TestMovimentoII(unittest.TestCase):
         self.assertIn("checar_como_funciona", [f.__name__ for f in conferir.CHECAGENS])
         # A rolagem horizontal é conferida desde 320 px.
         self.assertIn((320, 800), conferir.LARGURAS)
+        # 1280 px: notebook comum, onde a vitrine e as telas chegam perto da borda.
+        self.assertIn(1280, [largura for largura, _ in conferir.LARGURAS])
+
+
+# ---------------------------------------------------------------- Task 13
+class TestLeiame(unittest.TestCase):
+    """O LEIAME é o guia do Marlon para mexer no site sozinho."""
+
+    SECOES = [
+        "## Como ver o site no seu computador",
+        "## Como trocar textos",
+        "## Como trocar cores e letra",
+        "## Os sites de exemplo",
+        "## O simulador",
+        "## Como publicar no GitHub Pages",
+        "## Quando tiver domínio próprio",
+        "## O que ainda falta preencher",
+        "## Créditos das imagens",
+    ]
+
+    @classmethod
+    def setUpClass(cls):
+        from comum import RAIZ
+        cls.texto = (RAIZ / "LEIAME.md").read_text(encoding="utf-8")
+
+    def _secao(self, titulo):
+        inicio = self.texto.index(titulo)
+        fim = self.texto.find("\n## ", inicio + len(titulo))
+        return self.texto[inicio:] if fim < 0 else self.texto[inicio:fim]
+
+    def test_leiame(self):
+        for titulo in self.SECOES:
+            self.assertRegex(self.texto, r"(?m)^" + re.escape(titulo) + r"\s*$", titulo)
+        # Na ordem combinada.
+        posicoes = [self.texto.index(t) for t in self.SECOES]
+        self.assertEqual(posicoes, sorted(posicoes))
+
+    def test_dominio_lista_os_lugares(self):
+        sec = self._secao("## Quando tiver domínio próprio")
+        for lugar in ("config.js", "index.html", "JSON-LD", "sitemap.xml", "robots.txt",
+                      "privacidade.html", "termos.html"):
+            self.assertIn(lugar, sec, lugar)
+
+    def test_o_que_falta(self):
+        sec = self._secao("## O que ainda falta preencher").lower()
+        for item in ("e-mail", "instagram", "cnpj", "domínio", "preços"):
+            self.assertIn(item, sec, item)
+
+    def test_creditos_apontam_para_o_arquivo(self):
+        sec = self._secao("## Créditos das imagens")
+        self.assertIn("docs/creditos-imagens.md", sec)
+        from comum import RAIZ
+        self.assertTrue((RAIZ / "docs" / "creditos-imagens.md").is_file())
+
+    def test_guia_cobre_o_dia_a_dia(self):
+        for termo in ("mostrarPortfolio", "61981788041", "Olá! Vi o site da Upgrade Lab",
+                      "python -m unittest discover -s testes -v", "node --test testes/",
+                      "scripts/conferir.py", "--js off", "--movimento off"):
+            self.assertIn(termo, self.texto, termo)
+        # Não descreve mais o site antigo.
+        for antigo in ("máquina do topo", "Sora", "upgradelabdf.com.br/\"", "automações funcionarem"):
+            self.assertNotIn(antigo, self.texto, antigo)
+
 
 if __name__ == "__main__":
     unittest.main()

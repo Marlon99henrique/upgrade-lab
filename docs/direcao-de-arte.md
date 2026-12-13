@@ -284,7 +284,7 @@ No HTML final, todas aparecem empilhadas e o resultado visível é o site pronto
 
 - `aside.faixa-exemplo`, primeira coisa do `<body>` de cada exemplo. Fundo #101828, texto #F7F8FA em `0.875rem`, altura 44 px no computador.
 - Da esquerda para a direita: símbolo da Upgrade Lab (16 px, #315EF7), "Site de exemplo criado pela Upgrade Lab", link "Voltar para a Upgrade Lab" (#8FA8FF, sublinhado) e, à direita, o botão com o rótulo visível "Quero um site assim" e `data-wa="exemplo<Nome>"` (`exemploArquitetura`, `exemploServicos` ou `exemploCatalogo`) (#315EF7, texto branco, 36 px de altura; 44 px em toque).
-- No computador (600 px ou mais), `position: sticky; top: 0` e o cabeçalho do exemplo gruda logo abaixo dela. No celular, a faixa fica no alto, sem grudar, em duas linhas (texto em cima, link e botão embaixo).
+- No computador (720 px ou mais; no código, `exemplos.css`, ficou 720 px porque em 600 px a faixa em uma linha não cabia), `position: sticky; top: 0` e o cabeçalho do exemplo gruda logo abaixo dela. No celular, a faixa fica no alto, sem grudar, em duas linhas (texto em cima, link e botão embaixo).
 - A faixa usa a Manrope do site principal (`../../fonts/manrope-variavel.woff2`), não a fonte do exemplo, para ficar claro que é da Upgrade Lab.
 
 ---
@@ -326,7 +326,7 @@ Bibliotecas: GSAP 3 + ScrollTrigger, Lenis, View Transitions. O título do topo 
 - **Nenhum estado inicial escondido fica no CSS solto.** Todo estado inicial escondido, cortado, deslocado ou transparente é colocado de um destes dois jeitos:
   1. pelo GSAP na hora (`gsap.from()` / `gsap.fromTo()` com `immediateRender: true`, ou `gsap.set()`), dentro do `movimento.js`, depois de pôr `movimento-ligado` no `<html>`; ou
   2. por uma regra de CSS cujo seletor começa com `html.movimento-ligado` (no `movimento.css`).
-- **Se a animação falhar depois de a classe entrar**, o conteúdo termina visível: o `movimento.js` monta cada parte dentro de `try/catch`; no `catch`, chama `gsap.set(alvos, { clearProps: "all" })` nos alvos daquela parte e, se o erro for geral, tira `movimento-ligado` do `<html>`. A linha do tempo do topo, se der erro, vai para o fim (`timeline.progress(1)`).
+- **Se a animação falhar depois de a classe entrar**, o conteúdo termina visível: o `movimento.js` monta cada parte dentro de `try/catch`; no `catch`, chama `gsap.set(alvos, { clearProps: LIMPAR })` nos alvos daquela parte (`LIMPAR` é a lista das propriedades que o movimento mexe: transform, opacity, clip-path, filtro, visibilidade e o traço das linhas; não usa "all", porque isso apagaria o `style` inteiro, onde as caixas das telas guardam `--x`, `--y`, `--l` e `--a`) e, se o erro for geral, tira `movimento-ligado` do `<html>`. A linha do tempo do topo, se der erro, vai para o fim (`timeline.progress(1)`).
 - Elementos que já estão acima da tela quando a página abre (ex.: o visitante chegou por um link `#contato`) recebem o estado final na hora, sem animar (o ScrollTrigger com `once: true` já toca o que passou do ponto; conferir).
 - Coluna "Estado inicial" da tabela: quem coloca e onde. "—" quer dizer que nada é escondido.
 
@@ -346,7 +346,7 @@ O tempo 0 é 150 ms depois do `DOMContentLoaded`. As fases **se sobrepõem** (ca
 | `cores` | 0,80 s | 0,45 s | 1,25 s | suave | a camada aparece (opacidade 0→1); o `rascunho` some junto (opacidade 1→0) |
 | `conteudo` | 1,15 s | 0,65 s | 1,80 s | saída | fotos revelam por máscara de baixo para cima; textos sobem 8 px e aparecem |
 
-Fim de cada tela: computador 1,80 s, navegador 1,95 s, **celular 2,10 s**. Total: **2,10 s** depois do tempo 0, ou seja, **2,25 s depois do `DOMContentLoaded`** (dentro dos ~2,5 s da spec). As linhas de planta do topo (linha 2 da tabela) terminam em 1,60 s, antes disso. A flutuação (linha 3) começa quando cada tela termina.
+Fim de cada tela: computador 1,80 s, navegador 1,95 s, **celular 2,10 s**. Total: **2,10 s** depois do tempo 0, ou seja, **2,25 s depois do `DOMContentLoaded`** (dentro dos ~2,5 s da spec). As linhas de planta do topo (linha 2 da tabela) se desenham de 0,2 s a 1,4 s e o quadradinho azul aparece de 1,4 s a 1,60 s, antes disso. A flutuação (linha 3) começa quando cada tela termina.
 
 **No celular (até 599 px, só computador e celular aparecem):** mesmas fases, tempos menores. Atrasos: computador +0,00 s, celular +0,15 s.
 

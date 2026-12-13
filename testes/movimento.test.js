@@ -101,6 +101,10 @@ test('etapaAtiva: a última etapa cujo topo passou da linha; antes, a primeira',
   assert.equal(etapaAtiva([100, 399, 800], 400), 1);
   assert.equal(etapaAtiva([-900, -700, -500], 400), 2);  // todas passaram: a última
   assert.equal(etapaAtiva([], 400), -1);                 // sem etapas
+  // O fim da lista já está na tela: a última é a ativa (tela alta).
+  assert.equal(etapaAtiva([-900, -500, 541], 540, true), 2);
+  assert.equal(etapaAtiva([-900, -500, 541], 540, false), 1);
+  assert.equal(etapaAtiva([], 540, true), -1);
 });
 
 test('VITRINE: gira de -12° a 12° em Y e de 6° a 0° em X, scrub 1', () => {

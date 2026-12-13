@@ -1,28 +1,36 @@
 # Site da Upgrade Lab: guia do dono
 
-Este guia explica como o site funciona, como colocar no ar e como usar o site como modelo para os seus clientes. Leia com calma: ele foi escrito para você conseguir fazer tudo sozinho.
+Este guia explica como o site novo funciona e como mexer nele sozinho. Leia com calma: cada parte diz qual arquivo abrir e o que trocar.
+
+O site novo apresenta a Upgrade Lab como estúdio de tecnologia que cria sites, com criação + mensalidade. Ele tem o topo com três telas de sites de exemplo, os tipos de site, um simulador, "Como funciona", a assinatura, os projetos reais, "Quem está por trás", perguntas e contato.
 
 ## Como o projeto está organizado
 
 ```
-site/                      ← o site. SÓ ESTA PASTA vai para a internet.
-  index.html               ← a página principal (todas as seções)
-  privacidade.html         ← Política de Privacidade (LGPD)
-  termos.html              ← Termos de uso
-  css/cores-e-fontes.css   ← cores, fontes e espaçamentos (a "cara" do site)
-  css/estilo.css           ← o resto do visual
-  js/config.js             ← número do WhatsApp, mensagens, chaves liga/desliga
-  js/whatsapp.js           ← monta os links do WhatsApp
-  js/main.js               ← faz o menu, a máquina do topo, as demonstrações, as janelas dos serviços, as abas do "Como funciona", o fundo e o formulário funcionarem
-  img/  fonts/             ← imagens e fontes
-  robots.txt, sitemap.xml  ← ajudam o Google a encontrar as páginas
-testes/                    ← testes automáticos (conferem as regras do site)
-scripts/                   ← ferramentas: gerar imagens, mostrar links
-docs/                      ← design e plano do site (não vão para o site, mas ficam visíveis no GitHub)
-.github/workflows/         ← automação que testa e publica a pasta site/ no GitHub Pages
+site/                        ← o site. SÓ ESTA PASTA vai para a internet.
+  index.html                 ← a página principal (todas as seções)
+  privacidade.html           ← Política de Privacidade
+  termos.html                ← Termos de uso
+  css/cores-e-fontes.css     ← cores, letra e espaços (a "cara" do site)
+  css/estilo.css             ← o visual das seções
+  css/telas.css              ← as telas de exemplo do topo e do simulador
+  css/movimento.css          ← as animações
+  js/config.js               ← número do WhatsApp, mensagens, chave liga/desliga
+  js/whatsapp.js             ← monta os links do WhatsApp
+  js/main.js                 ← menu, botão flutuante, formulário, prévia da mensagem
+  js/simulador.js            ← o simulador "Monte a prévia do seu site"
+  js/movimento.js            ← as animações (montagem do topo, rolagem, vitrine 3D)
+  js/vendor/                 ← bibliotecas de animação (GSAP e Lenis), guardadas aqui
+  exemplos/                  ← os três sites de exemplo (cada um na sua pasta)
+  img/  fonts/               ← imagens e a letra Manrope
+  robots.txt, sitemap.xml    ← ajudam o Google a encontrar as páginas
+testes/                      ← testes automáticos (conferem as regras do site)
+scripts/                     ← ferramentas: conferir no navegador, gerar imagens, mostrar links
+docs/                        ← direção de arte, usabilidade, revisão e créditos das fotos
+.github/workflows/           ← automação que testa e publica a pasta site/
 ```
 
-Cada seção do `index.html` começa com `<!-- ===== SEÇÃO: NOME ===== -->` e termina com `<!-- ===== FIM: NOME ===== -->`. Assim fica fácil achar, mudar ou apagar uma parte inteira.
+Cada seção do `index.html` começa com `<!-- ===== SEÇÃO: NOME ===== -->` e termina com `<!-- ===== FIM: NOME ===== -->`. Assim fica fácil achar uma parte inteira.
 
 ## Como ver o site no seu computador
 
@@ -36,9 +44,11 @@ python -m http.server 8000
 
 Depois abra `http://localhost:8000` no navegador. Para ver como fica no celular, aperte **F12** e clique no ícone de celular (ou **Ctrl+Shift+M**).
 
-Abrir o `index.html` com dois cliques também funciona.
+Uma coisa que parece erro, mas não é: **a montagem das telas do topo só acontece uma vez por aba**. Se você recarregar a página, as telas já aparecem prontas. Para ver a montagem de novo, abra o site numa aba nova. Quem ligou "reduzir movimento" no aparelho (ou está sem JavaScript) vê tudo pronto e parado, sempre.
 
-## Como rodar os testes
+Outra: se você recarregar a página já no meio de "Como funciona", a tela dessa seção pode piscar por um instante enquanto se arruma na etapa certa. É normal e só acontece ao recarregar ali.
+
+### Como rodar os testes
 
 Na pasta principal do projeto (não dentro de `site`), rode:
 
@@ -47,112 +57,155 @@ python -m unittest discover -s testes -v
 node --test testes/
 ```
 
-Se tudo estiver certo, aparece `OK` e `fail 0`. Se algo falhar, a mensagem diz o quê. Os testes conferem, por exemplo: que não tem preço no site, que todo botão de WhatsApp funciona, que toda imagem tem descrição e que nenhum arquivo está faltando.
+Se tudo estiver certo, aparece `OK` e `fail 0`. Se algo falhar, a mensagem diz o quê. Os testes conferem, por exemplo: que não tem preço no site, que todo botão de WhatsApp funciona, que toda imagem tem descrição, que nenhum arquivo está faltando e que as cores são as da marca.
 
 **Rode os testes sempre antes de publicar.**
 
-## Como mudar o número ou as mensagens do WhatsApp
+### Como conferir no navegador (capturas de tela)
 
-1. Abra `site/js/config.js` e troque `whatsapp: '[NUMERO]'` pelo seu número com DDD, só os dígitos (ex.: `'61999999999'`). Mude as mensagens se quiser.
-2. Cada botão no HTML também tem o link escrito no `href` (é a reserva, caso o JavaScript falhe). Para atualizar, rode `node scripts/mostrar_links.js`. Ele mostra o link certo de cada mensagem; copie cada um para o `href` do botão com o mesmo `data-wa`.
-3. Rode os testes. Se esqueceu algum botão, o teste avisa qual.
-4. No `index.html`, troque também `"telephone": "+55[NUMERO]"` (na ficha da empresa para o Google, no começo do arquivo).
+O `conferir.py` abre cada página no Google Chrome, em várias larguras (de celular pequeno até tela grande), tira uma foto de cada uma e procura problemas: rolagem para o lado, texto escondido, topo que não cabe na tela, erro no console.
 
-## Chaves liga/desliga (em `site/js/config.js`)
+Na primeira vez, instale a ferramenta:
 
-- `demoAoVivo: true`: quando o robô do WhatsApp estiver pronto, o botão da demonstração vira **"Teste você mesmo"**.
-- `mostrarPortfolio: true`: mostra a seção **Projetos** e o link "Projetos" do menu. Antes, preencha os cartões (`<article class="case">`) no `index.html` com dados **reais** do cliente: imagem do site, desafio, o que foi feito e o link. Nunca coloque números inventados; o bloco de antes e depois (está comentado no HTML) só entra com números medidos.
+```
+python -m pip install --user playwright
+```
 
-## Como mudar as demonstrações
+Depois, na pasta principal do projeto, rode os três jeitos:
 
-O site mostra o trabalho funcionando, em vez de só falar dele. Quem ligou "reduzir movimento" no aparelho vê tudo parado, já com o resultado pronto.
+```
+python scripts/conferir.py
+python scripts/conferir.py --movimento off
+python scripts/conferir.py --js off
+```
 
-**A máquina do topo** (WhatsApp → planilha → resumo para o dono):
+- O primeiro abre o site normal, com as animações.
+- `--movimento off` abre como quem pediu "reduzir movimento".
+- `--js off` abre sem JavaScript (o site precisa funcionar assim também).
 
-- Os exemplos ficam em `site/js/config.js`, em `upgradeLab.cenarios`. A máquina mostra um depois do outro e recomeça.
-- Cada exemplo tem: `hora`, `cliente`, `servico`, `bairro`, `visita`, a `conversa` (4 mensagens: cliente, atendente, cliente, atendente), `resumoHora` e `resumo`.
-- Mensagens curtas (até 60 letras), para caber no balão.
-- O **primeiro** exemplo também está escrito no `index.html`: é o que aparece sem JavaScript. Se mudar o primeiro no `config.js`, mude no HTML também. O teste avisa se ficar diferente.
-- A posição de cada tela fica no `estilo.css`, no bloco `@container maquina`. As linhas que ligam as telas ficam no `index.html` (`<path class="trilha" d="...">`). Se mudar uma tela de lugar, mude o `d` da linha também, senão a linha não encosta na tela.
+No fim aparece `Tudo certo.` ou uma lista de linhas `FALHA: ...`. As fotos ficam em `testes/capturas/` (essa pasta não vai para o GitHub). Demora alguns minutos.
 
-**As demonstrações dos serviços** (seção SERVICOS do `index.html`):
+## Como trocar textos
 
-- **Site:** o site de exemplo é HTML comum, dentro de `<div class="mini-site">`. Os botões "Computador" e "Celular" só mudam a largura dele.
-- **Atendente:** cada pergunta é um botão com `data-resposta="..."`. O texto do botão é a pergunta; o `data-resposta` é o que o atendente responde. Para trocar, mude os dois.
-- **Automações:** cada nota é um `<li class="nota">` com `data-fornecedor`, `data-vencimento` e `data-valor`. A tabela "Contas a pagar" já vem preenchida no HTML (é o que aparece sem JavaScript): se mudar uma nota, mude a linha dela na tabela também.
-- O atendente e as automações tocam sozinhos uma vez, quando aparecem na tela. Depois, quem quiser aperta os botões.
+Quase todo texto está no `site/index.html`. Abra o arquivo, procure a seção (ex.: `SEÇÃO: ASSINATURA`) e troque o texto entre as marcas, sem apagar as marcas (`<p>`, `<h2>` etc.).
 
-**Os tipos em "Como funciona"** (seção COMO_FUNCIONA do `index.html`):
+- **Título e texto do topo:** na seção `INICIO`. Se mudar o título, confira no celular e no notebook se ele ainda cabe na primeira tela (o `conferir.py` avisa).
+- **Perguntas frequentes:** na seção `PERGUNTAS`. Cada pergunta é um `<details>`: o `<summary>` é a pergunta, o `<p>` é a resposta.
+- **Quem está por trás:** é o seu texto, igual ao do site antigo. Pode mudar quando quiser. (O teste confere esse texto; se você mudar, atualize também a lista `SOBRE_PARAGRAFOS` em `testes/test_site.py`.)
+- **Páginas legais:** `privacidade.html` e `termos.html`.
+- **Título e descrição para o Google:** no começo do `index.html` (`<title>` e `<meta name="description">`).
 
-- Cada aba (`#como-site`, `#como-atendente`, `#como-automacoes`) tem uma fileira de botões (`data-tipo`) e um bloco `<div class="tipo" id="...">` para cada tipo. O `aria-controls` do botão é o `id` do bloco.
-- **Para criar um tipo:** copie um botão e um bloco, troque o `id` nos dois e mude os textos. O primeiro botão fica com `aria-pressed="true"`, os outros com `"false"`.
-- **Site institucional:** os botões do menu têm `data-pagina="nome"` e cada página tem `data-pagina-conteudo="nome"` com o mesmo nome.
-- **Catálogo:** cada botão tem `data-produto="nome do produto"`. É esse nome que entra na mensagem pronta.
-- **Chatbot e agente de IA:** funcionam igual ao atendente dos serviços (botão com `data-resposta`).
-- **Automações novas (relatório, cobrança, formulário):** cada parte do desenho com `data-etapa="frase"` acende na ordem em que está no HTML, e a frase vai para o registro. Para criar outra automação, é só escrever o desenho com `data-etapa`; não precisa mexer no JavaScript.
-- Sem JavaScript, os botões somem e todos os tipos aparecem um embaixo do outro, já prontos.
+Regras que valem sempre: nada de preço, nada de número, opinião ou cliente inventado, e nada de anunciar atendimento com IA, automações ou loja virtual (hoje a Upgrade Lab vende só sites). Os testes avisam se escapar algo assim.
 
-**O fundo:** uma malha de pontos com sinais que sobem em degraus, do laranja ao verde. Os sinais desviam sozinhos de textos, botões e imagens, então você pode mudar os textos à vontade.
+### Número e mensagens do WhatsApp
+
+O número fica num lugar só: `site/js/config.js`, em `whatsapp: '61981788041'` (DDD + número, só os dígitos). As mensagens ficam logo abaixo, em `mensagens`. **Toda mensagem começa com "Olá! Vi o site da Upgrade Lab"**: mantenha esse começo.
+
+Cada botão do WhatsApp no HTML tem um `data-wa="nome"`, que diz qual mensagem ele usa (ex.: `data-wa="assinatura"` usa a mensagem `assinatura`).
+
+Para trocar o número:
+
+1. Troque em `config.js`.
+2. Cada botão também tem o link escrito no `href` (é a reserva, para quando o JavaScript falha). Rode `node scripts/mostrar_links.js`: ele mostra o link certo de cada mensagem. Copie cada um para o `href` dos botões com o mesmo `data-wa`, no `index.html` e nos três exemplos.
+3. No `index.html`, troque também `"telephone": "+5561981788041"` (na ficha da empresa para o Google, no começo do arquivo).
+4. Rode os testes. Se esqueceu algum botão, o teste diz qual.
+
+### A chave `mostrarPortfolio`
+
+Em `site/js/config.js`, `mostrarPortfolio: true` mostra a seção **Projetos** (a vitrine com o site da Reforlar e o seu portfólio). Com `false`, a seção some e somem também os links "Projetos" do menu e o "Conhecer projetos" do topo, para não sobrar link quebrado. Coloque ali só trabalho real.
+
+## Como trocar cores e letra
+
+Tudo fica em `site/css/cores-e-fontes.css`. O resto do site só usa esses nomes, então trocar ali muda o site inteiro.
+
+- **Cores:** cada linha `--cor-...: #código;` é uma cor. Por exemplo, `--cor-azul: #315EF7;` é o azul dos botões. Troque só o código. Antes, teste se o texto continua fácil de ler (pesquise "contrast checker": o mínimo é 4.5).
+- **Letra:** o site usa a Manrope, guardada em `site/fonts/manrope-variavel.woff2` (não depende do Google Fonts). Para trocar, coloque o arquivo novo `.woff2` em `site/fonts/`, mude o `src` e o nome no `@font-face` e na linha `--fonte`. (Os testes conferem a Manrope; se trocar, ajuste o teste também.)
+- **Tamanhos:** as linhas `--fs-...` são os tamanhos de letra e as `--espaco-...` são os espaços.
+
+O visual oficial (navy, off-white e azul elétrico, Manrope, sem laranja) foi decidido em 2026-12-12. A explicação de cada escolha está em `docs/direcao-de-arte.md`.
+
+## Os sites de exemplo
+
+São três sites inventados, feitos para mostrar o que a Upgrade Lab entrega. Os nomes são inventados e **não são clientes**:
+
+| Pasta | Empresa inventada | Tipo |
+|---|---|---|
+| `site/exemplos/arquitetura/` | Talude Arquitetura | site institucional (várias seções) |
+| `site/exemplos/servicos/` | Prumo (fisioterapia e pilates) | página única de serviços |
+| `site/exemplos/catalogo/` | Ondalta (fones e caixas de som) | catálogo com filtro e detalhe do produto, sem carrinho |
+
+Como funcionam:
+
+- Cada exemplo tem o próprio `index.html`, o próprio `estilo.css` e a própria letra (pasta `fonts/` dentro dele).
+- No alto de cada exemplo há uma faixa escura: "Site de exemplo criado pela Upgrade Lab", o link "Voltar para a Upgrade Lab" e o botão "Quero um site assim", que abre o **seu** WhatsApp com a mensagem daquele exemplo (`exemploArquitetura`, `exemploServicos`, `exemploCatalogo` no `config.js`). A faixa é igual nos três e fica em `site/exemplos/exemplos.css` e `exemplos.js`.
+- Os botões de contato dentro dos exemplos nunca levam a um WhatsApp de outra pessoa: levam ao "Quero um site assim" ou a uma parte da página.
+- Os exemplos ficam **fora do Google** (`noindex` no começo de cada página e fora do `sitemap.xml`), para não parecerem empresas de verdade.
+- **Catálogo:** os produtos estão no `index.html` da Ondalta. Cada produto tem uma categoria (`data-categoria`), e os botões de filtro usam os mesmos nomes. Sem JavaScript, todos os produtos aparecem e o link de cada um leva à ficha dele, mais abaixo. O filtro e a janela de detalhe ficam em `catalogo.js`.
+- **Telas do topo:** as três telas do topo do site principal são versões pequenas desses exemplos, escritas no próprio `index.html` (seção `INICIO`), com o visual em `css/telas.css`. Se você mudar um exemplo, a telinha do topo não muda sozinha. Clicar numa tela abre o exemplo; em navegadores que suportam, a tela "vira" a página do exemplo numa transição.
+- **Fotos:** vêm do Unsplash, em `site/img/exemplos/`. Para baixar de novo ou em outro tamanho, use `python scripts/preparar_fotos.py`.
+
+## O simulador
+
+A seção "Monte a prévia do seu site" deixa o visitante escrever o nome da empresa e escolher o ramo, o estilo (claro ou escuro) e a cor. A telinha ao lado muda na hora. O botão "Quero um site assim" abre o WhatsApp com as escolhas dele já escritas ("Olá! Vi o site da Upgrade Lab. Montei uma prévia: ...").
+
+- Nada fica guardado: nem nome, nem escolha.
+- Sem JavaScript, a seção mostra uma prévia pronta e o botão do WhatsApp com a mensagem `simulador` do `config.js`.
+- Os ramos (com os textos de cada um) e as cores ficam no começo de `site/js/simulador.js`, em `RAMOS` e `CORES`. Para criar um ramo, copie uma linha de `RAMOS` e troque o `id`, o `nome`, o `subtitulo` e os três `blocos`. Acrescente também a opção no `<select>` do simulador, no `index.html` (seção `SIMULADOR`), com o mesmo `id`.
+- O que a pessoa digita só entra na página como texto. Nunca vira código.
 
 ## Como publicar no GitHub Pages
 
-É grátis. O repositório precisa ser **público**: qualquer pessoa pode ver os arquivos do projeto, mas só a pasta `site` vira o site.
+**Hoje o site novo está no ramo `site-novo`. O site no ar continua o antigo até você decidir publicar.** Enviar para o ramo `main` publica.
+
+O repositório precisa ser **público** (só a pasta `site` vira o site).
 
 **Uma vez só, para ligar:**
 
 1. No repositório no GitHub, vá em **Settings → Pages**.
 2. Em **Source**, escolha **GitHub Actions**.
 
-**Para publicar:** é só enviar as mudanças (`git push`). A automação em `.github/workflows/publicar.yml` faz o resto:
+**Para publicar:** envie as mudanças para o `main` (`git push`). A automação em `.github/workflows/publicar.yml` faz o resto:
 
-1. Roda os testes. **Se algum falhar, nada é publicado** (o site antigo continua no ar).
+1. Roda os testes. **Se algum falhar, nada é publicado** (o site anterior continua no ar).
 2. Publica só a pasta `site`.
 
-Acompanhe na aba **Actions** do repositório: bolinha verde é sucesso, vermelha é erro (clique para ver qual teste falhou). Em 1 ou 2 minutos o site fica em `https://SEU-USUARIO.github.io/NOME-DO-REPOSITORIO/`.
+Acompanhe na aba **Actions** do repositório: bolinha verde é sucesso, vermelha é erro (clique para ver qual teste falhou). Em 1 ou 2 minutos o site fica em `https://marlon99henrique.github.io/upgrade-lab/`.
 
-Enquanto o domínio não estiver ligado, a prévia com imagem não aparece quando você compartilha o link no WhatsApp, porque ela aponta para `upgradelabdf.com.br`. O site funciona normalmente.
+## Quando tiver domínio próprio
 
-## Como ligar o domínio
+Hoje todos os endereços apontam para `https://marlon99henrique.github.io/upgrade-lab/`. Quando o domínio existir, troque esse endereço por ele nestes lugares (use "Localizar e substituir" do VS Code, em toda a pasta `site`):
 
-1. Registre `upgradelabdf.com.br` em `registro.br` (cerca de R$ 40 por ano).
-2. No registro.br, abra o domínio → **DNS** → **Configurar zona DNS** e crie:
-   - 4 entradas do tipo **A** para o domínio (deixe o nome em branco), uma para cada IP do GitHub: `185.199.108.153`, `185.199.109.153`, `185.199.110.153` e `185.199.111.153`.
-   - 1 entrada do tipo **CNAME** com o nome `www` apontando para `SEU-USUARIO.github.io`.
-3. No GitHub, **Settings → Pages → Custom domain**: digite `upgradelabdf.com.br` e salve. Pode levar algumas horas para valer.
-4. Quando aparecer a opção, marque **Enforce HTTPS** (o cadeado do navegador).
-5. Teste: compartilhe o link no WhatsApp. Deve aparecer a imagem com "Upgrade Lab" e o slogan "Seu laboratório de automação e inovação."
+- `site/js/config.js`: o `endereco`.
+- `site/index.html`, no começo (head): `canonical`, `og:url` e `og:image`.
+- `site/index.html`, na ficha da empresa para o Google (JSON-LD, o bloco `application/ld+json`): `url` e `image`.
+- `site/sitemap.xml`: as três linhas `<loc>`.
+- `site/robots.txt`: a linha `Sitemap:`.
+- Páginas legais: o `canonical` de `site/privacidade.html` e de `site/termos.html`.
+- Os três exemplos: o `canonical` de cada `site/exemplos/*/index.html`.
 
-(Outra opção grátis é o Cloudflare Pages, que aceita repositório **privado**: crie um projeto ligado ao GitHub e configure o **diretório de saída** como `site`.)
+Depois, ligue o domínio no GitHub (**Settings → Pages → Custom domain**), crie as entradas de DNS que o GitHub pedir no lugar onde registrou o domínio e marque **Enforce HTTPS** quando aparecer.
 
-## Como reaproveitar para um cliente
-
-Exemplo: o site da empresa de reformas do seu irmão.
-
-1. Copie a pasta inteira do projeto para uma pasta nova (ex.: `site-reformas`). Apague as pastas `docs` e `.git` da cópia e crie um repositório novo para o cliente.
-2. **Cores e fontes:** troque os valores em `site/css/cores-e-fontes.css`. Confira se o texto continua legível (pesquise "contrast checker" e teste as cores: o mínimo é 4.5).
-3. **Configuração:** em `site/js/config.js`, mude `geral` (nome, número, e-mail, Instagram) e as `mensagens`. A parte `upgradeLab` só faz sentido no seu site; no do cliente pode deixar `false`.
-4. **Imagens:** troque o que está em `site/img/` (logo, favicon, foto). A foto do "Quem está por trás" é `foto.webp`: recorte no formato 320x380, salve com o dobro do tamanho (640x760) em WebP e deixe com menos de 80 KB. Para a imagem de compartilhamento, mude as cores e os textos no começo de `scripts/gerar_imagens.py` e rode `python scripts/gerar_imagens.py`.
-5. **Textos:** edite o `index.html`. Apague seções inteiras que não servem, do `SEÇÃO:` até o `FIM:`. Por exemplo, num site de reformas, apague **PROJETOS**, troque os três cartões e janelas da seção **SERVICOS** pelos serviços do cliente (pintura, elétrica, gesso) e crie uma galeria de trabalhos. O JavaScript ignora as seções que não existem.
-6. **SEO:** no começo do `index.html`, troque título, descrição, endereço (`canonical`, `og:url`) e a ficha da empresa. Troque o domínio também em `robots.txt` e `sitemap.xml`.
-7. **Páginas legais:** troque o responsável e os contatos em `privacidade.html` e `termos.html`.
-8. **Testes:** alguns testes são específicos da Upgrade Lab (slogan, seções de demonstração e projetos, domínio). Na cópia do cliente, ajuste ou apague esses testes e mantenha os outros: eles continuam pegando links quebrados, imagens sem descrição e preço esquecido.
-9. Rode os testes, veja no celular e publique (outro repositório no GitHub, com a mesma automação).
+Os testes conferem o endereço. Troque também o endereço nos testes: a linha `BASE = ...` de `testes/test_site.py` e de `testes/test_exemplos.py`, e o `endereco` em `testes/whatsapp.test.js`. Depois rode os testes.
 
 ## O que ainda falta preencher
 
-Hoje nada aparece vazio para o visitante: o que ainda não existe foi tirado do site ou trocado por um texto neutro. Quando você tiver:
+Hoje nada aparece vazio para o visitante: o que ainda não existe ficou fora do site. Quando você tiver:
 
-- **Número definitivo do WhatsApp:** em `config.js`, nos `href` dos botões (`node scripts/mostrar_links.js`) e no `telephone` do `index.html`
-- **E-mail da empresa:** volte a colocar no rodapé das três páginas (`<li><a href="mailto:SEU-EMAIL">SEU-EMAIL</a></li>`), na ficha do Google do `index.html` (`"email": "SEU-EMAIL",`), em `config.js` e como contato na Política de Privacidade e nos Termos
-- **Instagram:** no rodapé das três páginas (`<li><a href="https://instagram.com/SEU-PERFIL" target="_blank" rel="noopener">Instagram: @SEU-PERFIL</a></li>`) e em `config.js`
-- **CNPJ ou nome completo do responsável:** na Política de Privacidade, em "Quem é o responsável pelos dados" (converse com um contador sobre MEI ou CNPJ)
-- **Serviço de inteligência artificial do atendente:** quando o robô do WhatsApp estiver pronto, diga na Política de Privacidade qual serviço de IA ele usa e por quanto tempo as conversas ficam guardadas
-- **Projetos:** troque ou acrescente o cartão da Reforlar quando o site dela estiver no ar
-- **Logo final:** hoje o logo é provisório (o degrau do laranja ao verde + o nome)
-- **Domínio:** registrar `upgradelabdf.com.br`
+- **E-mail da empresa:** em `config.js` (`email`), no rodapé das três páginas e como contato na Política de Privacidade e nos Termos.
+- **Instagram:** em `config.js` (`instagram`) e no rodapé das três páginas (`<a href="https://instagram.com/SEU-PERFIL" target="_blank" rel="noopener">`).
+- **CNPJ ou nome completo do responsável:** na Política de Privacidade, em "Quem é o responsável pelos dados".
+- **Domínio:** veja "Quando tiver domínio próprio", acima.
+- **Preços:** ficam fora do site por decisão sua. Os valores vão no orçamento, pelo WhatsApp. Se um dia quiser mostrar, lembre que hoje os testes bloqueiam "R$" no site.
+- **Número definitivo do WhatsApp:** se mudar, veja "Número e mensagens do WhatsApp", acima.
+- **Projetos novos:** cada trabalho real entra como um cartão na seção `PROJETOS` do `index.html`, com imagem, descrição e link.
 
-## Avisos importantes
+Avisos:
 
-- **Páginas legais:** os textos de privacidade e termos são um modelo em linguagem simples, não aconselhamento jurídico. Quando tiver clientes pagando, vale uma revisão com um advogado ou contador.
-- **Se adicionar Google Analytics ou pixel de anúncios** (Meta, Google Ads), atualize a Política de Privacidade e coloque um aviso de cookies.
-- **Primeiro case:** comece a medir o negócio do seu irmão já, antes de entregar o site: quantos pedidos de orçamento chegam por mês e quanto tempo ele demora para responder. Sem o "antes", não existe "antes e depois".
+- Os textos de privacidade e termos são um modelo em linguagem simples, não aconselhamento jurídico. Quando tiver clientes pagando, vale uma revisão com um advogado ou contador.
+- Se adicionar Google Analytics ou pixel de anúncios, atualize a Política de Privacidade e coloque um aviso de cookies.
+
+## Créditos das imagens
+
+As fotos dos sites de exemplo são do Unsplash (uso livre). A lista de cada foto, com o autor e a página de origem, está em [`docs/creditos-imagens.md`](docs/creditos-imagens.md). Toda foto nova precisa de uma linha nessa lista.
+
+A sua foto (`site/img/foto.webp`) e as imagens dos projetos (`projeto-reforlar.webp`, `projeto-portfolio-marlon.webp`) são suas.

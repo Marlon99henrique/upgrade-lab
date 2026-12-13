@@ -27,7 +27,7 @@ sys.path.insert(0, str(RAIZ / "testes"))
 from comum import SITE, paginas_html  # noqa: E402
 
 CAPTURAS = RAIZ / "testes" / "capturas"
-LARGURAS = [(320, 800), (360, 800), (390, 800), (768, 800), (1366, 768), (1440, 900), (1920, 900)]
+LARGURAS = [(320, 800), (360, 800), (390, 800), (768, 800), (1280, 800), (1366, 768), (1440, 900), (1920, 900)]
 
 
 def checar_rolagem_horizontal(page, url):
@@ -368,39 +368,42 @@ def main():
     CAPTURAS.mkdir(parents=True, exist_ok=True)
     servidor, porta = subir_servidor()
     falhas = []
-    with sync_playwright() as p:
-        navegador = p.chromium.launch(channel="chrome")
-        for pagina in paginas_html():
-            rel = pagina.relative_to(SITE).as_posix()
-            url = f"http://127.0.0.1:{porta}/{rel}"
-            nome = rel[:-5].replace("/", "-")
-            for largura, altura in LARGURAS:
-                contexto = navegador.new_context(
-                    viewport={"width": largura, "height": altura},
-                    java_script_enabled=(args.js == "on"),
-                    reduced_motion="reduce" if args.movimento == "off" else "no-preference",
-                )
-                page = contexto.new_page()
-                erros = []
-                page.on("pageerror", lambda e: erros.append(f"erro de JavaScript: {e}"))
-                page.on("console", lambda m: erros.append(f"erro no console: {m.text}")
-                        if m.type == "error" else None)
-                page.goto(url, wait_until="load")
-                # Com o movimento ligado, espera a montagem do topo acabar
-                # (2,25 s depois do DOMContentLoaded), para a captura mostrar
-                # o site pronto.
-                page.wait_for_timeout(300)
-                if args.js == "on" and _movimento_ligado(page):
-                    page.wait_for_timeout(2300)
-                page.screenshot(path=str(CAPTURAS / f"{nome}-{largura}.png"))
-                achados = list(erros)
-                for checar in CHECAGENS:
-                    achados += checar(page, url)
-                for achado in achados:
-                    falhas.append(f"FALHA: {rel} em {largura}px: {achado}")
-                contexto.close()
-        navegador.close()
-    servidor.shutdown()
+    try:
+        with sync_playwright() as p:
+            navegador = p.chromium.launch(channel="chrome")
+            for pagina in paginas_html():
+                rel = pagina.relative_to(SITE).as_posix()
+                url = f"http://127.0.0.1:{porta}/{rel}"
+                nome = rel[:-5].replace("/", "-")
+                for largura, altura in LARGURAS:
+                    contexto = navegador.new_context(
+                        viewport={"width": largura, "height": altura},
+                        java_script_enabled=(args.js == "on"),
+                        reduced_motion="reduce" if args.movimento == "off" else "no-preference",
+                    )
+                    page = contexto.new_page()
+                    erros = []
+                    page.on("pageerror", lambda e: erros.append(f"erro de JavaScript: {e}"))
+                    page.on("console", lambda m: erros.append(f"erro no console: {m.text}")
+                            if m.type == "error" else None)
+                    page.goto(url, wait_until="load")
+                    # Com o movimento ligado, espera a montagem do topo acabar
+                    # (2,25 s depois do DOMContentLoaded), para a captura mostrar
+                    # o site pronto.
+                    page.wait_for_timeout(300)
+                    if args.js == "on" and _movimento_ligado(page):
+                        page.wait_for_timeout(2300)
+                    page.screenshot(path=str(CAPTURAS / f"{nome}-{largura}.png"))
+                    achados = list(erros)
+                    for checar in CHECAGENS:
+                        achados += checar(page, url)
+                    for achado in achados:
+                        falhas.append(f"FALHA: {rel} em {largura}px: {achado}")
+                    contexto.close()
+            navegador.close()
+    finally:
+        servidor.shutdown()
+        servidor.server_close()
 
     for f in falhas:
         print(f)
