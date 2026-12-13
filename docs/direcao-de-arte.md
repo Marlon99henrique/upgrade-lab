@@ -33,7 +33,7 @@ Por quê: a Upgrade Lab vende sites. A melhor prova é ver um site sendo constru
 - Cara de template de agência ou de SaaS: cartões todos iguais com o mesmo raio e a mesma sombra, gradiente de fundo, "blob" colorido, ícone dentro de círculo colorido.
 - Laranja, roxo, verde-limão, gradientes fortes, brilho neon, robôs, cérebros, circuitos, partículas, "matrix".
 - Rótulo em caixa alta e letras espaçadas acima de todo título. O selo espaçado aparece **só no topo** (pedido do briefing). As outras seções começam direto pelo título.
-- Números de destaque ("+100 clientes", "98% de satisfação"), depoimentos, logos de clientes: nada disso existe e não pode ser inventado.
+- Números de destaque, depoimentos e logos de clientes: ainda não existem. Desde 2026-12-12 podem entrar como exemplo no protótipo (atrás de `modo: "prototipo"`, com a faixa "Prévia"), e somem quando o site for para `modo: "real"`, ao comprar o domínio.
 - Fundo que se mexe atrás do texto. O fundo antigo (malha, sinais, luzes) saiu. O que se mexe são as telas e as linhas de planta, uma vez.
 - Bolinhas vermelha, amarela e verde nas barras das janelas (como no macOS). Aqui elas são neutras (veja "## Topo").
 
@@ -386,3 +386,6 @@ Total no celular: **1,45 s** depois do tempo 0 (1,60 s depois do `DOMContentLoad
 - "Reduzir movimento" ou GSAP fora do ar: nada disso acontece e tudo aparece pronto e parado (veja "Regra de ouro"). A única mudança que continua é o botão flutuante sair do topo, que é comportamento do `main.js`, sem transição.
 - Nada pisca, nada gira sem parar, nada anima em laço além da flutuação (6 px) e da rolagem do celular.
 - A montagem do topo roda **uma vez** por visita à página.
+
+## Mudanças
+- 2026-12-12: o site da Upgrade Lab também segue a regra do protótipo. Pode ter fotos, depoimentos e números de exemplo atrás de `modo: "prototipo"`. Fica 100% real quando o Marlon comprar o domínio.
