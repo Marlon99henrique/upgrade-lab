@@ -14,7 +14,7 @@
    lá embaixo, em iniciarMovimento):
    - ligarRolagemSuave:  rolagem suave do Lenis (só mouse/touchpad).
    - montarTelasDoTopo:  as telas do topo se montam uma vez; depois
-                         flutuam e o celular rola sozinho.
+                         só o celular flutua e rola sozinho.
    - inclinarComMouse:   as telas inclinam seguindo o mouse.
    - animarEntradas:     títulos, cartões e linhas de planta ao rolar.
    - ligarTransicaoDePagina: ajuste da transição entre o índice e os
@@ -243,7 +243,7 @@ function focarAlvo(alvo) {
 /* ---------- Montagem das telas do topo ---------- */
 /* Uma vez por visita, ao abrir: rascunho tracejado, blocos, cores e o
    site pronto. No fim, limpa tudo o que o GSAP pôs: o resultado é igual
-   ao HTML parado. Depois, as telas flutuam e o celular rola sozinho.
+   ao HTML parado. Depois, só o celular flutua e rola sozinho.
    Quem volta de um exemplo na mesma visita (mesma aba) já vê as telas
    prontas: a transição de página traz o exemplo de volta para a tela.
    Se a página já foi pintada pronta (internet lenta: o script chegou
@@ -335,7 +335,7 @@ function montarTelasDoTopo() {
         y: 0, opacity: 1, ease: CURVAS.saida,
         duration: k.dura * 0.6, stagger: { amount: k.dura * 0.4 },
       }, inicio);
-      // A flutuação desta tela começa quando ela termina (1,80 / 1,95 / 2,10 s).
+      // Quando a tela termina, tenta ligar a flutuação (só o celular liga).
       linhaDoTempo.call(() => { if (lacosDoTopo) lacosDoTopo.flutuar(tela); }, null, inicio + k.dura);
     });
 
@@ -383,7 +383,7 @@ function textosDe(conteudo) {
 let lacosDoTopo = null;
 
 function criarLacos(caixa) {
-  const ciclos = { computador: 6, navegador: 7, celular: 5.5 };
+  const ciclos = { celular: 5.5 };
   const lacos = [];
   const celular = caixa.querySelector('.tela--celular');
   const janela = celular && celular.querySelector('.tela__tela');
@@ -427,8 +427,10 @@ function criarLacos(caixa) {
   return {
     flutuar(tela) {
       const corpo = tela.querySelector('.tela__corpo');
-      if (!corpo || gsap.isTweening(corpo)) return;
       const tipo = (tela.className.match(/tela--(\w+)/) || [])[1];
+      // Só o celular flutua: no computador e no navegador o sobe-e-desce
+      // parecia uma rolagem que começa e volta (pedido do Marlon).
+      if (tipo !== 'celular' || !corpo || gsap.isTweening(corpo)) return;
       lacos.push(gsap.to(corpo, {
         y: -6, ease: CURVAS.vaieVolta, duration: (ciclos[tipo] || 6) / 2,
         yoyo: true, repeat: -1,

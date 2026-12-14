@@ -292,7 +292,8 @@ section[id] { scroll-margin-top: calc(var(--altura-cabecalho) + 16px); }
 }
 .rodape p { margin-bottom: var(--espaco-2); }
 .rodape__links { margin: 0; padding: 0; list-style: none; }
-.rodape__links a { display: inline-block; padding-block: var(--espaco-2); }
+/* Links do rodapé com área de toque de 44px (dedo no celular) */
+.rodape__links a, .rodape [data-wa="padrao"] { display: inline-flex; align-items: center; min-height: 44px; }
 .rodape__final {
   margin: var(--espaco-7) 0 0; padding-top: var(--espaco-5);
   border-top: 1px solid var(--cor-linha-escura); max-width: none;
@@ -422,7 +423,7 @@ section[id] { scroll-margin-top: calc(var(--altura-cabecalho) + 16px); }
   color: var(--cor-cinza); font-size: 0.75rem; font-weight: 500;
 }
 .tela-montagem__pagina { position: relative; display: grid; gap: 18px; padding: 18px 18px 26px; }
-.tm-rascunho { position: absolute; inset: 6px; border: 1.5px dashed var(--cor-linha-planta); border-radius: 4px; }
+.tm-rascunho { position: absolute; inset: 6px; border: 1px solid var(--cor-linha-planta); border-radius: 4px; }
 .tm-topo { display: flex; align-items: center; justify-content: space-between; }
 .tm-logo { display: block; width: 28px; height: 28px; background: var(--cor-azul); border-radius: 3px; }
 .tm-topo span { display: flex; gap: 8px; }

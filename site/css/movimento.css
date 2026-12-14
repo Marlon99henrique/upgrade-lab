@@ -63,7 +63,7 @@ html.movimento-ligado #como-funciona {
 /* As etapas ganham espaço no computador: a tela fica presa (sticky, no
    estilo.css) enquanto elas passam, e cada uma tem tempo de tela. */
 @media (min-width: 900px) {
-  html.movimento-ligado #como-funciona .etapas li { min-height: 38vh; }
+  html.movimento-ligado #como-funciona .etapas li { min-height: 28vh; }
 }
 
 /* A etapa ativa (aria-current="step") fica em branco; as outras, no
@@ -106,11 +106,11 @@ html.movimento-ligado .tela-montagem[data-estado] .tm-botao { transition-delay: 
 html.movimento-ligado .tela-montagem[data-estado] .tm-cards i:nth-child(2) { transition-delay: 60ms; }
 html.movimento-ligado .tela-montagem[data-estado] .tm-cards i:nth-child(3) { transition-delay: 120ms; }
 
-/* 1. rascunho: o contorno tracejado da página e de cada bloco. Some no
+/* 1. rascunho: o contorno fino da página e de cada bloco. Some no
    "pronto". */
 html.movimento-ligado .tela-montagem[data-estado] .tm-rascunho { opacity: 0; }
 html.movimento-ligado .tela-montagem[data-estado] [data-camada="blocos"] {
-  outline: 1px dashed transparent; outline-offset: 4px;
+  outline: 1px solid transparent; outline-offset: 4px;
 }
 html.movimento-ligado .tela-montagem[data-estado="rascunho"] .tm-rascunho,
 html.movimento-ligado .tela-montagem[data-estado="cores"] .tm-rascunho,

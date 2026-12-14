@@ -182,7 +182,7 @@
   width: calc(var(--l) * 1cqw); height: calc(var(--a) * 1cqw);
   border-radius: 0.4cqw;
 }
-[data-camada="rascunho"] .ms__caixa { border: 1px dashed #C9D3E3; }
+[data-camada="rascunho"] .ms__caixa { border: 1px solid var(--cor-linha-planta); }
 [data-camada="blocos"] .ms__caixa { background: #E4E7EC; }
 .ms__cores { background: var(--ms-fundo); }
 /* Camada de cima: o site pronto */
@@ -205,19 +205,19 @@
   margin-right: auto;
   font-size: 1.6cqw; font-weight: 700; letter-spacing: 0.24em; text-transform: uppercase; color: #ECEDE8;
 }
-.talude__topo { position: relative; height: 37cqw; }
-/* A foto fica à direita e se apaga para a esquerda, atrás do título.
+.talude__topo { position: relative; flex: 1; overflow: hidden; background: #1F221E; }
+/* A foto ocupa o lado direito até embaixo e se apaga para a esquerda, atrás do título.
    Ela é menor que o título do topo da Upgrade Lab, para nunca virar o LCP. */
 .talude__topo img {
-  position: absolute; left: 42cqw; top: 0; width: 58cqw; height: 31cqw;
-  object-fit: cover; object-position: 55% 88%;
-  -webkit-mask-image: linear-gradient(to right, transparent, #000 32%);
-  mask-image: linear-gradient(to right, transparent, #000 32%);
+  position: absolute; right: 0; top: 0; width: 60cqw; height: 100%;
+  object-fit: cover; object-position: 55% 70%;
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 35%);
+  mask-image: linear-gradient(to right, transparent, #000 35%);
 }
 .talude__chamada {
   position: relative; z-index: 1;
   display: flex; flex-direction: column; align-items: flex-start; gap: 1.5cqw;
-  max-width: 40cqw; padding: 6cqw 0 0 5cqw;
+  max-width: 40cqw; padding: 12cqw 0 0 5cqw;
 }
 .talude__chamada strong {
   font-size: 3.5cqw; font-weight: 700; line-height: 1.08;
@@ -228,27 +228,6 @@
   margin-top: 1cqw; padding: 1.1cqw 2cqw;
   border: 1px solid #C4CBA6; color: #C4CBA6; background: #1F221E;
   font-size: 1.05cqw; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase;
-}
-.talude__faixa {
-  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2.4cqw;
-  flex: 1; padding: 3cqw 5cqw 0;
-}
-/* Cantoneiras: linhas finas nos cantos das fotos, como numa prancha */
-.talude__faixa figure { position: relative; }
-.talude__faixa figure::before,
-.talude__faixa figure::after {
-  content: ""; position: absolute; width: 1.6cqw; height: 1.6cqw;
-  border: 0 solid rgba(196, 203, 166, 0.3);
-}
-.talude__faixa figure::before { left: -0.8cqw; top: -0.8cqw; border-left-width: 1px; border-top-width: 1px; }
-.talude__faixa figure::after { right: -0.8cqw; top: 8.6cqw; border-right-width: 1px; border-bottom-width: 1px; }
-.talude__faixa img { width: 100%; height: 9cqw; object-fit: cover; }
-.talude__faixa figcaption {
-  margin-top: 0.9cqw; font-size: 1cqw; letter-spacing: 0.1em; text-transform: uppercase; color: #9EA39A;
-}
-.talude__faixa li {
-  padding: 0.85cqw 0; border-top: 1px solid rgba(196, 203, 166, 0.3);
-  font-size: 1.1cqw; letter-spacing: 0.12em; text-transform: uppercase;
 }
 
 /* ---------- Ondalta (navegador) ---------- */
@@ -273,7 +252,7 @@
 }
 .ondalta__topo {
   display: grid; grid-template-columns: 50fr 50fr; align-items: center;
-  height: 30cqw; overflow: hidden;
+  height: 26cqw; overflow: hidden; background: #121316;
 }
 .ondalta__chamada {
   display: flex; flex-direction: column; align-items: flex-start; gap: 1.3cqw;
@@ -296,11 +275,11 @@
   font-size: 1.25cqw; font-weight: 600; color: #FFFFFF; background: #C8322B;
 }
 .ondalta__topo img {
-  width: 100%; height: 30cqw; object-fit: cover;
+  width: 100%; height: 26cqw; object-fit: cover;
   -webkit-mask-image: linear-gradient(to right, transparent, #000 22%);
   mask-image: linear-gradient(to right, transparent, #000 22%);
 }
-.ondalta__catalogo { flex: 1; padding: 2.4cqw 4cqw 0; }
+.ondalta__catalogo { flex: 1; padding: 2.2cqw 4cqw 3cqw; }
 .ondalta__filtros { display: flex; gap: 1cqw; margin-bottom: 1.8cqw; }
 .ondalta__filtros i {
   padding: 0.6cqw 1.5cqw; border: 1px solid #D9DAD6; border-radius: 99px;
@@ -314,11 +293,11 @@
   box-shadow: 0 1px 2px rgba(18, 19, 22, 0.06);
 }
 .ondalta__grade img {
-  width: 100%; aspect-ratio: 4 / 3; margin-bottom: 0.6cqw;
+  width: 100%; aspect-ratio: 16 / 10; margin-bottom: 0.6cqw;
   object-fit: cover; border-radius: 0.5cqw; background: #121316;
 }
-.ondalta__grade b { font-size: 1.2cqw; font-weight: 600; }
-.ondalta__grade span { font-size: 1cqw; color: #5E6168; }
+.ondalta__grade b { font-size: 1.3cqw; font-weight: 600; }
+.ondalta__grade span { font-size: 1.1cqw; color: #5E6168; }
 
 /* ---------- Prumo Fisioterapia e Pilates (celular) ---------- */
 .ms--prumo { --ms-fundo: #F4F7F6; color: #0F3D3A; }

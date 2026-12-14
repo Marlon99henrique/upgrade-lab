@@ -122,7 +122,7 @@ class TestIndice(unittest.TestCase):
         dados = json.loads(bruto)
         self.assertEqual(dados["@type"], "ProfessionalService")
         self.assertEqual(dados["url"], BASE)
-        self.assertEqual(dados["slogan"], "Tecnologia que impulsiona negócios.")
+        self.assertEqual(dados["slogan"], "Upgrade Lab, seu laboratório de tecnologia.")
 
     def test_ordem_das_secoes(self):
         ids = [a["id"] for t, a in self.p.tags if t == "section" and "id" in a]
@@ -180,7 +180,7 @@ class TestIndice(unittest.TestCase):
         rodape = re.search(r"<footer\b.*?</footer>", self.html, re.S).group(0)
         self.assertIn("<svg", rodape)
         self.assertIn("Upgrade Lab", rodape)
-        self.assertIn("Tecnologia que impulsiona negócios.", rodape)
+        self.assertIn("Upgrade Lab, seu laboratório de tecnologia.", rodape)
         self.assertIn('href="privacidade.html"', rodape)
         self.assertIn('href="termos.html"', rodape)
         self.assertIn("data-ano", rodape)
@@ -246,7 +246,7 @@ class TestTodasAsPaginas(unittest.TestCase):
             html = ler(nome)
             self.assertEqual(len(analisar(nome).todas("h1")), 1, nome)
             self.assertIn("<footer", html, nome)
-            self.assertIn("Tecnologia que impulsiona negócios.", html, nome)
+            self.assertIn("Upgrade Lab, seu laboratório de tecnologia.", html, nome)
             self.assertIn("css/estilo.css", html, nome)
             self.assertIn("data-ano", html, nome)
 
