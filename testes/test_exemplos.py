@@ -220,7 +220,8 @@ class TestArquitetura(unittest.TestCase):
 
     def test_secoes(self):
         ids = [a.get("id") for t, a in self.p.tags if t == "section"]
-        self.assertEqual(ids, ["inicio", "projetos", "sobre", "o-que-fazemos", "contato"])
+        self.assertEqual(ids, ["inicio", "manifesto", "projetos", "corte", "sobre",
+                               "o-que-fazemos", "contato"])
         nav = re.search(r"<nav\b.*?</nav>", self.html, re.S).group(0)
         for alvo, texto in (("#projetos", "Projetos"), ("#sobre", "Sobre"), ("#contato", "Contato")):
             self.assertRegex(nav, r'<a\b[^>]*href="%s"[^>]*>\s*%s\s*</a>' % (alvo, texto))

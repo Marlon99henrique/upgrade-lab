@@ -220,6 +220,15 @@ No HTML final, todas aparecem empilhadas e o resultado visível é o site pronto
 
 **Fotos (Unsplash/Pexels):** "modern house night exterior", "minimalist concrete living room", "modern house on hillside", "architect sketch plans desk".
 
+**Versão premium (2026-12-16, ramo `talude-premium`):** mesmas cores, letra, fotos e textos; muda o desenho e o movimento.
+- Seções na ordem: topo · manifesto · projetos · corte · sobre · o que fazemos · contato. Cada seção tem um rótulo numerado (00 a 06) com traço, como prancha.
+- Topo em tela cheia começando por trás do cabeçalho (que fica transparente até rolar), com curvas de nível finas desenhadas por cima da foto, etiqueta "Corte A–A / Escala 1:50" e ficha 01 Residencial · 02 Interiores · 03 Reforma no pé.
+- Manifesto: uma frase grande que acende palavra por palavra ao rolar.
+- Corte: desenho em linhas (terreno, base, casa, luz) que se monta ao rolar, com as etapas A a D; no computador a seção fica presa na tela enquanto o desenho se completa.
+- O que fazemos: linhas grandes numeradas; no computador com mouse, a foto do serviço segue o cursor; no celular a foto aparece na linha.
+- Contato com foto de fundo em tela cheia; rodapé com "Talude" gigante e o corte.
+- Movimento em `talude.js`, só quando a classe `movimento-ligado` está no `<html>` (sem JS ou com movimento reduzido, a página aparece inteira e parada, com o corte já desenhado).
+
 ---
 
 ## Exemplo: serviços

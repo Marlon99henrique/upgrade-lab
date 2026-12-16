@@ -75,6 +75,8 @@ body {
 }
 
 img { display: block; max-width: 100%; height: auto; }
+/* Nada sai para os lados (fotos que chegam de perto, curvas do topo). */
+main, .rodape { overflow-x: clip; }
 h1, h2, h3, p, ol, ul, figure { margin: 0; }
 ol, ul { padding: 0; list-style: none; }
 a { color: inherit; }
@@ -247,16 +249,57 @@ h3 {
   .cabecalho__nav a { font-size: 0.9375rem; padding: 0 8px; }
 }
 
+/* ---------- Rótulos numerados (01 Manifesto, 02 Projetos...) ---------- */
+.rotulo {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 20px;
+  color: var(--t-apoio);
+  font-size: 0.75rem;
+  font-weight: 600;
+  font-stretch: 112%;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+.rotulo__numero {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--t-liquen);
+}
+.rotulo__numero::after {
+  content: "";
+  width: 36px;
+  height: 1px;
+  background: currentColor;
+}
+.secao--clara .rotulo { color: var(--t-apoio-claro); }
+.secao--clara .rotulo__numero { color: var(--t-noite); }
+
+.visualmente-escondido {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
 /* ---------- Topo: a casa à noite em tela cheia ---------- */
 .topo {
   position: relative;
   display: flex;
-  align-items: flex-end;
-  /* No celular a faixa ocupa duas linhas no alto; o topo deixa o botão
-     dentro da primeira tela. */
-  height: clamp(520px, calc(100svh - 168px), 680px);
+  flex-direction: column;
+  justify-content: flex-end;
+  /* No celular a faixa ocupa duas linhas no alto; o topo cabe na tela. */
+  min-height: clamp(560px, calc(100svh - 84px - var(--t-cabecalho)), 820px);
   overflow: hidden;
   isolation: isolate;
+  background: var(--t-noite);
 }
 .topo__foto,
 .topo__foto img {
@@ -265,68 +308,167 @@ h3 {
   width: 100%;
   height: 100%;
 }
-.topo__foto { z-index: -2; }
-.topo__foto img { object-fit: cover; object-position: 50% 45%; }
-/* Sombra por cima da foto, só onde o texto fica (embaixo à esquerda) */
+.topo__foto { z-index: -3; overflow: hidden; }
+.topo__foto img {
+  object-fit: cover;
+  object-position: 50% 45%;
+  transform: translate3d(0, var(--t-desce, 0px), 0) scale(var(--t-zoom, 1));
+  transform-origin: 50% 60%;
+}
+/* Sombra por cima da foto: embaixo (texto) e à esquerda (título) */
 .topo::after {
   content: "";
   position: absolute;
   inset: 0;
   z-index: -1;
   background:
-    linear-gradient(to top, rgba(20, 22, 19, 0.94) 0%, rgba(20, 22, 19, 0.72) 34%, rgba(20, 22, 19, 0) 68%),
-    linear-gradient(to right, rgba(20, 22, 19, 0.66), rgba(20, 22, 19, 0.2) 55%, rgba(20, 22, 19, 0) 75%);
+    linear-gradient(to top, rgba(20, 22, 19, 0.97) 0%, rgba(20, 22, 19, 0.78) 30%, rgba(20, 22, 19, 0.1) 66%, rgba(20, 22, 19, 0.35) 100%),
+    linear-gradient(to right, rgba(20, 22, 19, 0.7), rgba(20, 22, 19, 0.18) 55%, rgba(20, 22, 19, 0) 78%);
 }
-/* Cantoneiras na moldura do topo */
+/* Curvas de nível por cima da foto, bem de leve */
+.topo__curvas {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: var(--t-liquen);
+  stroke-width: 0.8;
+  opacity: 0.22;
+  vector-effect: non-scaling-stroke;
+  mix-blend-mode: screen;
+}
+.topo__curvas path { vector-effect: non-scaling-stroke; }
+
+/* Cantoneiras na moldura do topo (e do contato) */
 .topo__cantos {
   position: absolute;
   inset: 16px;
   pointer-events: none;
+  z-index: 1;
 }
 .topo__cantos::before,
 .topo__cantos::after {
   content: "";
   position: absolute;
-  width: 40px;
-  height: 40px;
-  border: 0 solid rgba(196, 203, 166, 0.5);
+  width: 44px;
+  height: 44px;
+  border: 0 solid rgba(196, 203, 166, 0.55);
 }
 .topo__cantos::before { top: 0; left: 0; border-top-width: 1px; border-left-width: 1px; }
 .topo__cantos::after { right: 0; bottom: 0; border-right-width: 1px; border-bottom-width: 1px; }
 
+.topo__etiqueta {
+  position: absolute;
+  top: 28px;
+  right: 28px;
+  display: flex;
+  gap: 16px;
+  color: rgba(236, 237, 232, 0.7);
+  font-size: 0.625rem;
+  font-weight: 600;
+  font-stretch: 112%;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+html.movimento-ligado .topo__etiqueta { top: calc(var(--t-cabecalho) + 28px); }
+@media (min-width: 900px) {
+  .topo__etiqueta,
+  html.movimento-ligado .topo__etiqueta { top: 50%; right: 30px; gap: 24px; writing-mode: vertical-rl; transform: translateY(-50%); }
+}
+
 .topo__conteudo {
   position: relative;
-  padding-bottom: clamp(2.5rem, 1.5rem + 3vw, 5rem);
+  padding-top: 96px;
+  padding-bottom: clamp(2rem, 1rem + 3vw, 3.5rem);
 }
+.topo__rotulo { color: rgba(236, 237, 232, 0.8); }
 .topo__titulo {
-  max-width: 13ch;
-  font-size: var(--t-fs-h1);
-  line-height: 1.02;
+  max-width: 12ch;
+  font-size: clamp(2.5rem, 0.9rem + 6.6vw, 7.75rem);
+  line-height: 0.96;
+  letter-spacing: 0.01em;
   overflow-wrap: break-word;
+}
+.topo__rodape {
+  display: grid;
+  gap: 24px;
+  justify-items: start;
+  margin-top: clamp(1.25rem, 0.75rem + 1.5vw, 2.25rem);
 }
 .topo__texto {
   max-width: 44ch;
-  margin-top: clamp(1rem, 0.75rem + 1vw, 1.5rem);
-  color: var(--t-claro);
+  color: rgba(236, 237, 232, 0.86);
   font-size: clamp(1rem, 0.95rem + 0.3vw, 1.1875rem);
 }
-.topo .botao { margin-top: clamp(1.5rem, 1rem + 1.5vw, 2.25rem); }
+.botao__seta { margin-left: 12px; font-stretch: 100%; transition: transform 0.25s; }
+.botao:hover .botao__seta { transform: translateY(3px); }
 
-@media (min-width: 600px) {
-  .topo { height: clamp(560px, calc(100svh - var(--altura-faixa) - var(--t-cabecalho)), 960px); }
+@media (min-width: 900px) {
+  .topo__rodape {
+    grid-template-columns: minmax(0, 44ch) auto;
+    align-items: end;
+    justify-content: space-between;
+  }
+}
+
+/* Ficha embaixo do topo: o que o escritório faz e o convite para rolar */
+.topo__ficha {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) auto;
+  gap: 0;
+  padding-top: 0;
+  padding-bottom: 0;
+}
+.topo__ficha li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 56px;
+  border-top: 1px solid var(--t-linha);
+  color: var(--t-claro);
+  font-size: 0.75rem;
+  font-weight: 600;
+  font-stretch: 112%;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+.topo__ficha li span { color: var(--t-liquen); }
+.topo__rolar i {
+  position: relative;
+  width: 1px;
+  height: 28px;
+  overflow: hidden;
+  background: var(--t-linha);
+}
+.topo__rolar i::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 1px;
+  height: 12px;
+  background: var(--t-liquen);
+}
+@media (min-width: 900px) {
   .topo__cantos { inset: 24px; }
   .topo__foto img { object-position: 50% 55%; }
 }
+@media (max-width: 599px) {
+  .topo__ficha li { gap: 5px; font-size: 0.625rem; letter-spacing: 0.06em; }
+}
 
 /* ---------- Seções ---------- */
-.secao { padding: var(--t-respiro) 0; }
+.secao { position: relative; padding: var(--t-respiro) 0; }
 
 .secao__cabeca {
   display: grid;
   gap: 16px;
   margin-bottom: clamp(3rem, 2rem + 3vw, 5rem);
 }
-.secao__cabeca p { max-width: 46ch; color: var(--t-apoio); }
+.secao__cabeca > p { max-width: 46ch; color: var(--t-apoio); }
 
 @media (min-width: 900px) {
   .secao__cabeca {
@@ -336,12 +478,51 @@ h3 {
   }
 }
 
+/* ---------- Manifesto: as palavras acendem ao rolar ---------- */
+.manifesto { border-bottom: 1px solid var(--t-linha); }
+.manifesto__grade { display: grid; gap: 8px; }
+.manifesto__frase {
+  max-width: 24ch;
+  font-size: clamp(1.75rem, 0.9rem + 3.4vw, 4rem);
+  font-weight: 500;
+  font-stretch: 108%;
+  line-height: 1.12;
+  letter-spacing: -0.005em;
+}
+.manifesto__frase .palavra { transition: color 0.35s; }
+.manifesto__assinatura {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: clamp(2rem, 1.5rem + 2vw, 3rem);
+  color: var(--t-apoio);
+  font-size: 0.75rem;
+  font-weight: 600;
+  font-stretch: 112%;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+@media (min-width: 900px) {
+  .manifesto__grade { grid-template-columns: minmax(0, 3fr) minmax(0, 9fr); gap: 24px; }
+}
+
 /* ---------- Projetos: grade assimétrica ---------- */
 .projetos__grade {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   row-gap: clamp(3.5rem, 2rem + 4vw, 7rem);
 }
+.projeto .prancha img {
+  transition: transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1), filter 0.6s;
+}
+/* A foto fica dentro de uma janela que corta o zoom */
+.projeto .prancha { isolation: isolate; }
+.projeto__janela { display: block; overflow: hidden; }
+.projeto .prancha::before,
+.projeto .prancha::after { transition: width 0.4s, height 0.4s, border-color 0.4s; }
+.projeto:hover .prancha::before,
+.projeto:hover .prancha::after { width: 48px; height: 48px; border-color: var(--t-liquen); }
+
 .projeto__legenda {
   display: grid;
   grid-template-columns: 3rem minmax(0, 1fr);
@@ -359,6 +540,7 @@ h3 {
   letter-spacing: 0.08em;
   line-height: 1.7;
 }
+.projeto__nome { font-size: clamp(1.0625rem, 0.95rem + 0.5vw, 1.375rem); }
 .projeto__tipo { color: var(--t-apoio); font-size: var(--t-fs-pequeno); }
 .projeto__frase { max-width: 46ch; margin-top: 12px; color: var(--t-apoio); }
 
@@ -386,6 +568,77 @@ h3 {
   .projeto--patio { grid-column: 1 / span 5; }
   .projeto--ripa { grid-column: 8 / span 5; margin-top: 9rem; }
   .projeto--varanda .projeto__legenda { max-width: 560px; }
+}
+
+/* ---------- O corte: desenho técnico da casa na encosta ---------- */
+.corte {
+  background-color: #10120F;
+  background-image:
+    linear-gradient(rgba(196, 203, 166, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(196, 203, 166, 0.05) 1px, transparent 1px);
+  background-size: 48px 48px;
+  border-top: 1px solid var(--t-linha);
+  border-bottom: 1px solid var(--t-linha);
+}
+.corte__grade { display: grid; gap: clamp(2.5rem, 2rem + 2vw, 4rem); }
+.corte__etapas { display: grid; gap: 0; margin-top: clamp(2rem, 1.5rem + 2vw, 3rem); counter-reset: etapa; }
+.corte__etapas li {
+  display: grid;
+  grid-template-columns: 2.5rem minmax(0, 1fr);
+  gap: 8px;
+  padding: 18px 0;
+  border-top: 1px solid var(--t-linha);
+  color: var(--t-claro);
+  transition: color 0.4s;
+}
+.corte__etapas li:last-child { border-bottom: 1px solid var(--t-linha); }
+.corte__etapas li span {
+  color: var(--t-liquen);
+  font-weight: 600;
+  font-stretch: 125%;
+}
+.corte__desenho { margin: 0; }
+.corte__desenho svg { display: block; width: 100%; height: auto; overflow: visible; }
+.corte__desenho figcaption {
+  margin-top: 16px;
+  color: var(--t-apoio);
+  font-size: var(--t-fs-pequeno);
+  max-width: 60ch;
+}
+.corte__linha,
+.corte__vidro,
+.corte__luz {
+  fill: none;
+  stroke: var(--t-claro);
+  stroke-width: 1.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.corte__linha--forte { stroke-width: 2.6; }
+.corte__linha--fina { stroke: var(--t-apoio); stroke-width: 1; }
+.corte__vidro { stroke: var(--t-liquen); stroke-width: 1.6; }
+.corte__luz { stroke: var(--t-liquen); stroke-width: 1.2; stroke-dasharray: 0.02 0.015; }
+#hachura line { stroke: rgba(196, 203, 166, 0.22); stroke-width: 1; }
+.corte__solo-hachura { fill: url(#hachura); stroke: none; }
+.corte__solo-base { fill: rgba(196, 203, 166, 0.12); stroke: none; }
+.corte__letras text {
+  fill: var(--t-liquen);
+  font-family: var(--t-fonte);
+  font-size: 22px;
+  font-weight: 600;
+  font-stretch: 125%;
+}
+
+.corte h2 { max-width: 14ch; }
+@media (min-width: 1024px) {
+  .corte h2 { font-size: clamp(2rem, 0.9rem + 1.9vw, 3rem); }
+  .corte__etapas { margin-top: 28px; }
+  .corte__etapas li { padding: 14px 0; font-size: 0.9375rem; }
+  .corte__grade {
+    grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+    align-items: center;
+    column-gap: 48px;
+  }
 }
 
 /* ---------- Sobre (seção clara) ---------- */
@@ -437,11 +690,15 @@ h3 {
   .sobre__texto { grid-column: 7 / span 6; }
 }
 
-/* ---------- O que fazemos ---------- */
-.fazemos__lista { display: grid; gap: 40px; }
+/* ---------- O que fazemos: linhas grandes ---------- */
+.fazemos__lista { display: grid; border-bottom: 1px solid var(--t-linha); }
 .servico {
   position: relative;
-  padding-top: 28px;
+  display: grid;
+  grid-template-columns: 3rem minmax(0, 1fr);
+  column-gap: 8px;
+  row-gap: 12px;
+  padding: 32px 0;
   border-top: 1px solid var(--t-linha);
 }
 /* pequena cantoneira em L no começo de cada linha */
@@ -454,37 +711,92 @@ h3 {
   height: 14px;
   border-top: 1px solid var(--t-liquen);
   border-left: 1px solid var(--t-liquen);
+  transition: width 0.4s;
 }
-.servico p { max-width: 40ch; margin-top: 12px; color: var(--t-apoio); }
+.servico__numero {
+  grid-row: 1 / span 2;
+  color: var(--t-liquen);
+  font-size: var(--t-fs-pequeno);
+  font-weight: 600;
+  font-stretch: 125%;
+  line-height: 2.4;
+}
+.servico h3 {
+  font-size: clamp(1.75rem, 0.9rem + 3.6vw, 4.5rem);
+  line-height: 1;
+  letter-spacing: 0.02em;
+  transition: color 0.3s, transform 0.4s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.servico p { max-width: 40ch; color: var(--t-apoio); }
+.servico__foto {
+  grid-column: 2;
+  width: min(100%, 260px);
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  margin-top: 8px;
+}
+.servico:hover::before { width: 100%; }
+.servico:hover h3 { color: var(--t-liquen); }
 
 @media (min-width: 900px) {
-  .fazemos__lista { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
-  .servico { padding-right: 24px; }
+  .servico {
+    grid-template-columns: 4rem minmax(0, 7fr) minmax(0, 4fr) 180px;
+    align-items: center;
+    padding: 40px 0;
+  }
+  .servico__numero { grid-row: auto; line-height: 1; }
+  .servico__foto { grid-column: auto; width: 180px; margin: 0; }
 }
 
-/* ---------- Contato ---------- */
-.contato { padding-top: 0; }
-.contato__quadro {
-  display: grid;
-  gap: 32px;
-  padding: clamp(2.5rem, 1.5rem + 4vw, 5rem) clamp(1.5rem, 0.5rem + 4vw, 4.5rem);
-  background: var(--t-superficie);
+/* A foto que segue o mouse (.fazemos__flutuante) é criada pelo
+   talude.js e só existe com movimento: ver o fim do arquivo. */
+
+/* ---------- Contato: foto da casa em tela cheia ---------- */
+.contato {
+  overflow: hidden;
+  isolation: isolate;
+  padding: clamp(7rem, 4rem + 10vw, 13rem) 0 clamp(4rem, 3rem + 4vw, 7rem);
 }
-.contato__titulo { max-width: 14ch; font-size: var(--t-fs-h2); }
+.contato__fundo {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 60%;
+}
+.contato::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(to top, rgba(20, 22, 19, 0.96) 8%, rgba(20, 22, 19, 0.72) 48%, rgba(20, 22, 19, 0.45) 100%);
+}
+.contato__quadro { display: grid; gap: 32px; }
+.contato__titulo {
+  max-width: 16ch;
+  font-size: clamp(2rem, 0.9rem + 3.6vw, 4.75rem);
+  line-height: 1;
+  overflow-wrap: normal;
+}
 .contato__lado { display: grid; gap: 24px; justify-items: start; align-content: end; }
-.contato__lado p { max-width: 42ch; color: var(--t-apoio); }
-.contato__lado .contato__nota { margin-top: -8px; font-size: var(--t-fs-pequeno); }
+.contato__lado p { max-width: 42ch; color: rgba(236, 237, 232, 0.82); }
+.contato__lado .contato__nota { margin-top: -8px; font-size: var(--t-fs-pequeno); color: var(--t-apoio); }
 
 @media (max-width: 599px) {
   .contato .botao { width: 100%; }
 }
 
 @media (min-width: 900px) {
-  .contato__quadro { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 48px; }
+  .contato__quadro { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 48px; align-items: end; }
+  .contato .topo__cantos { inset: 24px; }
 }
 
 /* ---------- Rodapé ---------- */
 .rodape {
+  overflow: hidden;
   background: var(--t-superficie);
   border-top: 1px solid var(--t-linha);
   color: var(--t-apoio);
@@ -494,7 +806,7 @@ h3 {
   display: grid;
   gap: 32px;
   padding-top: 56px;
-  padding-bottom: 48px;
+  padding-bottom: 32px;
 }
 .rodape .marca--rodape { min-height: 0; margin-bottom: 8px; }
 .rodape__nav ul { display: flex; flex-wrap: wrap; gap: 4px 20px; }
@@ -509,12 +821,200 @@ h3 {
 .rodape__nota { max-width: 60ch; }
 .rodape__nota a { color: var(--t-claro); text-underline-offset: 3px; }
 
+/* A marca grande no pé da página, cortada embaixo */
+.rodape__gigante {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 0.12em;
+  margin: 24px 0 -0.06em;
+  padding: 0 var(--t-margem);
+  color: rgba(196, 203, 166, 0.16);
+  font-size: clamp(4.5rem, 1rem + 17.5vw, 18rem);
+  font-weight: 600;
+  font-stretch: 125%;
+  letter-spacing: 0.02em;
+  line-height: 0.8;
+  text-transform: uppercase;
+  white-space: nowrap;
+  user-select: none;
+}
+.rodape__gigante svg {
+  width: 0.62em;
+  height: 0.31em;
+  margin-bottom: 0.1em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+}
+
 @media (min-width: 900px) {
   .rodape__grade { grid-template-columns: minmax(0, 1fr) auto; align-items: start; }
   .rodape__nota { grid-column: 1 / -1; padding-top: 24px; border-top: 1px solid var(--t-linha); }
 }
 
+/* =====================================================================
+   MOVIMENTO (só com html.movimento-ligado, que a página liga quando a
+   pessoa NÃO pediu "reduzir movimento"; sem ele, tudo fica parado e pronto).
+   ===================================================================== */
+
+/* Cabeçalho transparente em cima da foto do topo (o talude.js tira a
+   classe quando a pessoa desce) */
+html.movimento-ligado .cabecalho--solto {
+  background: transparent;
+  border-bottom-color: transparent;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+html.movimento-ligado .cabecalho { transition: background-color 0.4s, border-color 0.4s; }
+html.movimento-ligado .topo {
+  margin-top: calc(-1 * var(--t-cabecalho));
+  min-height: clamp(600px, calc(100svh - 84px), 900px);
+}
+@media (min-width: 900px) {
+  .topo { min-height: clamp(600px, calc(100svh - var(--altura-faixa) - var(--t-cabecalho)), 1000px); }
+  html.movimento-ligado .topo { min-height: clamp(640px, calc(100svh - var(--altura-faixa)), 1080px); }
+}
+html.movimento-ligado .topo__conteudo { padding-top: calc(96px + var(--t-cabecalho)); }
+html.movimento-ligado .topo > .topo__cantos { top: calc(var(--t-cabecalho) + 12px); }
+
+/* Entrada do topo: a foto chega de perto, o resto sobe */
+@keyframes talude-foto { from { transform: scale(1.14); } to { transform: scale(1); } }
+@keyframes talude-sobe { from { transform: translateY(28px); filter: blur(8px); } to { transform: none; filter: none; } }
+@keyframes talude-traco { to { stroke-dashoffset: 0; } }
+@keyframes talude-rolar { 0% { transform: translateY(-14px); } 100% { transform: translateY(30px); } }
+
+html.movimento-ligado .topo__foto { animation: talude-foto 2.4s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+html.movimento-ligado .topo [data-entrada] { animation: talude-sobe 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+html.movimento-ligado .topo .topo__rotulo { animation-delay: 0.25s; }
+html.movimento-ligado .topo .topo__texto { animation-delay: 0.55s; }
+html.movimento-ligado .topo .botao { animation-delay: 0.7s; }
+html.movimento-ligado .topo__curvas path {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: talude-traco 3.2s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+html.movimento-ligado .topo__curvas path:nth-child(2n) { animation-delay: 0.25s; }
+html.movimento-ligado .topo__curvas path:nth-child(3n) { animation-delay: 0.5s; }
+html.movimento-ligado .topo__rolar i::after { animation: talude-rolar 1.8s cubic-bezier(0.6, 0, 0.4, 1) infinite; }
+
+/* Entradas ao rolar: sobem e aparecem */
+html.movimento-ligado main [data-entrada]:not(.topo [data-entrada]) {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.8s cubic-bezier(0.2, 0.7, 0.2, 1), transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+html.movimento-ligado main [data-entrada].visivel:not(.topo [data-entrada]) { opacity: 1; transform: none; }
+
+/* Fotos dos projetos: abrem de baixo para cima, como uma prancha sendo
+   revelada, e a foto assenta devagar */
+html.movimento-ligado [data-revelar] .prancha img,
+html.movimento-ligado .sobre__foto[data-revelar] img {
+  clip-path: inset(100% 0 0 0);
+  transform: scale(1.12);
+  transition: clip-path 1.2s cubic-bezier(0.7, 0, 0.2, 1), transform 1.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+html.movimento-ligado [data-revelar].visivel .prancha img,
+html.movimento-ligado .sobre__foto[data-revelar].visivel img { clip-path: inset(0 0 0 0); transform: scale(1); }
+html.movimento-ligado [data-revelar] .prancha::before,
+html.movimento-ligado [data-revelar] .prancha::after,
+html.movimento-ligado .sobre__foto[data-revelar]::before,
+html.movimento-ligado .sobre__foto[data-revelar]::after {
+  opacity: 0;
+  transition: opacity 0.6s 0.9s, width 0.4s, height 0.4s, border-color 0.4s;
+}
+html.movimento-ligado [data-revelar].visivel .prancha::before,
+html.movimento-ligado [data-revelar].visivel .prancha::after,
+html.movimento-ligado .sobre__foto[data-revelar].visivel::before,
+html.movimento-ligado .sobre__foto[data-revelar].visivel::after { opacity: 1; }
+html.movimento-ligado [data-revelar] .projeto__legenda {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 0.7s 0.5s, transform 0.7s 0.5s;
+}
+html.movimento-ligado [data-revelar].visivel .projeto__legenda { opacity: 1; transform: none; }
+/* Passar o mouse: a foto chega um pouco mais perto */
+@media (hover: hover) {
+  html.movimento-ligado .projeto.visivel:hover .prancha img { transform: scale(1.04); }
+}
+
+/* Manifesto: palavras apagadas que acendem (talude.js põe .acesa) */
+html.movimento-ligado .manifesto__frase .palavra { color: rgba(236, 237, 232, 0.2); }
+html.movimento-ligado .manifesto__frase .palavra.acesa { color: var(--t-claro); }
+
+/* O corte: as linhas se desenham conforme a rolagem (--d de 0 a 1 em
+   cada camada, posto pelo talude.js) */
+html.movimento-ligado .corte__camada { --d: 0; }
+html.movimento-ligado .corte__camada .corte__linha,
+html.movimento-ligado .corte__camada .corte__vidro {
+  stroke-dasharray: 1;
+  stroke-dashoffset: calc(1 - var(--d));
+}
+html.movimento-ligado .corte__camada .corte__luz { opacity: var(--d); }
+html.movimento-ligado .corte__solo-hachura,
+html.movimento-ligado .corte__solo-base { opacity: var(--d); }
+html.movimento-ligado .corte__letras text { opacity: 0; transition: opacity 0.4s; }
+html.movimento-ligado .corte__letras text.acesa { opacity: 1; }
+html.movimento-ligado .corte__etapas li { color: var(--t-apoio); }
+html.movimento-ligado .corte__etapas li.acesa { color: var(--t-claro); }
+/* No computador, o desenho fica preso na tela enquanto se desenha */
+@media (min-width: 1024px) {
+  html.movimento-ligado .corte { padding: 0; }
+  html.movimento-ligado .corte { height: 250vh; }
+  html.movimento-ligado .corte__palco {
+    position: sticky;
+    top: calc(var(--altura-faixa) + var(--t-cabecalho));
+    display: flex;
+    align-items: center;
+    min-height: calc(100vh - var(--altura-faixa) - var(--t-cabecalho));
+    padding: 48px 0;
+  }
+}
+
+/* O que fazemos: no computador com mouse, a foto sai da linha e segue
+   o mouse */
+@media (hover: hover) and (pointer: fine) and (min-width: 900px) {
+  html.movimento-ligado .servico { grid-template-columns: 4rem minmax(0, 7fr) minmax(0, 4fr); }
+  html.movimento-ligado .servico__foto { display: none; }
+}
+@media (hover: hover) and (pointer: fine) {
+  html.movimento-ligado .fazemos__flutuante {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 40;
+    display: block;
+    width: 260px;
+    aspect-ratio: 4 / 5;
+    overflow: hidden;
+    pointer-events: none;
+    opacity: 0;
+    transform: translate3d(var(--mx, 0px), var(--my, 0px), 0) scale(0.85);
+    transition: opacity 0.3s, transform 0.25s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  html.movimento-ligado .fazemos__flutuante.ligada {
+    opacity: 1;
+    transform: translate3d(var(--mx, 0px), var(--my, 0px), 0) scale(1);
+  }
+  html.movimento-ligado .fazemos__flutuante img { width: 100%; height: 100%; object-fit: cover; }
+}
+
+/* Rodapé: a marca grande sobe quando aparece */
+html.movimento-ligado .rodape__gigante {
+  transform: translateY(var(--sobe, 30%));
+  transition: transform 1.2s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+html.movimento-ligado .rodape__gigante.visivel { --sobe: 0%; }
+
+/* ---------- Impressão: tudo aparece ---------- */
+@media print {
+  html.movimento-ligado [data-entrada],
+  html.movimento-ligado [data-revelar] .prancha img,
+  html.movimento-ligado [data-revelar] .projeto__legenda,
+  html.movimento-ligado .manifesto__frase .palavra { opacity: 1 !important; transform: none !important; clip-path: none !important; color: inherit !important; }
+}
+
 /* ---------- Quem pediu menos movimento ---------- */
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { transition: none !important; }
+  *, *::before, *::after { transition: none !important; animation: none !important; }
 }

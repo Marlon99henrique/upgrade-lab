@@ -15,9 +15,20 @@
   <link rel="stylesheet" href="../exemplos.css">
   <link rel="stylesheet" href="estilo.css">
 
+  <!-- Movimento: liga cedo para nada piscar. Se o talude.js não rodar
+       em 2,5 s, a classe sai e tudo aparece parado e pronto. -->
+  <script>
+    (function () {
+      var raiz = document.documentElement;
+      if (!window.matchMedia || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      raiz.classList.add('movimento-ligado');
+      setTimeout(function () { if (!window.taludePronto) raiz.classList.remove('movimento-ligado'); }, 2500);
+    })();
+  </script>
   <script src="../../js/config.js" defer></script>
   <script src="../../js/whatsapp.js" defer></script>
   <script src="../exemplos.js" defer></script>
+  <script src="talude.js" defer></script>
 </head>
 <body>
   <aside class="faixa-exemplo" aria-label="Aviso: site de exemplo">
@@ -55,33 +66,78 @@
 
   <main id="conteudo">
 
-    <!-- ===== SEÇÃO: TOPO ===== -->
+    <!-- ===== SEÇÃO: TOPO =====
+         Casa à noite em tela cheia, curvas de nível por cima e a ficha
+         do escritório embaixo. O título (h1) nunca é animado. -->
     <section class="topo" data-transicao="tela-arquitetura" id="inicio" aria-labelledby="titulo-topo">
       <picture class="topo__foto">
         <source media="(max-width: 599px)" srcset="../../img/exemplos/talude-topo-retrato-800.webp" width="800" height="1030">
         <img src="../../img/exemplos/talude-topo-1600.webp" srcset="../../img/exemplos/talude-topo-1600.webp 1600w, ../../img/exemplos/talude-topo-2400.webp 2400w" sizes="100vw" width="1600" height="1244" alt="Casa de dois andares ao entardecer, com as paredes de vidro acesas por dentro." fetchpriority="high" decoding="async">
       </picture>
+      <svg class="topo__curvas" viewBox="0 -120 1200 680" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+        <path pathLength="1" d="M0 90 L30 93 L60 95 L90 95 L120 92 L150 87 L180 80 L210 71 L240 62 L270 54 L300 48 L330 42 L360 39 L390 35 L420 32 L450 27 L480 20 L510 11 L540 -0 L570 -14 L600 -27 L630 -41 L660 -52 L690 -62 L720 -68 L750 -72 L780 -74 L810 -75 L840 -76 L870 -77 L900 -80 L930 -85 L960 -91 L990 -98 L1020 -104 L1050 -110 L1080 -113 L1110 -114 L1140 -113 L1170 -111 L1200 -109"/>
+        <path pathLength="1" d="M0 157 L30 155 L60 150 L90 143 L120 135 L150 126 L180 117 L210 110 L240 104 L270 100 L300 96 L330 92 L360 88 L390 82 L420 73 L450 62 L480 49 L510 36 L540 22 L570 10 L600 0 L630 -7 L660 -11 L690 -13 L720 -14 L750 -14 L780 -15 L810 -18 L840 -22 L870 -28 L900 -34 L930 -41 L960 -46 L990 -50 L1020 -52 L1050 -51 L1080 -50 L1110 -47 L1140 -46 L1170 -46 L1200 -49"/>
+        <path pathLength="1" d="M0 207 L30 198 L60 189 L90 180 L120 172 L150 166 L180 161 L210 157 L240 153 L270 149 L300 143 L330 135 L360 124 L390 112 L420 99 L450 85 L480 73 L510 63 L540 55 L570 50 L600 48 L630 47 L660 47 L690 46 L720 44 L750 41 L780 36 L810 30 L840 23 L870 18 L900 13 L930 11 L960 11 L990 12 L1020 14 L1050 15 L1080 16 L1110 13 L1140 8 L1170 1 L1200 -10"/>
+        <path pathLength="1" d="M0 243 L30 234 L60 227 L90 222 L120 217 L150 214 L180 209 L210 204 L240 196 L270 187 L300 175 L330 162 L360 148 L390 136 L420 125 L450 117 L480 112 L510 109 L540 108 L570 108 L600 108 L630 107 L660 104 L690 99 L720 94 L750 87 L780 81 L810 76 L840 73 L870 73 L900 73 L930 75 L960 77 L990 77 L1020 75 L1050 71 L1080 63 L1110 54 L1140 42 L1170 30 L1200 18"/>
+        <path pathLength="1" d="M0 283 L30 278 L60 274 L90 270 L120 265 L150 258 L180 249 L210 238 L240 225 L270 212 L300 199 L330 188 L360 179 L390 173 L420 170 L450 169 L480 169 L510 169 L540 169 L570 167 L600 163 L630 157 L660 151 L690 145 L720 140 L750 136 L780 135 L810 135 L840 136 L870 138 L900 139 L930 137 L960 133 L990 126 L1020 117 L1050 105 L1080 93 L1110 81 L1140 70 L1170 61 L1200 54"/>
+        <path pathLength="1" d="M0 331 L30 326 L60 319 L90 311 L120 300 L150 288 L180 275 L210 262 L240 250 L270 241 L300 235 L330 231 L360 230 L390 230 L420 231 L450 231 L480 229 L510 226 L540 221 L570 215 L600 209 L630 203 L660 199 L690 197 L720 197 L750 198 L780 199 L810 200 L840 199 L870 195 L900 189 L930 180 L960 169 L990 156 L1020 144 L1050 132 L1080 123 L1110 115 L1140 109 L1170 104 L1200 100"/>
+        <path pathLength="1" d="M0 373 L30 362 L60 351 L90 338 L120 325 L150 313 L180 304 L210 297 L240 293 L270 291 L300 291 L330 292 L360 293 L390 292 L420 289 L450 285 L480 279 L510 273 L540 267 L570 262 L600 259 L630 258 L660 259 L690 260 L720 261 L750 260 L780 257 L810 251 L840 243 L870 232 L900 219 L930 207 L960 195 L990 184 L1020 176 L1050 170 L1080 165 L1110 160 L1140 156 L1170 150 L1200 142"/>
+        <path pathLength="1" d="M0 401 L30 388 L60 376 L90 366 L120 359 L150 354 L180 352 L210 352 L240 353 L270 354 L300 354 L330 352 L360 348 L390 343 L420 337 L450 331 L480 325 L510 322 L540 320 L570 320 L600 321 L630 322 L660 322 L690 319 L720 314 L750 306 L780 295 L810 282 L840 270 L870 257 L900 246 L930 237 L960 230 L990 225 L1020 221 L1050 216 L1080 211 L1110 204 L1140 196 L1170 186 L1200 175"/>
+        <path pathLength="1" d="M0 429 L30 421 L60 416 L90 414 L120 413 L150 415 L180 416 L210 416 L240 415 L270 412 L300 407 L330 401 L360 394 L390 389 L420 385 L450 383 L480 382 L510 383 L540 383 L570 383 L600 381 L630 376 L660 368 L690 358 L720 346 L750 333 L780 320 L810 308 L840 299 L870 291 L900 286 L930 281 L960 277 L990 272 L1020 266 L1050 258 L1080 249 L1110 239 L1140 229 L1170 220 L1200 213"/>
+        <path pathLength="1" d="M0 475 L30 475 L60 476 L90 477 L120 478 L150 477 L180 475 L210 470 L240 464 L270 458 L300 452 L330 448 L360 445 L390 444 L420 444 L450 444 L480 444 L510 442 L540 438 L570 431 L600 421 L630 409 L660 396 L690 383 L720 371 L750 360 L780 352 L810 346 L840 342 L870 338 L900 333 L930 328 L960 321 L990 312 L1020 302 L1050 292 L1080 283 L1110 276 L1140 271 L1170 270 L1200 270"/>
+        <path pathLength="1" d="M0 539 L30 540 L60 540 L90 538 L120 534 L150 528 L180 522 L210 516 L240 511 L270 507 L300 505 L330 505 L360 505 L390 505 L420 504 L450 500 L480 493 L510 484 L540 472 L570 459 L600 445 L630 433 L660 422 L690 414 L720 407 L750 402 L780 399 L810 394 L840 389 L870 383 L900 375 L930 366 L960 356 L990 347 L1020 339 L1050 334 L1080 332 L1110 332 L1140 334 L1170 337 L1200 340"/>
+      </svg>
       <span class="topo__cantos" aria-hidden="true"></span>
+      <p class="topo__etiqueta" aria-hidden="true"><span>Corte A–A</span><span>Escala 1:50</span></p>
+
       <div class="moldura topo__conteudo">
+        <p class="rotulo topo__rotulo" data-entrada><span class="rotulo__numero">00</span> Arquitetura residencial e interiores</p>
         <h1 class="topo__titulo" id="titulo-topo">Projetos que nascem do terreno.</h1>
-        <p class="topo__texto">Arquitetura residencial e interiores. Cada casa começa pelo lugar: a luz, a vista e o desenho do terreno.</p>
-        <a class="botao botao--contorno" href="#projetos">Ver projetos</a>
+        <div class="topo__rodape">
+          <p class="topo__texto" data-entrada>Arquitetura residencial e interiores. Cada casa começa pelo lugar: a luz, a vista e o desenho do terreno.</p>
+          <a class="botao botao--contorno" href="#projetos" data-entrada>Ver projetos <span class="botao__seta" aria-hidden="true">↓</span></a>
+        </div>
       </div>
+
+      <ul class="topo__ficha moldura" aria-label="O que o escritório faz">
+        <li><span>01</span> Residencial</li>
+        <li><span>02</span> Interiores</li>
+        <li><span>03</span> Reforma</li>
+        <li class="topo__rolar" aria-hidden="true"><i></i></li>
+      </ul>
     </section>
     <!-- ===== FIM: TOPO ===== -->
+
+    <!-- ===== SEÇÃO: MANIFESTO =====
+         As palavras acendem conforme a pessoa rola (talude.js). Sem
+         movimento, o texto aparece inteiro e claro. -->
+    <section class="secao manifesto" id="manifesto" aria-labelledby="titulo-manifesto">
+      <div class="moldura manifesto__grade">
+        <p class="rotulo" data-entrada><span class="rotulo__numero">01</span> Manifesto</p>
+        <div>
+          <h2 class="visualmente-escondido" id="titulo-manifesto">Manifesto</h2>
+          <p class="manifesto__frase" data-palavras>Uma casa boa começa antes do desenho: na luz que entra de manhã, na vista que fica, no desnível que vira escada, banco ou varanda.</p>
+          <p class="manifesto__assinatura" data-entrada><svg class="marca__corte" viewBox="0 0 28 14" aria-hidden="true" focusable="false"><path d="M0 13h9L19 1h9"/></svg> Talude Arquitetura</p>
+        </div>
+      </div>
+    </section>
+    <!-- ===== FIM: MANIFESTO ===== -->
 
     <!-- ===== SEÇÃO: PROJETOS ===== -->
     <section class="secao projetos" id="projetos" aria-labelledby="titulo-projetos">
       <div class="moldura">
         <div class="secao__cabeca">
-          <h2 id="titulo-projetos">Projetos</h2>
-          <p>Casas e interiores desenhados a partir do terreno de cada família.</p>
+          <div>
+            <p class="rotulo" data-entrada><span class="rotulo__numero">02</span> Projetos</p>
+            <h2 id="titulo-projetos" data-entrada>Projetos</h2>
+          </div>
+          <p data-entrada>Casas e interiores desenhados a partir do terreno de cada família.</p>
         </div>
 
         <div class="projetos__grade">
-          <article class="projeto projeto--encosta">
+          <article class="projeto projeto--encosta" data-revelar>
             <div class="prancha">
-              <img src="../../img/exemplos/talude-projeto-encosta-640.webp" srcset="../../img/exemplos/talude-projeto-encosta-640.webp 640w, ../../img/exemplos/talude-projeto-encosta-1160.webp 1160w" sizes="(min-width: 1320px) 610px, (min-width: 600px) 46vw, 100vw" width="640" height="801" alt="Sala com sofá claro e paredes de vidro abertas para um jardim e para os morros." loading="lazy" decoding="async">
+              <span class="projeto__janela"><img src="../../img/exemplos/talude-projeto-encosta-640.webp" srcset="../../img/exemplos/talude-projeto-encosta-640.webp 640w, ../../img/exemplos/talude-projeto-encosta-1160.webp 1160w" sizes="(min-width: 1320px) 610px, (min-width: 600px) 46vw, 100vw" width="640" height="801" alt="Sala com sofá claro e paredes de vidro abertas para um jardim e para os morros." loading="lazy" decoding="async"></span>
             </div>
             <div class="projeto__legenda">
               <p class="projeto__numero">01</p>
@@ -91,9 +147,9 @@
             </div>
           </article>
 
-          <article class="projeto projeto--mirante">
+          <article class="projeto projeto--mirante" data-revelar>
             <div class="prancha">
-              <img src="../../img/exemplos/talude-projeto-mirante-640.webp" srcset="../../img/exemplos/talude-projeto-mirante-640.webp 640w, ../../img/exemplos/talude-projeto-mirante-980.webp 980w" sizes="(min-width: 1320px) 525px, (min-width: 600px) 46vw, 100vw" width="640" height="480" alt="Interior de concreto aparente com janelas do chão ao teto voltadas para a paisagem." loading="lazy" decoding="async">
+              <span class="projeto__janela"><img src="../../img/exemplos/talude-projeto-mirante-640.webp" srcset="../../img/exemplos/talude-projeto-mirante-640.webp 640w, ../../img/exemplos/talude-projeto-mirante-980.webp 980w" sizes="(min-width: 1320px) 525px, (min-width: 600px) 46vw, 100vw" width="640" height="480" alt="Interior de concreto aparente com janelas do chão ao teto voltadas para a paisagem." loading="lazy" decoding="async"></span>
             </div>
             <div class="projeto__legenda">
               <p class="projeto__numero">02</p>
@@ -103,9 +159,9 @@
             </div>
           </article>
 
-          <article class="projeto projeto--varanda">
+          <article class="projeto projeto--varanda" data-revelar>
             <div class="prancha">
-              <img src="../../img/exemplos/talude-projeto-varanda-800.webp" srcset="../../img/exemplos/talude-projeto-varanda-800.webp 800w, ../../img/exemplos/talude-projeto-varanda-1600.webp 1600w" sizes="(min-width: 1320px) 1050px, (min-width: 600px) 82vw, 100vw" width="800" height="450" alt="Casa de linhas retas ao entardecer, com as luzes acesas e um jardim de capim na frente." loading="lazy" decoding="async">
+              <span class="projeto__janela"><img src="../../img/exemplos/talude-projeto-varanda-800.webp" srcset="../../img/exemplos/talude-projeto-varanda-800.webp 800w, ../../img/exemplos/talude-projeto-varanda-1600.webp 1600w" sizes="(min-width: 1320px) 1050px, (min-width: 600px) 82vw, 100vw" width="800" height="450" alt="Casa de linhas retas ao entardecer, com as luzes acesas e um jardim de capim na frente." loading="lazy" decoding="async"></span>
             </div>
             <div class="projeto__legenda">
               <p class="projeto__numero">03</p>
@@ -115,9 +171,9 @@
             </div>
           </article>
 
-          <article class="projeto projeto--patio">
+          <article class="projeto projeto--patio" data-revelar>
             <div class="prancha">
-              <img src="../../img/exemplos/talude-projeto-patio-640.webp" srcset="../../img/exemplos/talude-projeto-patio-640.webp 640w, ../../img/exemplos/talude-projeto-patio-980.webp 980w" sizes="(min-width: 1320px) 525px, (min-width: 600px) 46vw, 100vw" width="640" height="800" alt="Cozinha e sala de jantar no mesmo ambiente, com teto de concreto, bancada de madeira e piso claro." loading="lazy" decoding="async">
+              <span class="projeto__janela"><img src="../../img/exemplos/talude-projeto-patio-640.webp" srcset="../../img/exemplos/talude-projeto-patio-640.webp 640w, ../../img/exemplos/talude-projeto-patio-980.webp 980w" sizes="(min-width: 1320px) 525px, (min-width: 600px) 46vw, 100vw" width="640" height="800" alt="Cozinha e sala de jantar no mesmo ambiente, com teto de concreto, bancada de madeira e piso claro." loading="lazy" decoding="async"></span>
             </div>
             <div class="projeto__legenda">
               <p class="projeto__numero">04</p>
@@ -127,9 +183,9 @@
             </div>
           </article>
 
-          <article class="projeto projeto--ripa">
+          <article class="projeto projeto--ripa" data-revelar>
             <div class="prancha">
-              <img src="../../img/exemplos/talude-projeto-ripa-640.webp" srcset="../../img/exemplos/talude-projeto-ripa-640.webp 640w, ../../img/exemplos/talude-projeto-ripa-980.webp 980w" sizes="(min-width: 1320px) 525px, (min-width: 600px) 46vw, 100vw" width="640" height="800" alt="Casa de madeira com uma grande janela, sobre uma base de concreto num terreno inclinado, com montanhas ao fundo." loading="lazy" decoding="async">
+              <span class="projeto__janela"><img src="../../img/exemplos/talude-projeto-ripa-640.webp" srcset="../../img/exemplos/talude-projeto-ripa-640.webp 640w, ../../img/exemplos/talude-projeto-ripa-980.webp 980w" sizes="(min-width: 1320px) 525px, (min-width: 600px) 46vw, 100vw" width="640" height="800" alt="Casa de madeira com uma grande janela, sobre uma base de concreto num terreno inclinado, com montanhas ao fundo." loading="lazy" decoding="async"></span>
             </div>
             <div class="projeto__legenda">
               <p class="projeto__numero">05</p>
@@ -143,27 +199,97 @@
     </section>
     <!-- ===== FIM: PROJETOS ===== -->
 
+    <!-- ===== SEÇÃO: O CORTE =====
+         Desenho de uma casa na encosta, em corte. Com movimento, as linhas
+         se desenham conforme a pessoa rola (talude.js); sem movimento, o
+         desenho aparece pronto. -->
+    <section class="secao corte" id="corte" aria-labelledby="titulo-corte">
+      <div class="corte__palco">
+        <div class="moldura corte__grade">
+          <div class="corte__texto">
+            <p class="rotulo" data-entrada><span class="rotulo__numero">03</span> O corte</p>
+            <h2 id="titulo-corte" data-entrada>Do terreno ao desenho.</h2>
+            <ol class="corte__etapas">
+              <li data-etapa="1"><span>A</span> O terreno: lemos o desnível, o sol e a vista antes do primeiro traço.</li>
+              <li data-etapa="2"><span>B</span> A base: o concreto acompanha a encosta em vez de brigar com ela.</li>
+              <li data-etapa="3"><span>C</span> A casa: a sala se abre para o vale, com vidro do piso ao teto.</li>
+              <li data-etapa="4"><span>D</span> A luz: o beiral deixa entrar o sol da manhã e segura o da tarde.</li>
+            </ol>
+          </div>
+          <figure class="corte__desenho">
+            <svg viewBox="0 0 1200 640" role="img" aria-labelledby="corte-legenda" focusable="false">
+              <defs>
+                <pattern id="hachura" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+                  <line x1="0" y1="0" x2="0" y2="14" />
+                </pattern>
+              </defs>
+              <!-- A: terreno -->
+              <g class="corte__camada" data-camada="1">
+                <path class="corte__solo-hachura" d="M0 500 L360 500 C470 500 560 450 640 404 L1200 286 L1200 640 L0 640 Z" />
+                <path class="corte__linha corte__linha--forte" pathLength="1" d="M0 500 L360 500 C470 500 560 450 640 404 L1200 286" />
+                <path class="corte__linha corte__linha--fina" pathLength="1" d="M0 540 L330 540 C460 540 560 488 660 440 L1200 330" />
+                <path class="corte__linha" pathLength="1" d="M1080 298 L1080 222" />
+                <path class="corte__linha" pathLength="1" d="M1080 230 C1040 228 1032 180 1060 166 C1060 130 1104 126 1112 158 C1142 170 1130 226 1080 230" />
+              </g>
+              <!-- B: base de concreto que vence o desnível -->
+              <g class="corte__camada" data-camada="2">
+                <path class="corte__solo-base" d="M600 428 L600 340 L940 340 L940 337 L640 404 Z" />
+                <path class="corte__linha corte__linha--forte" pathLength="1" d="M600 428 L600 340 L940 340 L940 336" />
+                <path class="corte__linha" pathLength="1" d="M700 404 L700 340 M800 383 L800 340 M900 362 L900 340" />
+              </g>
+              <!-- C: a casa, com a sala em balanço para o vale -->
+              <g class="corte__camada" data-camada="3">
+                <path class="corte__linha corte__linha--forte" pathLength="1" d="M470 340 L960 340" />
+                <path class="corte__linha corte__linha--forte" pathLength="1" d="M440 180 L1000 180" />
+                <path class="corte__linha" pathLength="1" d="M960 180 L960 340" />
+                <path class="corte__linha" pathLength="1" d="M760 180 L760 340" />
+                <path class="corte__vidro" pathLength="1" d="M480 186 L480 334 M520 186 L520 334 M560 186 L560 334 M480 260 L560 260" />
+                <path class="corte__linha corte__linha--fina" pathLength="1" d="M600 316 L700 316 L700 296 L612 296 L612 316 M820 240 L900 240 L900 340" />
+                <path class="corte__linha corte__linha--fina" pathLength="1" d="M470 340 L470 352 L600 352" />
+              </g>
+              <!-- D: o sol, o caminho da luz e as cotas -->
+              <g class="corte__camada" data-camada="4">
+                <circle class="corte__linha" pathLength="1" cx="190" cy="140" r="34" />
+                <path class="corte__luz" pathLength="1" d="M222 152 L520 300 M214 168 L470 330" />
+                <path class="corte__linha corte__linha--fina" pathLength="1" d="M440 140 L1000 140 M440 132 L440 148 M1000 132 L1000 148" />
+                <path class="corte__linha corte__linha--fina" pathLength="1" d="M1040 180 L1040 340 M1032 180 L1048 180 M1032 340 L1048 340" />
+              </g>
+              <g class="corte__letras" aria-hidden="true">
+                <text x="40" y="488" data-camada="1">A</text>
+                <text x="944" y="392" data-camada="2">B</text>
+                <text x="648" y="226" data-camada="3">C</text>
+                <text x="160" y="84" data-camada="4">D</text>
+              </g>
+            </svg>
+            <figcaption id="corte-legenda">Corte de uma casa numa encosta: a base de concreto acompanha o desnível, a sala fica em balanço para o vale e o beiral controla o sol.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+    <!-- ===== FIM: O CORTE ===== -->
+
     <!-- ===== SEÇÃO: SOBRE ===== -->
     <section class="secao secao--clara sobre" id="sobre" aria-labelledby="titulo-sobre">
       <div class="moldura sobre__grade">
-        <div class="prancha sobre__foto">
-          <img src="../../img/exemplos/talude-sobre-prancheta-640.webp" srcset="../../img/exemplos/talude-sobre-prancheta-640.webp 640w, ../../img/exemplos/talude-sobre-prancheta-980.webp 980w" sizes="(min-width: 1320px) 525px, (min-width: 900px) 40vw, 100vw" width="640" height="799" alt="Pranchas com plantas de uma casa sobre uma mesa de mármore, ao lado de um notebook." loading="lazy" decoding="async">
+        <div class="prancha sobre__foto" data-revelar>
+          <span class="projeto__janela"><img src="../../img/exemplos/talude-sobre-prancheta-640.webp" srcset="../../img/exemplos/talude-sobre-prancheta-640.webp 640w, ../../img/exemplos/talude-sobre-prancheta-980.webp 980w" sizes="(min-width: 1320px) 525px, (min-width: 900px) 40vw, 100vw" width="640" height="799" alt="Pranchas com plantas de uma casa sobre uma mesa de mármore, ao lado de um notebook." loading="lazy" decoding="async"></span>
         </div>
         <div class="sobre__texto">
-          <h2 id="titulo-sobre">Como trabalhamos</h2>
-          <p class="sobre__abertura">Antes de desenhar, a gente conhece o lugar e quem vai morar nele. O projeto nasce dessa conversa e segue com você até a obra terminar.</p>
+          <p class="rotulo" data-entrada><span class="rotulo__numero">04</span> Sobre</p>
+          <h2 id="titulo-sobre" data-entrada>Como trabalhamos</h2>
+          <p class="sobre__abertura" data-entrada>Antes de desenhar, a gente conhece o lugar e quem vai morar nele. O projeto nasce dessa conversa e segue com você até a obra terminar.</p>
           <ol class="passos">
-            <li class="passo">
+            <li class="passo" data-entrada>
               <p class="passo__numero">01</p>
               <h3>Escuta</h3>
               <p>Visitamos o terreno ou o imóvel e conversamos com calma sobre a rotina da casa e o que você espera dela.</p>
             </li>
-            <li class="passo">
+            <li class="passo" data-entrada>
               <p class="passo__numero">02</p>
               <h3>Projeto</h3>
               <p>Desenhamos em etapas, do primeiro estudo ao projeto completo, mostrando cada passo e ajustando junto com você.</p>
             </li>
-            <li class="passo">
+            <li class="passo" data-entrada>
               <p class="passo__numero">03</p>
               <h3>Acompanhamento da obra</h3>
               <p>Visitamos a obra, tiramos as dúvidas da equipe e cuidamos para que o desenho saia do papel do jeito certo.</p>
@@ -174,24 +300,36 @@
     </section>
     <!-- ===== FIM: SOBRE ===== -->
 
-    <!-- ===== SEÇÃO: O QUE FAZEMOS ===== -->
+    <!-- ===== SEÇÃO: O QUE FAZEMOS =====
+         Linhas grandes. No computador, a foto de cada linha segue o mouse
+         (talude.js); no celular e sem movimento, a foto fica na própria linha. -->
     <section class="secao fazemos" id="o-que-fazemos" aria-labelledby="titulo-fazemos">
       <div class="moldura">
         <div class="secao__cabeca">
-          <h2 id="titulo-fazemos">O que fazemos</h2>
+          <div>
+            <p class="rotulo" data-entrada><span class="rotulo__numero">05</span> Serviços</p>
+            <h2 id="titulo-fazemos" data-entrada>O que fazemos</h2>
+          </div>
+          <p data-entrada>Do primeiro estudo ao último acabamento, com a mesma equipe do começo ao fim.</p>
         </div>
         <ul class="fazemos__lista">
-          <li class="servico">
+          <li class="servico" data-entrada>
+            <span class="servico__numero">01</span>
             <h3>Residencial</h3>
             <p>Casas novas, do primeiro estudo ao projeto para a obra, pensadas para o terreno e para a família.</p>
+            <img class="servico__foto" src="../../img/exemplos/talude-projeto-ripa-640.webp" width="640" height="800" alt="" loading="lazy" decoding="async">
           </li>
-          <li class="servico">
+          <li class="servico" data-entrada>
+            <span class="servico__numero">02</span>
             <h3>Interiores</h3>
             <p>Ambientes, marcenaria, iluminação e escolha de materiais, para a casa ficar inteira por dentro e por fora.</p>
+            <img class="servico__foto" src="../../img/exemplos/talude-projeto-patio-640.webp" width="640" height="800" alt="" loading="lazy" decoding="async">
           </li>
-          <li class="servico">
+          <li class="servico" data-entrada>
+            <span class="servico__numero">03</span>
             <h3>Reforma</h3>
             <p>Mudanças em casas e apartamentos que já existem: mais luz, melhor uso do espaço e acabamento novo.</p>
+            <img class="servico__foto" src="../../img/exemplos/talude-projeto-varanda-800.webp" width="800" height="450" alt="" loading="lazy" decoding="async">
           </li>
         </ul>
       </div>
@@ -200,14 +338,17 @@
 
     <!-- ===== SEÇÃO: CONTATO ===== -->
     <section class="secao contato" id="contato" aria-labelledby="titulo-contato">
-      <div class="moldura">
-        <div class="contato__quadro prancha">
-          <h2 class="contato__titulo" id="titulo-contato">Vamos conversar sobre o seu terreno.</h2>
-          <div class="contato__lado">
-            <p>Conte onde fica o lote ou o imóvel e o que você imagina para a casa. A conversa começa pelo WhatsApp.</p>
-            <a class="botao" data-wa="exemploArquitetura" href="https://wa.me/5561981788041?text=Ol%C3%A1!%20Vi%20o%20site%20da%20Upgrade%20Lab%20e%20quero%20um%20site%20como%20o%20exemplo%20de%20arquitetura." target="_blank" rel="noopener">Quero um site assim</a>
-            <p class="contato__nota">Neste exemplo, o botão fala com a Upgrade Lab.</p>
-          </div>
+      <img class="contato__fundo" src="../../img/exemplos/talude-projeto-varanda-1600.webp" srcset="../../img/exemplos/talude-projeto-varanda-800.webp 800w, ../../img/exemplos/talude-projeto-varanda-1600.webp 1600w" sizes="100vw" width="1600" height="900" alt="" loading="lazy" decoding="async">
+      <span class="topo__cantos" aria-hidden="true"></span>
+      <div class="moldura contato__quadro">
+        <div>
+          <p class="rotulo" data-entrada><span class="rotulo__numero">06</span> Contato</p>
+          <h2 class="contato__titulo" id="titulo-contato" data-entrada>Vamos conversar sobre o seu terreno.</h2>
+        </div>
+        <div class="contato__lado" data-entrada>
+          <p>Conte onde fica o lote ou o imóvel e o que você imagina para a casa. A conversa começa pelo WhatsApp.</p>
+          <a class="botao" data-wa="exemploArquitetura" href="https://wa.me/5561981788041?text=Ol%C3%A1!%20Vi%20o%20site%20da%20Upgrade%20Lab%20e%20quero%20um%20site%20como%20o%20exemplo%20de%20arquitetura." target="_blank" rel="noopener">Quero um site assim</a>
+          <p class="contato__nota">Neste exemplo, o botão fala com a Upgrade Lab.</p>
         </div>
       </div>
     </section>
@@ -235,6 +376,7 @@
       </nav>
       <p class="rodape__nota">Talude Arquitetura é um escritório fictício. Este é um site de exemplo criado pela <a href="../../">Upgrade Lab</a>.</p>
     </div>
+    <p class="rodape__gigante" aria-hidden="true"><svg viewBox="0 0 28 14" focusable="false"><path d="M0 13h9L19 1h9"/></svg>Talude</p>
   </footer>
   <!-- ===== FIM: RODAPÉ ===== -->
 </body>
