@@ -367,3 +367,21 @@ h2 { text-wrap: balance; }
     -webkit-background-clip: text; background-clip: text; color: transparent;
   }
 }
+
+/* O topo começa por trás do cabeçalho de vidro: o brilho continua
+   embaixo dele. Só onde o cabeçalho fica preso no alto (sticky). */
+@media (min-width: 900px) {
+  .inicio {
+    margin-top: calc(-1 * var(--altura-cabecalho));
+    padding-top: calc(var(--altura-cabecalho) + clamp(2rem, 1rem + 4vh, 4.5rem));
+    min-height: 100svh;
+  }
+}
+@supports selector(:popover-open) {
+  @media (max-width: 899px) {
+    .inicio {
+      margin-top: calc(-1 * var(--altura-cabecalho));
+      padding-top: calc(var(--altura-cabecalho) + var(--espaco-6));
+    }
+  }
+}
