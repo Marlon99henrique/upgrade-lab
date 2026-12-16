@@ -4,7 +4,7 @@ Rodar da raiz do projeto:
     python -m unittest discover -s testes -p "test_docs.py" -v
 
 - docs/direcao-de-arte.md: as seções que as outras tarefas leem.
-- docs/usabilidade.md: as regras de uso no celular e no simulador.
+- docs/usabilidade.md: as regras de uso no celular.
 """
 import re
 import unittest
@@ -19,7 +19,6 @@ SECOES_DIRECAO = [
     "## Exemplo: arquitetura",
     "## Exemplo: serviços",
     "## Exemplo: catálogo",
-    "## Simulador",
     "## Movimento",
 ]
 SECOES_EXEMPLO = [
@@ -27,7 +26,7 @@ SECOES_EXEMPLO = [
     "## Exemplo: serviços",
     "## Exemplo: catálogo",
 ]
-SECOES_USABILIDADE = ["## Topo no celular", "## Simulador"]
+SECOES_USABILIDADE = ["## Topo no celular"]
 
 HEX = re.compile(r"#[0-9A-Fa-f]{6}\b")
 

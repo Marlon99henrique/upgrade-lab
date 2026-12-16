@@ -17,7 +17,6 @@
      "cores" são um pouco menores que os de verdade, para ficarem
      escondidos atrás deles no site pronto.
    Regra de ouro: nada aqui esconde conteúdo por padrão.
-   O simulador (Task 10) reaproveita as partes .tela e .ms.
    ===================================================================== */
 
 /* ---------- A caixa das telas ---------- */
@@ -351,74 +350,4 @@
 .prumo__final em {
   padding: 3.6cqw 0; border-radius: 2cqw;
   font-size: 5cqw; font-weight: 600; text-align: center; background: #1E7A68;
-}
-
-/* =====================================================================
-   SIMULADOR (Task 10): a tela que muda. Usa as partes .ms do mini-site.
-   O JS troca data-tema, data-ramo, data-cor e a variável --sim-cor;
-   sem JS, fica a prévia pronta (Sua empresa, restaurante, claro, azul).
-   Valores de docs/direcao-de-arte.md ("## Simulador").
-   ===================================================================== */
-.simulador__tela {
-  --sim-cor: #315EF7;
-  --sim-fundo: #FFFFFF; --sim-texto: #172033; --sim-apoio: #667085;
-  --sim-bloco: #F7F8FA; --sim-barra: #F2F4F7; --sim-botao-texto: #FFFFFF;
-  --sim-icone: var(--sim-cor); --sim-botao-borda: transparent;
-  position: relative; overflow: hidden; container-type: inline-size;
-  width: min(100%, calc(34vh * 1.55)); margin-inline: auto; aspect-ratio: 31 / 20;
-  background: var(--sim-fundo); color: var(--sim-texto);
-  border-radius: var(--raio-grande); box-shadow: var(--sombra-tela);
-  transition: background-color 300ms, color 300ms;
-}
-@media (min-width: 900px) {
-  .simulador__tela { width: 100%; max-height: none; aspect-ratio: 16 / 11; }
-}
-.simulador__tela[data-tema="escuro"] {
-  --sim-fundo: #101828; --sim-texto: #F7F8FA; --sim-apoio: #A4AEC0;
-  --sim-bloco: rgba(255, 255, 255, 0.07); --sim-barra: #1D2639; --sim-icone: #F7F8FA;
-}
-/* Branco não passa no verde: texto navy */
-.simulador__tela[data-cor="verde"] { --sim-botao-texto: #101828; }
-.simulador__tela[data-tema="escuro"][data-cor="vinho"],
-.simulador__tela[data-tema="escuro"][data-cor="grafite"] { --sim-botao-borda: rgba(247, 248, 250, 0.35); }
-
-.simulador__barra {
-  display: flex; align-items: center; gap: 1.2cqw; height: max(4.4cqw, 16px); padding: 0 2cqw;
-  background: var(--sim-barra); transition: background-color 300ms;
-}
-.simulador__barra i { width: max(1.3cqw, 5px); height: max(1.3cqw, 5px); border-radius: 50%; background: var(--sim-apoio); opacity: 0.5; }
-.ms--sim { padding: 0 5cqw; color: var(--sim-texto); }
-.sim__menu { display: flex; align-items: center; gap: 1.6cqw; height: 8cqw; min-width: 0; }
-.sim__marca {
-  flex: none; width: 3cqw; height: 3cqw; border-radius: 0.7cqw;
-  background: var(--sim-cor); transition: background-color 300ms;
-}
-.sim__menu b {
-  min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis;
-  font-size: 2.3cqw; font-weight: 700;
-}
-.sim__links { display: flex; gap: 1.6cqw; margin-left: auto; }
-.sim__links i { width: 5cqw; height: 0.9cqw; border-radius: 1cqw; background: var(--sim-apoio); opacity: 0.45; }
-.sim__topo { display: flex; flex-direction: column; align-items: flex-start; gap: 1.8cqw; padding: 3cqw 0 4cqw; }
-.sim__titulo {
-  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;
-  max-width: 100%; overflow: hidden; overflow-wrap: anywhere;
-  font-size: 5.4cqw; font-weight: 800; line-height: 1.1; letter-spacing: -0.02em;
-}
-.sim__subtitulo { max-width: 78cqw; font-size: 2.3cqw; line-height: 1.4; color: var(--sim-apoio); }
-.sim__botao {
-  margin-top: 0.8cqw; padding: 1.7cqw 3.2cqw; border: 1px solid var(--sim-botao-borda); border-radius: 1cqw;
-  font-size: 2.1cqw; font-weight: 700; color: var(--sim-botao-texto); background: var(--sim-cor);
-  transition: background-color 300ms, color 300ms;
-}
-.sim__blocos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2.4cqw; }
-.sim__blocos li {
-  display: flex; flex-direction: column; gap: 1.2cqw; min-width: 0; padding: 2.2cqw;
-  border-top: 3px solid var(--sim-cor); border-radius: 0.8cqw; background: var(--sim-bloco);
-  font-size: 2cqw; font-weight: 600; transition: background-color 300ms, border-color 300ms;
-}
-.sim__blocos svg { width: 4.4cqw; height: 4.4cqw; color: var(--sim-icone); }
-.sim__blocos span { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
-@media (prefers-reduced-motion: reduce) {
-  .simulador__tela, .simulador__barra, .sim__marca, .sim__botao, .sim__blocos li { transition: none; }
 }

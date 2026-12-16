@@ -94,6 +94,7 @@ html.movimento-ligado .tela-montagem[data-estado] [data-cuidado] {
   transition:
     opacity var(--troca-etapa) var(--curva-suave),
     transform var(--troca-etapa) var(--curva-suave),
+    clip-path var(--troca-etapa) var(--curva-suave),
     outline-color var(--troca-etapa) var(--curva-suave);
 }
 html.movimento-ligado .tela-montagem[data-estado] .tm-texto [data-camada] { transform-origin: 0 50%; }
@@ -103,8 +104,8 @@ html.movimento-ligado .tela-montagem[data-estado] .tm-linha { transition-delay: 
 html.movimento-ligado .tela-montagem[data-estado] .tm-linha--curta { transition-delay: 120ms; }
 html.movimento-ligado .tela-montagem[data-estado] .tm-imagem { transition-delay: 80ms; }
 html.movimento-ligado .tela-montagem[data-estado] .tm-botao { transition-delay: 160ms; }
-html.movimento-ligado .tela-montagem[data-estado] .tm-cards i:nth-child(2) { transition-delay: 60ms; }
-html.movimento-ligado .tela-montagem[data-estado] .tm-cards i:nth-child(3) { transition-delay: 120ms; }
+html.movimento-ligado .tela-montagem[data-estado] .tm-cards > span:nth-child(2) { transition-delay: 60ms; }
+html.movimento-ligado .tela-montagem[data-estado] .tm-cards > span:nth-child(3) { transition-delay: 120ms; }
 
 /* 1. rascunho: o contorno fino da página e de cada bloco. Some no
    "pronto". */
@@ -137,7 +138,7 @@ html.movimento-ligado .tela-montagem[data-estado="cores"] [data-camada="conteudo
 html.movimento-ligado .tela-montagem[data-estado="vazio"] .tm-texto [data-camada="conteudo"],
 html.movimento-ligado .tela-montagem[data-estado="rascunho"] .tm-texto [data-camada="conteudo"],
 html.movimento-ligado .tela-montagem[data-estado="cores"] .tm-texto [data-camada="conteudo"] {
-  transform: scaleX(0.3);
+  transform: none; clip-path: inset(0 100% 0 0);
 }
 
 /* 4. pronto: o tracejado sai (regras do passo 1).

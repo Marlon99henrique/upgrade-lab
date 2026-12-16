@@ -422,23 +422,36 @@ section[id] { scroll-margin-top: calc(var(--altura-cabecalho) + 16px); }
   background: var(--cor-branco); box-shadow: inset 0 0 0 1px var(--cor-borda);
   color: var(--cor-cinza); font-size: 0.75rem; font-weight: 500;
 }
-.tela-montagem__pagina { position: relative; display: grid; gap: 18px; padding: 18px 18px 26px; }
+.tela-montagem__pagina { position: relative; display: grid; gap: 16px; padding: 18px 18px 24px; }
 .tm-rascunho { position: absolute; inset: 6px; border: 1px solid var(--cor-linha-planta); border-radius: 4px; }
-.tm-topo { display: flex; align-items: center; justify-content: space-between; }
-.tm-logo { display: block; width: 28px; height: 28px; background: var(--cor-azul); border-radius: 3px; }
-.tm-topo span { display: flex; gap: 8px; }
-.tm-topo span i { display: block; width: 34px; height: 6px; background: var(--cor-linha-planta); border-radius: 3px; }
-.tm-hero { display: grid; grid-template-columns: 1.2fr 1fr; gap: 16px; align-items: center; }
-.tm-texto { display: grid; gap: 8px; }
-.tm-texto i { display: block; border-radius: 3px; }
-.tm-titulo { height: 16px; background: var(--cor-navy); }
-.tm-titulo--curto { width: 70%; }
-.tm-linha { height: 6px; background: var(--cor-linha-planta); }
-.tm-linha--curta { width: 80%; }
-.tm-texto .tm-botao { height: 24px; width: 46%; margin-top: 6px; background: var(--cor-azul); }
-.tm-imagem { display: block; aspect-ratio: 4 / 3; border-radius: 4px; background: linear-gradient(135deg, var(--cor-azul), var(--cor-navy)); }
-.tm-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
-.tm-cards i { display: block; height: 46px; border-radius: 4px; background: var(--cor-azul-gelo); border: 1px solid var(--cor-linha-planta); }
+/* O miolo é o site de exemplo Prumo (fisioterapia e pilates), com as cores
+   dele: fundo verde-claro, texto verde-escuro, botão verde. Medidas em px
+   para a mini-tela do celular (320 px reduzida) ficar igual. */
+.tm-prumo { background: #F4F7F6; color: #0F3D3A; }
+.tm-topo { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.tm-logo {
+  display: block; padding-left: 7px; border-left: 3px solid #1E7A68;
+  font-size: 17px; font-weight: 700; line-height: 1; letter-spacing: -0.02em;
+}
+.tm-topo > span { display: flex; gap: 12px; font-size: 10px; font-weight: 600; opacity: .8; }
+.tm-hero { display: grid; grid-template-columns: 1.15fr 1fr; gap: 14px; align-items: center; }
+.tm-texto { display: grid; gap: 2px; justify-items: start; }
+.tm-texto > span { display: block; }
+.tm-titulo { font-size: 23px; font-weight: 700; line-height: 1.05; letter-spacing: -0.035em; }
+.tm-titulo--curto { margin-bottom: 6px; }
+.tm-linha { font-size: 11px; line-height: 1.45; color: #4F6662; }
+.tm-texto .tm-botao {
+  margin-top: 10px; padding: 7px 12px; border-radius: 5px;
+  background: #1E7A68; color: #fff; font-size: 10.5px; font-weight: 600;
+}
+.tm-imagem { display: block; width: 100%; height: auto; aspect-ratio: 6 / 5; object-fit: cover; border-radius: 6px; background: #DCE6E3; }
+.tm-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.tm-cards > span {
+  display: grid; gap: 2px; padding: 9px 10px; border-radius: 6px;
+  background: #fff; border: 1px solid #DCE6E3; border-top: 2px solid #B08D57;
+  font-size: 9.5px; line-height: 1.3; color: #4F6662;
+}
+.tm-cards b { font-size: 11px; color: #0F3D3A; }
 .tm-faixa { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
 .tm-selo, .tm-cuidado {
   padding: 4px 10px; border-radius: 99px; font-size: 0.75rem; font-weight: 600; line-height: 1.3;
@@ -538,9 +551,17 @@ section[id] { scroll-margin-top: calc(var(--altura-cabecalho) + 16px); }
 .contato__grade { display: grid; gap: var(--espaco-7); }
 @media (min-width: 900px) {
   .contato__grade { grid-template-columns: 1fr 1fr; gap: var(--espaco-8); align-items: start; }
-  .previa { grid-column: 2; }
 }
 .contato__texto p { max-width: 46ch; }
+.contato__direto { margin-top: var(--espaco-4); }
+.contato__link,
+.contato__link:visited {
+  color: var(--cor-azul-claro); font-weight: 600;
+  text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 4px;
+  padding-block: 10px; /* área de toque maior sem mudar a linha */
+  transition: color 180ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.contato__link:hover { color: var(--cor-branco); }
 .formulario {
   display: grid; gap: var(--espaco-5); padding: var(--espaco-6);
   background: var(--cor-branco); color: var(--cor-grafite);
@@ -563,18 +584,9 @@ section[id] { scroll-margin-top: calc(var(--altura-cabecalho) + 16px); }
 .formulario__nota { color: var(--cor-cinza) !important; font-size: var(--fs-pequeno); }
 .form-erro { min-height: 0; color: #B42318 !important; font-weight: 600; }
 .form-erro:empty { display: none; }
-.previa { color: var(--cor-off-white); }
-/* Sem JavaScript o formulário e a prévia não funcionam: fica só o link direto do WhatsApp */
+/* Sem JavaScript o formulário não funciona: fica só o link direto do WhatsApp */
 .sem-js .formulario { display: none; }
-.sem-js .previa { display: none; }
 .campo input[aria-invalid="true"] { border-color: #B42318; }
-.previa__rotulo { margin-bottom: var(--espaco-3); color: var(--cor-apoio-escuro); font-size: var(--fs-pequeno); }
-.previa__balao {
-  margin: 0; padding: var(--espaco-4) var(--espaco-5); max-width: 46ch;
-  background: var(--cor-azul-gelo); color: var(--cor-grafite) !important;
-  border-radius: var(--raio-grande) var(--raio-grande) 2px var(--raio-grande); overflow-wrap: anywhere;
-}
-.previa__vazio { color: var(--cor-azul-royal); font-style: normal; border-bottom: 1px dashed currentColor; }
 
 /* =====================================================================
    TOPO COM AS TRÊS TELAS (Task 5)
@@ -685,83 +697,3 @@ section[id] { scroll-margin-top: calc(var(--altura-cabecalho) + 16px); }
   .inicio__apoio { margin-top: var(--espaco-3); font-size: 1rem; line-height: 1.5; }
   .inicio__acoes { margin-top: 20px; }
 }
-
-/* =====================================================================
-   SIMULADOR (Task 10): controles e painel. A tela (mini-site) fica em
-   telas.css. Valores de docs/direcao-de-arte.md ("## Simulador").
-   ===================================================================== */
-.simulador__painel {
-  display: grid; gap: var(--espaco-5); margin-top: var(--espaco-6); padding: 20px;
-  background: var(--cor-branco); border: 1px solid var(--cor-borda); border-radius: var(--raio-grande);
-}
-@media (min-width: 900px) {
-  .simulador__painel {
-    grid-template-columns: 5fr 7fr; gap: var(--espaco-7); align-items: start; padding: var(--espaco-6);
-  }
-  .simulador__palco { grid-column: 2; grid-row: 1; }
-  .simulador { grid-column: 1; grid-row: 1; }
-}
-/* A tela fica presa enquanto os controles rolam */
-.simulador__palco {
-  position: sticky; top: calc(var(--altura-cabecalho) + 8px); z-index: 2;
-  padding-block: var(--espaco-2); background: var(--cor-branco);
-}
-@media (min-width: 900px) {
-  .simulador__palco { top: calc(var(--altura-cabecalho) + var(--espaco-5)); padding-block: 0; }
-}
-/* Teclado aberto (pouca altura): a tela solta para não cobrir o campo */
-@media (max-height: 500px) {
-  .simulador__palco { position: static; }
-}
-.simulador { display: grid; gap: var(--espaco-5); min-width: 0; }
-.simulador .botao { width: 100%; }
-.campo__dica { margin: 0; color: var(--cor-cinza); font-size: var(--fs-pequeno); }
-.simulador .campo select {
-  width: 100%; min-height: 48px; padding: 10px 14px;
-  font: inherit; font-size: 1rem; color: var(--cor-grafite);
-  background: var(--cor-branco); border: 1px solid #98A2B3; border-radius: var(--raio);
-}
-.simulador .campo select:focus-visible { outline: 2px solid var(--cor-azul); outline-offset: 2px; }
-.simulador__aviso { display: none; margin: 0; color: var(--cor-cinza); font-size: var(--fs-pequeno); }
-.sem-js .simulador__aviso { display: block; }
-.simulador__icones { position: absolute; width: 0; height: 0; overflow: hidden; }
-
-.simulador__grupo { margin: 0; padding: 0; border: 0; min-width: 0; }
-.simulador__grupo legend { padding: 0; margin-bottom: var(--espaco-2); font-weight: 600; }
-.simulador__opcoes { display: flex; flex-wrap: wrap; gap: var(--espaco-2); position: relative; }
-.simulador__opcoes label {
-  display: inline-flex; align-items: center; gap: var(--espaco-3);
-  min-height: 44px; padding: 0 var(--espaco-4) 0 var(--espaco-3);
-  background: var(--cor-branco); border: 1px solid #98A2B3; border-radius: var(--raio);
-  font-weight: 600; cursor: pointer;
-}
-.simulador__opcoes--estilo label { flex: 1 1 130px; }
-.simulador__opcoes input:checked + label {
-  border-color: var(--cor-grafite); background: var(--cor-azul-gelo);
-  box-shadow: 0 0 0 2px var(--cor-branco), 0 0 0 4px var(--cor-grafite);
-}
-.simulador__opcoes input:focus-visible + label { outline: 2px solid var(--cor-azul); outline-offset: 5px; }
-
-/* Miniatura do estilo (40x28) */
-.miniatura {
-  flex: none; position: relative; width: 40px; height: 28px;
-  border: 1px solid #98A2B3; border-radius: 4px; background: var(--cor-branco);
-}
-.miniatura::before { content: ""; position: absolute; left: 5px; top: 6px; width: 18px; height: 3px; border-radius: 2px; background: var(--cor-grafite); }
-.miniatura::after { content: ""; position: absolute; left: 5px; top: 13px; width: 28px; height: 3px; border-radius: 2px; background: var(--cor-linha-planta); }
-.miniatura--escuro { background: var(--cor-navy); border-color: var(--cor-navy); }
-.miniatura--escuro::before { background: var(--cor-off-white); }
-.miniatura--escuro::after { background: #3B4A68; }
-
-/* Amostra de cor (28 px, com check quando marcada) */
-.amostra {
-  flex: none; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%;
-  color: var(--cor-branco);
-}
-.amostra svg { display: none; width: 16px; height: 16px; }
-.simulador__opcoes input:checked + label .amostra svg { display: block; }
-.amostra--azul { background: #315EF7; }
-.amostra--verde { background: #0F9D6E; color: var(--cor-navy); }
-.amostra--vinho { background: #9B2C4A; }
-.amostra--petroleo { background: #0E7490; }
-.amostra--grafite { background: #343A46; }

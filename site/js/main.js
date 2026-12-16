@@ -12,10 +12,8 @@ document.addEventListener('DOMContentLoaded', iniciar);
 
 function iniciar() {
   // Cada parte roda protegida: se uma der erro, as outras continuam.
-  // O simulador vem do simulador.js (só a página inicial carrega). Fica depois
-  // de aplicarLinksWhatsApp, porque troca o href do botão do simulador.
   const partes = [aplicarLinksWhatsApp, iniciarMenu, iniciarBotaoFlutuante,
-                  iniciarPortfolio, iniciarFormulario, iniciarPrevia, ligarSimulador,
+                  iniciarPortfolio, iniciarFormulario,
                   preencherAno];
   let tudoCerto = true;
   for (const parte of partes) {
@@ -37,14 +35,6 @@ function iniciar() {
 /* Lê as chaves liga/desliga sem quebrar se a parte upgradeLab não existir. */
 function chaves() {
   return (typeof CONFIG !== 'undefined' && CONFIG.upgradeLab) || {};
-}
-
-/* Cria um elemento com classe e texto. */
-function criar(tag, classe, texto) {
-  const elemento = document.createElement(tag);
-  if (classe) elemento.className = classe;
-  if (texto) elemento.textContent = texto;
-  return elemento;
 }
 
 /* Menu do celular. Quem abre e fecha a lista é o próprio navegador
@@ -160,32 +150,6 @@ function iniciarFormulario() {
     if (aba) aba.opener = null;
     else window.location.href = link;
   });
-}
-
-/* Prévia da mensagem: se atualiza enquanto a pessoa digita (só textContent). */
-function iniciarPrevia() {
-  const form = document.getElementById('form-contato');
-  const alvo = document.querySelector('[data-previa]');
-  if (!form || !alvo || typeof partesDaPrevia !== 'function') return;
-
-  function atualizar() {
-    const partes = partesDaPrevia({
-      nome: form.elements.nome.value,
-      negocio: form.elements.negocio.value,
-      precisa: form.elements.precisa.value,
-    });
-    alvo.replaceChildren(...partes.map((parte) =>
-      parte.vazio ? criar('span', 'previa__vazio', parte.texto) : document.createTextNode(parte.texto)));
-  }
-
-  form.addEventListener('input', atualizar);
-  atualizar();
-}
-
-/* Chama iniciarSimulador (simulador.js). As páginas sem simulador não carregam
-   esse arquivo, então só chama se ele existir. */
-function ligarSimulador() {
-  if (typeof iniciarSimulador === 'function') iniciarSimulador();
 }
 
 /* Coloca o ano atual no rodapé (© 2027, 2028...). */

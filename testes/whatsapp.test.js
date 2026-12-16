@@ -10,11 +10,10 @@ const {
   limparNumero,
   montarLinkWhatsApp,
   montarMensagemFormulario,
-  partesDaPrevia,
   aplicarLinksWhatsApp,
 } = require(path.join(SITE, 'js', 'whatsapp.js'));
 const CONFIG = require(path.join(SITE, 'js', 'config.js'));
-const CHAVES = ['padrao', 'flutuante', 'servicos', 'assinatura', 'simulador', 'final',
+const CHAVES = ['padrao', 'flutuante', 'servicos', 'assinatura', 'final',
   'exemploArquitetura', 'exemploServicos', 'exemploCatalogo'];
 
 test('limparNumero: número com parênteses e traço ganha o 55', () => {
@@ -118,46 +117,12 @@ test('o href de reserva de cada data-wa é igual ao link que o JS monta', () => 
   }
 });
 
-// ---------- Prévia da mensagem (ao lado do formulário de contato) ----------
-const juntar = (partes) => partes.map((p) => p.texto).join('');
-
-test('partesDaPrevia: com tudo preenchido, a prévia é igual à mensagem enviada', () => {
-  const dados = { nome: ' Ana ', negocio: 'clínica odontológica', precisa: ' demoro para responder ' };
-  assert.equal(juntar(partesDaPrevia(dados)), montarMensagemFormulario(dados));
-});
-
-test('partesDaPrevia: sem "precisa", termina na empresa, igual à mensagem', () => {
-  const dados = { nome: 'Ana', negocio: 'Reforlar.', precisa: '' };
-  assert.equal(juntar(partesDaPrevia(dados)), montarMensagemFormulario(dados));
-});
-
-test('partesDaPrevia: campo vazio vira marcador "seu nome" / "sua empresa"', () => {
-  const partes = partesDaPrevia({ nome: '', negocio: '  ', precisa: '' });
-  assert.deepEqual(partes.filter((p) => p.vazio).map((p) => p.texto), ['seu nome', 'sua empresa']);
-  assert.equal(juntar(partes), 'Olá! Vi o site da Upgrade Lab. Meu nome é seu nome. Minha empresa: sua empresa.');
-});
-
-test('partesDaPrevia: o que a pessoa digita fica num pedaço só (nunca vira HTML)', () => {
-  const partes = partesDaPrevia({ nome: '<b>Ana</b>', negocio: 'x', precisa: '' });
-  assert.ok(partes.some((p) => p.texto === '<b>Ana</b>' && !p.vazio));
-});
-
 test('montarMensagemFormulario: HTML digitado sai literal; o link codifica', () => {
   const m = montarMensagemFormulario({ nome: '<b>Ana</b>', negocio: 'x', precisa: '' });
   assert.ok(m.includes('<b>Ana</b>'));
   assert.ok(montarLinkWhatsApp('61981788041', m).includes(encodeURIComponent('<b>Ana</b>')));
 });
 
-test('partesDaPrevia juntada é igual à mensagem em 5 combinações', () => {
-  const combos = [
-    { nome: 'Ana', negocio: 'Loja', precisa: '' },
-    { nome: 'Ana', negocio: 'Loja.', precisa: 'um site' },
-    { nome: ' Ana ', negocio: ' Loja ', precisa: ' um site bonito ' },
-    { nome: 'Ana', negocio: 'Loja!', precisa: '' },
-    { nome: '<i>A</i>', negocio: 'B?', precisa: 'x. y' },
-  ];
-  for (const c of combos) assert.equal(juntar(partesDaPrevia(c)), montarMensagemFormulario(c));
-});
 
 test('aplicarLinksWhatsApp: troca href, target e rel de cada a[data-wa]', () => {
   const link = (chave) => ({ dataset: { wa: chave }, href: '', target: '', rel: '' });

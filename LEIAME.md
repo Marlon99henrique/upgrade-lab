@@ -2,7 +2,7 @@
 
 Este guia explica como o site novo funciona e como mexer nele sozinho. Leia com calma: cada parte diz qual arquivo abrir e o que trocar.
 
-O site novo apresenta a Upgrade Lab como estúdio de tecnologia que cria sites, com criação + mensalidade. Ele tem o topo com três telas de sites de exemplo, os tipos de site, um simulador, "Como funciona", a assinatura, os projetos reais, "Quem está por trás", perguntas e contato.
+O site novo apresenta a Upgrade Lab como estúdio de tecnologia que cria sites, com criação + mensalidade. Ele tem o topo com três telas de sites de exemplo, os tipos de site, "Como funciona", a assinatura, os projetos reais, "Quem está por trás", perguntas e contato.
 
 ## Como o projeto está organizado
 
@@ -13,13 +13,12 @@ site/                        ← o site. SÓ ESTA PASTA vai para a internet.
   termos.html                ← Termos de uso
   css/cores-e-fontes.css     ← cores, letra e espaços (a "cara" do site)
   css/estilo.css             ← o visual das seções
-  css/telas.css              ← as telas de exemplo do topo e do simulador
+  css/telas.css              ← as telas de exemplo do topo
   css/premium.css            ← o acabamento premium: topo escuro em tela cheia, vidro, brilhos, cartões
   css/movimento.css          ← as animações
   js/config.js               ← número do WhatsApp, mensagens, chave liga/desliga
   js/whatsapp.js             ← monta os links do WhatsApp
-  js/main.js                 ← menu, botão flutuante, formulário, prévia da mensagem
-  js/simulador.js            ← o simulador "Monte a prévia do seu site"
+  js/main.js                 ← menu, botão flutuante, formulário
   js/movimento.js            ← as animações (montagem do topo, rolagem, vitrine 3D)
   js/vendor/                 ← bibliotecas de animação (GSAP e Lenis), guardadas aqui
   exemplos/                  ← os três sites de exemplo (cada um na sua pasta)
@@ -146,15 +145,6 @@ Como funcionam:
 - **Prumo (versão premium):** títulos em Instrument Serif e texto em Lexend (as duas em `site/exemplos/servicos/fonts/`). O movimento fica em `site/exemplos/servicos/prumo.js`: o peso do prumo balançando, a foto de Tratamentos que troca com a rolagem, o fio da Avaliação que se enche e as entradas. Para desligar o movimento, tire a linha `<script src="prumo.js" defer></script>` do `index.html`; a página continua inteira.
 - **Fotos:** vêm do Unsplash, em `site/img/exemplos/`. Para baixar de novo ou em outro tamanho, use `python scripts/preparar_fotos.py`.
 
-## O simulador
-
-A seção "Monte a prévia do seu site" deixa o visitante escrever o nome da empresa e escolher o ramo, o estilo (claro ou escuro) e a cor. A telinha ao lado muda na hora. O botão "Quero um site assim" abre o WhatsApp com as escolhas dele já escritas ("Olá! Vi o site da Upgrade Lab. Montei uma prévia: ...").
-
-- Nada fica guardado: nem nome, nem escolha.
-- Sem JavaScript, a seção mostra uma prévia pronta e o botão do WhatsApp com a mensagem `simulador` do `config.js`.
-- Os ramos (com os textos de cada um) e as cores ficam no começo de `site/js/simulador.js`, em `RAMOS` e `CORES`. Para criar um ramo, copie uma linha de `RAMOS` e troque o `id`, o `nome`, o `subtitulo` e os três `blocos`. Acrescente também a opção no `<select>` do simulador, no `index.html` (seção `SIMULADOR`), com o mesmo `id`.
-- O que a pessoa digita só entra na página como texto. Nunca vira código.
-
 ## Como publicar no GitHub Pages
 
 **Hoje o site novo está no ramo `site-novo`. O site no ar continua o antigo até você decidir publicar.** Enviar para o ramo `main` publica.
@@ -210,6 +200,6 @@ Avisos:
 
 As fotos dos sites de exemplo são do Unsplash (uso livre). A lista de cada foto, com o autor e a página de origem, está em [`docs/creditos-imagens.md`](docs/creditos-imagens.md). Toda foto nova precisa de uma linha nessa lista.
 
-A sua foto (`site/img/foto.webp`) e as imagens dos projetos (`projeto-reforlar.webp`, `projeto-reforlar-celular.webp`, `projeto-portfolio-marlon.webp`) são suas.
+A sua foto (`site/img/foto.webp`) e as imagens dos projetos (`projeto-reforlar.webp`, `projeto-reforlar-celular.webp`) são suas.
 
 As imagens em `site/img/capturas/` (`prumo.webp`, `talude.webp`, `ondalta.webp`) são capturas de tela dos três sites de exemplo, usadas nos cartões de Serviços. Se mudar um exemplo, tire a captura de novo (960 × 577, formato webp).

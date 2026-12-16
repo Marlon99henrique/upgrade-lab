@@ -13,6 +13,8 @@
    O que se mexe e como desligar cada parte (tire o nome das listas,
    lá embaixo, em iniciarMovimento):
    - ligarRolagemSuave:  rolagem suave do Lenis (só mouse/touchpad).
+   - entradaDoTopo:      o selo, o texto e os botões do topo surgem na
+                         carga, como as entradas do resto da página.
    - montarTelasDoTopo:  as telas do topo se montam uma vez; depois
                          só o celular flutua e rola sozinho.
    - inclinarComMouse:   as telas inclinam seguindo o mouse.
@@ -250,6 +252,36 @@ function focarAlvo(alvo) {
    prontas: a transição de página traz o exemplo de volta para a tela.
    Se a página já foi pintada pronta (internet lenta: o script chegou
    depois), também não monta: nada pisca (veja deveMontar). */
+/* O selo, o texto de apoio e os botões do topo surgem na carga, do mesmo
+   jeito que os cartões ao rolar (subir com desfoque). O h1 fica de fora:
+   ele aparece na hora (é o maior elemento da primeira tela).
+   Usa a mesma trava da montagem das telas: se a página já pintou há mais
+   de 150 ms ou se já rodou nesta aba, não esconde nada (sem "piscar").
+   Roda ANTES de montarTelasDoTopo, que é quem marca a aba como vista. */
+function entradaDoTopo() {
+  const texto = document.querySelector('.inicio__texto');
+  if (!texto) return;
+  const alvos = [...texto.querySelectorAll('.selo, .inicio__apoio, .inicio__acoes')].filter(aparece);
+  if (!alvos.length) return;
+
+  let jaMontou = false;
+  try {
+    jaMontou = window.sessionStorage.getItem('upgradeLab:telasMontadas') === '1';
+  } catch (erro) { /* sem sessionStorage: anima sempre */ }
+  let fcp = null;
+  try {
+    const pintura = performance.getEntriesByName('first-contentful-paint', 'paint')[0];
+    if (pintura) fcp = pintura.startTime;
+  } catch (erro) { /* sem a medida: conta como "ainda não pintou" */ }
+  if (!deveMontar(fcp, performance.now(), jaMontou)) return;
+
+  gsap.set(alvos, { opacity: 0, y: 24, filter: 'blur(6px)' });
+  gsap.to(alvos, {
+    opacity: 1, y: 0, filter: 'blur(0px)', duration: 0.8, ease: CURVAS.saida,
+    stagger: 0.12, delay: TEMPOS.espera, onComplete: () => limpar(alvos),
+  });
+}
+
 function montarTelasDoTopo() {
   const caixa = document.querySelector('.telas');
   if (!caixa) return;
@@ -406,10 +438,11 @@ function criarLacos(caixa) {
     rolagem = null;
     const distancia = site.offsetHeight - janela.clientHeight;
     if (distancia <= 0 || !aparece(celular)) return;
-    // 14 s para descer, pausa 2 s, volta.
+    // Começa logo depois que a tela se monta (0,3 s): com 2 s de espera
+    // parecia parado (pedido do Marlon). 10 s para descer, pausa 2 s, volta.
     rolagem = gsap.to(site, {
-      y: -distancia, ease: CURVAS.vaieVolta, duration: 14,
-      yoyo: true, repeat: -1, repeatDelay: 2, delay: 2,
+      y: -distancia, ease: CURVAS.vaieVolta, duration: 10,
+      yoyo: true, repeat: -1, repeatDelay: 2, delay: 0.3,
     });
     atualizar();
   }
@@ -865,6 +898,11 @@ const DESFAZER = {
   ligarRolagemSuave() {
     if (lenis) { lenis.destroy(); lenis = null; }
   },
+  entradaDoTopo() {
+    const alvos = document.querySelectorAll('.inicio__texto > *');
+    gsap.killTweensOf(alvos);
+    limpar(alvos);
+  },
   montarTelasDoTopo() {
     if (lacosDoTopo) { lacosDoTopo.desligar(); lacosDoTopo = null; }
     const alvos = document.querySelectorAll('.telas *');
@@ -935,7 +973,7 @@ function iniciarMovimento() {
     }
   };
   try {
-    [ligarRolagemSuave, montarTelasDoTopo, inclinarComMouse, luzDoTopo, ligarTransicaoDePagina].forEach(rodar);
+    [ligarRolagemSuave, entradaDoTopo, montarTelasDoTopo, inclinarComMouse, luzDoTopo, ligarTransicaoDePagina].forEach(rodar);
     // As entradas esperam o navegador ter um respiro, para não atrasar a
     // primeira pintura. Só escondem o que ainda está abaixo da tela.
     const quandoDer = window.requestIdleCallback

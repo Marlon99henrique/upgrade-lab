@@ -23,7 +23,6 @@ const CONFIG = {
     flutuante: 'Olá! Vi o site da Upgrade Lab e tenho uma dúvida.',
     servicos: 'Olá! Vi o site da Upgrade Lab e quero um site para o meu negócio.',
     assinatura: 'Olá! Vi o site da Upgrade Lab e quero saber os valores da assinatura.',
-    simulador: 'Olá! Vi o site da Upgrade Lab e montei uma prévia no simulador. Quero um site assim.',
     final: 'Olá! Vi o site da Upgrade Lab e quero um orçamento sem compromisso.',
     exemploArquitetura: 'Olá! Vi o site da Upgrade Lab e quero um site como o exemplo de arquitetura.',
     exemploServicos: 'Olá! Vi o site da Upgrade Lab e quero um site como o exemplo de clínica de fisioterapia e pilates.',

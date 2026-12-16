@@ -72,7 +72,7 @@ class TestIdentidade(unittest.TestCase):
 
 # ---------------------------------------------------------------- Task 3
 BASE = "https://marlon99henrique.github.io/upgrade-lab/"
-SECOES = ["inicio", "por-que", "servicos", "simulador", "como-funciona",
+SECOES = ["inicio", "por-que", "servicos", "como-funciona",
           "assinatura", "projetos", "sobre", "perguntas", "contato"]
 MENU = [("#inicio", "Início"), ("#servicos", "Serviços"),
         ("#como-funciona", "Como funciona"), ("#projetos", "Projetos"),
@@ -159,7 +159,7 @@ class TestIndice(unittest.TestCase):
         self.assertIn("noopener", fl[0].get("rel", ""))
 
     def test_scripts_em_ordem_com_defer(self):
-        esperado = ["js/config.js", "js/whatsapp.js", "js/main.js", "js/simulador.js",
+        esperado = ["js/config.js", "js/whatsapp.js", "js/main.js",
                     "js/vendor/gsap.min.js", "js/vendor/ScrollTrigger.min.js",
                     "js/vendor/lenis.min.js", "js/movimento.js"]
         scripts = re.findall(r"<script\b([^>]*\bsrc=[^>]*)>", self.html)
@@ -286,9 +286,6 @@ DISPLAY_NONE_PERMITIDO = {
     ".perguntas__lista summary::-webkit-details-marker": "troca a seta padrão do <details>",
     ".form-erro:empty": "aviso de erro vazio",
     ".sem-js .formulario": "sem JS o formulário sai e fica o link direto do WhatsApp",
-    ".sem-js .previa": "sem JS a prévia do formulário sai",
-    ".simulador__aviso": "aviso mostrado só sem JS (.sem-js .simulador__aviso)",
-    ".amostra svg": "marca de seleção, só aparece na cor escolhida",
     ".telas__linha-extra": "linha extra das telas, só em tela larga",
     ".tela--navegador": "moldura extra escondida em tela estreita (decoração)",
     # Páginas de exemplo: o menu em linha e o menu <details> se revezam por largura.
@@ -512,9 +509,9 @@ class TestConteudo(unittest.TestCase):
         self.assertIn("hidden", js)
         sec = _secao_html(self.html, "projetos")
         self.assertIn('class="vitrine"', sec)
-        self.assertEqual(len(re.findall(r'<article\b[^>]*class="[^"]*\bprojeto\b', sec)), 2)
-        for href, img in (("https://marlon99henrique.github.io/reforlar/", "img/projeto-reforlar.webp"),
-                          ("https://marlon99henrique.github.io/", "img/projeto-portfolio-marlon.webp")):
+        self.assertEqual(len(re.findall(r'<article\b[^>]*class="[^"]*\bprojeto\b', sec)), 1)
+        self.assertNotIn("projeto-portfolio-marlon", sec)
+        for href, img in (("https://marlon99henrique.github.io/reforlar/", "img/projeto-reforlar.webp"),):
             self.assertIn(f'href="{href}"', sec)
             self.assertIn(f'src="{img}"', sec)
         nav = re.search(r'<nav[^>]*id="menu-principal"[^>]*>(.*?)</nav>', self.html, re.S).group(1)
@@ -527,15 +524,9 @@ class TestConteudo(unittest.TestCase):
             self.assertIn(f'id="{campo}"', sec)
             self.assertRegex(sec, r'<label\b[^>]*for="%s"' % campo)
         self.assertRegex(sec, r"O que você precisa no site\?\s*<span[^>]*>\(opcional\)</span>")
-        self.assertIn('class="previa"', sec)
+        self.assertNotIn('class="previa"', sec)  # a prévia da mensagem saiu (2026-12-16)
         p = _secao("contato")
         self.assertTrue([a for a in p.todas("a") if a.get("data-wa") == "final"])
-
-    def test_previa_estatica_comeca_com_vi_o_site(self):
-        sec = _secao_html(self.html, "contato")
-        m = re.search(r'<p class="previa__balao" data-previa>(.*?)</p>', sec, re.S)
-        self.assertTrue(m)
-        self.assertTrue(m.group(1).startswith("Olá! Vi o site da Upgrade Lab. Meu nome é"), m.group(1))
 
     def test_erros_por_campo_com_aria_describedby(self):
         sec = _secao_html(self.html, "contato")
@@ -700,7 +691,6 @@ class TestSemJavaScript(unittest.TestCase):
     def test_formulario_escondido_sem_js_e_link_direto_visivel(self):
         css = ler("css/estilo.css")
         self.assertRegex(css, r"\.sem-js \.formulario\s*{[^}]*display:\s*none")
-        self.assertRegex(css, r"\.sem-js \.previa\s*{[^}]*display:\s*none")
         sec = _secao_html(ler("index.html"), "contato")
         link = re.search(r'<a\b[^>]*data-wa="final"[^>]*>', sec).group(0)
         self.assertNotIn("hidden", link)
@@ -714,12 +704,12 @@ class TestSemJavaScript(unittest.TestCase):
                            "a classe sem-js deve sair só no fim do iniciar()")
         self.assertIn("try", corpo, "cada parte deve rodar protegida (try/catch)")
         for parte in ("aplicarLinksWhatsApp", "iniciarMenu", "iniciarBotaoFlutuante",
-                      "iniciarPortfolio", "iniciarFormulario", "iniciarPrevia"):
+                      "iniciarPortfolio", "iniciarFormulario"):
             self.assertIn(parte, corpo)
 
 
 class TestScriptsEPrevia(unittest.TestCase):
-    def test_previa_usa_textContent(self):
+    def test_main_js_sem_innerHTML(self):
         js = ler("js/main.js")
         self.assertNotIn("innerHTML", js)
         self.assertNotIn("insertAdjacentHTML", js)
@@ -729,7 +719,7 @@ class TestScriptsEPrevia(unittest.TestCase):
         for tag in re.findall(r"<script\b[^>]*\bsrc=[^>]*>", html):
             self.assertNotIn("module", tag)
             self.assertIn("defer", tag)
-        for nome in ("js/main.js", "js/whatsapp.js", "js/config.js", "js/simulador.js",
+        for nome in ("js/main.js", "js/whatsapp.js", "js/config.js",
                      "js/movimento.js"):
             js = ler(nome)
             self.assertNotRegex(js, r"(?m)^\s*(import|export)\s")
@@ -738,59 +728,6 @@ class TestScriptsEPrevia(unittest.TestCase):
         js = ler("js/main.js")
         self.assertIn("data-escondido", js)
         self.assertIn("inert", js)
-
-
-# ---------------------------------------------------------------- Task 10
-class TestSimulador(unittest.TestCase):
-    @classmethod
-    def setUpClass(cls):
-        cls.sec = _secao("simulador")
-
-    def _um(self, tag, **attrs):
-        achados = [e for e in self.sec.todas(tag) if all(e.get(k) == v for k, v in attrs.items())]
-        self.assertEqual(len(achados), 1, f"{tag} {attrs}: achei {len(achados)}")
-        return achados[0]
-
-    def test_simulador_html(self):
-        form = [f for f in self.sec.todas("form") if "simulador" in f.get("class", "").split()]
-        self.assertEqual(len(form), 1)
-        nome = self._um("input", id="sim-nome")
-        self.assertEqual(nome.get("maxlength"), "40")
-        self.assertEqual(nome.get("autocomplete"), "organization")
-        self._um("select", id="sim-ramo")
-        fors = {l.get("for") for l in self.sec.todas("label")}
-        self.assertTrue({"sim-nome", "sim-ramo"} <= fors)
-        estilos = [i for i in self.sec.todas("input") if i.get("name") == "sim-estilo"]
-        cores = [i for i in self.sec.todas("input") if i.get("name") == "sim-cor"]
-        self.assertEqual([i.get("value") for i in estilos], ["claro", "escuro"])
-        self.assertEqual([i.get("value") for i in cores], ["azul", "verde", "vinho", "petroleo", "grafite"])
-        for i in estilos + cores:
-            self.assertEqual(i.get("type"), "radio")
-            self.assertIn(i.get("id"), fors, "rádio sem label ligado por for")
-        self.assertEqual(len([i for i in estilos + cores if "checked" in i]), 2)
-        for nome_cor in ("Azul", "Verde", "Vinho", "Petróleo", "Grafite"):
-            self.assertIn(nome_cor, self.sec.texto_limpo)
-        self.assertEqual(len(self.sec.todas("fieldset")), 2)
-        self.assertEqual(len(self.sec.todas("option")), 5)
-
-    def test_simulador_tela_e_botao(self):
-        tela = [d for d in self.sec.todas("div") if "simulador__tela" in d.get("class", "").split()]
-        self.assertEqual(len(tela), 1)
-        self.assertEqual(tela[0].get("aria-label"), "Prévia do seu site")
-        self.assertIn("Sua empresa", self.sec.texto_limpo)
-        botao = self._um("a", **{"data-wa": "simulador"})
-        self.assertTrue(botao["href"].startswith("https://wa.me/55"))
-        self.assertEqual(botao.get("target"), "_blank")
-        self.assertIn("noopener", botao.get("rel", ""))
-        self.assertIn("Quero um site assim", self.sec.texto_limpo)
-
-    def test_simulador_js_sem_innerhtml(self):
-        js = ler("js/simulador.js")
-        self.assertNotIn("innerHTML", js)
-        self.assertNotIn("insertAdjacentHTML", js)
-
-    def test_main_chama_o_simulador(self):
-        self.assertIn("iniciarSimulador", ler("js/main.js"))
 
 
 # ---------------------------------------------------------------- Task 11
@@ -1028,7 +965,6 @@ class TestLeiame(unittest.TestCase):
         "## Como trocar textos",
         "## Como trocar cores e letra",
         "## Os sites de exemplo",
-        "## O simulador",
         "## Como publicar no GitHub Pages",
         "## Quando tiver domínio próprio",
         "## O que ainda falta preencher",

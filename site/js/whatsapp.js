@@ -44,26 +44,6 @@ function montarMensagemFormulario({ nome = '', negocio = '', precisa = '' }) {
 }
 
 /**
- * Prévia da mensagem, em pedaços, enquanto a pessoa preenche o formulário.
- * Juntando os pedaços, sai a mesma mensagem de montarMensagemFormulario.
- * Campo ainda vazio vira um pedaço { texto: 'seu nome', vazio: true },
- * que a página mostra apagadinho, só para indicar onde o nome vai entrar.
- */
-function partesDaPrevia({ nome = '', negocio = '', precisa = '' }) {
-  nome = nome.trim();
-  negocio = negocio.trim();
-  precisa = precisa.trim();
-  const partes = [{ texto: 'Olá! Vi o site da Upgrade Lab. Meu nome é ' }];
-  partes.push(nome ? { texto: nome } : { texto: 'seu nome', vazio: true });
-  partes.push({ texto: '. Minha empresa: ' });
-  partes.push(negocio ? { texto: negocio } : { texto: 'sua empresa', vazio: true });
-  // Mesmo cuidado da mensagem: se a pessoa já terminou com ponto, não repete.
-  if (!negocio || !/[.!?]$/.test(negocio)) partes.push({ texto: '.' });
-  if (precisa) partes.push({ texto: ' O que preciso no site: ' + precisa });
-  return partes;
-}
-
-/**
  * Troca o href de todo a[data-wa] dentro de `raiz` pelo link montado com
  * CONFIG (número e mensagem). Chave sem mensagem usa a mensagem "padrao".
  */
@@ -78,5 +58,5 @@ function aplicarLinksWhatsApp(raiz = document) {
 
 // Linha usada só pelos testes (no navegador ela não faz nada).
 if (typeof module !== 'undefined') {
-  module.exports = { limparNumero, montarLinkWhatsApp, montarMensagemFormulario, partesDaPrevia, aplicarLinksWhatsApp };
+  module.exports = { limparNumero, montarLinkWhatsApp, montarMensagemFormulario, aplicarLinksWhatsApp };
 }

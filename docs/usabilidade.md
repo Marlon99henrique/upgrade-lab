@@ -15,7 +15,7 @@ Quem chega é dono de pequena ou média empresa, quase sempre pelo celular, vind
 4. **"Quem é que faz?"** → Quem está por trás.
 5. **"Como eu peço?"** → o botão do WhatsApp, sempre a um toque.
 
-A ordem de seções da spec (topo → por que → serviços → simulador → como funciona → assinatura → projetos → quem → perguntas → contato) responde isso bem. Não mudar.
+A ordem de seções da spec (topo → por que → serviços → como funciona → assinatura → projetos → quem → perguntas → contato) responde isso bem. Não mudar.
 
 ---
 
@@ -52,7 +52,7 @@ Larguras de 320 a 599 px. Meta: o título e o botão "Quero meu site" aparecem s
 
 - Texto corrido com pelo menos 16 px. Legendas e rodapé com pelo menos 14 px.
 - Campos de formulário com letra de 16 px (abaixo disso o iPhone dá zoom sozinho).
-- Tudo que se toca tem pelo menos 44×44 px: itens do menu, botões, opções do simulador, filtros do catálogo, perguntas (`summary`), botões de fechar.
+- Tudo que se toca tem pelo menos 44×44 px: itens do menu, botões, filtros do catálogo, perguntas (`summary`), botões de fechar.
 - Entre dois alvos de toque, pelo menos 8 px de espaço.
 - Nada depende de passar o mouse. O que acontece no "passar o mouse" (inclinar as telas, sombra que cresce) é enfeite; a informação já está visível.
 - **WhatsApp sempre a um toque:** o botão flutuante (56×56 px, canto inferior direito, 16 px da borda, ícone #101828 sobre #25D366) é **visível por padrão** (sem JS, ele fica na tela o tempo todo). Com JS, o `main.js` o tira de cena enquanto o topo está na tela e na seção Contato, quando o botão "Enviar pelo WhatsApp" aparece (para não cobri-lo). Tirar de cena = `data-escondido` + `inert` no link e `transform` para fora da tela no CSS; nunca opacidade 0 nem `visibility: hidden` (veja "Regra de ouro" em `## Movimento` da direção de arte).
@@ -69,38 +69,6 @@ Conferi todos os pares da direção de arte (valores na seção "Cores" dela). T
 3. O ícone do WhatsApp no flutuante é #101828 sobre #25D366 (branco dá 1,98:1).
 
 Nos exemplos: Talude, Prumo e Ondalta passam em todos os pares listados. Atenção na Prumo: #1E7A68 sobre #DCEAE4 dá 4,19:1, então nas faixas #DCEAE4 o texto é sempre #0F3D3A.
-
-No simulador: texto do botão em #101828 quando a cor for verde (veja a direção de arte).
-
----
-
-## Simulador
-
-**Precisa ser entendido sem instrução.** Título da seção + uma frase ("Escreva o nome da sua empresa e veja como o site pode ficar.") e mais nada de explicação.
-
-**Ordem no computador:** controles à esquerda, tela à direita. **Ordem no celular (até 899 px):** a tela vem primeiro, depois os controles, na ordem: nome, ramo, estilo, cor, botão.
-- No celular, a tela fica presa no alto da seção (`position: sticky; top: calc(var(--altura-cabecalho) + 8px)`), com altura máxima de 34vh (o mini-site encolhe com `transform: scale`), para a pessoa ver a mudança enquanto escolhe. Quando o teclado está aberto (tela com pouca altura, `@media (max-height: 500px)`), a tela solta (`position: static`) para não cobrir o campo.
-
-**Campos e rótulos:**
-- `label for="sim-nome"` "Nome da sua empresa". Sem usar o placeholder como rótulo. `maxlength="40"`, `autocomplete="organization"`, letra de 16 px, altura 48 px. Abaixo, uma dica pequena: "Até 40 letras."
-- `label for="sim-ramo"` "Ramo". `select` nativo, 48 px de altura.
-- Estilo e cor: cada grupo dentro de `fieldset` com `legend` ("Estilo", "Cor de destaque"). Rádios nativos (escondidos com `.visualmente-escondido`, nunca `display: none`) e o `label` inteiro é a área de toque: 44 px de altura no mínimo.
-- Cada cor tem o **nome escrito** ao lado da amostra (Azul, Verde, Vinho, Petróleo, Grafite). Quem não distingue cores escolhe pelo nome.
-- Opção marcada: anel de 2 px #172033 afastado 2 px + ícone de "check" dentro da amostra. Não depender só da cor.
-
-**Teclado:**
-- Ordem do Tab: nome → ramo → grupo Estilo → grupo Cor → botão "Quero um site assim". A tela de prévia não recebe foco (não é interativa).
-- Dentro de cada grupo de rádios, as setas mudam a opção (comportamento nativo; não trocar por `div` clicável). A tela muda na hora, também pelo teclado.
-- Foco visível em tudo: contorno 2 px #315EF7, afastado 3 px. No rádio escondido, o contorno vai no `label` (`input:focus-visible + label`).
-- Enter dentro do campo de nome **não** envia nada nem recarrega a página (`form` com `submit` bloqueado pelo JS; sem JS, o form não tem `action` que saia da página).
-
-**Leitor de tela:**
-- A prévia tem `aria-label="Prévia do seu site"` e **não** é região viva (anunciar a cada letra cansa).
-- Ao lado do botão, um texto `.visualmente-escondido` com `aria-live="polite"` resume as escolhas, atualizado 600 ms depois da última mudança: "Prévia: empresa X, ramo Y, estilo Z, cor W."
-
-**Texto estranho:** nome muito longo quebra em até 2 linhas no título da prévia e corta com reticências depois disso; emoji aparece normal; `<b>` digitado aparece como texto (o JS usa só `textContent`).
-
-**Sem JS:** os controles aparecem, a tela mostra a prévia pronta ("Sua empresa") e o botão do WhatsApp funciona com a mensagem padrão. Uma frase pequena aparece só com `.sem-js`: "Ative o JavaScript para a prévia mudar enquanto você escolhe."
 
 ---
 
@@ -145,7 +113,7 @@ O que se vende é uma assinatura, e isso pode assustar ("fidelidade", "contrato"
 - Rótulos sempre visíveis acima do campo, letra de 16 px, campos de 48 px.
 - Erro: mensagem escrita embaixo do campo, ligada por `aria-describedby`, dizendo o que fazer ("Escreva seu nome para a mensagem sair completa."). Foco vai para o primeiro campo com erro.
 - A prévia ao vivo da mensagem fica ao lado (computador) ou embaixo (celular), com `aria-live="polite"`.
-- Botão "Enviar pelo WhatsApp" de largura total no celular. Abaixo, o link direto "Prefere chamar direto? Abrir o WhatsApp".
+- Botão "Enviar pelo WhatsApp" de largura total no celular. Abaixo, o link direto "Se preferir chamar direto no WhatsApp, clique aqui." (só o "clique aqui" é link, em azul claro e sublinhado)
 
 ---
 

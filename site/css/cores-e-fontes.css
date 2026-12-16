@@ -82,7 +82,7 @@
   --largura: 1200px;                          /* largura do conteúdo */
   --margem-lateral: clamp(1.25rem, 4vw, 2.5rem);
   --raio: 6px;           /* botões, campos, cartões */
-  --raio-grande: 10px;   /* janelas das telas, painel do simulador */
+  --raio-grande: 10px;   /* janelas das telas */
   --raio-cartao: 18px;   /* cartões e painéis da versão premium */
   --raio-pilula: 999px;  /* botões da versão premium */
   --altura-cabecalho: 72px;

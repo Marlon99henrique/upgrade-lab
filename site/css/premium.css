@@ -267,8 +267,54 @@ h2 { text-wrap: balance; }
   box-shadow: none; color: var(--cor-off-white);
   transition: border-color 260ms ease, transform 260ms cubic-bezier(0.22, 1, 0.36, 1), background-color 260ms ease;
 }
-#servicos .tipo h3, #servicos .tipo p, #servicos .tipo .link-secundario { margin-inline: 10px; }
-#servicos .tipo h3 { color: var(--cor-branco); margin-top: var(--espaco-6); }
+#servicos .tipo { position: relative; overflow: hidden; isolation: isolate; }
+#servicos .tipo::before {
+  content: ""; position: absolute; inset: 0 0 auto; height: 160px; z-index: -1; pointer-events: none;
+  background: radial-gradient(120% 100% at 50% 0%, rgba(49, 94, 247, 0.22), transparent 70%);
+  opacity: 0.35; transition: opacity 360ms ease;
+}
+#servicos .tipo h3, #servicos .tipo p, #servicos .tipo__topo, #servicos .tipo__itens, #servicos .tipo__link { margin-inline: 10px; }
+#servicos .tipo h3 { color: var(--cor-branco); margin-top: var(--espaco-3); }
+.tipo__topo {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  margin-top: var(--espaco-6);
+}
+.tipo__num {
+  font-size: 0.75rem; font-weight: 700; letter-spacing: 0.12em; color: var(--cor-azul-claro);
+  font-variant-numeric: tabular-nums;
+}
+.tipo__selo {
+  padding: 4px 10px; border-radius: var(--raio-pilula);
+  font-size: 0.6875rem; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase;
+  color: #C9D3F5; background: rgba(49, 94, 247, 0.14); border: 1px solid rgba(143, 168, 255, 0.22);
+}
+.tipo__itens {
+  list-style: none; padding: var(--espaco-4) 0 0; margin-top: var(--espaco-4);
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  display: grid; gap: 10px;
+}
+.tipo__itens li {
+  position: relative; padding-left: 26px;
+  font-size: 0.9375rem; line-height: 1.45; color: #D5DBE8;
+}
+.tipo__itens li::before {
+  content: ""; position: absolute; left: 0; top: 0.2em; width: 16px; height: 16px; border-radius: 50%;
+  background: rgba(49, 94, 247, 0.2) no-repeat center / 10px 10px url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='%238FA8FF' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2.5 6.2 5 8.5l4.5-5'/%3E%3C/svg%3E");
+}
+.tipo__link {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  margin-top: auto; padding: 12px 18px; min-height: 48px;
+  border-radius: var(--raio-pilula); border: 1px solid rgba(143, 168, 255, 0.28);
+  background: rgba(255, 255, 255, 0.03);
+  color: var(--cor-branco); font-weight: 600; text-decoration: none;
+  transition: background-color 260ms ease, border-color 260ms ease;
+}
+#servicos .tipo .tipo__itens { margin-bottom: var(--espaco-6); }
+.tipo__link svg { width: 18px; height: 18px; flex: none; transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1); }
+.tipo__link::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
+#servicos .tipo .tipo__link::after { border-radius: var(--raio-cartao); }
+.tipo__link:focus-visible { outline: 2px solid var(--cor-azul-claro); outline-offset: 3px; }
+#servicos .tipo:has(.tipo__link:focus-visible) { border-color: rgba(143, 168, 255, 0.45); }
 #servicos .tipo__para { color: var(--cor-azul-claro); }
 #servicos .servicos__nota { color: #8592AA; }
 .tipo__previa {
@@ -288,30 +334,27 @@ h2 { text-wrap: balance; }
 @media (hover: hover) and (pointer: fine) {
   #servicos .tipo:hover { border-color: rgba(143, 168, 255, 0.3); background: rgba(255, 255, 255, 0.06); transform: translateY(-4px); }
   #servicos .tipo:hover .tipo__previa img { transform: scale(1.04); }
+  #servicos .tipo:hover::before { opacity: 1; }
+  #servicos .tipo:hover .tipo__link { background: var(--cor-azul); border-color: var(--cor-azul); }
+  #servicos .tipo:hover .tipo__link svg { transform: translateX(4px); }
 }
 @media (prefers-reduced-motion: reduce) {
-  #servicos .tipo, .tipo__previa img { transition: none; }
-  #servicos .tipo:hover, #servicos .tipo:hover .tipo__previa img { transform: none; }
+  #servicos .tipo, .tipo__previa img, #servicos .tipo::before, .tipo__link, .tipo__link svg { transition: none; }
+  #servicos .tipo:hover, #servicos .tipo:hover .tipo__previa img, #servicos .tipo:hover .tipo__link svg { transform: none; }
 }
 
-/* ---------- 03 Simulador ---------- */
-.simulador__painel {
-  border-radius: 22px; border-color: rgba(49, 94, 247, 0.14);
-  box-shadow: 0 30px 70px -40px rgba(16, 24, 40, 0.35);
-}
-
-/* ---------- 04 Como funciona ---------- */
+/* ---------- 03 Como funciona ---------- */
 .tela-montagem {
   border-radius: 14px;
   box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.08), 0 50px 100px -40px rgba(0, 0, 0, 0.8), 0 30px 70px -40px rgba(49, 94, 247, 0.55);
 }
 .etapas__numero { font-size: 0.875rem; letter-spacing: 0.04em; }
 
-/* ---------- 05 Assinatura ---------- */
+/* ---------- 04 Assinatura ---------- */
 .assinatura__regra { border-radius: 0 var(--raio-cartao) var(--raio-cartao) 0; }
 .passos__numero { box-shadow: 0 0 0 5px rgba(49, 94, 247, 0.06); }
 
-/* ---------- 06 Projetos (noite, um trabalho por linha) ---------- */
+/* ---------- 05 Projetos (noite, um trabalho por linha) ---------- */
 .vitrine { grid-template-columns: minmax(0, 1fr); gap: var(--espaco-9); }
 .projeto__palco { position: relative; padding: 0 9% 7% 0; }
 .projeto__tela {
@@ -335,23 +378,22 @@ h2 { text-wrap: balance; }
   .projeto__corpo { padding-top: 0; }
 }
 
-/* ---------- 07 Quem está por trás ---------- */
+/* ---------- 06 Quem está por trás ---------- */
 .sobre__foto {
   border-radius: var(--raio-cartao);
   box-shadow: 0 0 0 1px var(--cor-borda), 0 30px 60px -36px rgba(16, 24, 40, 0.45);
 }
 
-/* ---------- 08 Perguntas ---------- */
+/* ---------- 07 Perguntas ---------- */
 .perguntas__lista summary { transition: color 180ms ease; }
 .perguntas__lista summary:hover { color: var(--cor-azul); }
 
-/* ---------- 09 Contato ---------- */
+/* ---------- 08 Contato ---------- */
 .formulario {
   border-radius: 22px;
   box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.1), 0 50px 100px -40px rgba(0, 0, 0, 0.9), 0 30px 80px -40px rgba(49, 94, 247, 0.55);
 }
 .campo input, .campo textarea { border-radius: 10px; }
-.previa__balao { border-radius: 18px 18px 4px 18px; }
 
 /* ---------- Rodapé ---------- */
 .rodape { background: var(--cor-noite); border-top-color: rgba(255, 255, 255, 0.07); overflow: hidden; }

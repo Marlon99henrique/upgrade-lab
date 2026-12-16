@@ -47,10 +47,10 @@ Os oito tons do briefing (com `--cor-branco` e `--cor-whatsapp`) são os tokens 
 |---|---|---|
 | `--cor-navy` | #101828 | fundo das seções escuras, cabeçalho dos exemplos na faixa |
 | `--cor-off-white` | #F7F8FA | fundo claro principal |
-| `--cor-branco` | #FFFFFF | cartões, painel do simulador, seção "Quem está por trás" |
+| `--cor-branco` | #FFFFFF | cartões, seção "Quem está por trás" |
 | `--cor-azul` | #315EF7 | botão principal, links, ícones, indicadores, "à altura." |
 | `--cor-azul-royal` | #2447C7 | botão ao passar o mouse e ao apertar; link visitado |
-| `--cor-azul-gelo` | #E9EFFF | fundo suave (faixa do simulador, ícone ativo) |
+| `--cor-azul-gelo` | #E9EFFF | fundo suave (ícone ativo) |
 | `--cor-grafite` | #172033 | texto principal no claro |
 | `--cor-cinza` | #667085 | texto de apoio no claro (só sobre off-white ou branco) |
 | `--cor-borda` | #E4E7EC | bordas de cartão, divisórias, linha do cabeçalho |
@@ -94,10 +94,10 @@ Os oito tons do briefing (com `--cor-branco` e `--cor-whatsapp`) são os tokens 
 
 - Largura do conteúdo: `--largura: 1200px`. Margem lateral: `clamp(1.25rem, 4vw, 2.5rem)`.
 - Espaços (base 4 px): 4, 8, 12, 16, 24, 32, 48, 64, 96, 128. Respiro de seção: `clamp(4rem, 3rem + 5vw, 8rem)` em cima e embaixo.
-- Raios: `--raio: 6px` (botões, campos, cartões), `--raio-grande: 10px` (janelas das telas, painel do simulador). Celular desenhado: 28 px. Nada de canto muito redondo.
+- Raios: `--raio: 6px` (botões, campos, cartões), `--raio-grande: 10px` (janelas das telas). Celular desenhado: 28 px. Nada de canto muito redondo.
 - Sombras:
   - `--sombra-leve: 0 1px 2px rgba(16,24,40,.05), 0 1px 3px rgba(16,24,40,.06)` (cartões).
-  - `--sombra-tela: 0 28px 56px -20px rgba(16,24,40,.30), 0 10px 20px -10px rgba(16,24,40,.14)` (telas do topo, simulador, vitrine).
+  - `--sombra-tela: 0 28px 56px -20px rgba(16,24,40,.30), 0 10px 20px -10px rgba(16,24,40,.14)` (telas do topo, vitrine).
 - **Botão principal:** fundo #315EF7, texto branco Manrope 500 1rem, altura 52 px (48 no celular), padding 0 24 px, raio 6 px, seta Lucide `arrow-right` de 18 px depois do texto (pedido do briefing), espaço de 10 px. Passar o mouse: fundo #2447C7 e a seta anda 3 px para a direita.
 - **Link secundário:** texto #172033 600, sublinhado de 1,5 px na cor do texto, 6 px abaixo. Passar o mouse: sublinhado e texto em #315EF7.
 - **Cartão:** fundo branco, borda 1 px #E4E7EC, `--sombra-leve`, raio 6 px, padding 32 px (24 no celular). Os cartões **não** são todos iguais: em Serviços, o tipo de site ganha uma mini-tela no topo do cartão; nas perguntas não há cartão (lista com divisórias).
@@ -114,7 +114,6 @@ Os oito tons do briefing (com `--cor-branco` e `--cor-whatsapp`) são os tokens 
 | Topo (`#inicio`) | #F7F8FA | termina no corte diagonal |
 | Por que ter um site | #101828 | começa no corte diagonal |
 | Serviços | #F7F8FA | três tipos, cada um com mini-tela |
-| Simulador | #E9EFFF (faixa) com painel #FFFFFF | texto de apoio em #172033 |
 | Como funciona | #101828 | a tela que se monta, presa |
 | Assinatura | #F7F8FA | passos em linha |
 | Projetos | #101828 | vitrine 3D |
@@ -305,29 +304,10 @@ No HTML final, todas aparecem empilhadas e o resultado visível é o site pronto
 
 ## Demonstrações e a mensagem do WhatsApp
 
-Cada demonstração termina numa conversa. `exemploArquitetura`, `exemploServicos`, `exemploCatalogo` e `simulador` são **chaves** de `CONFIG.mensagens` (Task 3), usadas no atributo `data-wa`. "Quero um site assim", "Agendar avaliação" e "Consultar disponibilidade" são só **rótulos visíveis** dos botões: o rótulo muda, a chave não. O texto sugerido de cada chave:
+Cada demonstração termina numa conversa. `exemploArquitetura`, `exemploServicos` e `exemploCatalogo` são **chaves** de `CONFIG.mensagens` (Task 3), usadas no atributo `data-wa`. "Quero um site assim", "Agendar avaliação" e "Consultar disponibilidade" são só **rótulos visíveis** dos botões: o rótulo muda, a chave não. O texto sugerido de cada chave:
 - Exemplo de arquitetura (`exemploArquitetura`): "Olá! Vi o site da Upgrade Lab e quero um site como o exemplo de arquitetura."
 - Exemplo de serviços (`exemploServicos`): "Olá! Vi o site da Upgrade Lab e quero um site como o exemplo de clínica de fisioterapia e pilates."
 - Exemplo de catálogo (`exemploCatalogo`): "Olá! Vi o site da Upgrade Lab e quero um site como o exemplo de catálogo de produtos."
-- Simulador (`simulador`): a frase de `montarMensagemSimulador` (Task 10), com empresa, ramo, estilo e cor.
-
----
-
-## Simulador
-
-**Conceito:** uma "mesa de trabalho": à esquerda os controles, à direita uma tela de site que muda na hora. Mesma linguagem das telas do topo (janela de navegador, `--raio-grande`, `--sombra-tela`), para o visitante ligar uma coisa à outra.
-
-- **Fundo da seção:** faixa #E9EFFF; o simulador fica num painel #FFFFFF com borda #E4E7EC, raio 10 px, padding 32 px (20 no celular).
-- **Computador (900 px ou mais):** controles nas colunas 1 a 5, tela nas colunas 6 a 12. A tela fica presa (`position: sticky`) enquanto os controles rolam, se os controles forem mais altos.
-- **Controles, nesta ordem:** "Nome da sua empresa" (campo, até 40 letras) · "Ramo" (lista) · "Estilo" (dois botões de opção grandes: Claro / Escuro, cada um com uma miniatura de 40×28 px) · "Cor de destaque" (cinco amostras redondas de 28 px **com o nome escrito ao lado**: Azul, Verde, Vinho, Petróleo, Grafite) · botão "Quero um site assim".
-- **Cores do simulador** (fixadas no plano, `CORES` do `simulador.js`): azul #315EF7, verde #0F9D6E, vinho #9B2C4A, petróleo #0E7490, grafite #343A46.
-- **A tela (mini-site em `telas.css`):**
-  - Tema claro: fundo #FFFFFF, texto #172033, apoio #667085. Tema escuro: fundo #101828, texto #F7F8FA, apoio #A4AEC0.
-  - Menu com um quadradinho na cor de destaque + o nome da empresa (peso 700). Título grande = o nome da empresa (Manrope 800, `clamp(1.5rem, 1rem + 1.6vw, 2.25rem)`, quebra palavra longa com `overflow-wrap: anywhere`, no máximo 2 linhas). Subtítulo = o `subtitulo` do ramo. Botão na cor de destaque. Três blocos embaixo com ícones Lucide do ramo: restaurante `utensils`, saúde `heart-pulse`, reformas `hammer`, comércio `shopping-bag`, escritório `briefcase`.
-  - **Cor do texto no botão** (contraste): branco sobre azul (5,2), vinho (7,4), petróleo (5,4) e grafite (11,4); **#101828 sobre verde (5,1)**, porque branco sobre esse verde não passa.
-  - No tema escuro, a cor de destaque **não** vira texto (vinho e grafite somem no navy). Destaques de texto ficam brancos com um traço de 3 px na cor escolhida embaixo. Se a cor for vinho ou grafite no escuro, o botão ganha borda 1 px `rgba(247,248,250,.35)`.
-  - Troca de cor e de tema: transição de 300 ms nas variáveis (`--sim-cor`, `data-tema`).
-- **Estado inicial (e sem JS):** "Sua empresa", ramo restaurante, claro, azul. É uma prévia pronta e bonita, não um formulário vazio.
 
 ---
 
@@ -393,7 +373,6 @@ Total no celular: **1,45 s** depois do tempo 0 (1,60 s depois do `DOMContentLoad
 | 12 | Rolagem suave | página toda (Lenis) | `duration: 1.1` | padrão do Lenis | — | só com ponteiro fino; no toque, rolagem nativa. Âncoras param abaixo do cabeçalho (`--altura-cabecalho`) |
 | 13 | Botões e links | toda a página (CSS) | 180 ms | suave | — | cor do fundo e seta 3 px para a direita. Funciona mesmo sem GSAP; em "reduzir movimento", só a cor muda |
 | 14 | Botão flutuante | aparece depois do topo | 250 ms | suave | **Visível por padrão.** Só o `main.js` o tira de cena enquanto o topo está na tela: põe `data-escondido` e `inert` no link; o CSS `.flutuante[data-escondido]` só o desloca (`transform: translateY(calc(100% + 24px))` e `pointer-events: none`), sem opacidade 0 nem `visibility: hidden`. Sem JS, o botão fica visível o tempo todo | volta subindo 16 px quando o topo sai da tela; em "reduzir movimento", troca sem transição |
-| 15 | Simulador | tela do simulador | 300 ms | suave | — | troca de cor e de tema (CSS). O nome digitado aparece na hora, sem animação |
 
 **Regras do movimento**
 - No celular (sem ponteiro fino): sem inclinação, sem Lenis. A montagem do topo usa a linha do tempo do celular (1,45 s, veja acima) e as entradas continuam com os mesmos tempos.
@@ -404,3 +383,11 @@ Total no celular: **1,45 s** depois do tempo 0 (1,60 s depois do `DOMContentLoad
 ## Mudanças
 - 2026-12-12: o site da Upgrade Lab também segue a regra do protótipo. Pode ter fotos, depoimentos e números de exemplo atrás de `modo: "prototipo"`. Fica 100% real quando o Marlon comprar o domínio.
 - 2026-12-16: versão premium (prévia, no ramo `site-premium`). Novo arquivo `css/premium.css`, carregado depois de `telas.css`. Novas cores de apoio: noite `#0A0F1D`, noite clara `#111A30`, azul brilho `#5B7FFF`. Topo escuro em tela cheia, começando por trás do cabeçalho de vidro escuro, com grade de planta, brilho azul que segue o mouse e as telas recuando ao rolar (computador). Seções com rótulo numerado (01 a 09). Serviços, Projetos e Contato em fundo noite; cartões de Serviços com captura real de cada exemplo; Reforlar em destaque com o celular por cima. Botões em pílula com brilho. Rodapé com a marca grande em degradê.
+- 2026-12-16: cartões de Formatos (02) mais ricos. Cada um ganhou número e selo (01 "1 página", 02 "Várias seções", 03 "Produtos e detalhes"), uma lista de 3 itens com ✓ do que vem no site, e o link virou um botão em pílula com seta ("Ver site de exemplo") que deixa o cartão inteiro clicável. Brilho azul no topo do cartão, mais forte no hover. Só HTML e CSS.
+- 2026-12-16: seção Simulador (Bancada de testes) removida: parecia feita por IA e repetia os exemplos reais da seção 02. Seções renumeradas (01 a 08).
+- 2026-12-16: tela da seção Método (03) agora mostra o site de exemplo Prumo (fisioterapia e pilates) sendo montado, no lugar das caixas vazias "seusite". Mesmas etapas da animação (rascunho, cores, conteúdo, pronto, no ar, cuidado) e as cores do Prumo (fundo #F4F7F6, texto #0F3D3A, verde #1E7A68, detalhe latão #B08D57). O texto entra "se escrevendo" com recorte (clip-path) em vez de esticar. Só HTML e CSS; o JS não mudou.
+- 2026-12-16: o portfólio pessoal de Ciência de Dados saiu da seção "No ar". Fica só a Reforlar (trabalho para cliente).
+- 2026-12-16: o link do WhatsApp abaixo do formulário virou "Se preferir chamar direto no WhatsApp, clique aqui." (só o "clique aqui" é link, em azul claro e sublinhado), porque algumas pessoas não perceberam que era clicável.
+- 2026-12-16: saiu a prévia da mensagem abaixo do formulário de contato (pedido do Marlon).
+- 2026-12-16: no topo, o selo, o texto de apoio e os botões agora surgem na carga (sobem com desfoque, um depois do outro), igual ao resto da página. O título (h1) continua aparecendo na hora, para a página não parecer lenta no Google. Parte `entradaDoTopo` do movimento.js; não roda com "reduzir movimento" nem se a página já foi vista nesta aba.
+- 2026-12-16: o celular do topo começa a rolar 0,3 s depois de montado (antes esperava 2 s e parecia parado) e desce em 10 s (antes 14 s). Parte `criarLacos` em `movimento.js`.
