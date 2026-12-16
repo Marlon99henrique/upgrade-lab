@@ -12,12 +12,15 @@
 
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230F3D3A'/%3E%3Cpath d='M16 5v14' stroke='%23DCEAE4' stroke-width='2'/%3E%3Cpath d='M16 19l-4 3 4 6 4-6z' fill='%23DCEAE4'/%3E%3C/svg%3E" type="image/svg+xml">
   <link rel="preload" href="fonts/lexend-variavel.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/instrument-serif.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/instrument-serif-italico.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../exemplos.css">
   <link rel="stylesheet" href="estilo.css">
 
   <script src="../../js/config.js" defer></script>
   <script src="../../js/whatsapp.js" defer></script>
   <script src="../exemplos.js" defer></script>
+  <script src="prumo.js" defer></script>
 </head>
 <body>
   <aside class="faixa-exemplo" aria-label="Aviso: site de exemplo">
@@ -35,10 +38,27 @@
 
   <a class="pular" href="#conteudo">Pular para o conteúdo</a>
 
+  <!-- O peso do prumo (desenho reaproveitado na marca, no topo e no fim). -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <defs>
+      <linearGradient id="latao" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0" stop-color="#8C6B3C"/>
+        <stop offset="0.45" stop-color="#D9B77E"/>
+        <stop offset="1" stop-color="#9C7742"/>
+      </linearGradient>
+      <symbol id="peso" viewBox="0 0 40 64">
+        <circle cx="20" cy="4" r="3" fill="none" stroke="url(#latao)" stroke-width="2"/>
+        <rect x="12" y="9" width="16" height="9" rx="2" fill="url(#latao)"/>
+        <path d="M11 20h18L20.8 61a.9.9 0 0 1-1.6 0z" fill="url(#latao)"/>
+      </symbol>
+    </defs>
+  </svg>
+
   <!-- ===== SEÇÃO: CABEÇALHO ===== -->
   <header class="cabecalho">
     <div class="moldura cabecalho__linha">
       <a class="marca" href="#inicio" aria-label="Prumo Fisioterapia e Pilates, voltar ao início">
+        <svg class="marca__peso" aria-hidden="true" focusable="false"><use href="#peso"/></svg>
         <span class="marca__nome">Prumo</span>
         <span class="marca__ramo">Fisioterapia e Pilates</span>
       </a>
@@ -71,45 +91,70 @@
 
   <main id="conteudo">
 
-    <!-- ===== SEÇÃO: TOPO ===== -->
+    <!-- ===== SEÇÃO: TOPO =====
+         Título grande serifado à esquerda; à direita, a foto do estúdio
+         num arco, com o fio de prumo descendo pelo meio e o peso
+         balançando até parar (só sem "reduzir movimento"). -->
     <section class="topo" data-transicao="tela-servicos" id="inicio" aria-labelledby="titulo-topo">
       <div class="moldura topo__grade">
         <div class="topo__texto">
-          <h1 class="topo__titulo" id="titulo-topo">Seu corpo em prumo.</h1>
-          <p class="topo__abertura">Fisioterapia e pilates com atenção a cada movimento. Tudo começa por uma avaliação sem pressa, para entender o seu corpo e a sua rotina.</p>
-          <div class="topo__acoes">
+          <p class="rotulo topo__rotulo" data-revelar>Clínica de fisioterapia e estúdio de pilates</p>
+          <h1 class="topo__titulo" id="titulo-topo">Seu corpo em <em>prumo</em>.</h1>
+          <p class="topo__abertura" data-revelar style="--atraso: 120ms">Fisioterapia e pilates com atenção a cada movimento. Tudo começa por uma avaliação sem pressa, para entender o seu corpo e a sua rotina.</p>
+          <div class="topo__acoes" data-revelar style="--atraso: 220ms">
             <a class="botao" data-wa="exemploServicos" href="https://wa.me/5561981788041?text=Ol%C3%A1!%20Vi%20o%20site%20da%20Upgrade%20Lab%20e%20quero%20um%20site%20como%20o%20exemplo%20de%20cl%C3%ADnica%20de%20fisioterapia%20e%20pilates." target="_blank" rel="noopener">Agendar avaliação</a>
             <a class="link-seta" href="#tratamentos">Ver tratamentos</a>
           </div>
-          <p class="nota">Neste exemplo, o botão fala com a Upgrade Lab.</p>
+          <p class="nota" data-revelar style="--atraso: 300ms">Neste exemplo, o botão fala com a Upgrade Lab.</p>
+          <ul class="topo__pilares" data-revelar style="--atraso: 380ms">
+            <li>Avaliação sem pressa</li>
+            <li>Sessões individuais</li>
+            <li>Turmas pequenas</li>
+          </ul>
         </div>
         <div class="topo__foto">
-          <img src="../../img/exemplos/prumo-topo-720.webp" srcset="../../img/exemplos/prumo-topo-720.webp 720w, ../../img/exemplos/prumo-topo-1200.webp 1200w" sizes="(min-width: 1320px) 600px, (min-width: 900px) 45vw, 100vw" width="720" height="716" alt="Estúdio de pilates claro, com aparelhos de madeira e uma planta em primeiro plano." fetchpriority="high" decoding="async">
+          <div class="arco">
+            <img class="arco__img" src="../../img/exemplos/prumo-topo-720.webp" srcset="../../img/exemplos/prumo-topo-720.webp 720w, ../../img/exemplos/prumo-topo-1200.webp 1200w" sizes="(min-width: 1320px) 520px, (min-width: 1024px) 40vw, 92vw" width="720" height="716" alt="Estúdio de pilates claro, com aparelhos de madeira e uma planta em primeiro plano." fetchpriority="high" decoding="async">
+          </div>
+          <div class="fio fio--topo" aria-hidden="true">
+            <span class="fio__linha"></span>
+            <svg class="fio__peso"><use href="#peso"/></svg>
+          </div>
+          <p class="topo__selo" aria-hidden="true"><span>Fisioterapia</span><i></i><span>Pilates</span></p>
         </div>
       </div>
     </section>
     <!-- ===== FIM: TOPO ===== -->
 
-    <!-- ===== SEÇÃO: TRATAMENTOS ===== -->
+    <!-- ===== SEÇÃO: TRATAMENTOS =====
+         No computador, a foto da esquerda fica parada e troca conforme
+         o tratamento que está no meio da tela (prumo.js). No celular,
+         cada tratamento mostra a sua própria foto. -->
     <section class="secao tratamentos" id="tratamentos" aria-labelledby="titulo-tratamentos">
       <div class="moldura">
-        <div class="cabeca">
-          <h2 id="titulo-tratamentos">Tratamentos</h2>
-          <p>Fisioterapia, pilates ou os dois juntos. O plano é montado depois da avaliação, do jeito que faz sentido para você.</p>
+        <div class="cabeca cabeca--larga">
+          <p class="rotulo" data-revelar><span>01</span> O que fazemos</p>
+          <h2 id="titulo-tratamentos" data-revelar>Tratamentos</h2>
+          <p data-revelar style="--atraso: 100ms">Fisioterapia, pilates ou os dois juntos. O plano é montado depois da avaliação, do jeito que faz sentido para você.</p>
         </div>
 
         <div class="tratamentos__grade">
-          <figure class="foto tratamentos__foto">
-            <img src="../../img/exemplos/prumo-fisioterapia-640.webp" srcset="../../img/exemplos/prumo-fisioterapia-640.webp 640w, ../../img/exemplos/prumo-fisioterapia-1000.webp 1000w" sizes="(min-width: 1320px) 500px, (min-width: 900px) 38vw, 100vw" width="640" height="454" alt="Fisioterapeuta examina o joelho de um paciente deitado na maca." loading="lazy" decoding="async">
-            <figcaption>Na fisioterapia, cada sessão é individual.</figcaption>
-          </figure>
+          <div class="vitrine" aria-hidden="true" data-ativo="0">
+            <div class="vitrine__quadro">
+              <img src="../../img/exemplos/prumo-fisioterapia-1000.webp" width="1000" height="710" alt="" loading="lazy" decoding="async">
+              <img src="../../img/exemplos/prumo-topo-1200.webp" width="1200" height="1194" alt="" loading="lazy" decoding="async">
+              <img src="../../img/exemplos/prumo-espaco-solo-1000.webp" width="1000" height="1200" alt="" loading="lazy" decoding="async">
+            </div>
+            <p class="vitrine__legenda"><span class="vitrine__contador">01</span> / 03 <b class="vitrine__nome">Fisioterapia</b></p>
+          </div>
 
-          <ul class="tratamentos__lista">
-            <li class="tratamento">
-              <span class="tratamento__icone" aria-hidden="true">
-                <svg viewBox="0 0 24 24" focusable="false"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
-              </span>
+          <ol class="tratamentos__lista">
+            <li class="tratamento" data-nome="Fisioterapia">
+              <span class="tratamento__numero" aria-hidden="true">01</span>
               <div class="tratamento__corpo">
+                <figure class="tratamento__foto">
+                  <img src="../../img/exemplos/prumo-fisioterapia-640.webp" srcset="../../img/exemplos/prumo-fisioterapia-640.webp 640w, ../../img/exemplos/prumo-fisioterapia-1000.webp 1000w" sizes="92vw" width="640" height="454" alt="Fisioterapeuta examina o joelho de um paciente deitado na maca." loading="lazy" decoding="async">
+                </figure>
                 <h3>Fisioterapia</h3>
                 <p>Para dores nas costas, no pescoço e nas articulações, e para voltar à rotina depois de uma lesão ou cirurgia. Sessões individuais, com exercícios e técnicas manuais.</p>
                 <ul class="marcadores">
@@ -119,11 +164,12 @@
                 </ul>
               </div>
             </li>
-            <li class="tratamento">
-              <span class="tratamento__icone" aria-hidden="true">
-                <svg viewBox="0 0 24 24" focusable="false"><path d="M2 17h20M4 17v3M20 17v3M18 17V8M16 8h4"/><rect x="5" y="12" width="8" height="5" rx="1.5"/></svg>
-              </span>
+            <li class="tratamento" data-nome="Pilates em aparelhos">
+              <span class="tratamento__numero" aria-hidden="true">02</span>
               <div class="tratamento__corpo">
+                <figure class="tratamento__foto">
+                  <img src="../../img/exemplos/prumo-topo-720.webp" srcset="../../img/exemplos/prumo-topo-720.webp 720w, ../../img/exemplos/prumo-topo-1200.webp 1200w" sizes="92vw" width="720" height="716" alt="Aparelhos de pilates de madeira enfileirados num estúdio claro." loading="lazy" decoding="async">
+                </figure>
                 <h3>Pilates em aparelhos</h3>
                 <p>Exercícios nos aparelhos do estúdio, com molas que ajudam ou desafiam cada movimento. Bom para ganhar força, mobilidade e consciência do corpo.</p>
                 <ul class="marcadores">
@@ -133,11 +179,12 @@
                 </ul>
               </div>
             </li>
-            <li class="tratamento">
-              <span class="tratamento__icone" aria-hidden="true">
-                <svg viewBox="0 0 24 24" focusable="false"><rect x="2" y="17" width="20" height="3.5" rx="1.75"/><circle cx="6.5" cy="12.5" r="2"/><path d="M9 14.5h4.5l3.5-5"/></svg>
-              </span>
+            <li class="tratamento" data-nome="Pilates no solo">
+              <span class="tratamento__numero" aria-hidden="true">03</span>
               <div class="tratamento__corpo">
+                <figure class="tratamento__foto">
+                  <img src="../../img/exemplos/prumo-espaco-solo-640.webp" srcset="../../img/exemplos/prumo-espaco-solo-640.webp 640w, ../../img/exemplos/prumo-espaco-solo-1000.webp 1000w" sizes="92vw" width="640" height="768" alt="Três alunas em colchonetes fazem a ponte de ombros numa sala com janela e plantas." loading="lazy" decoding="async">
+                </figure>
                 <h3>Pilates no solo</h3>
                 <p>Aulas no colchonete, com bola, faixa elástica e o peso do próprio corpo. Trabalha o centro do corpo, a respiração e o equilíbrio.</p>
                 <ul class="marcadores">
@@ -147,42 +194,44 @@
                 </ul>
               </div>
             </li>
-          </ul>
+          </ol>
         </div>
       </div>
     </section>
     <!-- ===== FIM: TRATAMENTOS ===== -->
 
-    <!-- ===== SEÇÃO: PRIMEIRA AVALIAÇÃO ===== -->
-    <section class="secao avaliacao" id="avaliacao" aria-labelledby="titulo-avaliacao">
-      <div class="moldura">
-        <div class="cabeca">
-          <h2 id="titulo-avaliacao">Como é a primeira avaliação</h2>
-          <p>Uma conversa sem pressa, para entender o seu corpo antes de começar qualquer exercício.</p>
+    <!-- ===== SEÇÃO: PRIMEIRA AVALIAÇÃO =====
+         Fundo escuro. Os três passos pendem de um fio que se enche
+         conforme a rolagem (prumo.js); sem JavaScript, o fio já vem cheio. -->
+    <section class="secao avaliacao secao--escura" id="avaliacao" aria-labelledby="titulo-avaliacao">
+      <div class="moldura avaliacao__grade">
+        <div class="cabeca avaliacao__cabeca">
+          <p class="rotulo" data-revelar><span>02</span> Primeira visita</p>
+          <h2 id="titulo-avaliacao" data-revelar>Como é a primeira <em>avaliação</em></h2>
+          <p data-revelar style="--atraso: 100ms">Uma conversa sem pressa, para entender o seu corpo antes de começar qualquer exercício.</p>
+          <div class="avaliacao__rodape" data-revelar style="--atraso: 180ms">
+            <p class="avaliacao__dica">Venha com roupa confortável e, se tiver, traga exames recentes.</p>
+            <a class="botao botao--claro" data-wa="exemploServicos" href="https://wa.me/5561981788041?text=Ol%C3%A1!%20Vi%20o%20site%20da%20Upgrade%20Lab%20e%20quero%20um%20site%20como%20o%20exemplo%20de%20cl%C3%ADnica%20de%20fisioterapia%20e%20pilates." target="_blank" rel="noopener">Agendar avaliação</a>
+          </div>
         </div>
 
-        <ol class="passos">
-          <li class="passo">
+        <ol class="passos" style="--progresso: 1">
+          <li class="passo" data-revelar>
             <span class="passo__numero" aria-hidden="true">1</span>
             <h3>Conversa</h3>
             <p>Você conta o que sente, como é a sua rotina e o que quer melhorar.</p>
           </li>
-          <li class="passo">
+          <li class="passo" data-revelar>
             <span class="passo__numero" aria-hidden="true">2</span>
             <h3>Avaliação do movimento</h3>
             <p>Observamos a postura, a força e a mobilidade com testes simples, sem pressa.</p>
           </li>
-          <li class="passo">
+          <li class="passo" data-revelar>
             <span class="passo__numero" aria-hidden="true">3</span>
             <h3>Plano combinado</h3>
             <p>Indicamos fisioterapia, pilates ou os dois, e marcamos juntos os primeiros horários.</p>
           </li>
         </ol>
-
-        <div class="avaliacao__rodape">
-          <p class="avaliacao__dica">Venha com roupa confortável e, se tiver, traga exames recentes.</p>
-          <a class="botao botao--contorno" data-wa="exemploServicos" href="https://wa.me/5561981788041?text=Ol%C3%A1!%20Vi%20o%20site%20da%20Upgrade%20Lab%20e%20quero%20um%20site%20como%20o%20exemplo%20de%20cl%C3%ADnica%20de%20fisioterapia%20e%20pilates." target="_blank" rel="noopener">Agendar avaliação</a>
-        </div>
       </div>
     </section>
     <!-- ===== FIM: PRIMEIRA AVALIAÇÃO ===== -->
@@ -190,16 +239,17 @@
     <!-- ===== SEÇÃO: O ESPAÇO ===== -->
     <section class="secao espaco" id="espaco" aria-labelledby="titulo-espaco">
       <div class="moldura espaco__grade">
-        <div class="cabeca">
-          <h2 id="titulo-espaco">O espaço</h2>
-          <p>Um estúdio claro e calmo, com luz natural, aparelhos de pilates e uma sala reservada para a fisioterapia.</p>
+        <div class="cabeca espaco__cabeca">
+          <p class="rotulo" data-revelar><span>03</span> Onde acontece</p>
+          <h2 id="titulo-espaco" data-revelar>O espaço</h2>
+          <p data-revelar style="--atraso: 100ms">Um estúdio claro e calmo, com luz natural, aparelhos de pilates e uma sala reservada para a fisioterapia.</p>
         </div>
-        <figure class="foto espaco__foto espaco__foto--grande">
-          <img src="../../img/exemplos/prumo-espaco-acessorios-640.webp" srcset="../../img/exemplos/prumo-espaco-acessorios-640.webp 640w, ../../img/exemplos/prumo-espaco-acessorios-1000.webp 1000w" sizes="(min-width: 1320px) 610px, (min-width: 900px) 46vw, 100vw" width="640" height="779" alt="Parede de madeira com arcos de pilates, alças e halteres pendurados em ordem." loading="lazy" decoding="async">
+        <figure class="foto espaco__foto espaco__foto--grande" data-paralaxe="-0.06">
+          <img src="../../img/exemplos/prumo-espaco-acessorios-640.webp" srcset="../../img/exemplos/prumo-espaco-acessorios-640.webp 640w, ../../img/exemplos/prumo-espaco-acessorios-1000.webp 1000w" sizes="(min-width: 1320px) 640px, (min-width: 900px) 50vw, 100vw" width="640" height="779" alt="Parede de madeira com arcos de pilates, alças e halteres pendurados em ordem." loading="lazy" decoding="async">
           <figcaption>Os acessórios do pilates, sempre à mão.</figcaption>
         </figure>
-        <figure class="foto espaco__foto espaco__foto--pequena">
-          <img src="../../img/exemplos/prumo-espaco-solo-640.webp" srcset="../../img/exemplos/prumo-espaco-solo-640.webp 640w, ../../img/exemplos/prumo-espaco-solo-1000.webp 1000w" sizes="(min-width: 1320px) 420px, (min-width: 900px) 32vw, 100vw" width="640" height="768" alt="Três alunas em colchonetes fazem a ponte de ombros, com o quadril elevado e uma perna estendida para cima, numa sala com janela e plantas." loading="lazy" decoding="async">
+        <figure class="foto espaco__foto espaco__foto--pequena" data-paralaxe="0.08">
+          <img src="../../img/exemplos/prumo-espaco-solo-640.webp" srcset="../../img/exemplos/prumo-espaco-solo-640.webp 640w, ../../img/exemplos/prumo-espaco-solo-1000.webp 1000w" sizes="(min-width: 1320px) 380px, (min-width: 900px) 30vw, 100vw" width="640" height="768" alt="Três alunas em colchonetes fazem a ponte de ombros, com o quadril elevado e uma perna estendida para cima, numa sala com janela e plantas." loading="lazy" decoding="async">
           <figcaption>As aulas de pilates no solo.</figcaption>
         </figure>
       </div>
@@ -210,11 +260,12 @@
     <section class="secao horarios" id="horarios" aria-labelledby="titulo-horarios">
       <div class="moldura horarios__grade">
         <div class="cabeca">
-          <h2 id="titulo-horarios">Horários</h2>
-          <p>Atendimento com hora marcada. Escolha o melhor horário pelo WhatsApp.</p>
-          <a class="botao" data-wa="exemploServicos" href="https://wa.me/5561981788041?text=Ol%C3%A1!%20Vi%20o%20site%20da%20Upgrade%20Lab%20e%20quero%20um%20site%20como%20o%20exemplo%20de%20cl%C3%ADnica%20de%20fisioterapia%20e%20pilates." target="_blank" rel="noopener">Agendar avaliação</a>
+          <p class="rotulo" data-revelar><span>04</span> Quando</p>
+          <h2 id="titulo-horarios" data-revelar>Horários</h2>
+          <p data-revelar style="--atraso: 100ms">Atendimento com hora marcada. Escolha o melhor horário pelo WhatsApp.</p>
+          <a class="botao" data-wa="exemploServicos" href="https://wa.me/5561981788041?text=Ol%C3%A1!%20Vi%20o%20site%20da%20Upgrade%20Lab%20e%20quero%20um%20site%20como%20o%20exemplo%20de%20cl%C3%ADnica%20de%20fisioterapia%20e%20pilates." target="_blank" rel="noopener" data-revelar style="--atraso: 160ms">Agendar avaliação</a>
         </div>
-        <div class="quadro-horarios">
+        <div class="quadro-horarios" data-revelar>
           <p class="quadro-horarios__aviso">Horário de exemplo, só para mostrar como fica.</p>
           <dl>
             <div class="quadro-horarios__linha">
@@ -225,7 +276,7 @@
               <dt>Sábado</dt>
               <dd>8h às 13h</dd>
             </div>
-            <div class="quadro-horarios__linha">
+            <div class="quadro-horarios__linha quadro-horarios__linha--fechado">
               <dt>Domingo</dt>
               <dd>Fechado</dd>
             </div>
@@ -239,10 +290,11 @@
     <section class="secao perguntas" id="perguntas" aria-labelledby="titulo-perguntas">
       <div class="moldura perguntas__grade">
         <div class="cabeca">
-          <h2 id="titulo-perguntas">Perguntas</h2>
-          <p>O que as pessoas costumam perguntar antes da primeira visita.</p>
+          <p class="rotulo" data-revelar><span>05</span> Antes de vir</p>
+          <h2 id="titulo-perguntas" data-revelar>Perguntas</h2>
+          <p data-revelar style="--atraso: 100ms">O que as pessoas costumam perguntar antes da primeira visita.</p>
         </div>
-        <div class="perguntas__lista">
+        <div class="perguntas__lista" data-revelar>
           <details class="pergunta">
             <summary>Preciso de pedido médico?</summary>
             <p>Depende do caso. A clínica orienta na primeira conversa. Se você tiver um pedido médico ou exames, traga na avaliação.</p>
@@ -260,12 +312,16 @@
     </section>
     <!-- ===== FIM: PERGUNTAS ===== -->
 
-    <!-- ===== SEÇÃO: CHAMADA FINAL ===== -->
-    <section class="secao agendar" id="agendar" aria-labelledby="titulo-agendar">
-      <span class="agendar__peso" aria-hidden="true"></span>
+    <!-- ===== SEÇÃO: CHAMADA FINAL =====
+         O fio desce do alto da seção e o peso para em cima do botão. -->
+    <section class="secao agendar secao--escura" id="agendar" aria-labelledby="titulo-agendar">
+      <div class="fio fio--final" aria-hidden="true">
+        <span class="fio__linha"></span>
+        <svg class="fio__peso"><use href="#peso"/></svg>
+      </div>
       <div class="moldura agendar__grade">
-        <h2 class="agendar__titulo" id="titulo-agendar">Vamos começar pela avaliação?</h2>
-        <div class="agendar__lado">
+        <h2 class="agendar__titulo" id="titulo-agendar" data-revelar>Vamos começar pela <em>avaliação</em>?</h2>
+        <div class="agendar__lado" data-revelar style="--atraso: 140ms">
           <p>Mande uma mensagem pelo WhatsApp e escolha o melhor dia e horário para você.</p>
           <a class="botao botao--claro" data-wa="exemploServicos" href="https://wa.me/5561981788041?text=Ol%C3%A1!%20Vi%20o%20site%20da%20Upgrade%20Lab%20e%20quero%20um%20site%20como%20o%20exemplo%20de%20cl%C3%ADnica%20de%20fisioterapia%20e%20pilates." target="_blank" rel="noopener">Agendar avaliação</a>
           <p class="nota">Neste exemplo, o botão fala com a Upgrade Lab.</p>
@@ -294,6 +350,7 @@
       </nav>
       <p class="rodape__nota">Prumo Fisioterapia e Pilates é uma clínica fictícia. Este é um site de exemplo criado pela <a href="../../">Upgrade Lab</a>.</p>
     </div>
+    <p class="rodape__gigante" aria-hidden="true">Prumo</p>
   </footer>
   <!-- ===== FIM: RODAPÉ ===== -->
 </body>

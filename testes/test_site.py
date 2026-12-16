@@ -298,6 +298,11 @@ DISPLAY_NONE_PERMITIDO = {
     ".menu summary::-webkit-details-marker": "exemplos: troca a seta padrão do <details>",
     ".pergunta summary::-webkit-details-marker": "exemplos: troca a seta padrão do <details>",
     ".filtros::-webkit-scrollbar": "exemplos: esconde só a barra de rolagem, não o conteúdo",
+    ".botao--pequeno::after": "Prumo: a seta (enfeite) sai do botão pequeno",
+    ".topo__rotulo::after": "Prumo: o traço do rótulo (enfeite) sai no celular",
+    ".vitrine": "Prumo: a foto parada de Tratamentos é só do computador; no celular cada tratamento mostra a sua",
+    ".vitrine__quadro img": "Prumo: cópias das fotos dos tratamentos (aria-hidden), uma de cada vez",
+    ".tratamento__foto": "Prumo: no computador a foto parada (vitrine) mostra a mesma foto",
 }
 
 

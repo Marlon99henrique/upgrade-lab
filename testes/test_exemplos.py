@@ -297,7 +297,7 @@ class TestServicos(unittest.TestCase):
 
     def test_topo(self):
         h1 = re.search(r"<h1\b[^>]*>(.*?)</h1>", self.html, re.S).group(1)
-        self.assertEqual(" ".join(h1.split()), "Seu corpo em prumo.")
+        self.assertEqual(" ".join(re.sub(r"<[^>]+>", "", h1).split()), "Seu corpo em prumo.")
         topo = self.secao("inicio")
         self.assertRegex(topo, r'data-wa="exemploServicos"[^>]*>\s*Agendar avaliação\s*</a>')
         # ao lado do primeiro botão que abre o WhatsApp, o aviso

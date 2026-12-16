@@ -143,6 +143,7 @@ Como funcionam:
 - Os exemplos ficam **fora do Google** (`noindex` no começo de cada página e fora do `sitemap.xml`), para não parecerem empresas de verdade.
 - **Catálogo:** os produtos estão no `index.html` da Ondalta. Cada produto tem uma categoria (`data-categoria`), e os botões de filtro usam os mesmos nomes. Sem JavaScript, todos os produtos aparecem e o link de cada um leva à ficha dele, mais abaixo. O filtro e a janela de detalhe ficam em `catalogo.js`.
 - **Telas do topo:** as três telas do topo do site principal são versões pequenas desses exemplos, escritas no próprio `index.html` (seção `INICIO`), com o visual em `css/telas.css`. Se você mudar um exemplo, a telinha do topo não muda sozinha. Clicar numa tela abre o exemplo; em navegadores que suportam, a tela "vira" a página do exemplo numa transição.
+- **Prumo (versão premium):** títulos em Instrument Serif e texto em Lexend (as duas em `site/exemplos/servicos/fonts/`). O movimento fica em `site/exemplos/servicos/prumo.js`: o peso do prumo balançando, a foto de Tratamentos que troca com a rolagem, o fio da Avaliação que se enche e as entradas. Para desligar o movimento, tire a linha `<script src="prumo.js" defer></script>` do `index.html`; a página continua inteira.
 - **Fotos:** vêm do Unsplash, em `site/img/exemplos/`. Para baixar de novo ou em outro tamanho, use `python scripts/preparar_fotos.py`.
 
 ## O simulador

@@ -236,7 +236,7 @@ No HTML final, todas aparecem empilhadas e o resultado visível é o site pronto
 - Nome: Prumo Fisioterapia e Pilates
 - Pasta: `site/exemplos/servicos/`. `<title>`: "Prumo Fisioterapia e Pilates · Site de exemplo".
 - Ramo escolhido: **clínica de fisioterapia e estúdio de pilates** (página única). Por quê: é um negócio local comum, que vive de agendamento pelo WhatsApp, e rende fotos claras e bonitas.
-- Conceito: **"Corpo em prumo"**. O prumo é o fio que marca a vertical: postura, alinhamento, calma. Uma linha vertical fina acompanha a página pela esquerda no computador.
+- Conceito: **"Corpo em prumo"**. O prumo é o fio com um peso na ponta que marca a vertical: postura, alinhamento, calma. Na versão premium (dez/2026) ele aparece três vezes: descendo ao lado da foto em arco do topo (o peso chega balançando e para), ligando os três passos da avaliação (o fio se enche com a rolagem) e parando em cima do botão da chamada final.
 - Busca do nome (2026-12-12): não há marca conhecida "Prumo Fisioterapia" ou "Prumo Pilates". Evitados "Alonga" e "Eixo", que já existem como estúdios.
 
 **Paleta**
@@ -244,15 +244,20 @@ No HTML final, todas aparecem empilhadas e o resultado visível é o site pronto
 |---|---|
 | fundo névoa | #F4F7F6 |
 | superfície | #FFFFFF |
+| areia (O espaço, avisos) | #EEE8DF (texto de apoio #4A5F5B, 5,3:1) |
 | texto (verde-petróleo escuro) | #0F3D3A (11,1:1) |
 | texto de apoio | #4F6662 (5,7:1) |
-| destaque (botões, ícones) | #1E7A68 (texto branco 5,2:1) |
-| fundo suave (faixas, horários) | #DCEAE4 (texto em #0F3D3A; não usar #1E7A68 como texto aqui) |
-| seção escura (chamada final) | #0F3D3A com texto #FFFFFF |
+| destaque (botões, itálico dos títulos) | #1E7A68 (texto branco 5,2:1) |
+| fundo suave / botão claro no escuro | #DCEAE4 (texto em #0F3D3A) |
+| seções escuras (Avaliação, chamada final) | #0B2F2C, texto #F4F7F6, apoio #B8D4CB, destaque #8FD1BD |
+| rodapé | #072220 |
+| latão (o peso do prumo, pontinhos) | #B08D57 (só enfeite, nunca texto) |
 
-**Letra:** **Lexend** (Google Fonts, OFL), uma família só, feita para leitura fácil. Baixar `https://cdn.jsdelivr.net/fontsource/fonts/lexend:vf@latest/latin-wght-normal.woff2` para `site/exemplos/servicos/fonts/lexend-variavel.woff2`. Títulos peso 600, -0.02em. Texto peso 300 a 400 (400 em telas pequenas).
+**Letra:** títulos em **Instrument Serif** (OFL; normal e itálico, peso 400), o itálico em verde é a "voz" da marca ("em *prumo*", "*avaliação*"). Arquivos `fonts/instrument-serif.woff2` e `fonts/instrument-serif-italico.woff2`, do pacote `@fontsource/instrument-serif` (recorte latin). Texto em **Lexend** (OFL), `fonts/lexend-variavel.woff2`, peso 400.
 
-**Seções (página única, tudo leva ao WhatsApp):** cabeçalho com botão "Agendar avaliação" · topo com foto do estúdio, título "Seu corpo em prumo." e botão "Agendar avaliação" · Tratamentos (fisioterapia, pilates em aparelhos, pilates no solo; texto simples, sem prometer cura) · Como é a primeira avaliação (3 passos) · O espaço (2 fotos) · Horários (exemplo de horário de funcionamento, marcado como exemplo) · Perguntas (3) · chamada final escura com "Agendar avaliação". Os botões têm o rótulo visível "Agendar avaliação" e usam `data-wa="exemploServicos"` (abre o WhatsApp da Upgrade Lab) ou levam à âncora da chamada final.
+**Seções (página única, tudo leva ao WhatsApp):** cabeçalho de vidro com o peso do prumo ao lado do nome e o botão "Agendar avaliação" · topo em tela cheia: rótulo, título "Seu corpo em prumo." gigante, botão, três pilares (avaliação sem pressa, sessões individuais, turmas pequenas) e a foto do estúdio num arco, com o fio ao lado · 01 Tratamentos: no computador a foto fica parada num arco e troca para o tratamento que está no meio da tela; no celular cada tratamento mostra a sua foto · 02 Como é a primeira avaliação (escura, 3 passos num fio que se enche) · 03 O espaço (areia, duas fotos sobrepostas, andando um pouco mais devagar que a página) · 04 Horários (cartão branco, marcado como exemplo) · 05 Perguntas (3, abrem com animação) · chamada final escura com o peso parando sobre o botão · rodapé com "Prumo" gigante. Os botões têm o rótulo visível "Agendar avaliação" e usam `data-wa="exemploServicos"` (abre o WhatsApp da Upgrade Lab) ou levam à âncora da chamada final.
+
+**Movimento:** `prumo.js` (sem biblioteca). Nada começa escondido: as entradas só valem depois da classe `movimento-ligado` no `<html>`, e nada disso roda com "reduzir movimento" (a troca de foto dos tratamentos continua, sem esmaecer).
 
 **Sem:** nomes de profissionais, registro profissional, antes e depois, preços, depoimentos.
 
