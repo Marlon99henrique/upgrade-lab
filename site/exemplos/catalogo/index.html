@@ -8,10 +8,11 @@
   <!-- Site de exemplo: fora do Google (não entra no sitemap). -->
   <meta name="robots" content="noindex, nofollow">
   <link rel="canonical" href="https://marlon99henrique.github.io/upgrade-lab/exemplos/catalogo/">
-  <meta name="theme-color" content="#FFFFFF">
+  <meta name="theme-color" content="#0B0C0E">
 
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23121316'/%3E%3Cpath d='M7 18c3-7 6-7 9 0s6 7 9 0' fill='none' stroke='%23F2F2F0' stroke-width='2.4' stroke-linecap='round'/%3E%3Ccircle cx='24.5' cy='8.5' r='3' fill='%23FF6B61'/%3E%3C/svg%3E" type="image/svg+xml">
   <link rel="preload" href="fonts/geist-variavel.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/geist-mono-variavel.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../exemplos.css">
   <link rel="stylesheet" href="estilo.css">
 
@@ -71,23 +72,39 @@
 
   <main id="conteudo">
 
-    <!-- ===== SEÇÃO: TOPO (faixa escura) ===== -->
+    <!-- ===== SEÇÃO: TOPO (estúdio à noite) ===== -->
     <section class="topo" data-transicao="tela-catalogo" id="inicio" aria-labelledby="titulo-topo">
+      <div class="topo__luzes" aria-hidden="true"></div>
       <div class="moldura topo__grade">
         <div class="topo__texto">
-          <p class="sinal"><span class="luz" aria-hidden="true"></span>No ar</p>
-          <h1 class="topo__titulo" id="titulo-topo"><span class="topo__linha">Som sem fio,</span> <span class="topo__linha">do jeito certo.</span></h1>
-          <p class="topo__abertura">Fones, caixas de som, relógios e acessórios escolhidos a dedo. Veja o catálogo e chame no WhatsApp para consultar.</p>
-          <div class="topo__acoes">
+          <p class="no-ar" data-revelar><span class="luz" aria-hidden="true"></span>No ar</p>
+          <h1 class="topo__titulo" id="titulo-topo"><span class="topo__linha"><span>Som sem fio,</span></span> <span class="topo__linha"><span>do jeito <em>certo.</em></span></span></h1>
+          <p class="topo__abertura" data-revelar>Fones, caixas de som, relógios e acessórios escolhidos a dedo. Veja o catálogo e chame no WhatsApp para consultar.</p>
+          <div class="topo__acoes" data-revelar>
             <a class="botao" href="#catalogo">Ver catálogo</a>
             <a class="link-seta link-seta--claro" href="#como-pedir">Como pedir</a>
           </div>
         </div>
-        <div class="topo__foto">
-          <img src="../../img/exemplos/ondalta-topo-720.webp" srcset="../../img/exemplos/ondalta-topo-720.webp 720w, ../../img/exemplos/ondalta-topo-1400.webp 1400w" sizes="(min-width: 900px) 56vw, 100vw" width="720" height="534" alt="Fone de ouvido preto de conchas grandes, visto de frente sobre um fundo escuro." fetchpriority="high" decoding="async">
-          <!-- medidor de nível, como o de uma mesa de som (enfeite) -->
-          <div class="medidor" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="topo__palco">
+          <div class="topo__halo" aria-hidden="true"></div>
+          <img class="topo__foto" src="../../img/exemplos/ondalta-topo-720.webp" srcset="../../img/exemplos/ondalta-topo-720.webp 720w, ../../img/exemplos/ondalta-topo-1400.webp 1400w" sizes="(min-width: 900px) 58vw, 100vw" width="720" height="534" alt="Fone de ouvido preto de conchas grandes, visto de frente sobre um fundo escuro." fetchpriority="high" decoding="async">
+          <a class="etiqueta" href="#produto-estudio" data-produto="estudio">
+            <span class="etiqueta__rotulo">Em foco</span>
+            <span class="etiqueta__nome">Fone Estúdio</span>
+            <span class="etiqueta__acao">Ver detalhes<span class="visualmente-escondido"> do Fone Estúdio</span></span>
+          </a>
         </div>
+      </div>
+      <div class="moldura topo__base">
+        <div class="onda" aria-hidden="true"><svg class="onda__svg" viewBox="0 0 573 64" preserveAspectRatio="none" focusable="false"><rect x="0" y="28" width="3" height="8" rx="1.5"/><rect x="8" y="25" width="3" height="14" rx="1.5"/><rect x="16" y="27" width="3" height="10" rx="1.5"/><rect x="24" y="26" width="3" height="11" rx="1.5"/><rect x="32" y="27" width="3" height="10" rx="1.5"/><rect x="40" y="25" width="3" height="14" rx="1.5"/><rect x="48" y="24" width="3" height="17" rx="1.5"/><rect x="56" y="23" width="3" height="18" rx="1.5"/><rect x="64" y="21" width="3" height="22" rx="1.5"/><rect x="72" y="24" width="3" height="17" rx="1.5"/><rect x="80" y="22" width="3" height="19" rx="1.5"/><rect x="88" y="24" width="3" height="16" rx="1.5"/><rect x="96" y="21" width="3" height="22" rx="1.5"/><rect x="104" y="22" width="3" height="19" rx="1.5"/><rect x="112" y="16" width="3" height="33" rx="1.5"/><rect x="120" y="20" width="3" height="25" rx="1.5"/><rect x="128" y="16" width="3" height="32" rx="1.5"/><rect x="136" y="18" width="3" height="27" rx="1.5"/><rect x="144" y="20" width="3" height="24" rx="1.5"/><rect x="152" y="18" width="3" height="28" rx="1.5"/><rect x="160" y="16" width="3" height="31" rx="1.5"/><rect x="168" y="11" width="3" height="42" rx="1.5"/><rect x="176" y="16" width="3" height="32" rx="1.5"/><rect x="184" y="10" width="3" height="45" rx="1.5"/><rect x="192" y="18" width="3" height="27" rx="1.5"/><rect x="200" y="16" width="3" height="33" rx="1.5"/><rect x="208" y="18" width="3" height="29" rx="1.5"/><rect x="216" y="12" width="3" height="41" rx="1.5"/><rect x="224" y="13" width="3" height="38" rx="1.5"/><rect x="232" y="8" width="3" height="49" rx="1.5"/><rect x="240" y="10" width="3" height="45" rx="1.5"/><rect x="248" y="11" width="3" height="42" rx="1.5"/><rect x="256" y="13" width="3" height="38" rx="1.5"/><rect x="264" y="16" width="3" height="31" rx="1.5"/><rect x="272" y="11" width="3" height="42" rx="1.5"/><rect x="280" y="14" width="3" height="35" rx="1.5"/><rect x="288" y="4" width="3" height="55" rx="1.5"/><rect x="296" y="16" width="3" height="32" rx="1.5"/><rect x="304" y="7" width="3" height="50" rx="1.5"/><rect x="312" y="15" width="3" height="34" rx="1.5"/><rect x="320" y="16" width="3" height="32" rx="1.5"/><rect x="328" y="15" width="3" height="34" rx="1.5"/><rect x="336" y="11" width="3" height="42" rx="1.5"/><rect x="344" y="9" width="3" height="46" rx="1.5"/><rect x="352" y="11" width="3" height="42" rx="1.5"/><rect x="360" y="9" width="3" height="46" rx="1.5"/><rect x="368" y="16" width="3" height="32" rx="1.5"/><rect x="376" y="16" width="3" height="31" rx="1.5"/><rect x="384" y="18" width="3" height="27" rx="1.5"/><rect x="392" y="13" width="3" height="38" rx="1.5"/><rect x="400" y="18" width="3" height="28" rx="1.5"/><rect x="408" y="11" width="3" height="42" rx="1.5"/><rect x="416" y="17" width="3" height="30" rx="1.5"/><rect x="424" y="16" width="3" height="33" rx="1.5"/><rect x="432" y="20" width="3" height="25" rx="1.5"/><rect x="440" y="22" width="3" height="21" rx="1.5"/><rect x="448" y="19" width="3" height="26" rx="1.5"/><rect x="456" y="20" width="3" height="24" rx="1.5"/><rect x="464" y="16" width="3" height="31" rx="1.5"/><rect x="472" y="22" width="3" height="20" rx="1.5"/><rect x="480" y="19" width="3" height="26" rx="1.5"/><rect x="488" y="24" width="3" height="15" rx="1.5"/><rect x="496" y="25" width="3" height="14" rx="1.5"/><rect x="504" y="25" width="3" height="14" rx="1.5"/><rect x="512" y="22" width="3" height="19" rx="1.5"/><rect x="520" y="24" width="3" height="16" rx="1.5"/><rect x="528" y="24" width="3" height="17" rx="1.5"/><rect x="536" y="24" width="3" height="15" rx="1.5"/><rect x="544" y="26" width="3" height="12" rx="1.5"/><rect x="552" y="27" width="3" height="10" rx="1.5"/><rect x="560" y="28" width="3" height="9" rx="1.5"/><rect x="568" y="26" width="3" height="12" rx="1.5"/></svg></div>
+        <nav class="canais" aria-label="Categorias do catálogo">
+          <ul>
+            <li><a href="#catalogo" data-filtro="fones"><span class="canais__num" aria-hidden="true">CH 01</span>Fones</a></li>
+            <li><a href="#catalogo" data-filtro="caixas"><span class="canais__num" aria-hidden="true">CH 02</span>Caixas de som</a></li>
+            <li><a href="#catalogo" data-filtro="relogios"><span class="canais__num" aria-hidden="true">CH 03</span>Relógios</a></li>
+            <li><a href="#catalogo" data-filtro="acessorios"><span class="canais__num" aria-hidden="true">CH 04</span>Acessórios</a></li>
+          </ul>
+        </nav>
       </div>
     </section>
     <!-- ===== FIM: TOPO ===== -->
@@ -96,8 +113,9 @@
     <section class="secao catalogo" id="catalogo" aria-labelledby="titulo-catalogo">
       <div class="moldura">
         <div class="catalogo__cabeca">
-          <h2 id="titulo-catalogo">Catálogo</h2>
-          <p class="catalogo__intro">Escolha uma categoria e toque no produto para ver os detalhes.</p>
+          <p class="rotulo" data-revelar><span>01</span>Catálogo</p>
+          <h2 id="titulo-catalogo" data-revelar>Escolha o seu som.</h2>
+          <p class="catalogo__intro" data-revelar>Doze peças escolhidas para ouvir bem, em casa ou na rua. Escolha uma categoria e toque no produto para ver os detalhes.</p>
         </div>
 
         <div class="catalogo__barra">
@@ -115,6 +133,7 @@
         <ul class="produtos">
           <li class="produto" data-categoria="fones">
             <div class="produto__foto">
+              <span class="produto__indice" aria-hidden="true">01</span>
               <img src="../../img/exemplos/ondalta-produto-estudio-400.webp" srcset="../../img/exemplos/ondalta-produto-estudio-400.webp 400w, ../../img/exemplos/ondalta-produto-estudio-800.webp 800w" sizes="(min-width: 1200px) 290px, (min-width: 900px) 30vw, (min-width: 560px) 46vw, 112px" width="400" height="400" alt="Fone de ouvido preto, de conchas grandes, deitado sobre um fundo escuro." loading="lazy" decoding="async">
             </div>
             <div class="produto__texto">
@@ -126,6 +145,7 @@
           </li>
           <li class="produto" data-categoria="fones">
             <div class="produto__foto">
+              <span class="produto__indice" aria-hidden="true">02</span>
               <img src="../../img/exemplos/ondalta-produto-leve-400.webp" srcset="../../img/exemplos/ondalta-produto-leve-400.webp 400w, ../../img/exemplos/ondalta-produto-leve-800.webp 800w" sizes="(min-width: 1200px) 290px, (min-width: 900px) 30vw, (min-width: 560px) 46vw, 112px" width="400" height="400" alt="Fones sem fio pretos ao lado do estojo aberto, sob uma luz vermelha." loading="lazy" decoding="async">
             </div>
             <div class="produto__texto">
@@ -137,6 +157,7 @@
           </li>
           <li class="produto" data-categoria="fones">
             <div class="produto__foto">
+              <span class="produto__indice" aria-hidden="true">03</span>
               <img src="../../img/exemplos/ondalta-produto-brasa-400.webp" srcset="../../img/exemplos/ondalta-produto-brasa-400.webp 400w, ../../img/exemplos/ondalta-produto-brasa-800.webp 800w" sizes="(min-width: 1200px) 290px, (min-width: 900px) 30vw, (min-width: 560px) 46vw, 112px" width="400" height="400" alt="Fone de ouvido com conchas vermelhas e almofadas cinza, em pé sobre um fundo preto." loading="lazy" decoding="async">
             </div>
             <div class="produto__texto">
@@ -148,6 +169,7 @@
           </li>
           <li class="produto" data-categoria="fones">
             <div class="produto__foto">
+              <span class="produto__indice" aria-hidden="true">04</span>
               <img src="../../img/exemplos/ondalta-produto-trilho-400.webp" srcset="../../img/exemplos/ondalta-produto-trilho-400.webp 400w, ../../img/exemplos/ondalta-produto-trilho-800.webp 800w" sizes="(min-width: 1200px) 290px, (min-width: 900px) 30vw, (min-width: 560px) 46vw, 112px" width="400" height="400" alt="Fone de ouvido preto com detalhes laranja nas conchas, visto de cima sobre um fundo preto." loading="lazy" decoding="async">
             </div>
             <div class="produto__texto">
@@ -159,6 +181,7 @@
           </li>
           <li class="produto" data-categoria="caixas">
             <div class="produto__foto">
+              <span class="produto__indice" aria-hidden="true">05</span>
               <img src="../../img/exemplos/ondalta-produto-mini-400.webp" srcset="../../img/exemplos/ondalta-produto-mini-400.webp 400w, ../../img/exemplos/ondalta-produto-mini-800.webp 800w" sizes="(min-width: 1200px) 290px, (min-width: 900px) 30vw, (min-width: 560px) 46vw, 112px" width="400" height="400" alt="Caixa de som pequena, redonda e branca, sobre uma mesa escura." loading="lazy" decoding="async">
             </div>
             <div class="produto__texto">
@@ -170,6 +193,7 @@
           </li>
           <li class="produto" data-categoria="caixas">
             <div class="produto__foto">
+              <span class="produto__indice" aria-hidden="true">06</span>
               <img src="../../img/exemplos/ondalta-produto-estante-400.webp" srcset="../../img/exemplos/ondalta-produto-estante-400.webp 400w, ../../img/exemplos/ondalta-produto-estante-800.webp 800w" sizes="(min-width: 1200px) 290px, (min-width: 900px) 30vw, (min-width: 560px) 46vw, 112px" width="400" height="400" alt="Alto-falante redondo de uma caixa de som preta, visto de perto." loading="lazy" decoding="async">
             </div>
             <div class="produto__texto">
@@ -181,6 +205,7 @@
           </li>
           <li class="produto" data-categoria="caixas">
             <div class="produto__foto">
+              <span class="produto__indice" aria-hidden="true">07</span>
               <img src="../../img/exemplos/ondalta-produto-cubo-400.webp" srcset="../../img/exemplos/ondalta-produto-cubo-400.webp 400w, ../../img/exemplos/ondalta-produto-cubo-800.webp 800w" sizes="(min-width: 1200px) 290px, (min-width: 900px) 30vw, (min-width: 560px) 46vw, 112px" width="400" height="400" alt="Duas caixas de som pequenas e quadradas, com luz roxa em volta dos alto-falantes e um cabo enrolado ao lado." loading="lazy" decoding="async">
             </div>
             <div class="produto__texto">
@@ -192,6 +217,7 @@
           </li>
           <li class="produto" data-categoria="relogios">
             <div class="produto__foto">
+              <span class="produto__indice" aria-hidden="true">08</span>
               <img src="../../img/exemplos/ondalta-produto-pulso-400.webp" srcset="../../img/exemplos/ondalta-produto-pulso-400.webp 400w, ../../img/exemplos/ondalta-produto-pulso-800.webp 800w" sizes="(min-width: 1200px) 290px, (min-width: 900px) 30vw, (min-width: 560px) 46vw, 112px" width="400" height="400" alt="Relógio inteligente de tela quadrada com mostrador colorido, sobre um fundo escuro." loading="lazy" decoding="async">
             </div>
             <div class="produto__texto">
@@ -203,6 +229,7 @@
           </li>
           <li class="produto" data-categoria="relogios">
             <div class="produto__foto">
+              <span class="produto__indice" aria-hidden="true">09</span>
               <img src="../../img/exemplos/ondalta-produto-giro-400.webp" srcset="../../img/exemplos/ondalta-produto-giro-400.webp 400w, ../../img/exemplos/ondalta-produto-giro-800.webp 800w" sizes="(min-width: 1200px) 290px, (min-width: 900px) 30vw, (min-width: 560px) 46vw, 112px" width="400" height="400" alt="Relógio inteligente de tela redonda mostrando a hora, sobre uma mesa escura." loading="lazy" decoding="async">
             </div>
             <div class="produto__texto">
@@ -214,6 +241,7 @@
           </li>
           <li class="produto" data-categoria="acessorios">
             <div class="produto__foto">
+              <span class="produto__indice" aria-hidden="true">10</span>
               <img src="../../img/exemplos/ondalta-produto-capa-400.webp" srcset="../../img/exemplos/ondalta-produto-capa-400.webp 400w, ../../img/exemplos/ondalta-produto-capa-800.webp 800w" sizes="(min-width: 1200px) 290px, (min-width: 900px) 30vw, (min-width: 560px) 46vw, 112px" width="400" height="400" alt="Estojo de fones sem fio aberto, vestido com uma capa de couro preto e cinza." loading="lazy" decoding="async">
             </div>
             <div class="produto__texto">
@@ -225,6 +253,7 @@
           </li>
           <li class="produto" data-categoria="acessorios">
             <div class="produto__foto">
+              <span class="produto__indice" aria-hidden="true">11</span>
               <img src="../../img/exemplos/ondalta-produto-suporte-400.webp" srcset="../../img/exemplos/ondalta-produto-suporte-400.webp 400w, ../../img/exemplos/ondalta-produto-suporte-800.webp 800w" sizes="(min-width: 1200px) 290px, (min-width: 900px) 30vw, (min-width: 560px) 46vw, 112px" width="400" height="400" alt="Fone de ouvido pendurado num suporte com base de madeira, ao lado de uma luminária acesa e de uma planta pequena." loading="lazy" decoding="async">
             </div>
             <div class="produto__texto">
@@ -236,6 +265,7 @@
           </li>
           <li class="produto" data-categoria="acessorios">
             <div class="produto__foto">
+              <span class="produto__indice" aria-hidden="true">12</span>
               <img src="../../img/exemplos/ondalta-produto-cabo-400.webp" srcset="../../img/exemplos/ondalta-produto-cabo-400.webp 400w, ../../img/exemplos/ondalta-produto-cabo-800.webp 800w" sizes="(min-width: 1200px) 290px, (min-width: 900px) 30vw, (min-width: 560px) 46vw, 112px" width="400" height="400" alt="Cabo de áudio preto enrolado sobre uma mesa de madeira, com o plugue de metal em primeiro plano." loading="lazy" decoding="async">
             </div>
             <div class="produto__texto">
@@ -494,22 +524,24 @@
     </section>
     <!-- ===== FIM: DETALHES DOS PRODUTOS ===== -->
 
-    <!-- ===== SEÇÃO: EM DESTAQUE (faixa escura) ===== -->
+    <!-- ===== SEÇÃO: EM DESTAQUE (palco escuro) ===== -->
     <section class="destaque" id="destaque" aria-labelledby="titulo-destaque">
+      <p class="destaque__palavra" aria-hidden="true">Brasa</p>
       <div class="moldura destaque__grade">
         <div class="destaque__foto">
-          <img src="../../img/exemplos/ondalta-destaque-brasa-720.webp" srcset="../../img/exemplos/ondalta-destaque-brasa-720.webp 720w, ../../img/exemplos/ondalta-destaque-brasa-1200.webp 1200w" sizes="(min-width: 900px) 50vw, 100vw" width="720" height="562" alt="Fone de ouvido com conchas vermelhas e almofadas cinza, em pé sobre um fundo preto." loading="lazy" decoding="async">
+          <img src="../../img/exemplos/ondalta-destaque-brasa-720.webp" srcset="../../img/exemplos/ondalta-destaque-brasa-720.webp 720w, ../../img/exemplos/ondalta-destaque-brasa-1200.webp 1200w" sizes="(min-width: 900px) 52vw, 100vw" width="720" height="562" alt="Fone de ouvido com conchas vermelhas e almofadas cinza, em pé sobre um fundo preto." loading="lazy" decoding="async">
         </div>
         <div class="destaque__texto">
-          <p class="sinal"><span class="luz" aria-hidden="true"></span>Em destaque</p>
-          <h2 class="destaque__titulo" id="titulo-destaque">Fone Brasa</h2>
-          <p class="destaque__abertura">Conchas abertas, acabamento vermelho e almofadas de tecido. Um fone para ouvir música em casa, sem pressa.</p>
-          <ul class="caracteristicas caracteristicas--escuro">
-                  <li>Almofadas de tecido</li>
-                  <li>Arco ajustável</li>
-                  <li>Acabamento vermelho</li>
-                </ul>
-          <div class="destaque__acoes">
+          <p class="rotulo rotulo--escuro" data-revelar><span>02</span>Em destaque</p>
+          <h2 class="destaque__titulo" id="titulo-destaque" data-revelar>Fone Brasa</h2>
+          <p class="destaque__abertura" data-revelar>Conchas abertas, acabamento vermelho e almofadas de tecido. Um fone para ouvir música em casa, sem pressa.</p>
+          <dl class="mesa" data-revelar>
+            <div class="mesa__linha"><dt>Conchas</dt><dd>Abertas</dd></div>
+            <div class="mesa__linha"><dt>Almofadas</dt><dd>De tecido</dd></div>
+            <div class="mesa__linha"><dt>Arco</dt><dd>Ajustável</dd></div>
+            <div class="mesa__linha"><dt>Acabamento</dt><dd>Vermelho</dd></div>
+          </dl>
+          <div class="destaque__acoes" data-revelar>
             <a class="botao" data-wa="exemploCatalogo" href="https://wa.me/5561981788041?text=Ol%C3%A1!%20Vi%20o%20site%20da%20Upgrade%20Lab%20e%20quero%20um%20site%20como%20o%20exemplo%20de%20cat%C3%A1logo%20de%20produtos." target="_blank" rel="noopener">Consultar disponibilidade</a>
             <a class="link-seta link-seta--claro" href="#produto-brasa" data-produto="brasa">Ver detalhes<span class="visualmente-escondido"> do Fone Brasa</span></a>
           </div>
@@ -523,29 +555,39 @@
     <section class="secao como-pedir" id="como-pedir" aria-labelledby="titulo-como-pedir">
       <div class="moldura">
         <div class="como-pedir__cabeca">
-          <h2 id="titulo-como-pedir">Como pedir</h2>
-          <p>Sem cadastro e sem complicação: tudo é combinado pelo WhatsApp.</p>
+          <p class="rotulo" data-revelar><span>03</span>Como pedir</p>
+          <h2 id="titulo-como-pedir" data-revelar>Do catálogo para a sua mão.</h2>
+          <p data-revelar>Sem cadastro e sem complicação: tudo é combinado pelo WhatsApp.</p>
         </div>
-        <ol class="passos">
-          <li class="passo">
-            <span class="passo__numero" aria-hidden="true">01</span>
-            <h3>Escolha o produto</h3>
-            <p>Veja o catálogo, filtre por categoria e abra os detalhes do que gostou.</p>
-          </li>
-          <li class="passo">
-            <span class="passo__numero" aria-hidden="true">02</span>
-            <h3>Chame no WhatsApp</h3>
-            <p>Toque em “Consultar disponibilidade” e mande a mensagem. A resposta vem pelo próprio WhatsApp.</p>
-          </li>
-          <li class="passo">
-            <span class="passo__numero" aria-hidden="true">03</span>
-            <h3>Combine a entrega</h3>
-            <p>Escolha a forma de entrega ou de retirada que for melhor para você.</p>
-          </li>
-        </ol>
-        <div class="como-pedir__rodape">
-          <a class="botao" data-wa="exemploCatalogo" href="https://wa.me/5561981788041?text=Ol%C3%A1!%20Vi%20o%20site%20da%20Upgrade%20Lab%20e%20quero%20um%20site%20como%20o%20exemplo%20de%20cat%C3%A1logo%20de%20produtos." target="_blank" rel="noopener">Consultar disponibilidade</a>
-          <p class="nota">Neste exemplo, o botão fala com a Upgrade Lab.</p>
+        <div class="passos-area">
+          <div class="cabo" aria-hidden="true"><span class="cabo__sinal"></span></div>
+          <ol class="passos">
+            <li class="passo" data-revelar>
+              <span class="passo__numero" aria-hidden="true">01</span>
+              <h3>Escolha o produto</h3>
+              <p>Veja o catálogo, filtre por categoria e abra os detalhes do que gostou.</p>
+            </li>
+            <li class="passo" data-revelar>
+              <span class="passo__numero" aria-hidden="true">02</span>
+              <h3>Chame no WhatsApp</h3>
+              <p>Toque em “Consultar disponibilidade” e mande a mensagem. A resposta vem pelo próprio WhatsApp.</p>
+            </li>
+            <li class="passo" data-revelar>
+              <span class="passo__numero" aria-hidden="true">03</span>
+              <h3>Combine a entrega</h3>
+              <p>Escolha a forma de entrega ou de retirada que for melhor para você.</p>
+            </li>
+          </ol>
+        </div>
+        <div class="chamada" data-revelar>
+          <div class="chamada__texto">
+            <p class="no-ar no-ar--pequeno"><span class="luz" aria-hidden="true"></span>No ar agora</p>
+            <p class="chamada__titulo">Viu algo que gostou? Mande o nome do produto e a conversa começa.</p>
+          </div>
+          <div class="chamada__acoes">
+            <a class="botao botao--grande" data-wa="exemploCatalogo" href="https://wa.me/5561981788041?text=Ol%C3%A1!%20Vi%20o%20site%20da%20Upgrade%20Lab%20e%20quero%20um%20site%20como%20o%20exemplo%20de%20cat%C3%A1logo%20de%20produtos." target="_blank" rel="noopener">Consultar disponibilidade</a>
+            <p class="nota">Neste exemplo, o botão fala com a Upgrade Lab.</p>
+          </div>
         </div>
       </div>
     </section>
@@ -555,18 +597,21 @@
 
   <!-- ===== SEÇÃO: RODAPÉ ===== -->
   <footer class="rodape">
-    <div class="moldura rodape__grade">
-      <div class="rodape__marca">
-        <p class="marca marca--rodape"><span class="marca__nome">Ondalta</span></p>
-        <p>Áudio e acessórios.</p>
+    <div class="moldura">
+      <div class="rodape__grade">
+        <div class="rodape__marca">
+          <p class="marca marca--rodape"><span class="marca__nome">Ondalta</span></p>
+          <p>Áudio e acessórios.</p>
+        </div>
+        <nav class="rodape__nav" aria-label="Rodapé">
+          <ul>
+            <li><a href="#catalogo">Catálogo</a></li>
+            <li><a href="#destaque">Em destaque</a></li>
+            <li><a href="#como-pedir">Como pedir</a></li>
+          </ul>
+        </nav>
       </div>
-      <nav class="rodape__nav" aria-label="Rodapé">
-        <ul>
-          <li><a href="#catalogo">Catálogo</a></li>
-          <li><a href="#destaque">Em destaque</a></li>
-          <li><a href="#como-pedir">Como pedir</a></li>
-        </ul>
-      </nav>
+      <p class="rodape__gigante" aria-hidden="true">Ondalta</p>
       <p class="rodape__nota">Ondalta é uma marca fictícia, e os produtos são só para mostrar como fica um catálogo. Este é um site de exemplo criado pela <a href="../../">Upgrade Lab</a>.</p>
     </div>
   </footer>

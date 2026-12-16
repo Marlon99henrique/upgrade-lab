@@ -9,6 +9,8 @@
    2. Abre o detalhe do produto num <dialog>, preenchido com a ficha dele.
       Nesse caso a seção #detalhes fica escondida (hidden), para a página
       não repetir os produtos.
+   3. Liga o movimento da versão premium, só para quem não pediu
+      "reduzir movimento" no aparelho.
    Os textos entram sempre com textContent (nunca como HTML).
    ===================================================================== */
 
@@ -134,7 +136,137 @@ function iniciarCatalogo() {
   }
 }
 
-if (typeof document !== 'undefined' && typeof window !== 'undefined') iniciarCatalogo();
+/* ---------- 3. Movimento (só quando a pessoa não pediu "reduzir movimento") ----------
+   Tudo aqui é enfeite: sem este bloco a página fica igual, só parada.
+   O CSS só esconde algo para animar debaixo de html.movimento-ligado, e
+   essa classe sai se qualquer coisa der errado. */
+function iniciarMovimento() {
+  const raiz = document.documentElement;
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  if (!('IntersectionObserver' in window) || !('requestAnimationFrame' in window)) return;
+
+  try {
+    raiz.classList.add('movimento-ligado');
+    const ligar = () => requestAnimationFrame(() => raiz.classList.add('topo-pronto'));
+    if (document.readyState === 'complete') ligar();
+    else window.addEventListener('load', ligar, { once: true });
+    // Rede lenta: o topo aparece mesmo que a foto demore.
+    setTimeout(() => raiz.classList.add('topo-pronto'), 1800);
+
+    const naTela = new Set();
+    const vigia = new IntersectionObserver((entradas) => {
+      entradas.forEach((e) => {
+        if (e.target.hasAttribute('data-revelar')) {
+          if (e.isIntersecting) { e.target.classList.add('visivel'); vigia.unobserve(e.target); }
+          return;
+        }
+        if (e.isIntersecting) naTela.add(e.target); else naTela.delete(e.target);
+      });
+    }, { rootMargin: '0px 0px -8% 0px' });
+    document.querySelectorAll('[data-revelar]').forEach((el) => vigia.observe(el));
+
+    /* Onda do topo: as barras sobem e descem como um medidor de som. */
+    const topo = document.querySelector('.topo');
+    const barras = Array.from(document.querySelectorAll('.onda__svg rect'));
+    const onda = document.querySelector('.onda');
+    if (onda && barras.length) vigia.observe(onda);
+    let tempo = 0;
+    function animarOnda(agora) {
+      if (onda && naTela.has(onda)) {
+        const t = agora / 1000;
+        barras.forEach((barra, i) => {
+          const a = Math.sin(t * 2.1 + i * 0.42) * 0.5 + Math.sin(t * 3.3 + i * 0.17) * 0.35 + Math.sin(t * 0.9 + i * 0.9) * 0.15;
+          barra.style.transform = `scaleY(${(0.35 + Math.abs(a) * 0.75).toFixed(3)})`;
+        });
+      }
+      tempo = requestAnimationFrame(animarOnda);
+    }
+    if (barras.length) tempo = requestAnimationFrame(animarOnda);
+
+    /* Topo: a luz segue o mouse e a foto mexe um pouco (só com mouse). */
+    const palco = document.querySelector('.topo__palco');
+    if (topo && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+      topo.addEventListener('pointermove', (ev) => {
+        const caixa = topo.getBoundingClientRect();
+        const x = (ev.clientX - caixa.left) / caixa.width;
+        const y = (ev.clientY - caixa.top) / caixa.height;
+        topo.style.setProperty('--mx', (x * 100).toFixed(1) + '%');
+        topo.style.setProperty('--my', (y * 100).toFixed(1) + '%');
+        if (palco) {
+          palco.style.setProperty('--px', ((x - 0.5) * 18).toFixed(1) + 'px');
+          palco.style.setProperty('--py', ((y - 0.5) * 12).toFixed(1) + 'px');
+        }
+      });
+    }
+
+    /* Cartões: a luz vermelha da foto segue o mouse. */
+    document.querySelectorAll('li.produto').forEach((item) => {
+      const foto = item.querySelector('.produto__foto');
+      if (!foto) return;
+      item.addEventListener('pointermove', (ev) => {
+        const caixa = foto.getBoundingClientRect();
+        item.style.setProperty('--mx', (((ev.clientX - caixa.left) / caixa.width) * 100).toFixed(1) + '%');
+        item.style.setProperty('--my', (((ev.clientY - caixa.top) / caixa.height) * 100).toFixed(1) + '%');
+      });
+    });
+
+    /* Depois de um filtro, os produtos que ficaram entram em sequência. */
+    const reentrar = () => {
+      let n = 0;
+      document.querySelectorAll('li.produto[data-categoria]').forEach((item) => {
+        item.classList.remove('entrando');
+        if (item.hidden) return;
+        void item.offsetWidth; // reinicia a animação
+        item.style.animationDelay = Math.min(n, 8) * 45 + 'ms';
+        item.classList.add('entrando');
+        n += 1;
+      });
+    };
+    document.querySelectorAll('.filtros button[data-categoria], a[data-filtro]').forEach((el) => {
+      el.addEventListener('click', reentrar);
+    });
+
+    /* Rolagem: barra de filtros grudada, nome gigante do destaque e o cabo dos passos. */
+    const barra = document.querySelector('.catalogo__barra');
+    const destaque = document.querySelector('.destaque');
+    const passosArea = document.querySelector('.passos-area');
+    const passos = passosArea ? Array.from(passosArea.querySelectorAll('.passo')) : [];
+    let pedido = false;
+    function aoRolar() {
+      pedido = false;
+      const alto = window.innerHeight;
+      if (barra) {
+        const topoBarra = parseFloat(getComputedStyle(barra).top) || 0;
+        barra.classList.toggle('grudada', barra.getBoundingClientRect().top <= topoBarra + 1);
+      }
+      if (destaque) {
+        const c = destaque.getBoundingClientRect();
+        if (c.bottom > 0 && c.top < alto) {
+          const meio = (c.top + c.height / 2 - alto / 2) / alto; // -1 a 1
+          destaque.style.setProperty('--sobe', (meio * 60).toFixed(1) + 'px');
+        }
+      }
+      if (passosArea) {
+        const c = passosArea.getBoundingClientRect();
+        const p = Math.min(1, Math.max(0, (alto * 0.75 - c.top) / (c.height || 1)));
+        passosArea.style.setProperty('--progresso', p.toFixed(3));
+        passos.forEach((passo, i) => passo.classList.toggle('aceso', p >= (i / Math.max(1, passos.length - 1)) * 0.92));
+      }
+    }
+    const pedir = () => { if (!pedido) { pedido = true; requestAnimationFrame(aoRolar); } };
+    window.addEventListener('scroll', pedir, { passive: true });
+    window.addEventListener('resize', pedir);
+    aoRolar();
+  } catch (erro) {
+    // Se algo falhar, a página volta a ser a versão parada (tudo visível).
+    raiz.classList.remove('movimento-ligado', 'topo-pronto');
+  }
+}
+
+if (typeof document !== 'undefined' && typeof window !== 'undefined') {
+  iniciarCatalogo();
+  iniciarMovimento();
+}
 
 // Linha usada só pelos testes (no navegador ela não faz nada).
 if (typeof module !== 'undefined') module.exports = { filtrarProdutos, textoDaContagem };
