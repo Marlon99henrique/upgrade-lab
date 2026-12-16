@@ -16,6 +16,8 @@
    - montarTelasDoTopo:  as telas do topo se montam uma vez; depois
                          só o celular flutua e rola sozinho.
    - inclinarComMouse:   as telas inclinam seguindo o mouse.
+   - luzDoTopo:          uma luz fraca segue o mouse no fundo do topo.
+   - rolarTopo:          a vitrine do topo se afasta ao rolar (computador).
    - animarEntradas:     títulos, cartões e linhas de planta ao rolar.
    - ligarTransicaoDePagina: ajuste da transição entre o índice e os
                          exemplos (a transição em si é CSS, movimento.css).
@@ -788,6 +790,57 @@ function vitrine3D() {
   });
 }
 
+/* ---------- Topo: luz que segue o mouse ---------- */
+/* Só com ponteiro fino. Uma luz azul bem fraca acompanha o mouse no
+   fundo do topo (as variáveis --luz-x e --luz-y, usadas no premium.css).
+   Uma atualização por quadro, no máximo. */
+let luzDoTopoLigada = null;
+
+function luzDoTopo() {
+  const secao = document.querySelector('#inicio');
+  if (!secao || !window.matchMedia('(pointer: fine)').matches) return;
+  let quadro = 0;
+  let x = 0;
+  let y = 0;
+  const mover = (evento) => {
+    const r = secao.getBoundingClientRect();
+    x = evento.clientX - r.left;
+    y = evento.clientY - r.top;
+    if (quadro) return;
+    quadro = window.requestAnimationFrame(() => {
+      quadro = 0;
+      secao.style.setProperty('--luz-x', x + 'px');
+      secao.style.setProperty('--luz-y', y + 'px');
+    });
+  };
+  secao.addEventListener('pointermove', mover, { passive: true });
+  luzDoTopoLigada = { secao, mover };
+}
+
+/* ---------- Topo: as telas se afastam ao rolar ---------- */
+/* Computador (1024 px ou mais): enquanto o topo sai da tela, a vitrine
+   sobe um pouco e diminui (de 100% para 94%), e o brilho azul desce e
+   enfraquece. Presos à rolagem (scrub). O texto não se mexe. */
+let topoAoRolar = null;
+
+function rolarTopo() {
+  if (!window.ScrollTrigger || typeof gsap.matchMedia !== 'function') return;
+  const secao = document.querySelector('#inicio');
+  const vitrine = secao && secao.querySelector('.inicio__vitrine');
+  if (!vitrine || !aparece(vitrine)) return;
+  gsap.registerPlugin(ScrollTrigger);
+  const brilho = secao.querySelector('.inicio__brilho');
+  topoAoRolar = gsap.matchMedia();
+  topoAoRolar.add('(min-width: 1024px)', () => {
+    const linha = gsap.timeline({
+      scrollTrigger: { trigger: secao, start: 'top top', end: 'bottom top', scrub: 0.6 },
+    });
+    linha.to(vitrine, { yPercent: -8, scale: 0.94, ease: 'none' }, 0);
+    if (brilho) linha.to(brilho, { yPercent: 22, opacity: 0.45, ease: 'none' }, 0);
+    return () => limpar(brilho ? [vitrine, brilho] : [vitrine]);
+  });
+}
+
 /* ---------- Transição de página ---------- */
 /* A transição em si é CSS (movimento.css, @view-transition): a tela do
    topo vira o topo do exemplo. Se a tela não estiver na vista quando a
@@ -833,6 +886,17 @@ const DESFAZER = {
     limpar(alvos);
   },
   ligarTransicaoDePagina() {},
+  luzDoTopo() {
+    if (!luzDoTopoLigada) return;
+    luzDoTopoLigada.secao.removeEventListener('pointermove', luzDoTopoLigada.mover);
+    luzDoTopoLigada.secao.style.removeProperty('--luz-x');
+    luzDoTopoLigada.secao.style.removeProperty('--luz-y');
+    luzDoTopoLigada = null;
+  },
+  rolarTopo() {
+    if (topoAoRolar) { topoAoRolar.revert(); topoAoRolar = null; }
+    limpar(document.querySelectorAll('.inicio__vitrine, .inicio__brilho'));
+  },
   fixarComoFunciona() {
     if (comoFunciona) { comoFunciona.revert(); comoFunciona = null; }
     desmontarComoFunciona();
@@ -871,7 +935,7 @@ function iniciarMovimento() {
     }
   };
   try {
-    [ligarRolagemSuave, montarTelasDoTopo, inclinarComMouse, ligarTransicaoDePagina].forEach(rodar);
+    [ligarRolagemSuave, montarTelasDoTopo, inclinarComMouse, luzDoTopo, ligarTransicaoDePagina].forEach(rodar);
     // As entradas esperam o navegador ter um respiro, para não atrasar a
     // primeira pintura. Só escondem o que ainda está abaixo da tela.
     const quandoDer = window.requestIdleCallback
@@ -881,7 +945,7 @@ function iniciarMovimento() {
     // mudam a altura das etapas, e as entradas medem depois disso.
     quandoDer(() => {
       if (!html.classList.contains('movimento-ligado')) return;
-      [fixarComoFunciona, vitrine3D, animarEntradas].forEach(rodar);
+      [fixarComoFunciona, vitrine3D, rolarTopo, animarEntradas].forEach(rodar);
     });
   } catch (erro) {
     console.error('Erro no movimento:', erro);

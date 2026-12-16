@@ -35,10 +35,18 @@
   --cor-linha-planta: #C9D3E3;  /* linhas de planta no claro */
   --cor-linha-escura: #2A3650;  /* linhas de planta e divisórias sobre navy */
 
+  /* Versão premium (laboratório à noite) */
+  --cor-noite: #0A0F1D;         /* fundo do topo e das seções mais escuras */
+  --cor-noite-clara: #111A30;   /* painéis sobre a noite */
+  --cor-azul-brilho: #5B7FFF;   /* brilho do azul sobre a noite */
+  --vidro: rgba(255, 255, 255, 0.04);        /* cartão de vidro sobre o escuro */
+  --vidro-borda: rgba(255, 255, 255, 0.09);  /* borda do cartão de vidro */
+  --brilho: 0 0 0 1px rgba(255, 255, 255, 0.06) inset, 0 18px 40px -18px rgba(49, 94, 247, 0.75);
+
   /* ---------- Letra ---------- */
   --fonte: "Manrope", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
-  --fs-h1: clamp(2.375rem, 0.9rem + 3.3vw, 4.5rem);
-  --fs-h2: clamp(1.875rem, 1.2rem + 2.2vw, 3rem);
+  --fs-h1: clamp(2.5rem, 0.8rem + 4.2vw, 5.5rem);
+  --fs-h2: clamp(2rem, 1.1rem + 2.9vw, 3.75rem);
   --fs-h3: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
   --fs-destaque: clamp(1.0625rem, 0.95rem + 0.45vw, 1.3125rem);
   --fs-corpo: clamp(1rem, 0.96rem + 0.2vw, 1.0625rem);
@@ -49,8 +57,8 @@
   --lh-h3: 1.25;
   --lh-texto: 1.6;
 
-  --ls-h1: -0.035em;
-  --ls-h2: -0.025em;
+  --ls-h1: -0.045em;
+  --ls-h2: -0.035em;
   --ls-h3: -0.01em;
   --ls-selo: 0.16em;
 
@@ -75,6 +83,8 @@
   --margem-lateral: clamp(1.25rem, 4vw, 2.5rem);
   --raio: 6px;           /* botões, campos, cartões */
   --raio-grande: 10px;   /* janelas das telas, painel do simulador */
+  --raio-cartao: 18px;   /* cartões e painéis da versão premium */
+  --raio-pilula: 999px;  /* botões da versão premium */
   --altura-cabecalho: 72px;
 
   /* ---------- Sombras discretas ---------- */

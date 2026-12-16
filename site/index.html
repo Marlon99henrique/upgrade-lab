@@ -6,7 +6,7 @@
   <title>Upgrade Lab | Estúdio de tecnologia que cria sites profissionais</title>
   <meta name="description" content="Criamos sites profissionais, rápidos e feitos sob medida para pequenas e médias empresas. Você contrata por assinatura e tem suporte todo mês.">
   <link rel="canonical" href="https://marlon99henrique.github.io/upgrade-lab/">
-  <meta name="theme-color" content="#F7F8FA">
+  <meta name="theme-color" content="#0A0F1D">
 
   <!-- Prévia ao compartilhar no WhatsApp, Instagram e Facebook -->
   <meta property="og:type" content="website">
@@ -40,6 +40,7 @@
   <link rel="stylesheet" href="css/cores-e-fontes.css">
   <link rel="stylesheet" href="css/estilo.css">
   <link rel="stylesheet" href="css/telas.css">
+  <link rel="stylesheet" href="css/premium.css">
   <link rel="stylesheet" href="css/movimento.css">
 </head>
 <body>
@@ -76,6 +77,13 @@
 
     <!-- ===== SEÇÃO: INICIO ===== -->
     <section class="secao inicio" id="inicio">
+      <!-- Fundo do laboratório: grade de planta, brilho azul e a luz que
+           segue o mouse (premium.css e movimento.js). Só enfeite. -->
+      <div class="inicio__fundo" aria-hidden="true">
+        <span class="inicio__planta"></span>
+        <span class="inicio__brilho"></span>
+        <span class="inicio__luz"></span>
+      </div>
       <div class="container inicio__grade">
         <div class="inicio__texto">
           <p class="selo">Estúdio de tecnologia</p>
@@ -243,20 +251,17 @@
         </ul>
       </div>
 
-      <svg class="corte" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-        <polygon points="0,40 520,120 1440,20 1440,120 0,120" fill="#101828"/>
-        <path d="M0 98 H150 L172 120" fill="none" stroke="#2A3650" stroke-width="1" vector-effect="non-scaling-stroke"/>
-        <path d="M1440 62 H1330 L1300 92 V120" fill="none" stroke="#2A3650" stroke-width="1" vector-effect="non-scaling-stroke"/>
-      </svg>
+      <a class="inicio__rolar" href="#por-que" aria-label="Rolar para a próxima seção"><span aria-hidden="true"></span></a>
     </section>
     <!-- ===== FIM: INICIO ===== -->
 
     <!-- ===== SEÇÃO: POR-QUE ===== -->
-    <section class="secao secao--escura" id="por-que">
+    <section class="secao secao--branca" id="por-que">
       <div class="container">
         <svg class="linha-planta linha-planta--esquerda" viewBox="0 0 200 120" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path data-linha d="M0 20 H60 V100" fill="none" stroke="currentColor" stroke-width="1" vector-effect="non-scaling-stroke"/><rect x="57.5" y="97.5" width="5" height="5" fill="#315EF7"/></svg>
         <div class="porque__grade">
           <div>
+            <div class="rotulo" data-entrada="subir"><span>01</span>Presença</div>
             <h2 data-entrada="mascara">Quem procura o seu negócio precisa te achar</h2>
           </div>
           <div class="porque__texto" data-entrada="subir">
@@ -274,27 +279,28 @@
     <!-- ===== FIM: POR-QUE ===== -->
 
     <!-- ===== SEÇÃO: SERVICOS ===== -->
-    <section class="secao" id="servicos">
+    <section class="secao secao--escura secao--noite" id="servicos">
       <div class="container">
+        <div class="rotulo" data-entrada="subir"><span>02</span>Formatos</div>
         <h2 data-entrada="mascara">Qual site combina com o seu negócio?</h2>
         <p class="texto-destaque servicos__intro">São três formatos. Se ficar na dúvida, a gente conversa e escolhe junto.</p>
         <div class="servicos__grade">
           <article class="tipo cartao" data-exemplo="servicos" data-entrada="subir">
-            <div class="mini mini--unica" aria-hidden="true"><i class="mini__barra"></i><i class="mini__titulo"></i><i class="mini__linha"></i><i class="mini__botao"></i><i class="mini__bloco"></i></div>
+            <div class="tipo__previa" aria-hidden="true"><span class="tipo__barra"><i></i><i></i><i></i><b>Prumo · página única</b></span><img src="img/capturas/prumo.webp" width="960" height="577" alt="" loading="lazy" decoding="async"></div>
             <h3>Página única</h3>
             <p class="tipo__para">Para quem presta serviços e quer ser chamado.</p>
             <p>Tudo em uma página só: o que você faz, como funciona e um botão para chamar no WhatsApp. Simples e direto.</p>
             <a class="link-secundario" href="exemplos/servicos/">Ver site de exemplo</a>
           </article>
           <article class="tipo cartao" data-exemplo="arquitetura" data-entrada="subir">
-            <div class="mini mini--inst" aria-hidden="true"><i class="mini__barra"></i><i class="mini__titulo"></i><i class="mini__linha"></i><span class="mini__colunas"><i></i><i></i><i></i></span><i class="mini__bloco"></i></div>
+            <div class="tipo__previa" aria-hidden="true"><span class="tipo__barra"><i></i><i></i><i></i><b>Talude · institucional</b></span><img src="img/capturas/talude.webp" width="960" height="577" alt="" loading="lazy" decoding="async"></div>
             <h3>Institucional</h3>
             <p class="tipo__para">Para quem precisa mostrar a empresa com mais profundidade.</p>
             <p>Várias seções: quem somos, trabalhos, diferenciais e contato. Passa a seriedade de um negócio estabelecido.</p>
             <a class="link-secundario" href="exemplos/arquitetura/">Ver site de exemplo</a>
           </article>
           <article class="tipo cartao" data-exemplo="catalogo" data-entrada="subir">
-            <div class="mini mini--catalogo" aria-hidden="true"><i class="mini__barra"></i><i class="mini__titulo"></i><span class="mini__filtros"><i></i><i></i><i></i></span><span class="mini__grade"><i></i><i></i><i></i><i></i><i></i><i></i></span></div>
+            <div class="tipo__previa" aria-hidden="true"><span class="tipo__barra"><i></i><i></i><i></i><b>Ondalta · catálogo</b></span><img src="img/capturas/ondalta.webp" width="960" height="577" alt="" loading="lazy" decoding="async"></div>
             <h3>Catálogo</h3>
             <p class="tipo__para">Para quem tem produtos para mostrar.</p>
             <p>Os produtos organizados por categoria, cada um com a sua página de detalhes. O cliente escolhe e fecha pelo WhatsApp.</p>
@@ -310,6 +316,7 @@
     <!-- ===== SEÇÃO: SIMULADOR ===== -->
     <section class="secao secao--gelo" id="simulador">
       <div class="container">
+        <div class="rotulo" data-entrada="subir"><span>03</span>Bancada de testes</div>
         <h2 data-entrada="mascara">Monte a prévia do seu site</h2>
         <p class="texto-destaque">Escreva o nome da sua empresa e veja como o site pode ficar.</p>
         <div class="simulador__painel" data-entrada="subir">
@@ -387,6 +394,7 @@
     <section class="secao secao--escura" id="como-funciona">
       <div class="container">
         <svg class="linha-planta linha-planta--direita" viewBox="0 0 200 120" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path data-linha d="M200 20 H140 V100" fill="none" stroke="currentColor" stroke-width="1" vector-effect="non-scaling-stroke"/><rect x="137.5" y="97.5" width="5" height="5" fill="#315EF7"/></svg>
+        <div class="rotulo" data-entrada="subir"><span>04</span>Método</div>
         <h2 data-entrada="mascara">Como o seu site sai do papel</h2>
         <div class="metodo">
           <ol class="etapas">
@@ -444,6 +452,7 @@
     <section class="secao" id="assinatura">
       <div class="container">
         <svg class="linha-planta linha-planta--esquerda" viewBox="0 0 200 120" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path data-linha d="M0 20 H60 V100" fill="none" stroke="currentColor" stroke-width="1" vector-effect="non-scaling-stroke"/><rect x="57.5" y="97.5" width="5" height="5" fill="#315EF7"/></svg>
+        <div class="rotulo" data-entrada="subir"><span>05</span>Assinatura</div>
         <h2 data-entrada="mascara">Como contratar</h2>
         <p class="texto-destaque assinatura__abertura">Seu site é contratado como uma assinatura: uma adesão reduzida e uma mensalidade fixa.</p>
         <p>É uma assinatura de desenvolvimento e manutenção de sites. Não é só hospedagem: o seu site é criado e, depois, continua sendo cuidado por nós.</p>
@@ -479,18 +488,22 @@
     <!-- ===== FIM: ASSINATURA ===== -->
 
     <!-- ===== SEÇÃO: PROJETOS ===== -->
-    <section class="secao secao--escura" id="projetos">
+    <section class="secao secao--escura secao--noite" id="projetos">
       <!-- Aparece por padrão (sem JS também). O main.js a esconde só se
            CONFIG.upgradeLab.mostrarPortfolio for false. Só trabalho real, no ar. NUNCA coloque números ou clientes inventados aqui. -->
       <div class="container">
+        <div class="rotulo" data-entrada="subir"><span>06</span>No ar</div>
         <h2 data-entrada="mascara">Trabalhos reais, no ar</h2>
         <p class="texto-destaque">Sites que você pode abrir e conferir agora.</p>
         <div class="vitrine">
-          <article class="projeto" data-entrada="subir">
-            <figure class="projeto__tela">
-              <div class="navegador__barra" aria-hidden="true"><span class="navegador__bolinhas"><i></i><i></i><i></i></span><span class="navegador__endereco">marlon99henrique.github.io/reforlar</span></div>
-              <img src="img/projeto-reforlar.webp" width="960" height="600" style="--projeto-fundo: #15110F" alt="Página inicial do site da Reforlar, com o título Casa nova, sem mudar de casa e uma sala com sanca iluminada" loading="lazy">
-            </figure>
+          <article class="projeto projeto--destaque" data-entrada="subir">
+            <div class="projeto__palco">
+              <figure class="projeto__tela">
+                <div class="navegador__barra" aria-hidden="true"><span class="navegador__bolinhas"><i></i><i></i><i></i></span><span class="navegador__endereco">marlon99henrique.github.io/reforlar</span></div>
+                <img src="img/projeto-reforlar.webp" width="1280" height="800" style="--projeto-fundo: #15110F" alt="Página inicial do site da Reforlar, com o título Casa nova, sem mudar de casa sobre a foto de uma sala com sanca iluminada" loading="lazy">
+              </figure>
+              <img class="projeto__celular" src="img/projeto-reforlar-celular.webp" width="300" height="612" alt="" loading="lazy">
+            </div>
             <div class="projeto__corpo">
               <h3>Site da Reforlar</h3>
               <p class="projeto__ramo">Reformas de casa: pintura, elétrica e gesso</p>
@@ -516,7 +529,7 @@
     <!-- ===== FIM: PROJETOS ===== -->
 
     <!-- ===== SEÇÃO: SOBRE ===== -->
-    <section class="secao secao--branca" id="sobre">
+    <section class="secao" id="sobre">
       <div class="container">
         <div class="sobre__grade">
           <figure class="sobre__retrato" data-entrada="subir">
@@ -527,6 +540,7 @@
             </figcaption>
           </figure>
           <div class="sobre__texto">
+            <div class="rotulo" data-entrada="subir"><span>07</span>Quem faz</div>
             <h2 data-entrada="mascara">Quem está por trás</h2>
             <p class="sobre__lead">Sou Marlon Henrique. Antes de trabalhar com tecnologia, passei anos no varejo de celulares.</p>
             <p>Comecei como funcionário, me tornei sócio e cheguei a montar minha própria loja. Conheço de perto a rotina de quem atende clientes, prepara orçamentos, controla estoque, negocia com fornecedores e fecha o caixa. Já estive do outro lado do balcão e sei como o excesso de tarefas pode consumir o tempo de quem empreende.</p>
@@ -542,8 +556,9 @@
     <!-- ===== FIM: SOBRE ===== -->
 
     <!-- ===== SEÇÃO: PERGUNTAS ===== -->
-    <section class="secao" id="perguntas">
+    <section class="secao secao--branca" id="perguntas">
       <div class="container">
+        <div class="rotulo" data-entrada="subir"><span>08</span>Dúvidas</div>
         <h2 data-entrada="mascara">Perguntas frequentes</h2>
         <div class="perguntas__lista" data-entrada="subir">
           <details>
@@ -580,11 +595,12 @@
     <!-- ===== FIM: PERGUNTAS ===== -->
 
     <!-- ===== SEÇÃO: CONTATO ===== -->
-    <section class="secao secao--escura" id="contato">
+    <section class="secao secao--escura secao--noite" id="contato">
       <div class="container">
         <svg class="linha-planta linha-planta--esquerda" viewBox="0 0 200 120" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path data-linha d="M0 20 H60 V100" fill="none" stroke="currentColor" stroke-width="1" vector-effect="non-scaling-stroke"/><rect x="57.5" y="97.5" width="5" height="5" fill="#315EF7"/></svg>
         <div class="contato__grade">
           <div class="contato__texto">
+            <div class="rotulo" data-entrada="subir"><span>09</span>Contato</div>
             <h2 data-entrada="mascara">Solicitar orçamento</h2>
             <p class="texto-destaque">Conte rapidinho sobre a sua empresa. O formulário abre o WhatsApp com a mensagem já escrita e você só aperta enviar.</p>
             <p>O orçamento é sem compromisso.</p>
@@ -639,6 +655,7 @@
       </ul>
     </div>
     <div class="container">
+      <p class="rodape__marca" aria-hidden="true">Upgrade Lab</p>
       <p class="rodape__final">© <span data-ano>2026</span> Upgrade Lab</p>
     </div>
   </footer>
