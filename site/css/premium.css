@@ -44,7 +44,7 @@ h2 { text-wrap: balance; }
 
 /* ---------- Cabeçalho de vidro escuro ---------- */
 .topo {
-  background: rgba(10, 15, 29, 0.8);
+  background: rgba(10, 15, 29, 0.94);
   -webkit-backdrop-filter: saturate(160%) blur(16px);
   backdrop-filter: saturate(160%) blur(16px);
   border-bottom: 1px solid rgba(255, 255, 255, 0.07);
