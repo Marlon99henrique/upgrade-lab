@@ -389,3 +389,4 @@ Total no celular: **1,45 s** depois do tempo 0 (1,60 s depois do `DOMContentLoad
 
 ## Mudanças
 - 2026-12-12: o site da Upgrade Lab também segue a regra do protótipo. Pode ter fotos, depoimentos e números de exemplo atrás de `modo: "prototipo"`. Fica 100% real quando o Marlon comprar o domínio.
+- 2026-12-16: versão premium (prévia, no ramo `site-premium`). Novo arquivo `css/premium.css`, carregado depois de `telas.css`. Novas cores de apoio: noite `#0A0F1D`, noite clara `#111A30`, azul brilho `#5B7FFF`. Topo escuro em tela cheia, começando por trás do cabeçalho de vidro escuro, com grade de planta, brilho azul que segue o mouse e as telas recuando ao rolar (computador). Seções com rótulo numerado (01 a 09). Serviços, Projetos e Contato em fundo noite; cartões de Serviços com captura real de cada exemplo; Reforlar em destaque com o celular por cima. Botões em pílula com brilho. Rodapé com a marca grande em degradê.

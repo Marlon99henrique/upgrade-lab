@@ -70,3 +70,10 @@ linha nesta tabela.
 | `ondalta-produto-suporte-800.webp` | Ondalta (site de exemplo): produto Suporte Haste | Darius Cotoi | https://unsplash.com/photos/PziyxpG_D7c |
 | `ondalta-produto-cabo-400.webp` | Ondalta (site de exemplo): produto Cabo Palco | Ksenia Pixelesse | https://unsplash.com/photos/oPRd3ID4aUw |
 | `ondalta-produto-cabo-800.webp` | Ondalta (site de exemplo): produto Cabo Palco | Ksenia Pixelesse | https://unsplash.com/photos/oPRd3ID4aUw |
+
+## Capturas de tela
+
+Os arquivos em `site/img/capturas/` são capturas de tela dos sites de exemplo
+(feitos pela Upgrade Lab), usados nos cartões de Serviços. As fotos que aparecem
+neles são as mesmas da tabela acima. As imagens `projeto-reforlar.webp` e
+`projeto-reforlar-celular.webp` são capturas do site da Reforlar.

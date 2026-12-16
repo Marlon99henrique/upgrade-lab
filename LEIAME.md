@@ -14,6 +14,7 @@ site/                        ← o site. SÓ ESTA PASTA vai para a internet.
   css/cores-e-fontes.css     ← cores, letra e espaços (a "cara" do site)
   css/estilo.css             ← o visual das seções
   css/telas.css              ← as telas de exemplo do topo e do simulador
+  css/premium.css            ← o acabamento premium: topo escuro em tela cheia, vidro, brilhos, cartões
   css/movimento.css          ← as animações
   js/config.js               ← número do WhatsApp, mensagens, chave liga/desliga
   js/whatsapp.js             ← monta os links do WhatsApp
@@ -208,4 +209,6 @@ Avisos:
 
 As fotos dos sites de exemplo são do Unsplash (uso livre). A lista de cada foto, com o autor e a página de origem, está em [`docs/creditos-imagens.md`](docs/creditos-imagens.md). Toda foto nova precisa de uma linha nessa lista.
 
-A sua foto (`site/img/foto.webp`) e as imagens dos projetos (`projeto-reforlar.webp`, `projeto-portfolio-marlon.webp`) são suas.
+A sua foto (`site/img/foto.webp`) e as imagens dos projetos (`projeto-reforlar.webp`, `projeto-reforlar-celular.webp`, `projeto-portfolio-marlon.webp`) são suas.
+
+As imagens em `site/img/capturas/` (`prumo.webp`, `talude.webp`, `ondalta.webp`) são capturas de tela dos três sites de exemplo, usadas nos cartões de Serviços. Se mudar um exemplo, tire a captura de novo (960 × 577, formato webp).
