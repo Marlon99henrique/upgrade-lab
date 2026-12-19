@@ -1079,6 +1079,15 @@ class TestLaboratorio(unittest.TestCase):
             self.assertIn(cor.lower(), self.html.lower(), cor)
         self.assertNotIn('id="pal"', self.html)
 
+    def test_topo_e_abertura(self):
+        for termo in ("Solicitar diagnóstico", "Como funciona", 'href="#automacao"', "ENGENHARIA DIGITAL &amp; AUTOMAÇÃO",
+                      "Tecnologia sob medida para escalar as vendas e a operação da sua empresa.",
+                      "Iniciar projeto no WhatsApp", "Ver projetos no ar", 'href="#projetos"',
+                      "Projetos 100% personalizados", "Atendimento automatizado 24/7",
+                      "Arquitetura preparada para escalar", 'id="menubtn"'):
+            self.assertIn(termo, self.html, termo)
+        self.assertLess(self.html.index('<footer'), self.html.index('id="fx"'))
+
     def test_so_projetos_reais(self):
         self.assertNotIn("R$", self.html)
         for termo in ("Upgrade Lab", "Reforlar", "https://marlon99henrique.github.io/reforlar/"):
@@ -1116,7 +1125,7 @@ class TestCidade3D(unittest.TestCase):
 class TestPrototipos(unittest.TestCase):
     """Toda versão feita fica guardada em site/prototipos/, fora do Google."""
 
-    VERSOES = ["laboratorio-azul", "laboratorio-grafite", "cidade", "laboratorio-3d", "fliperama", "rpg", "site-anterior"]
+    VERSOES = ["laboratorio-ambar", "laboratorio-azul", "laboratorio-grafite", "cidade", "laboratorio-3d", "fliperama", "rpg", "site-anterior"]
 
     def test_cada_versao_guardada(self):
         indice = ler("prototipos/index.html")

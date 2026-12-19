@@ -206,6 +206,9 @@ As imagens em `site/img/capturas/` (`prumo.webp`, `talude.webp`, `ondalta.webp`)
 
 ## Página inicial: laboratório de tecnologia 3D (dez/2026)
 
+- Topo: logo com "LAB" em âmbar, menu Soluções · Como funciona (vai para a etapa de automação) · Ecossistema · Projetos, botão "Solicitar diagnóstico" para o WhatsApp; no celular o menu vira um botão de três traços. O botão Efeitos fica no rodapé.
+- Abertura (Etapa 01): selo "Engenharia digital & automação", título "Tecnologia sob medida para escalar as vendas e a operação da sua empresa.", botões "Iniciar projeto no WhatsApp" e "Ver projetos no ar" e três micro-dados.
+
 - Paleta obsidiana e âmbar: fundos #0E1113, #181C20 e #22272D, âmbar #E5A93C como assinatura (botões, indicadores, anéis, logo), azul gelo #38BDF8 só em dados e status, texto #F3F4F6 e #9CA3AF, bordas #2E343B.
 
 - `site/index.html` é um laboratório escuro e cinematográfico em 7 etapas (entrada, sites, IA, automação, ecossistema, projetos, contato). A câmera 3D acompanha a rolagem; não há botão para avançar. Os textos ficam em painéis por cima e funcionam sem o 3D.
@@ -215,6 +218,6 @@ As imagens em `site/img/capturas/` (`prumo.webp`, `talude.webp`, `ondalta.webp`)
 
 ## Protótipos
 
-- `site/prototipos/` guarda toda versão já feita, com `noindex`, e tem uma página índice em `/prototipos/`: `laboratorio-azul/` (laboratório na paleta azul, foi a inicial antes do âmbar), `laboratorio-grafite/` (laboratório na paleta grafite e verde-lima), `cidade/` (cidade 3D com carro), `laboratorio-3d/` (jogo 3D do laboratório), `fliperama/`, `rpg/` e `site-anterior/` (site premium só de sites).
-- Ramos de reserva: `backup-site-premium-2026-12-18` (antes do laboratório) `backup-laboratorio-3d-2026-12-19` (antes da cidade) `backup-cidade-3d-2026-12-19` (antes do laboratório de tecnologia) e `backup-laboratorio-azul-2026-12-19` (antes do âmbar).
+- `site/prototipos/` guarda toda versão já feita, com `noindex`, e tem uma página índice em `/prototipos/`: `laboratorio-ambar/` (âmbar com a abertura antiga), `laboratorio-azul/` (laboratório na paleta azul, foi a inicial antes do âmbar), `laboratorio-grafite/` (laboratório na paleta grafite e verde-lima), `cidade/` (cidade 3D com carro), `laboratorio-3d/` (jogo 3D do laboratório), `fliperama/`, `rpg/` e `site-anterior/` (site premium só de sites).
+- Ramos de reserva: `backup-site-premium-2026-12-18` (antes do laboratório) `backup-laboratorio-3d-2026-12-19` (antes da cidade) `backup-cidade-3d-2026-12-19` (antes do laboratório de tecnologia) `backup-laboratorio-azul-2026-12-19` (antes do âmbar) e `backup-laboratorio-ambar-2026-12-19` (antes do novo topo).
 - Os testes do site premium leem a cópia em protótipos (`ANTERIOR` em `testes/test_site.py`); a página inicial fica em `TestLaboratorio`, a cidade em `TestCidade3D` e os protótipos em `TestPrototipos`.

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Upgrade Lab | Seu laboratório de tecnologia</title>
-<meta name="description" content="Upgrade Lab, seu laboratório de tecnologia. Sites profissionais, agentes de IA para WhatsApp, chatbots e automações para empresas que querem evoluir.">
+<meta name="description" content="Tecnologia sob medida para escalar as vendas e a operação da sua empresa: sites de alta conversão, agentes de IA para WhatsApp e automações personalizadas.">
 <link rel="canonical" href="https://marlon99henrique.github.io/upgrade-lab/">
 <meta name="theme-color" content="#0E1113">
 <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
@@ -14,7 +14,7 @@
 <meta property="og:locale" content="pt_BR">
 <meta property="og:site_name" content="Upgrade Lab">
 <meta property="og:title" content="Upgrade Lab | Seu laboratório de tecnologia">
-<meta property="og:description" content="Upgrade Lab, seu laboratório de tecnologia. Sites profissionais, agentes de IA para WhatsApp, chatbots e automações para empresas que querem evoluir.">
+<meta property="og:description" content="Tecnologia sob medida para escalar as vendas e a operação da sua empresa: sites de alta conversão, agentes de IA para WhatsApp e automações personalizadas.">
 <meta property="og:url" content="https://marlon99henrique.github.io/upgrade-lab/">
 <meta property="og:image" content="https://marlon99henrique.github.io/upgrade-lab/img/og-image.png">
 <meta property="og:image:width" content="1200">
@@ -95,10 +95,10 @@ main{position:relative;z-index:2}
 .svc li:before{content:"";width:6px;height:6px;border-radius:1px;background:var(--lime)}
 .row{display:flex;gap:12px;flex-wrap:wrap;margin-top:6px}
 .hero{min-height:150vh}
-.hero .panel{background:none;border:0;backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:none;padding:0;top:24vh;margin-top:26vh}
-.hero h1{font-size:clamp(52px,9vw,112px);letter-spacing:-.04em}
+.hero .panel{width:min(640px,100%);background:none;border:0;backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:none;padding:0;top:24vh;margin-top:26vh}
+.hero h1{font-size:clamp(34px,4.3vw,60px);letter-spacing:-.03em;max-width:17ch}
 .hero .sub{font-family:var(--head);font-size:clamp(22px,3vw,32px);color:var(--lime);font-weight:500}
-.hero p{font-size:18px;max-width:34ch}
+.hero p{font-size:18px;max-width:46ch}
 .scrollcue{margin-top:28px;display:flex;align-items:center;gap:12px;color:var(--mute);font-size:14px}
 .scrollcue i{width:22px;height:34px;border:1px solid var(--mute);border-radius:12px;position:relative}
 .scrollcue i:after{content:"";position:absolute;left:50%;top:7px;width:3px;height:7px;margin-left:-1.5px;border-radius:2px;background:var(--cyan);animation:cue 1.6s ease-in-out infinite}
@@ -126,12 +126,33 @@ footer a{color:var(--ice)}
  .r .panel{margin-left:0}
  .panel h2{font-size:28px}.panel p{font-size:15.5px}
  .hero{min-height:130svh}
- .hero .panel{bottom:auto;top:16svh;margin:16svh 0 0;align-self:flex-start}
+ .hero{justify-content:flex-start}.hero .panel{position:relative;bottom:auto;top:auto;margin:36svh 0 0;align-self:flex-start;gap:12px;padding:18px;background:rgba(14,17,19,.74);border:1px solid var(--line);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+ .hero h1{font-size:27px}.hero p.lead{font-size:15.5px}.hero .row .btn{flex:1 1 100%}.scrollcue{display:none}
  .card{grid-template-columns:110px minmax(0,1fr);gap:12px}
  .card p{display:none}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.scrollcue i:after{animation:none}}
 .note{font-size:12.5px;color:var(--mute)}
+
+.logo span i{color:var(--lime)}
+.diag{font:500 14px Inter,sans-serif;color:var(--ice);text-decoration:none;background:var(--bg2);border:1px solid var(--lime);border-radius:999px;min-height:40px;padding:0 16px;display:inline-flex;align-items:center;white-space:nowrap;transition:background .25s,color .25s}
+.diag:hover{background:var(--lime);color:var(--bg)}
+.menubtn{display:none;width:44px;height:40px;border-radius:12px;border:1px solid var(--line);background:var(--bg2);cursor:pointer;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:0}
+.menubtn i{display:block;width:18px;height:1.5px;background:var(--ice);transition:transform .25s,opacity .25s}
+.menubtn[aria-expanded=true] i:nth-child(1){transform:translateY(5.5px) rotate(45deg)}.menubtn[aria-expanded=true] i:nth-child(2){opacity:0}.menubtn[aria-expanded=true] i:nth-child(3){transform:translateY(-5.5px) rotate(-45deg)}
+@media(max-width:900px){.menubtn{display:inline-flex}
+ nav#menu{display:none;position:absolute;top:calc(100% - 4px);right:clamp(16px,4vw,40px);flex-direction:column;gap:0;min-width:220px;background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:6px;box-shadow:0 20px 50px rgba(0,0,0,.5)}
+ nav#menu.open{display:flex}nav#menu a{padding:12px 14px;border-radius:10px;color:var(--ice)}nav#menu a:hover{background:var(--surf)}}
+@media(max-width:420px){.diag{padding:0 12px;font-size:13px}header{gap:8px}}
+.badge{display:inline-flex;align-items:center;gap:10px;align-self:start;font:600 12px Inter,sans-serif;letter-spacing:.14em;color:var(--mute);padding:7px 12px;border:1px solid var(--line);border-radius:999px;background:rgba(24,28,32,.6)}
+.badge i{width:7px;height:7px;border-radius:50%;background:var(--lime);box-shadow:0 0 0 0 rgba(229,169,60,.6);animation:pulse 2s ease-out infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(229,169,60,.55)}70%{box-shadow:0 0 0 9px rgba(229,169,60,0)}100%{box-shadow:0 0 0 0 rgba(229,169,60,0)}}
+.btn.sec{background:var(--bg2)}
+.proof{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--mute)}
+.proof li{display:flex;align-items:center;gap:7px}
+.proof li:before{content:"";width:9px;height:5px;border-left:1.6px solid var(--lime);border-bottom:1.6px solid var(--lime);transform:translateY(-2px) rotate(-45deg)}
+footer .fxbtn{min-height:36px}
+@media(prefers-reduced-motion:reduce){.badge i{animation:none}}
 </style>
 </head>
 <body>
@@ -142,8 +163,9 @@ footer a{color:var(--ice)}
 
 <header>
   <a class="logo" href="#inicio" aria-label="Upgrade Lab, início"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="0" y="18" width="11" height="22" fill="#F3F4F6"/><rect x="14" y="29" width="11" height="11" fill="#F3F4F6"/><polygon points="28,6 39,0 39,40 28,40" fill="#E5A93C"/></svg><span><b>UPGRADE</b> <i>LAB</i></span></a>
-  <nav aria-label="Seções"><a href="#web">Soluções</a><a href="#ecossistema">Ecossistema</a><a href="#projetos">Projetos</a><a href="#contato">Contato</a></nav>
-  <button class="fxbtn" id="fx" type="button" aria-live="polite">Efeitos: <b id="fxName">completos</b></button>
+  <nav id="menu" aria-label="Seções"><a href="#web">Soluções</a><a href="#automacao">Como funciona</a><a href="#ecossistema">Ecossistema</a><a href="#projetos">Projetos</a></nav>
+  <a class="diag" data-wa="quero solicitar um diagnóstico." href="#" target="_blank" rel="noopener">Solicitar diagnóstico</a>
+  <button class="menubtn" id="menubtn" type="button" aria-expanded="false" aria-controls="menu" aria-label="Abrir menu"><i></i><i></i><i></i></button>
 </header>
 
 <nav class="rail" id="rail" aria-label="Progresso da experiência"></nav>
@@ -151,14 +173,14 @@ footer a{color:var(--ice)}
 <main>
   <section class="stage hero" id="inicio" data-k="0">
     <div class="panel">
-      <span class="step rv">Etapa 01 · Entrada no laboratório</span>
-      <h1 class="rv">Upgrade Lab</h1>
-      <p class="sub rv">Seu laboratório de tecnologia.</p>
-      <p class="rv">Desenvolvemos soluções digitais para empresas que querem evoluir.</p>
+      <span class="badge rv"><i></i>ENGENHARIA DIGITAL &amp; AUTOMAÇÃO</span>
+      <h1 class="rv">Tecnologia sob medida para escalar as vendas e a operação da sua empresa.</h1>
+      <p class="lead rv">Desenvolvemos sites de alta conversão, agentes de inteligência artificial para WhatsApp e automações personalizadas que trabalham 24 horas por dia pelo seu negócio.</p>
       <div class="row rv">
-        <a class="btn pri" href="#web">Conhecer soluções</a>
-        <a class="btn sec" data-wa="quero conhecer as soluções." href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.6a2.8 2.8 0 0 0 1.8-1.3 2.3 2.3 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3Z"/></svg>Falar no WhatsApp</a>
+        <a class="btn pri" data-wa="quero iniciar um projeto." href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.6a2.8 2.8 0 0 0 1.8-1.3 2.3 2.3 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3Z"/></svg>Iniciar projeto no WhatsApp</a>
+        <a class="btn sec" href="#projetos">Ver projetos no ar</a>
       </div>
+      <ul class="proof rv"><li>Projetos 100% personalizados</li><li>Atendimento automatizado 24/7</li><li>Arquitetura preparada para escalar</li></ul>
       <div class="scrollcue rv"><i></i>Role para entrar no laboratório</div>
     </div>
   </section>
@@ -222,7 +244,7 @@ footer a{color:var(--ice)}
     </div>
   </section>
 </main>
-<footer><span>Upgrade Lab · Seu laboratório de tecnologia.</span><span><a href="privacidade.html" target="_blank" rel="noopener">Política de privacidade</a> · <a href="termos.html" target="_blank" rel="noopener">Termos de uso</a></span></footer>
+<footer><span>Upgrade Lab · Seu laboratório de tecnologia.</span><button class="fxbtn" id="fx" type="button" aria-live="polite">Efeitos: <b id="fxName">completos</b></button><span><a href="privacidade.html" target="_blank" rel="noopener">Política de privacidade</a> · <a href="termos.html" target="_blank" rel="noopener">Termos de uso</a></span></footer>
 
 <script src="js/vendor/gsap.min.js"></script>
 <script src="js/vendor/ScrollTrigger.min.js"></script>
@@ -231,6 +253,7 @@ footer a{color:var(--ice)}
 {
 const $=id=>document.getElementById(id);
 const WA='https://wa.me/5561981788041?text=';
+{const mb=$('menubtn'),mn=$('menu');mb.onclick=()=>{const o=mn.classList.toggle('open');mb.setAttribute('aria-expanded',o);mb.setAttribute('aria-label',o?'Fechar menu':'Abrir menu')};mn.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{mn.classList.remove('open');mb.setAttribute('aria-expanded','false');mb.setAttribute('aria-label','Abrir menu')}))}
 document.querySelectorAll('[data-wa]').forEach(a=>a.href=WA+encodeURIComponent('Olá! Vi o site da Upgrade Lab e '+a.dataset.wa));
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const mobile=matchMedia('(pointer:coarse)').matches||innerWidth<820;
@@ -407,9 +430,9 @@ const dust=new T.Points(dG,new T.PointsMaterial({color:0x9CA3AF,size:.05,transpa
 
 /* ---------- camera path ---------- */
 const V=(x,y,z)=>new T.Vector3(x,y,z);
-const KP=[[V(0,3.4,46),V(0,4.6,30)],[V(-1.2,4.4,26.5),V(-7.4,3.6,17)],[V(5.6,5.4,11),V(0,4.6,2)],[V(1.4,4.3,-3.5),V(8,3.3,-12.5)],[V(0,12.5,-11),V(0,3.6,-26)],[V(0,4.4,-33.5),V(0,4.2,-45)],[V(3.6,9.6,-50),V(3.8,3.6,-60)]];
+const KP=[[V(-2.6,3.8,55),V(-5.2,4.8,30)],[V(-1.2,4.4,26.5),V(-7.4,3.6,17)],[V(5.6,5.4,11),V(0,4.6,2)],[V(1.4,4.3,-3.5),V(8,3.3,-12.5)],[V(0,12.5,-11),V(0,3.6,-26)],[V(0,4.4,-33.5),V(0,4.2,-45)],[V(3.6,9.6,-50),V(3.8,3.6,-60)]];
 /* phones: panel covers the lower half, so pull back and aim lower to keep each object in the top half */
-const KPm=KP.map(([p,l],i)=>[p.clone().add([V(0,1.2,10),V(1.5,1.6,5),V(3,1.4,4),V(-2.5,1.6,4),V(0,4,6),V(0,1.4,7),V(-3.6,-2.2,3)][i]),l.clone().add(i===6?V(-3.8,-2.4,0):V(0,-2.4,0))]);
+const KPm=KP.map(([p,l],i)=>[p.clone().add([V(2.6,2.8,6),V(1.5,1.6,5),V(3,1.4,4),V(-2.5,1.6,4),V(0,4,6),V(0,1.4,7),V(-3.6,-2.2,3)][i]),l.clone().add(i===6?V(-3.8,-2.4,0):i===0?V(5.2,-3.6,0):V(0,-2.4,0))]);
 const sstep=x=>x<=0?0:x>=1?1:x*x*(3-2*x);
 const camAt=(c,out,look)=>{const keys=innerWidth<innerHeight?KPm:KP;c=Math.max(0,Math.min(keys.length-1,c));const i=Math.min(keys.length-2,Math.floor(c));let f=c-i;f=sstep((f-.2)/.6);out.lerpVectors(keys[i][0],keys[i+1][0],f);look.lerpVectors(keys[i][1],keys[i+1][1],f);if(f>0&&f<1){out.y+=Math.sin(f*Math.PI)*1.2}};
 const camPos=new T.Vector3(),camLook=new T.Vector3(),tPos=new T.Vector3(),tLook=new T.Vector3();
