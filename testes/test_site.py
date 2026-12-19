@@ -1033,9 +1033,9 @@ class TestLeiame(unittest.TestCase):
             self.assertNotIn(antigo, self.texto, antigo)
 
 
-# ---------------------------------------------------------------- Jogo 3D
-class TestJogo3D(unittest.TestCase):
-    """A página inicial é o jogo 3D do laboratório (dez/2026)."""
+# ---------------------------------------------------------------- Cidade 3D
+class TestCidade3D(unittest.TestCase):
+    """A página inicial é a cidade 3D com o carro (dez/2026): rola ou dirige."""
 
     @classmethod
     def setUpClass(cls):
@@ -1053,14 +1053,17 @@ class TestJogo3D(unittest.TestCase):
             self.assertTrue((SITE / "fonts" / nome).is_file(), nome)
         self.assertTrue((SITE / "fonts" / "pixelify-sans-LICENCA-OFL.txt").is_file())
 
-    def test_tres_ofertas_e_contato(self):
-        for termo in ("Site", "Chatbot", "Agente de IA", "wa.me/5561981788041",
-                      "Olá! Vi o site da Upgrade Lab", "privacidade.html", "termos.html"):
+    def test_conteudo_sem_jogar(self):
+        """Quem não quer dirigir vê o site normal, seção por seção."""
+        ids = [a.get("id") for a in self.p.todas("section")]
+        self.assertEqual(ids, ["inicio", "site", "chatbot", "agente", "como-funciona",
+                               "trabalhos", "quem-faz", "contato"])
+        for termo in ("Chatbot", "Agente de IA", "61981788041", "(61) 98178-8041",
+                      "Olá! Vi o site da Upgrade Lab", 'href="privacidade.html"', 'href="termos.html"'):
             self.assertIn(termo, self.html, termo)
 
-    def test_tutorial(self):
-        for termo in ("Toque no chão para andar", "Role o mouse para aproximar",
-                      "Arraste para girar a câmera", "Faça pinça para aproximar"):
+    def test_modo_dirigir(self):
+        for termo in ("data-play", "Sair e rolar", 'data-k="gas"', 'data-k="left"', "Como dirigir"):
             self.assertIn(termo, self.html, termo)
 
     def test_sem_precos_inventados(self):
@@ -1074,9 +1077,29 @@ class TestJogo3D(unittest.TestCase):
         self.assertIn('property="og:image"', self.html)
         self.assertIn('<link rel="canonical" href="' + BASE + '">', self.html)
 
+
+class TestPrototipos(unittest.TestCase):
+    """Toda versão feita fica guardada em site/prototipos/, fora do Google."""
+
+    VERSOES = ["laboratorio-3d", "fliperama", "rpg", "site-anterior"]
+
+    def test_cada_versao_guardada(self):
+        indice = ler("prototipos/index.html")
+        self.assertIn('name="robots" content="noindex"', indice)
+        for nome in self.VERSOES:
+            pagina = f"prototipos/{nome}/index.html"
+            self.assertTrue((SITE / pagina).is_file(), pagina)
+            self.assertIn('name="robots" content="noindex"', ler(pagina), nome)
+            self.assertIn(f'href="{nome}/"', indice, nome)
+
+    def test_imagens_dos_jogos_existem(self):
+        for nome in self.VERSOES:
+            pasta = SITE / "prototipos" / nome
+            for ref in set(re.findall(r"(?:\.\./)+img/[\w/-]+\.webp", ler(f"prototipos/{nome}/index.html"))):
+                self.assertTrue((pasta / ref).resolve().is_file(), f"{nome}: {ref}")
+
     def test_site_anterior_guardado(self):
         self.assertTrue((SITE / ANTERIOR).is_file())
-        self.assertIn('name="robots" content="noindex"', ler(ANTERIOR))
 
 
 if __name__ == "__main__":

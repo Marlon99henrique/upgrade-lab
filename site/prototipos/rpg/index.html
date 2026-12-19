@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="../../img/favicon.svg" type="image/svg+xml">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Protótipo: Upgrade Lab RPG</title>
+<style>
+@font-face{font-family:"Pixelify Sans";src:url("../../fonts/pixelify-sans-500.woff2") format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"Pixelify Sans";src:url("../../fonts/pixelify-sans-700.woff2") format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"Manrope";src:url("../../fonts/manrope-variavel.woff2") format("woff2");font-weight:200 800;font-display:swap}
+
+:root{color-scheme:light;--blue:#315ef7;--ink:#0d1330;--ink2:#1a2250;--yel:#ffd23f;--pink:#ff4f7b;--wa:#25d366;--paper:#f4f6ff;--px:"Pixelify Sans",ui-monospace,monospace}
+:root[data-theme=dark],:root[data-theme=light]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--ink);color:#fff;font:16px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}img{max-width:100%;display:block}
+h1,h2,h3{font-family:var(--px);font-weight:700;line-height:1.05;margin:0}
+p{margin:0}
+.btn{font-family:var(--px);font-weight:700;font-size:18px;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:8px 18px;border:3px solid #000;background:var(--yel);color:var(--ink);text-decoration:none;box-shadow:4px 4px 0 #000;cursor:pointer}
+.btn:active{transform:translate(3px,3px);box-shadow:1px 1px 0 #000}
+.btn.wa{background:var(--wa)}.btn.alt{background:#fff}
+.btn.sm{font-size:15px;min-height:44px;padding:6px 12px;box-shadow:3px 3px 0 #000}
+:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
+
+/* game shell */
+.game{max-width:760px;margin:0 auto;padding:10px 10px 18px}
+.hud{display:flex;align-items:center;gap:10px;margin-bottom:10px;flex-wrap:wrap}
+.logo{display:flex;align-items:flex-end;gap:4px;font-family:var(--px);font-weight:700;font-size:19px;text-decoration:none;margin-right:auto;white-space:nowrap}
+.logo i{display:block;width:7px;background:var(--blue)}.logo span{margin-left:6px}
+.chips{display:flex;gap:6px;align-items:center;font-family:var(--px);font-size:15px;color:var(--yel)}
+.chip{width:22px;height:22px;border:2px solid var(--yel);display:grid;place-items:center}
+.chip.on{background:var(--yel)}
+.chip.on:after{content:"";width:8px;height:8px;background:var(--ink)}
+.stage{position:relative;margin:0 auto;border:4px solid #000;box-shadow:8px 8px 0 var(--blue);background:#000;touch-action:none;user-select:none;-webkit-user-select:none}
+canvas{display:block;width:100%;height:100%;image-rendering:pixelated;cursor:pointer}
+.hint{font-family:var(--px);font-size:15px;color:#aab3e8;text-align:center;margin-top:14px}
+
+/* overlays */
+.ov{position:absolute;inset:0;display:none;background:rgba(13,19,48,.88);padding:18px;overflow:auto}
+.ov.on{display:grid;place-items:center}
+.title{text-align:center;display:grid;gap:14px;justify-items:center;max-width:420px}
+.title h1{font-size:clamp(34px,9vw,58px);color:var(--yel);text-shadow:4px 4px 0 #000}
+.title p{font-size:16px;opacity:.9}
+.title .row{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+.blink{animation:blink 1.1s steps(1) infinite;font-family:var(--px);color:var(--pink)}
+@keyframes blink{50%{opacity:0}}
+
+/* dialog */
+.dlg{position:absolute;left:8px;right:8px;bottom:8px;max-height:calc(100% - 16px);overflow:auto;display:none;background:#fff;color:var(--ink);border:4px solid #000;box-shadow:0 0 0 3px var(--yel);padding:14px 16px 12px}
+.dlg.on{display:block}
+.who{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.who canvas{width:40px;height:40px;flex:none;background:var(--paper);border:2px solid var(--ink)}
+.who b{font-family:var(--px);font-size:20px}
+.body{font-size:16px;display:grid;gap:8px}
+.body ul{margin:0;padding-left:20px;display:grid;gap:4px}
+.body a{color:var(--blue);font-weight:700}
+.dnav{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:12px}
+.dnav small{font-family:var(--px);font-size:14px;opacity:.6}
+.dnav .btn{font-size:16px;min-height:44px;padding:4px 14px;box-shadow:3px 3px 0 #000}
+
+/* mini whatsapp */
+.wa-box{border:3px solid var(--ink);background:#e7ddd3}
+.wa-top{background:#075e54;color:#fff;font-size:14px;padding:6px 10px}
+.wa-chat{height:170px;overflow-y:auto;padding:8px;display:flex;flex-direction:column;gap:6px}
+.m{max-width:86%;padding:6px 9px;border-radius:8px;font-size:14px;line-height:1.35}
+.m.in{background:#fff;align-self:flex-start}.m.out{background:#d9fdd3;align-self:flex-end}
+.wa-q{display:flex;flex-wrap:wrap;gap:6px;padding:8px;background:#f2f2f2;border-top:2px solid var(--ink)}
+.wa-q button{font:600 14px Manrope,sans-serif;min-height:40px;padding:4px 10px;border:2px solid var(--ink);border-radius:18px;background:#fff;color:var(--ink);cursor:pointer}
+.wa-q button:disabled{opacity:.5}
+
+/* pad */
+.pad{display:none;justify-content:space-between;align-items:center;margin-top:16px;padding:0 6px}
+.pad.on{display:flex}
+.dpad{display:grid;grid-template-columns:repeat(3,58px);grid-template-rows:repeat(3,58px);gap:4px}
+.dpad button,.abtn{border:3px solid #000;background:var(--ink2);color:#fff;font-family:var(--px);font-size:22px;cursor:pointer;touch-action:none}
+.dpad button:active,.abtn:active,.dpad button.hold{background:var(--blue)}
+.dpad [data-d=u]{grid-column:2;grid-row:1}.dpad [data-d=l]{grid-column:1;grid-row:2}.dpad [data-d=r]{grid-column:3;grid-row:2}.dpad [data-d=d]{grid-column:2;grid-row:3}
+.abtn{width:84px;height:84px;border-radius:50%;background:var(--pink);color:#000;font-size:28px}
+.abtn small{display:block;font-size:13px}
+
+/* text mode */
+.skip{background:var(--paper);color:var(--ink);padding:64px 0}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+.skip h2{font-size:clamp(30px,5vw,46px);margin-bottom:12px}
+.skip .lead{font-size:18px;max-width:60ch;margin-bottom:32px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.box{background:#fff;border:3px solid var(--ink);box-shadow:5px 5px 0 var(--ink);padding:20px;display:grid;gap:10px;align-content:start}
+.box h3{font-size:24px}
+.box ul{margin:0;padding-left:18px;display:grid;gap:4px;font-size:15px}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:14px}
+.steps div{border:3px solid var(--ink);padding:12px 14px;background:#fff}
+.steps b{font-family:var(--px);font-size:18px;display:block}
+.steps span{font-size:15px}
+.sec{margin-top:56px}
+.works{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:14px}
+.works a{background:#fff;border:3px solid var(--ink);text-decoration:none;display:grid}
+.works img{aspect-ratio:16/10;object-fit:cover;border-bottom:3px solid var(--ink);width:100%}
+.works div{padding:10px 12px;font-size:14px}
+.works b{font-family:var(--px);font-size:18px;display:block}
+.about{display:grid;grid-template-columns:200px minmax(0,1fr);gap:24px;align-items:start;margin-top:14px}
+.about img{border:3px solid var(--ink);box-shadow:5px 5px 0 var(--blue)}
+.about p{margin-bottom:10px;max-width:62ch}
+.fine{font-size:14px;opacity:.7;margin-top:10px}
+.end{background:var(--blue);padding:56px 0;text-align:center}
+.end h2{font-size:clamp(30px,5vw,46px);margin-bottom:12px}
+.end p{margin-bottom:22px}
+footer{background:#000;color:#aab3e8;padding:26px 0;font-size:14px;text-align:center}
+@media(max-width:800px){.grid3,.steps{grid-template-columns:1fr}.works{grid-template-columns:repeat(2,minmax(0,1fr))}.about{grid-template-columns:1fr}.about img{max-width:200px}}
+
+.toast{position:fixed;left:50%;top:14px;transform:translate(-50%,-160%);z-index:30;background:var(--yel);color:var(--ink);border:3px solid #000;box-shadow:4px 4px 0 #000;padding:8px 14px;font-family:var(--px);font-size:17px;transition:transform .25s;max-width:calc(100% - 24px);text-align:center}
+.toast.on{transform:translate(-50%,0)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<div class="game">
+  <div class="hud">
+    <a class="logo" href="#conteudo" aria-label="Upgrade Lab"><i style="height:9px"></i><i style="height:14px"></i><i style="height:21px"></i><span>UPGRADE LAB</span></a>
+    <div class="chips" aria-label="Chips de upgrade"><span>Chips</span><span class="chip" id="c0"></span><span class="chip" id="c1"></span><span class="chip" id="c2"></span></div>
+    <a class="btn sm alt" href="#conteudo">Ver sem jogar</a>
+    <a class="btn sm wa" id="waHud" href="#" target="_blank" rel="noopener">WhatsApp</a>
+  </div>
+
+  <div class="stage" id="stage">
+    <canvas id="cv" aria-label="Laboratório da Upgrade Lab. Ande até as estações para conhecer cada serviço."></canvas>
+
+    <div class="ov on" id="intro">
+      <div class="title">
+        <span class="blink">▶ aperte start</span>
+        <h1>Upgrade Lab: o jogo</h1>
+        <p>Explore o laboratório, descubra o que um site, um chatbot e um agente de IA fazem pelo seu negócio e junte os 3 chips para abrir a porta.</p>
+        <div class="row"><button class="btn" id="play" type="button">Jogar ▶</button><a class="btn alt" href="#conteudo">Ver sem jogar</a></div>
+      </div>
+    </div>
+
+    <div class="ov" id="win">
+      <div class="title">
+        <span class="blink">fase concluída</span>
+        <h1>Porta aberta!</h1>
+        <p>Você conheceu o site, o chatbot e o agente de IA. Agora conte sobre o seu negócio: o orçamento é sem compromisso.</p>
+        <div class="row"><a class="btn wa" id="waWin" href="#" target="_blank" rel="noopener">Chamar no WhatsApp ▶</a><button class="btn alt" id="again" type="button">Jogar de novo</button></div>
+      </div>
+    </div>
+
+    <div class="dlg" id="dlg" role="dialog" aria-live="polite" aria-labelledby="dwho">
+      <div class="who"><canvas id="dface" width="12" height="12"></canvas><b id="dwho"></b></div>
+      <div class="body" id="dbody"></div>
+      <div class="dnav"><small id="dpage"></small><button class="btn" id="dnext" type="button">Próximo ▶</button></div>
+    </div>
+  </div>
+
+  <div class="pad" id="pad" aria-label="Controle">
+    <div class="dpad"><button data-d="u" aria-label="Cima">▲</button><button data-d="l" aria-label="Esquerda">◀</button><button data-d="r" aria-label="Direita">▶</button><button data-d="d" aria-label="Baixo">▼</button></div>
+    <button class="abtn" id="abtn" aria-label="Falar">A<small>falar</small></button>
+  </div>
+  <p class="hint" id="hint">Toque no chão para andar e toque nas estações para conversar.</p>
+</div>
+
+<div class="toast" id="toast" role="status"></div>
+
+<section class="skip" id="conteudo">
+  <div class="wrap">
+    <h2>Sem jogar: tudo o que tem no laboratório.</h2>
+    <p class="lead">A Upgrade Lab faz sites, chatbots e agentes de IA que atendem o seu cliente no WhatsApp, até quando a loja está fechada.</p>
+    <div class="grid3" id="offers"></div>
+
+    <div class="sec">
+      <h2>Como funciona.</h2>
+      <div class="steps" id="steps"></div>
+    </div>
+
+    <div class="sec">
+      <h2>Como contratar.</h2>
+      <p class="lead" style="margin-bottom:0">Você contrata como uma assinatura: uma adesão reduzida para começar e uma mensalidade fixa. A mensalidade cobre o serviço no ar, o domínio, ajustes de texto e foto, pequenas melhorias e suporte técnico. O primeiro contrato é de 12 meses e depois segue mês a mês, sem fidelidade. Os valores são passados na conversa, sem compromisso.</p>
+    </div>
+
+    <div class="sec">
+      <h2>Trabalhos.</h2>
+      <div class="works">
+        <a href="https://marlon99henrique.github.io/reforlar/" target="_blank" rel="noopener"><img src="../../img/projeto-reforlar.webp" width="1280" height="800" alt="Site da Reforlar" loading="lazy"><div><b>Reforlar</b>Cliente real, no ar</div></a>
+        <a href="https://marlon99henrique.github.io/upgrade-lab/exemplos/servicos/" target="_blank" rel="noopener"><img src="../../img/capturas/prumo.webp" width="960" height="577" alt="Site de demonstração Prumo" loading="lazy"><div><b>Prumo</b>Página única</div></a>
+        <a href="https://marlon99henrique.github.io/upgrade-lab/exemplos/arquitetura/" target="_blank" rel="noopener"><img src="../../img/capturas/talude.webp" width="960" height="577" alt="Site de demonstração Talude" loading="lazy"><div><b>Talude</b>Institucional</div></a>
+        <a href="https://marlon99henrique.github.io/upgrade-lab/exemplos/catalogo/" target="_blank" rel="noopener"><img src="../../img/capturas/ondalta.webp" width="960" height="577" alt="Site de demonstração Ondalta" loading="lazy"><div><b>Ondalta</b>Catálogo</div></a>
+      </div>
+      <p class="fine">Prumo, Talude e Ondalta são sites de demonstração criados pela Upgrade Lab. Não são clientes.</p>
+    </div>
+
+    <div class="sec">
+      <h2>Quem faz.</h2>
+      <div class="about">
+        <img src="../../img/foto.webp" width="640" height="760" alt="Marlon Henrique, fundador da Upgrade Lab" loading="lazy">
+        <div>
+          <p>Sou Marlon Henrique. Passei anos no varejo de celulares: comecei como funcionário, virei sócio e montei minha própria loja. Sei como o excesso de tarefas consome o tempo de quem empreende.</p>
+          <p>Estudo Análise e Desenvolvimento de Sistemas desde 2016 e hoje Ciência de Dados, com Python, automação e inteligência artificial. A Upgrade Lab junta essas duas coisas: tecnologia de verdade para a rotina real de um negócio.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="end">
+  <div class="wrap">
+    <h2>Vamos subir o seu negócio de nível?</h2>
+    <p>WhatsApp (61) 98178-8041. Atendemos empresas de qualquer cidade.</p>
+    <a class="btn wa" id="waEnd" href="#" target="_blank" rel="noopener">Chamar no WhatsApp ▶</a>
+  </div>
+</section>
+<footer>Upgrade Lab · Sites, chatbots e agentes de IA para WhatsApp · <a href="https://marlon99henrique.github.io/upgrade-lab/privacidade.html" target="_blank" rel="noopener">Privacidade</a> · <a href="https://marlon99henrique.github.io/upgrade-lab/termos.html" target="_blank" rel="noopener">Termos</a><br>Protótipo da Upgrade Lab.</footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const WA='https://wa.me/5561981788041?text=';
+const wa=t=>WA+encodeURIComponent('Olá! Vi o site da Upgrade Lab e '+t);
+$('waHud').href=wa('quero saber mais.');$('waWin').href=wa('joguei até o fim e quero um orçamento sem compromisso.');$('waEnd').href=wa('quero um orçamento sem compromisso.');
+
+/* ---------- content ---------- */
+const OFF=[
+{n:'Site',d:'Um site rápido e bonito que aparece no Google, passa confiança e leva o cliente direto para o seu WhatsApp.',k:['Três formatos: página única, institucional ou catálogo','Abre rápido no celular','Botão de WhatsApp com a mensagem já escrita','Pronto em até 10 dias corridos depois dos materiais'],m:'quero um site para o meu negócio.'},
+{n:'Chatbot',d:'Um robô no WhatsApp que responde as perguntas de sempre com um menu simples e passa para você quando precisa.',k:['Horário, endereço, preços e formas de pagamento','Menu de opções que o cliente toca','Recebe pedidos e agendamentos','Passa a conversa para você quando o cliente pede'],m:'quero um chatbot para o meu WhatsApp.'},
+{n:'Agente de IA',d:'Um atendente com inteligência artificial que entende o que o cliente escreve do jeito dele e resolve, de madrugada ou com a loja fechada.',k:['Entende mensagens livres, sem menu','Conhece os seus produtos, serviços e regras','Agenda, faz orçamento e tira dúvidas','Chama você quando o assunto precisa de gente'],m:'quero um agente de IA para o meu WhatsApp.'}];
+const STEPS=[['Diagnóstico','Conversamos sobre o seu negócio. Você manda logo, textos e fotos.'],['Versão beta','Uma primeira versão para você abrir no celular e no computador.'],['Testes','Conferimos telas, velocidade, links, WhatsApp e as respostas do robô.'],['Aprovação','Você pede ajustes e só seguimos quando disser que está bom.'],['No ar','Publicamos o site e ligamos o atendimento no seu WhatsApp.'],['Todo mês','Ajustes, melhorias e suporte técnico, sem você se preocupar.']];
+const ul=a=>'<ul>'+a.map(x=>`<li>${x}</li>`).join('')+'</ul>';
+$('offers').innerHTML=OFF.map(o=>`<div class="box"><h3>${o.n}</h3><p>${o.d}</p>${ul(o.k)}<a class="btn sm" href="${wa(o.m)}" target="_blank" rel="noopener">Quero o ${o.n} ▶</a></div>`).join('');
+$('steps').innerHTML=STEPS.map(([h,p],i)=>`<div><b>${i+1}. ${h}</b><span>${p}</span></div>`).join('');
+
+/* ---------- sprites ---------- */
+const PAL={k:'#0d1330',b:'#315ef7',y:'#ffd23f',w:'#ffffff',p:'#ff4f7b',g:'#25d366',s:'#f1c27d',o:'#c99a10',e:'#8fa2ff',n:'#6b4a2b'};
+const SP={
+hero:['...kkkkkk...','..kkkkkkkk..','..kssssssk..','..kskssksk..','..kssssssk..','...kssssk...','..kwwbbwwk..','.kwwwbbwwwk.','.kswwwwwwsk.','..kwwwwwwk..','..kbbkkbbk..','..kkk..kkk..'],
+heroB:['...kkkkkk...','..kkkkkkkk..','..kssssssk..','..kskssksk..','..kssssssk..','...kssssk...','..kwwbbwwk..','.kwwwbbwwwk.','.kswwwwwwsk.','..kwwwwwwk..','..kbbk.kbbk.','..kkk...kkk.'],
+marlon:['...kkkkkk...','..kkkkkkkk..','..knnnnnnk..','..kskssksk..','..kssssssk..','...kssssk...','..kyyyyyyk..','.kyyyyyyyyk.','.ksyyyyyysk.','..kyyyyyyk..','..kbbkkbbk..','..kkk..kkk..'],
+site:['............','.kkkkkkkkkk.','.kbbbbbbbbk.','.kbwwwwyybk.','.kbbbbbbbbk.','.kbwwbwwwbk.','.kbwwbbbbbk.','.kbbbbbbbbk.','.kkkkkkkkkk.','.....kk.....','...kkkkkk...','............'],
+chat:['............','..kkkkkkkk..','.kwwwwwwwwk.','.kwwkwwkwwk.','.kwwkwwkwwk.','.kwwwwwwwwk.','.kwwkkkkwwk.','.kwwwwwwwwk.','..kkkwwkkk..','....kwk.....','....kk......','............'],
+bot:['.....yy.....','.....kk.....','..kkkkkkkk..','.kbbbbbbbbk.','.kbyybbyybk.','.kbyybbyybk.','.kbbbbbbbbk.','.kbbkkkkbbk.','..kkkkkkkk..','...kbbbbk...','..kbbkkbbk..','..kk....kk..'],
+board:['kkkkkkkkkkkk','kwwwwwwwwwwk','kwbbwwyywwwk','kwwwwwwwwwwk','kwbbbbwwyywk','kwwwwwwwwwwk','kwyywbbbbwwk','kwwwwwwwwwwk','kkkkkkkkkkkk','...k....k...','...k....k...','..kk....kk..'],
+trophy:['............','.kkkkkkkkkk.','kkyyyyyyyykk','kykyyyyyykyk','kykyyyyyykyk','.kkyyyyyykk.','..kyyyyyyk..','...kkyykk...','....kyyk....','...kkkkkk...','..kyyyyyyk..','..kkkkkkkk..'],
+table:['............','............','............','kkkkkkkkkkkk','knnnnnnnnnnk','kkkkkkkkkkkk','.kn......nk.','.kn......nk.','.kn......nk.','.kn......nk.','.kk......kk.','............'],
+plant:['....gg.g....','..g.gggg.g..','.gggggggggg.','..gggkgggg..','.gggggkggg..','...gggggg...','....kkkk....','...kooook...','...kooook...','...kooook...','....kkkk....','............']
+};
+const cache={};
+const sprite=n=>{if(cache[n])return cache[n];const g=SP[n],c=document.createElement('canvas');c.width=12;c.height=12;const x=c.getContext('2d');g.forEach((r,j)=>[...r].forEach((ch,i)=>{if(PAL[ch]){x.fillStyle=PAL[ch];x.fillRect(i,j,1,1)}}));return cache[n]=c};
+
+/* ---------- map ---------- */
+const MAP=[
+'##############',
+'#S..#.LTT#..C#',
+'#...#....#...#',
+'#............#',
+'#L..........L#',
+'##.###..###.##',
+'#............#',
+'#M.....@.....#',
+'#............#',
+'##.###..###.##',
+'#P...#..#...R#',
+'#....#..#....#',
+'#A..........L#',
+'######DD######'];
+const W=MAP[0].length,H=MAP.length;
+const OBJ={S:'site',C:'chat',A:'bot',M:'marlon',P:'board',R:'trophy',T:'table',L:'plant'};
+const LABEL={S:'Site',C:'Chatbot',A:'Agente IA',M:'Marlon',P:'Como funciona',R:'Trabalhos'};
+const at=(x,y)=>x<0||y<0||x>=W||y>=H?'#':MAP[y][x];
+const free=(x,y)=>{const c=at(x,y);return c==='.'||c==='@'};
+let start;MAP.forEach((r,y)=>{const i=r.indexOf('@');if(i>=0)start={x:i,y}});
+
+/* ---------- state ---------- */
+const st={x:start.x,y:start.y,dir:'d',chips:[false,false,false],seen:{}};
+const pl={x:start.x,y:start.y,fx:start.x,fy:start.y,t:1,path:[],flip:false,step:0};
+let mode='intro',dlgObj=null,pages=[],pg=0,afterDlg=null;
+
+/* ---------- dialogs ---------- */
+const DLG={
+M:{who:'Marlon',face:'marlon',pages:()=>[
+'Oi! Eu sou o Marlon, fundador da Upgrade Lab. Bem-vindo ao laboratório.',
+'Passei anos no varejo de celulares, como funcionário, sócio e dono de loja. Sei como o atendimento consome o dia de quem empreende.',
+'Sua missão: pegue os 3 chips de upgrade nas estações <b>Site</b>, <b>Chatbot</b> e <b>Agente IA</b>. Com os três, a porta lá embaixo abre.']},
+S:{who:'Estação Site',face:'site',chip:0,pages:()=>[
+OFF[0].d,ul(OFF[0].k),
+'Veja um em cada formato: <a href="https://marlon99henrique.github.io/upgrade-lab/exemplos/servicos/" target="_blank" rel="noopener">página única</a>, <a href="https://marlon99henrique.github.io/upgrade-lab/exemplos/arquitetura/" target="_blank" rel="noopener">institucional</a> e <a href="https://marlon99henrique.github.io/upgrade-lab/exemplos/catalogo/" target="_blank" rel="noopener">catálogo</a>. São demonstrações, não clientes.']},
+C:{who:'Estação Chatbot',face:'chat',chip:1,pages:()=>[OFF[1].d,ul(OFF[1].k),'Ideal para quem responde as mesmas perguntas o dia todo.']},
+A:{who:'Agente de IA',face:'bot',chip:2,pages:()=>[
+'Bip! Eu sou um agente de IA. Atendo o seu cliente no WhatsApp, de madrugada ou com a loja fechada.',ul(OFF[2].k),
+'Faça um teste comigo. Sou o atendente de uma barbearia de exemplo, inventada para esta demonstração:<div class="wa-box"><div class="wa-top">Barbearia Navalha · 03:12</div><div class="wa-chat" id="wchat"><div class="m in">Oi! Como posso ajudar?</div></div><div class="wa-q" id="wq"></div></div>']},
+P:{who:'Painel',face:'board',pages:()=>[
+'<b>Como funciona</b>'+ul(STEPS.slice(0,3).map(([h,p])=>`<b>${h}:</b> ${p}`)),
+ul(STEPS.slice(3).map(([h,p])=>`<b>${h}:</b> ${p}`)),
+'<b>Como contratar:</b> uma adesão reduzida para começar e uma mensalidade fixa. O primeiro contrato é de 12 meses e depois segue mês a mês. Os valores são passados na conversa, sem compromisso.']},
+R:{who:'Trabalhos',face:'trophy',pages:()=>[
+'<b>Reforlar</b>, empresa de reformas, é cliente e está no ar: um site de uma página com pedido de orçamento que abre o WhatsApp pronto. <a href="https://marlon99henrique.github.io/reforlar/" target="_blank" rel="noopener">Abrir o site da Reforlar</a>.',
+'Prumo, Talude e Ondalta são demonstrações feitas pela Upgrade Lab para mostrar cada formato de site.']},
+T:{who:'Bancada',face:'table',pages:()=>['Ferramentas, cabos e um café pela metade. O laboratório trabalha.']},
+L:{who:'Planta',face:'plant',pages:()=>['Uma planta. Ela também cresce um pouco todo dia.']},
+D:{who:'Porta',face:'board',pages:()=>{const n=3-st.chips.filter(Boolean).length;return[`A porta está trancada. Faltam ${n} chip${n>1?'s':''} de upgrade.`]}}
+};
+const QA=[['Vocês abrem amanhã?','Abrimos amanhã das 9h às 19h. Quer que eu já reserve um horário?'],['Quero às 10h, corte e barba','Fechado! Reservei amanhã às 10h, corte e barba. Te mando um lembrete de manhã.'],['Onde fica?','Ficamos na Rua Exemplo, 123. Quer que eu mande a localização?'],['Falar com uma pessoa','Claro! Já avisei o dono, ele te responde assim que abrir a barbearia.']];
+const bindChat=()=>{const q=$('wq'),c=$('wchat');if(!q)return;q.innerHTML='';QA.forEach(([a,b])=>{const bt=document.createElement('button');bt.type='button';bt.textContent=a;bt.onclick=()=>{bt.disabled=true;const o=document.createElement('div');o.className='m out';o.textContent=a;c.append(o);c.scrollTop=c.scrollHeight;setTimeout(()=>{const r=document.createElement('div');r.className='m in';r.textContent=b;c.append(r);c.scrollTop=c.scrollHeight},reduce?0:700)};q.append(bt)})};
+
+const dlg=$('dlg'),dbody=$('dbody'),dface=$('dface').getContext('2d');
+const openDlg=k=>{const d=DLG[k];if(!d)return;dlgObj=k;pages=d.pages();pg=0;$('dwho').textContent=d.who;dface.clearRect(0,0,12,12);dface.drawImage(sprite(d.face),0,0);mode='dlg';dlg.classList.add('on');showPage()};
+const showPage=()=>{dbody.innerHTML=pages[pg];$('dpage').textContent=pages.length>1?`${pg+1}/${pages.length}`:'';$('dnext').textContent=pg<pages.length-1?'Próximo ▶':'Fechar';bindChat();$('dnext').focus({preventScroll:true})};
+const nextPage=()=>{if(pg<pages.length-1){pg++;showPage();return}dlg.classList.remove('on');mode='play';document.activeElement?.blur?.();const d=DLG[dlgObj];st.seen[dlgObj]=1;if(d.chip!==undefined&&!st.chips[d.chip]){st.chips[d.chip]=true;drawChips();const n=st.chips.filter(Boolean).length;toast(n===3?'3 chips! A porta abriu.':`Chip de upgrade ${n}/3`)}save()};
+$('dnext').onclick=nextPage;
+
+const drawChips=()=>st.chips.forEach((c,i)=>$('c'+i).classList.toggle('on',c));
+const tst=$('toast');let tid;const toast=t=>{tst.textContent=t;tst.classList.add('on');clearTimeout(tid);tid=setTimeout(()=>tst.classList.remove('on'),2000)};
+
+/* ---------- interaction ---------- */
+const interact=(x,y)=>{const c=at(x,y);if(c==='D'){if(st.chips.every(Boolean)){mode='win';$('win').classList.add('on')}else openDlg('D')}else if(DLG[c])openDlg(c)};
+const DIRS={u:[0,-1],d:[0,1],l:[-1,0],r:[1,0]};
+const faceTile=()=>{const[dx,dy]=DIRS[st.dir];return[st.x+dx,st.y+dy]};
+const pressA=()=>{if(mode==='dlg'){nextPage();return}if(mode!=='play')return;const[fx,fy]=faceTile();if(DLG[at(fx,fy)]||at(fx,fy)==='D'){interact(fx,fy);return}for(const k in DIRS){const[dx,dy]=DIRS[k];const c=at(st.x+dx,st.y+dy);if(DLG[c]||c==='D'){st.dir=k;interact(st.x+dx,st.y+dy);return}}};
+const stepTo=d=>{if(mode!=='play'||pl.t<1)return;st.dir=d;if(d==='l')pl.flip=true;if(d==='r')pl.flip=false;const[dx,dy]=DIRS[d];const nx=st.x+dx,ny=st.y+dy;if(free(nx,ny)){pl.path=[[nx,ny]];advance()}};
+const bfs=goals=>{const key=(x,y)=>y*W+x,prev=new Map([[key(st.x,st.y),null]]),q=[[st.x,st.y]];while(q.length){const[x,y]=q.shift();if(goals(x,y)){const p=[];let k=key(x,y);while(k!==key(st.x,st.y)){p.unshift([k%W,(k/W)|0]);k=prev.get(k)}return p}for(const[dx,dy]of Object.values(DIRS)){const nx=x+dx,ny=y+dy,k=key(nx,ny);if(free(nx,ny)&&!prev.has(k)){prev.set(k,key(x,y));q.push([nx,ny])}}}return null};
+let pending=null;
+const goTo=(tx,ty)=>{if(mode!=='play')return;const c=at(tx,ty);if(free(tx,ty)){const p=bfs((x,y)=>x===tx&&y===ty);if(p){pl.path=p;pending=null;if(pl.t>=1)advance()}return}if(DLG[c]||c==='D'){const adj=(x,y)=>Math.abs(x-tx)+Math.abs(y-ty)===1;const p=bfs(adj);if(p){pl.path=p;pending=[tx,ty];if(!p.length)finishPending();else if(pl.t>=1)advance()}}};
+const finishPending=()=>{if(!pending)return;const[tx,ty]=pending;pending=null;const dx=tx-st.x,dy=ty-st.y;st.dir=dx>0?'r':dx<0?'l':dy>0?'d':'u';if(dx)pl.flip=dx<0;interact(tx,ty)};
+const advance=()=>{const n=pl.path.shift();if(!n){finishPending();return}const dx=n[0]-st.x,dy=n[1]-st.y;st.dir=dx>0?'r':dx<0?'l':dy>0?'d':'u';if(dx)pl.flip=dx<0;pl.fx=st.x;pl.fy=st.y;st.x=n[0];st.y=n[1];pl.t=reduce?1:0;pl.step++;if(reduce)advance()};
+
+/* ---------- render ---------- */
+const cv=$('cv'),cx=cv.getContext('2d'),stage=$('stage');
+let T=32,dpr=1;
+const resize=()=>{const pad=$('pad').classList.contains('on')?250:120;const maxW=Math.min(stage.parentElement.clientWidth-28,740),maxH=Math.max(300,innerHeight-pad);T=Math.floor(Math.min(maxW/W,maxH/H));dpr=Math.min(3,devicePixelRatio||1);stage.style.width=T*W+8+'px';stage.style.height=T*H+8+'px';cv.width=T*W*dpr;cv.height=T*H*dpr;cx.setTransform(dpr,0,0,dpr,0,0);cx.imageSmoothingEnabled=false};
+const ro=new ResizeObserver(resize);ro.observe(document.body);
+const fontPx=()=>Math.max(13,Math.round(T*.42));
+let t0=performance.now();
+const frame=now=>{const dt=Math.min(.05,(now-t0)/1000);t0=now;
+if(pl.t<1){pl.t=Math.min(1,pl.t+dt*7);if(pl.t>=1)advance()}
+const px=(pl.fx+(st.x-pl.fx)*pl.t),py=(pl.fy+(st.y-pl.fy)*pl.t);
+if(pl.t>=1){pl.fx=st.x;pl.fy=st.y}
+cx.clearRect(0,0,W*T,H*T);
+for(let y=0;y<H;y++)for(let x=0;x<W;x++){const c=MAP[y][x];
+ if(c==='#'){cx.fillStyle='#1a2250';cx.fillRect(x*T,y*T,T,T);if(at(x,y+1)!=='#'&&at(x,y+1)!=='D'){cx.fillStyle='#2d3a80';cx.fillRect(x*T,y*T+T*.55,T,T*.45);cx.fillStyle='#315ef7';cx.fillRect(x*T,y*T+T*.55,T,Math.max(2,T*.08))}}
+ else if(c==='D'){const open=st.chips.every(Boolean);cx.fillStyle=open?'#ffd23f':'#5a2a3a';cx.fillRect(x*T,y*T,T,T);cx.fillStyle='#0d1330';cx.fillRect(x*T+(x===6?T-3:0),y*T,3,T);if(!open){cx.fillStyle='#ffd23f';cx.fillRect(x*T+(x===6?T*.7:T*.15),y*T+T*.4,T*.15,T*.2)}}
+ else{cx.fillStyle=(x+y)%2?'#e8ecff':'#dde3fb';cx.fillRect(x*T,y*T,T,T)}}
+/* objects */
+const bob=reduce?0:Math.sin(now/300)*T*.06;
+for(let y=0;y<H;y++)for(let x=0;x<W;x++){const c=MAP[y][x];if(!OBJ[c])continue;
+ cx.fillStyle='rgba(13,19,48,.18)';cx.fillRect(x*T+T*.12,y*T+T*.82,T*.76,T*.14);
+ cx.drawImage(sprite(OBJ[c]),x*T,y*T+(c==='M'?bob*.4:0),T,T);
+ if(LABEL[c]){const f=fontPx();cx.font=`700 ${f}px "Pixelify Sans",monospace`;const tw=cx.measureText(LABEL[c]).width+10;let lx=x*T+T/2-tw/2;lx=Math.max(2,Math.min(W*T-tw-2,lx));const ly=y*T-f-4<2?y*T+T+2:y*T-f-4;cx.fillStyle='#0d1330';cx.fillRect(lx,ly,tw,f+4);cx.fillStyle=st.seen[c]?'#aab3e8':'#ffd23f';cx.fillText(LABEL[c],lx+5,ly+f-1)}
+ if(!st.seen[c]&&'SCAMPR'.includes(c)){const f=fontPx();cx.font=`700 ${f+4}px "Pixelify Sans",monospace`;cx.fillStyle='#ff4f7b';cx.fillText('!',x*T+T-6,y*T+T*.35+bob)}}
+/* door label */
+{const f=fontPx();cx.font=`700 ${f}px "Pixelify Sans",monospace`;const lab=st.chips.every(Boolean)?'Saída: WhatsApp':'Porta';const tw=cx.measureText(lab).width+10;const lx=7*T-tw/2,ly=12*T-f-6;cx.fillStyle=st.chips.every(Boolean)?'#25d366':'#0d1330';cx.fillRect(lx,ly,tw,f+4);cx.fillStyle=st.chips.every(Boolean)?'#0d1330':'#fff';cx.fillText(lab,lx+5,ly+f-1)}
+/* target marker */
+if(pl.path.length){const[tx,ty]=pl.path[pl.path.length-1];cx.strokeStyle='#ff4f7b';cx.lineWidth=Math.max(2,T*.08);cx.strokeRect(tx*T+T*.2,ty*T+T*.2,T*.6,T*.6)}
+/* player */
+cx.fillStyle='rgba(13,19,48,.25)';cx.fillRect(px*T+T*.18,py*T+T*.84,T*.64,T*.12);
+const spr=sprite(pl.t<1&&pl.step%2?'heroB':'hero');
+const hop=pl.t<1&&!reduce?-Math.sin(pl.t*Math.PI)*T*.08:0;
+cx.save();if(pl.flip){cx.translate(px*T+T,0);cx.scale(-1,1);cx.drawImage(spr,0,py*T+hop,T,T)}else cx.drawImage(spr,px*T,py*T+hop,T,T);cx.restore();
+requestAnimationFrame(frame)};
+
+/* ---------- input ---------- */
+cv.addEventListener('pointerdown',e=>{if(mode!=='play')return;const r=cv.getBoundingClientRect();const x=Math.floor((e.clientX-r.left)/r.width*W),y=Math.floor((e.clientY-r.top)/r.height*H);goTo(x,y)});
+const KEY={ArrowUp:'u',ArrowDown:'d',ArrowLeft:'l',ArrowRight:'r',w:'u',s:'d',a:'l',d:'r',W:'u',S:'d',A:'l',D:'r'};
+addEventListener('keydown',e=>{if(e.target.closest&&e.target.closest('a,button,input'))return;if(KEY[e.key]&&mode==='play'){e.preventDefault();pl.path=[];pending=null;stepTo(KEY[e.key])}else if((e.key==='Enter'||e.key===' '||e.key==='e')&&(mode==='play'||mode==='dlg')){e.preventDefault();pressA()}});
+let hold=null;
+document.querySelectorAll('.dpad button').forEach(b=>{const d=b.dataset.d;const go=()=>{pl.path=[];pending=null;stepTo(d)};
+ b.addEventListener('pointerdown',e=>{e.preventDefault();b.classList.add('hold');go();clearInterval(hold);hold=setInterval(go,150)});
+ for(const ev of['pointerup','pointerleave','pointercancel'])b.addEventListener(ev,()=>{b.classList.remove('hold');clearInterval(hold)});
+ b.addEventListener('click',e=>{if(e.detail===0)go()})});
+$('abtn').addEventListener('click',pressA);
+if(matchMedia('(pointer:coarse)').matches)$('pad').classList.add('on'),$('hint').textContent='Toque no chão ou use o controle. Toque nas estações para conversar.';
+else $('hint').textContent='Clique no chão ou use as setas. Enter ou clique para conversar.';
+
+$('play').onclick=()=>{$('intro').classList.remove('on');mode='play';if(!st.seen.M)setTimeout(()=>goTo(1,7),reduce?0:250)};
+$('again').onclick=()=>{$('win').classList.remove('on');st.chips=[false,false,false];st.seen={};st.x=start.x;st.y=start.y;pl.fx=pl.x=start.x;pl.fy=pl.y=start.y;pl.t=1;pl.path=[];drawChips();mode='play';save()};
+
+/* ---------- keep progress across a page update ---------- */
+const save=()=>window.claude?.hot?.snapshot?.(()=>({chips:st.chips,seen:st.seen,x:st.x,y:st.y}));
+const boot=d=>{if(d&&Array.isArray(d.chips)){st.chips=d.chips;st.seen=d.seen||{};if(free(d.x,d.y)){st.x=d.x;st.y=d.y;pl.fx=d.x;pl.fy=d.y}drawChips()}};
+window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data);
+
+resize();requestAnimationFrame(frame);
+document.fonts?.ready?.then(resize);
+}
+</script>
+</body>
+</html>

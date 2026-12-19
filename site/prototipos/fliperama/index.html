@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="../../img/favicon.svg" type="image/svg+xml">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Protótipo: Upgrade Lab fliperama</title>
+<style>
+@font-face{font-family:"Pixelify Sans";src:url("../../fonts/pixelify-sans-500.woff2") format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"Pixelify Sans";src:url("../../fonts/pixelify-sans-700.woff2") format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"Manrope";src:url("../../fonts/manrope-variavel.woff2") format("woff2");font-weight:200 800;font-display:swap}
+
+:root{color-scheme:light;--blue:#315ef7;--blue2:#2448c9;--ink:#0d1330;--ink2:#1a2250;--yel:#ffd23f;--pink:#ff4f7b;--wa:#25d366;--paper:#f4f6ff;--px:"Pixelify Sans",ui-monospace,monospace}
+:root[data-theme=dark],:root[data-theme=light]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--ink);color:#fff;font:16px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+img{max-width:100%;display:block}
+h1,h2,h3{font-family:var(--px);font-weight:700;line-height:1.05;margin:0}
+h1{font-size:clamp(40px,7.2vw,76px)}
+h2{font-size:clamp(32px,5vw,52px)}
+h3{font-size:24px}
+p{margin:0}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+.tag{font-family:var(--px);font-size:15px;display:inline-flex;gap:8px;align-items:center}
+.btn{font-family:var(--px);font-weight:700;font-size:19px;display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:10px 22px;border:3px solid var(--ink);background:var(--yel);color:var(--ink);text-decoration:none;box-shadow:5px 5px 0 var(--ink);transition:transform .08s,box-shadow .08s;cursor:pointer}
+.btn:hover{transform:translate(-2px,-2px);box-shadow:7px 7px 0 var(--ink)}
+.btn:active{transform:translate(4px,4px);box-shadow:1px 1px 0 var(--ink)}
+.btn.alt{background:#fff}
+.btn.wa{background:var(--wa)}
+:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
+.px{image-rendering:pixelated;shape-rendering:crispEdges}
+
+/* HUD */
+header{position:sticky;top:0;z-index:20;background:var(--ink);border-bottom:3px solid #000}
+.hud{display:flex;align-items:center;gap:16px;height:64px}
+.logo{display:flex;align-items:flex-end;gap:10px;text-decoration:none;font-family:var(--px);font-weight:700;font-size:21px;white-space:nowrap}
+.logo i{display:block;background:var(--blue);width:8px}
+.logo span{margin-left:4px}
+nav{display:flex;gap:18px;margin-left:auto;font-family:var(--px);font-size:17px}
+nav a{text-decoration:none;opacity:.85}nav a:hover{opacity:1;color:var(--yel)}
+.xp{display:flex;align-items:center;gap:10px;font-family:var(--px);font-size:15px;color:var(--yel)}
+.xpbar{width:110px;height:14px;border:2px solid var(--yel);padding:2px}
+.xpbar b{display:block;height:100%;width:0;background:var(--yel);transition:width .3s}
+@media(max-width:900px){nav{display:none}.xp{margin-left:auto}}
+@media(max-width:420px){.xpbar{width:64px}.logo{font-size:18px}}
+
+/* hero */
+.hero{background:var(--blue);color:#fff;position:relative;overflow:hidden;border-bottom:3px solid #000}
+.hero:before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.07) 2px,transparent 2px),linear-gradient(90deg,rgba(255,255,255,.07) 2px,transparent 2px);background-size:32px 32px;pointer-events:none}
+.hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:40px;align-items:center;padding-top:56px;padding-bottom:64px}
+.hero .tag{color:var(--yel)}
+.blink{animation:blink 1.1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.hero h1{margin:18px 0 20px;text-shadow:5px 5px 0 var(--ink)}
+.hero h1 em{font-style:normal;color:var(--yel)}
+.lead{font-size:19px;max-width:34ch;margin-bottom:28px}
+.ctas{display:flex;flex-wrap:wrap;gap:16px}
+.lives{display:flex;gap:18px;flex-wrap:wrap;margin-top:30px;font-family:var(--px);font-size:16px}
+.lives span{display:flex;align-items:center;gap:8px}
+.lives svg{width:22px;height:22px}
+@media(max-width:860px){.hero .wrap{grid-template-columns:1fr;padding-top:36px}}
+
+/* console */
+.console{background:var(--ink2);border:4px solid #000;box-shadow:10px 10px 0 #000;padding:16px 16px 18px;border-radius:18px 18px 40px 18px;max-width:440px;justify-self:center;width:100%}
+.screen{background:#e7ddd3;border:4px solid #000;border-radius:6px;overflow:hidden;color:var(--ink)}
+.wabar{background:#075e54;color:#fff;display:flex;align-items:center;gap:10px;padding:10px 12px}
+.wabar .av{width:34px;height:34px;border-radius:50%;background:var(--yel);display:grid;place-items:center;flex:none}
+.wabar .av svg{width:24px;height:24px}
+.wabar b{display:block;font-size:15px}.wabar small{font-size:13px;opacity:.85}
+.chat{height:300px;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:8px;scroll-behavior:smooth}
+.msg{max-width:84%;padding:8px 11px 6px;border-radius:9px;font-size:15px;line-height:1.4;box-shadow:0 1px 0 rgba(0,0,0,.15);animation:pop .18s ease-out}
+.msg time{display:block;text-align:right;font-size:13px;opacity:.55;margin-top:2px}
+.msg.in{background:#fff;align-self:flex-start;border-top-left-radius:0}
+.msg.out{background:#d9fdd3;align-self:flex-end;border-top-right-radius:0}
+.typing{align-self:flex-start;background:#fff;border-radius:9px;padding:10px 12px;display:flex;gap:4px}
+.typing i{width:7px;height:7px;border-radius:50%;background:#999;animation:dot 1s infinite}
+.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes dot{50%{transform:translateY(-4px);background:#555}}
+@keyframes pop{from{transform:scale(.9);opacity:0}}
+.chips{display:flex;flex-wrap:wrap;gap:8px;padding:10px 12px;background:#f0f0f0;border-top:2px solid #000}
+.chips button{font:600 14px Manrope,sans-serif;min-height:40px;padding:6px 12px;border:2px solid var(--ink);background:#fff;border-radius:20px;cursor:pointer;color:var(--ink)}
+.chips button:hover{background:var(--yel)}
+.pad{display:flex;justify-content:space-between;align-items:center;margin-top:16px;color:#aab3e8;font-family:var(--px);font-size:14px}
+.dpad{width:54px;height:54px;position:relative}
+.dpad:before,.dpad:after{content:"";position:absolute;background:#000;border-radius:3px}
+.dpad:before{left:18px;top:0;width:18px;height:54px}.dpad:after{top:18px;left:0;width:54px;height:18px}
+.ab{display:flex;gap:10px}.ab span{width:30px;height:30px;border-radius:50%;background:var(--pink);border:3px solid #000;display:grid;place-items:center;color:#000;font-size:13px}
+.ab span+span{background:var(--yel);transform:translateY(-12px)}
+.note{font-size:13px;color:#aab3e8;margin-top:10px;text-align:center}
+
+/* ticker */
+.ticker{background:var(--yel);color:var(--ink);border-bottom:3px solid #000;overflow:hidden;white-space:nowrap;font-family:var(--px);font-weight:700;font-size:22px;padding:12px 0}
+.ticker div{display:inline-block;animation:tick 26s linear infinite}
+.ticker span{margin:0 22px}
+@keyframes tick{to{transform:translateX(-50%)}}
+
+/* sections */
+section{padding:88px 0}
+.head{max-width:720px;margin-bottom:40px}
+.head .tag{color:var(--yel);margin-bottom:14px}
+.head p{font-size:18px;opacity:.85;margin-top:16px}
+.light{background:var(--paper);color:var(--ink)}
+.light .head .tag{color:var(--blue)}
+.blue{background:var(--blue)}
+
+/* select */
+.roster{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.char{all:unset;box-sizing:border-box;cursor:pointer;background:var(--ink2);border:3px solid #000;box-shadow:6px 6px 0 #000;padding:20px;display:grid;gap:12px;justify-items:center;text-align:center;transition:transform .1s;position:relative}
+.char:hover{transform:translateY(-4px)}
+.char[aria-pressed=true]{background:var(--yel);color:var(--ink);outline:4px solid #fff;outline-offset:-10px}
+.char:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
+.char svg{width:96px;height:96px}
+.char h3{font-size:26px}
+.char small{font-size:15px;opacity:.8}
+.char .p1{position:absolute;top:-16px;left:50%;transform:translateX(-50%);background:var(--pink);color:#000;font-family:var(--px);font-size:14px;padding:2px 10px;border:2px solid #000;display:none}
+.char[aria-pressed=true] .p1{display:block}
+.card{margin-top:28px;background:#fff;color:var(--ink);border:3px solid #000;box-shadow:8px 8px 0 #000;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:0}
+.card>div{padding:28px}
+.card .stats{background:var(--paper);border-right:3px solid #000}
+.stat{margin-bottom:16px}
+.stat label{display:flex;justify-content:space-between;font-family:var(--px);font-size:17px;margin-bottom:6px}
+.pips{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}
+.pips i{height:16px;border:2px solid var(--ink);background:#fff}
+.pips i.on{background:var(--blue)}
+.ideal{margin-top:20px;font-size:15px}
+.ideal b{display:block;font-family:var(--px);font-size:17px;margin-bottom:4px}
+.card h3{font-size:30px;margin-bottom:8px}
+.card .desc{font-size:17px;margin-bottom:18px}
+.skills{list-style:none;padding:0;margin:0 0 24px;display:grid;gap:10px}
+.skills li{display:flex;gap:12px;align-items:flex-start}
+.skills li:before{content:"";flex:none;width:14px;height:14px;margin-top:5px;background:var(--yel);border:2px solid var(--ink)}
+.combo{margin-top:28px;display:flex;gap:18px;align-items:center;flex-wrap:wrap;border:3px dashed var(--yel);padding:18px 22px;color:var(--yel);font-family:var(--px);font-size:20px}
+.combo p{font-family:Manrope,sans-serif;color:#fff;font-size:16px;flex:1 1 300px}
+@media(max-width:760px){.roster{grid-template-columns:1fr;gap:16px}.char{grid-template-columns:72px 1fr;justify-items:start;text-align:left;padding:14px 16px}.char svg{width:72px;height:72px;grid-row:span 2}.char .p1{left:auto;right:12px;transform:none}.card{grid-template-columns:1fr}.card .stats{border-right:0;border-bottom:3px solid #000}.card>div{padding:22px}}
+
+/* levels */
+.levels{display:grid;gap:14px;counter-reset:lv}
+.lv{display:grid;grid-template-columns:96px minmax(0,1fr);gap:18px;align-items:center;background:#fff;border:3px solid var(--ink);padding:16px 20px;box-shadow:5px 5px 0 var(--ink);position:relative}
+.lv b{font-family:var(--px);font-size:22px;background:var(--ink);color:var(--yel);padding:6px 0;text-align:center}
+.lv h3{font-size:24px;margin-bottom:4px}
+.lv p{font-size:16px;opacity:.85}
+.lv.boss{background:var(--yel)}
+.lv.boss b{background:var(--pink);color:#000}
+.track{height:20px;border:3px solid var(--ink);padding:2px;margin:0 0 28px;background:#fff}
+.track b{display:block;height:100%;width:0;background:repeating-linear-gradient(90deg,var(--blue) 0 14px,var(--blue2) 14px 16px);transition:width .2s}
+@media(max-width:600px){.lv{grid-template-columns:1fr;gap:10px}.lv b{width:96px}}
+
+/* missions */
+.mgrid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:20px}
+.mission{background:#fff;color:var(--ink);border:3px solid #000;box-shadow:6px 6px 0 #000;display:flex;flex-direction:column;text-decoration:none;transition:transform .1s}
+.mission:hover{transform:translate(-3px,-3px)}
+.mission img{width:100%;aspect-ratio:16/10;object-fit:cover;border-bottom:3px solid #000;background:#ddd}
+.mission div{padding:16px 18px;display:grid;gap:4px}
+.mission .tag{color:var(--blue);font-size:14px}
+.mission h3{font-size:24px}
+.big{grid-row:span 3}
+.big h3{font-size:32px}
+.big .badge{display:inline-block;background:var(--wa);border:2px solid #000;font-family:var(--px);font-size:14px;padding:1px 8px;width:max-content}
+.side{display:grid;gap:20px}
+.side .mission{flex-direction:row}
+.side .mission img{width:42%;aspect-ratio:auto;height:auto;border-bottom:0;border-right:3px solid #000;object-fit:cover}
+.fine{font-size:14px;opacity:.75;margin-top:18px}
+@media(max-width:860px){.mgrid{grid-template-columns:1fr}.big{grid-row:auto}}
+@media(max-width:480px){.side .mission{flex-direction:column}.side .mission img{width:100%;aspect-ratio:16/10;border-right:0;border-bottom:3px solid #000}}
+
+/* pass */
+.pass{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.step{background:var(--ink);border:3px solid #000;padding:20px;box-shadow:6px 6px 0 #000}
+.step b{font-family:var(--px);font-size:36px;color:var(--yel);display:block;line-height:1}
+.step h3{margin:10px 0 6px;font-size:22px}
+.step p{font-size:15px;opacity:.85}
+.inv{margin-top:28px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
+.slots{background:#fff;color:var(--ink);border:3px solid #000;padding:22px;box-shadow:6px 6px 0 #000}
+.slots h3{margin-bottom:14px}
+.slots ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.slots li{border:2px solid var(--ink);padding:10px;font-weight:600;font-size:15px;background:var(--paper)}
+.price{background:var(--yel);color:var(--ink);border:3px solid #000;padding:22px;box-shadow:6px 6px 0 #000;display:grid;gap:12px;align-content:start}
+.price p{font-size:17px}
+@media(max-width:860px){.pass{grid-template-columns:repeat(2,minmax(0,1fr))}.inv{grid-template-columns:1fr}}
+@media(max-width:480px){.pass{grid-template-columns:1fr}}
+
+/* player */
+.player{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:44px;align-items:center}
+.frame{border:4px solid #000;box-shadow:10px 10px 0 var(--blue);background:var(--blue);position:relative}
+.frame img{width:100%;aspect-ratio:640/760;object-fit:cover;filter:contrast(1.05)}
+.frame span{position:absolute;left:-4px;bottom:-4px;background:var(--yel);color:var(--ink);font-family:var(--px);font-size:16px;padding:4px 12px;border:4px solid #000}
+.bio p{font-size:17px;margin-top:14px;opacity:.9;max-width:62ch}
+.perks{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.perks span{border:2px solid var(--yel);color:var(--yel);font-family:var(--px);font-size:16px;padding:4px 12px}
+@media(max-width:760px){.player{grid-template-columns:1fr}.frame{max-width:320px}}
+
+/* faq */
+.faq{display:grid;gap:12px;max-width:880px}
+details{background:#fff;color:var(--ink);border:3px solid var(--ink);box-shadow:5px 5px 0 var(--ink)}
+summary{cursor:pointer;list-style:none;padding:16px 52px 16px 20px;font-family:var(--px);font-size:20px;position:relative;min-height:44px}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";position:absolute;right:18px;top:12px;font-size:26px}
+details[open] summary:after{content:"−"}
+details p{padding:0 20px 18px;font-size:16px}
+
+/* continue */
+.cont{background:var(--ink);text-align:center;padding:110px 0}
+.cont .count{font-family:var(--px);font-size:clamp(90px,16vw,170px);color:var(--pink);line-height:1;text-shadow:6px 6px 0 #000}
+.cont h2{margin:14px 0 18px}
+.cont p{font-size:18px;opacity:.85;margin-bottom:30px}
+.cont .ctas{justify-content:center}
+.phone{font-family:var(--px);font-size:18px;color:var(--yel);margin-top:22px}
+
+footer{background:#000;color:#aab3e8;padding:34px 0;font-size:15px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:18px;justify-content:space-between;align-items:center}
+footer a{color:#fff}
+
+/* toast */
+.toast{position:fixed;left:50%;bottom:20px;transform:translate(-50%,140%);z-index:30;background:var(--yel);color:var(--ink);border:3px solid #000;box-shadow:5px 5px 0 #000;padding:10px 16px;display:flex;gap:12px;align-items:center;font-family:var(--px);font-size:16px;transition:transform .3s;max-width:calc(100% - 32px)}
+.toast.on{transform:translate(-50%,0)}
+.toast svg{width:30px;height:30px;flex:none}
+.toast small{display:block;font-family:Manrope,sans-serif;font-size:13px}
+.preview{background:var(--pink);color:#000;text-align:center;font-size:14px;padding:6px 12px;font-weight:600}
+
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}.ticker div{transform:none}}
+</style>
+</head>
+<body>
+
+<div class="preview">Protótipo da Upgrade Lab. Textos e conversa de exemplo podem mudar.</div>
+
+<header>
+  <div class="wrap hud">
+    <a class="logo" href="#inicio" aria-label="Upgrade Lab, início"><i style="height:10px"></i><i style="height:16px"></i><i style="height:24px"></i><span>UPGRADE LAB</span></a>
+    <nav aria-label="Seções">
+      <a href="#powerups">Power-ups</a><a href="#fases">Fases</a><a href="#missoes">Missões</a><a href="#passe">Passe</a><a href="#continue">Contato</a>
+    </nav>
+    <div class="xp" title="Sua experiência no site"><span id="xpn">XP 0000</span><div class="xpbar"><b id="xpb"></b></div></div>
+  </div>
+</header>
+
+<main id="inicio">
+<section class="hero" style="padding:0">
+  <div class="wrap">
+    <div>
+      <span class="tag"><span class="blink">▶</span> Player 1, aperte start</span>
+      <h1>Seu negócio no <em>próximo nível.</em></h1>
+      <p class="lead">Sites, chatbots e agentes de IA que atendem o seu cliente no WhatsApp, até quando a loja está fechada.</p>
+      <div class="ctas">
+        <a class="btn" href="#powerups">Escolher power-up ▶</a>
+        <a class="btn wa" id="waTop" href="#">Falar no WhatsApp</a>
+      </div>
+      <div class="lives">
+        <span><svg class="px" data-s="heart"></svg>Atende 24h</span>
+        <span><svg class="px" data-s="coin"></svg>Assinatura mensal</span>
+        <span><svg class="px" data-s="star"></svg>Atendimento em todo o Brasil</span>
+      </div>
+    </div>
+
+    <div class="console" aria-label="Demonstração de conversa no WhatsApp">
+      <div class="screen">
+        <div class="wabar">
+          <div class="av"><svg class="px" data-s="bot"></svg></div>
+          <div><b>Barbearia Navalha</b><small id="wastatus">online</small></div>
+        </div>
+        <div class="chat" id="chat" aria-live="polite"></div>
+        <div class="chips" id="chips"></div>
+      </div>
+      <div class="pad"><div class="dpad"></div><span>03:12 · loja fechada</span><div class="ab"><span>B</span><span>A</span></div></div>
+      <p class="note">Conversa de exemplo com um negócio fictício. Toque nas perguntas para jogar.</p>
+    </div>
+  </div>
+</section>
+
+<div class="ticker" aria-hidden="true"><div id="tick"></div></div>
+
+<section id="powerups">
+  <div class="wrap">
+    <div class="head">
+      <span class="tag">Seleção de personagem</span>
+      <h2>Escolha o seu power-up.</h2>
+      <p>Três formas de fazer o seu negócio vender e atender melhor. Toque em um para ver as habilidades.</p>
+    </div>
+    <div class="roster" id="roster" role="group" aria-label="Power-ups"></div>
+    <div class="card" id="card" aria-live="polite"></div>
+    <div class="combo"><span>Combo ×2</span><p>Melhor juntos: o site traz o cliente que procura no Google, e o agente atende esse cliente no WhatsApp na mesma hora.</p></div>
+  </div>
+</section>
+
+<section id="fases" class="light">
+  <div class="wrap">
+    <div class="head">
+      <span class="tag">Modo história</span>
+      <h2>Do primeiro papo ao chefão final.</h2>
+      <p>Cada projeto passa pelas mesmas fases. Você acompanha tudo e só avançamos quando disser que está bom.</p>
+    </div>
+    <div class="track" aria-hidden="true"><b id="trk"></b></div>
+    <div class="levels" id="levels"></div>
+  </div>
+</section>
+
+<section id="missoes">
+  <div class="wrap">
+    <div class="head">
+      <span class="tag">Missões cumpridas</span>
+      <h2>Fases que você pode jogar agora.</h2>
+      <p>Um cliente real no ar e três demonstrações que mostram cada formato de site.</p>
+    </div>
+    <div class="mgrid">
+      <a class="mission big" href="https://marlon99henrique.github.io/reforlar/" target="_blank" rel="noopener">
+        <img src="../../img/projeto-reforlar.webp" width="1280" height="800" alt="Página inicial do site da Reforlar">
+        <div><span class="badge">Cliente real · no ar</span><h3>Reforlar</h3><p>Reformas de casa: pintura, elétrica e gesso. Site de uma página com pedido de orçamento que abre o WhatsApp pronto.</p><span class="tag">Abrir o site ▶</span></div>
+      </a>
+      <div class="side" id="demos"></div>
+    </div>
+    <p class="fine">Prumo, Talude e Ondalta são sites de demonstração criados pela Upgrade Lab. Não são clientes.</p>
+  </div>
+</section>
+
+<section id="passe" class="blue">
+  <div class="wrap">
+    <div class="head">
+      <span class="tag" style="color:var(--yel)">Passe de temporada</span>
+      <h2>Como contratar.</h2>
+      <p>Você contrata como uma assinatura: uma adesão reduzida para começar e uma mensalidade fixa. A gente cria e continua cuidando.</p>
+    </div>
+    <div class="pass" id="pass"></div>
+    <div class="inv">
+      <div class="slots"><h3>O que vem no inventário</h3><ul id="inv"></ul></div>
+      <div class="price">
+        <h3>Quanto custa?</h3>
+        <p>Os valores de site, chatbot e agente de IA são passados na conversa, sem compromisso, depois que a gente entende o seu negócio.</p>
+        <p>O primeiro contrato é de 12 meses. Depois, segue mês a mês, sem fidelidade.</p>
+        <a class="btn alt" id="waPrice" href="#">Ver os valores ▶</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="player">
+  <div class="wrap player">
+    <div class="frame"><img src="../../img/foto.webp" width="640" height="760" alt="Marlon Henrique, fundador da Upgrade Lab"><span>Player 1</span></div>
+    <div class="bio">
+      <span class="tag" style="color:var(--yel)">Quem joga com você</span>
+      <h2 style="margin-top:14px">Marlon Henrique, fundador.</h2>
+      <p>Passei anos no varejo de celulares: comecei como funcionário, virei sócio e montei minha própria loja. Sei como o excesso de tarefas consome o tempo de quem empreende.</p>
+      <p>Estudo Análise e Desenvolvimento de Sistemas desde 2016 e hoje Ciência de Dados, com Python, automação e inteligência artificial. A Upgrade Lab junta essas duas coisas: tecnologia de verdade para a rotina real de um negócio.</p>
+      <div class="perks"><span>Varejo</span><span>Automação</span><span>Python</span><span>IA</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="dicas" class="light">
+  <div class="wrap">
+    <div class="head">
+      <span class="tag">Dicas do jogo</span>
+      <h2>Perguntas frequentes.</h2>
+    </div>
+    <div class="faq" id="faq"></div>
+  </div>
+</section>
+
+<section id="continue" class="cont">
+  <div class="wrap">
+    <div class="count" id="count" aria-hidden="true">9</div>
+    <h2>Continue?</h2>
+    <p>Conte rapidinho sobre o seu negócio. O orçamento é sem compromisso.</p>
+    <div class="ctas"><a class="btn wa" id="waEnd" href="#">Continuar no WhatsApp ▶</a></div>
+    <p class="phone">WhatsApp (61) 98178-8041</p>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a class="logo" href="#inicio"><i style="height:10px"></i><i style="height:16px"></i><i style="height:24px"></i><span>UPGRADE LAB</span></a>
+    <span>Sites, chatbots e agentes de IA para WhatsApp.</span>
+    <span><a href="https://marlon99henrique.github.io/upgrade-lab/privacidade.html" target="_blank" rel="noopener">Privacidade</a> · <a href="https://marlon99henrique.github.io/upgrade-lab/termos.html" target="_blank" rel="noopener">Termos</a></span>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"><svg class="px" data-s="trophy"></svg><div><span id="tt"></span><small id="ts"></small></div></div>
+
+<script>
+{
+const C={k:'#0d1330',b:'#315ef7',y:'#ffd23f',w:'#ffffff',p:'#ff4f7b',g:'#25d366',o:'#c99a10'};
+const S={
+site:['............','.kkkkkkkkkk.','.kbbbbbbbbk.','.kbwwwwyybk.','.kbbbbbbbbk.','.kbwwbwwwbk.','.kbwwbbbbbk.','.kbbbbbbbbk.','.kkkkkkkkkk.','.....kk.....','...kkkkkk...','............'],
+chat:['............','..kkkkkkkk..','.kwwwwwwwwk.','.kwwkwwkwwk.','.kwwkwwkwwk.','.kwwwwwwwwk.','.kwwkkkkwwk.','.kwwwwwwwwk.','..kkkwwkkk..','....kwk.....','....kk......','............'],
+bot:['.....yy.....','.....kk.....','..kkkkkkkk..','.kbbbbbbbbk.','.kbyybbyybk.','.kbyybbyybk.','.kbbbbbbbbk.','.kbbkkkkbbk.','..kkkkkkkk..','...kbbbbk...','..kbbkkbbk..','..kk....kk..'],
+heart:['.kk..kk.','kppkkppk','kppppppk','kppppppk','.kppppk.','..kppk..','...kk...','........'],
+coin:['..kkkk..','.kyyyyk.','kyyoyyyk','kyyoyyyk','kyyoyyyk','kyyoyyyk','.kyyyyk.','..kkkk..'],
+star:['...kk...','...yy...','kkyyyykk','.kyyyyk.','..yyyy..','.kyykyk.','.kk..kk.','........'],
+trophy:['kkkkkkkk','kyyyyyyk','kyyyyyyk','.kyyyyk.','..kyyk..','...kk...','..kkkk..','.kkkkkk.']
+};
+const draw=(el,n)=>{const g=S[n],h=g.length,w=g[0].length;el.setAttribute('viewBox',`0 0 ${w} ${h}`);el.innerHTML=g.map((r,y)=>[...r].map((c,x)=>c==='.'?'':`<rect x="${x}" y="${y}" width="1.02" height="1.02" fill="${C[c]}"/>`).join('')).join('')};
+const paint=root=>root.querySelectorAll('svg[data-s]').forEach(s=>draw(s,s.dataset.s));
+paint(document);
+
+const WA='https://wa.me/5561981788041?text=';
+const wa=t=>WA+encodeURIComponent('Olá! Vi o site da Upgrade Lab e '+t);
+document.getElementById('waTop').href=wa('quero saber mais.');
+document.getElementById('waPrice').href=wa('quero saber os valores.');
+document.getElementById('waEnd').href=wa('quero um orçamento sem compromisso.');
+for(const id of['waTop','waPrice','waEnd'])document.getElementById(id).target='_blank';
+
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ticker */
+const tk=['Site','Chatbot','Agente de IA','Atende 24h no WhatsApp','Não perde cliente de madrugada','Level up'];
+const one=tk.map(t=>`<span>${t}</span><span>★</span>`).join('');
+document.getElementById('tick').innerHTML=one+one;
+
+/* chat demo */
+const chat=document.getElementById('chat'),chips=document.getElementById('chips'),st=document.getElementById('wastatus');
+let clock=12;
+const t=()=>`03:${String(clock++).padStart(2,'0')}`;
+const add=(who,txt)=>{const d=document.createElement('div');d.className='msg '+who;d.textContent=txt;const tm=document.createElement('time');tm.textContent=t();d.append(tm);chat.append(d);chat.scrollTop=chat.scrollHeight};
+const wait=ms=>new Promise(r=>setTimeout(r,reduce?0:ms));
+const botSay=async txt=>{st.textContent='digitando…';const ty=document.createElement('div');ty.className='typing';ty.innerHTML='<i></i><i></i><i></i>';if(!reduce){chat.append(ty);chat.scrollTop=chat.scrollHeight}await wait(900);ty.remove();add('in',txt);st.textContent='online'};
+const script=[['out','Oi, vocês abrem amanhã?'],['in','Oi! Abrimos amanhã das 9h às 19h. Quer que eu já reserve um horário?'],['out','Quero, umas 10h pra corte e barba'],['in','Tenho 10h ou 10h40. Qual fica melhor?'],['out','10h'],['in','Fechado! Reservei amanhã às 10h, corte e barba. Te mando um lembrete de manhã.']];
+const Q=[['Quanto custa o corte?','Te mando a tabela de preços agora. Quer ver?'],['Onde fica?','Ficamos na Rua Exemplo, 123. Quer que eu mande a localização?'],['Falar com uma pessoa','Claro! Já avisei o dono, ele te responde assim que abrir a barbearia.']];
+const showChips=()=>{chips.innerHTML='';Q.forEach(([q,a])=>{const b=document.createElement('button');b.type='button';b.textContent=q;b.onclick=async()=>{chips.querySelectorAll('button').forEach(x=>x.disabled=true);add('out',q);await botSay(a);showChips();gain('chat')};chips.append(b)})};
+(async()=>{for(const[w,m]of script){if(w==='out'){await wait(700);add('out',m)}else await botSay(m)}showChips()})();
+
+/* power-ups */
+const P=[
+{id:'site',n:'Site',s:'site',sub:'A vitrine do seu negócio',stats:[['Presença no Google',5],['Atendimento',2],['Automação',1]],d:'Um site rápido e bonito que aparece no Google, passa confiança e leva o cliente direto para o seu WhatsApp.',k:['Três formatos: página única, institucional ou catálogo','Abre rápido no celular','Botão de WhatsApp com a mensagem já escrita','Pronto em até 10 dias corridos depois dos materiais'],i:'Quem ainda depende só do Instagram ou do boca a boca.',m:'quero um site para o meu negócio.'},
+{id:'chat',n:'Chatbot',s:'chat',sub:'Respostas na hora, sempre',stats:[['Presença no Google',1],['Atendimento',4],['Automação',3]],d:'Um robô no WhatsApp que responde as perguntas de sempre com um menu simples e passa para você quando precisa.',k:['Horário, endereço, preços e formas de pagamento','Menu de opções que o cliente toca','Recebe pedidos e agendamentos','Passa a conversa para você quando o cliente pede'],i:'Quem responde as mesmas perguntas o dia todo.',m:'quero um chatbot para o meu WhatsApp.'},
+{id:'agente',n:'Agente de IA',s:'bot',sub:'O funcionário que não dorme',stats:[['Presença no Google',1],['Atendimento',5],['Automação',5]],d:'Um atendente com inteligência artificial que entende o que o cliente escreve do jeito dele e resolve, de madrugada ou com a loja fechada.',k:['Entende mensagens livres, sem menu','Conhece os seus produtos, serviços e regras','Agenda, faz orçamento e tira dúvidas','Chama você quando o assunto precisa de gente'],i:'Quem perde cliente porque não consegue responder a tempo.',m:'quero um agente de IA para o meu WhatsApp.'}
+];
+const roster=document.getElementById('roster'),card=document.getElementById('card');
+roster.innerHTML=P.map(p=>`<button class="char" type="button" aria-pressed="false" data-id="${p.id}"><span class="p1">P1</span><svg class="px" data-s="${p.s}" aria-hidden="true"></svg><h3>${p.n}</h3><small>${p.sub}</small></button>`).join('');
+paint(roster);
+const pick=(id,user)=>{const p=P.find(x=>x.id===id);roster.querySelectorAll('.char').forEach(b=>b.setAttribute('aria-pressed',b.dataset.id===id));
+card.innerHTML=`<div class="stats">${p.stats.map(([l,v])=>`<div class="stat"><label>${l}<span>${v}/5</span></label><div class="pips">${[1,2,3,4,5].map(i=>`<i class="${i<=v?'on':''}"></i>`).join('')}</div></div>`).join('')}<div class="ideal"><b>Ideal para</b>${p.i}</div></div><div><h3>${p.n}</h3><p class="desc">${p.d}</p><ul class="skills">${p.k.map(k=>`<li>${k}</li>`).join('')}</ul><a class="btn" href="${wa(p.m)}" target="_blank" rel="noopener">Quero o ${p.n} ▶</a></div>`;
+if(user)gain('pick')};
+roster.addEventListener('click',e=>{const b=e.target.closest('.char');if(b)pick(b.dataset.id,true)});
+pick('agente');
+
+/* levels */
+const L=[['Diagnóstico','Conversamos sobre o seu negócio, o seu público e o que precisa ser feito. Você manda logo, textos e fotos.'],['Versão beta','Montamos uma primeira versão para você abrir no celular e no computador.'],['Testes','Conferimos telas, velocidade, links, o WhatsApp e as respostas do robô antes de você pedir.'],['Aprovação','Você olha, pede ajustes e só seguimos quando disser que está bom.'],['No ar','Publicamos o site e ligamos o atendimento no seu WhatsApp.'],['Chefão final: cuidado todo mês','Seguimos com você: ajustes, melhorias e suporte técnico, sem você se preocupar com a parte técnica.']];
+document.getElementById('levels').innerHTML=L.map(([h,p],i)=>`<div class="lv${i===5?' boss':''}"><b>Nv ${i+1}</b><div><h3>${h}</h3><p>${p}</p></div></div>`).join('');
+
+/* demos */
+const D=[['Prumo','Fisioterapia e pilates','Página única','prumo','servicos'],['Talude','Arquitetura','Institucional','talude','arquitetura'],['Ondalta','Fones e acessórios','Catálogo','ondalta','catalogo']];
+document.getElementById('demos').innerHTML=D.map(([n,a,f,img,p])=>`<a class="mission" href="https://marlon99henrique.github.io/upgrade-lab/exemplos/${p}/" target="_blank" rel="noopener"><img src="img/${img}.webp" width="960" height="577" alt="Site de demonstração ${n}" loading="lazy"><div><span class="tag">${f}</span><h3>${n}</h3><p>${a}</p></div></a>`).join('');
+
+/* pass */
+const PS=[['Adesão','Você começa com uma adesão reduzida, sem pagar um valor alto de uma vez.'],['No ar','Com os materiais em mãos, fica pronto em até 10 dias corridos.'],['Todo mês','Pagando a mensalidade fixa, a gente cuida de tudo.'],['Depois de 12 meses','Segue mês a mês, sem nova fidelidade.']];
+document.getElementById('pass').innerHTML=PS.map(([h,p],i)=>`<div class="step"><b>${i+1}</b><h3>${h}</h3><p>${p}</p></div>`).join('');
+document.getElementById('inv').innerHTML=['Site ou robô no ar','Domínio','Ajustes de texto e foto','Pequenas melhorias','Suporte técnico'].map(x=>`<li>${x}</li>`).join('');
+
+/* faq */
+const F=[['Preciso entender de tecnologia?','Não. Você conta como o seu negócio funciona e a parte técnica fica com a gente, explicada em linguagem simples.'],['Qual a diferença entre chatbot e agente de IA?','O chatbot segue um menu: o cliente toca nas opções e recebe respostas prontas. O agente de IA entende o que o cliente escreve do jeito dele e resolve mais coisas sozinho, como agendar ou montar um orçamento.'],['O robô vai falar besteira com o meu cliente?','Ele só responde sobre o seu negócio, com as informações que você aprovar. Quando o assunto foge disso, ele chama você.'],['Quanto tempo leva para ficar pronto?','O site fica pronto em até 10 dias corridos depois que recebemos todos os materiais. O prazo pode variar conforme o projeto.'],['Vocês atendem fora da minha cidade?','Sim. O trabalho é todo online e a conversa é pelo WhatsApp.'],['Meus dados e os dos meus clientes ficam seguros?','Usamos os dados só para fazer o serviço combinado, não repassamos para ninguém e seguimos a LGPD.']];
+document.getElementById('faq').innerHTML=F.map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p></details>`).join('');
+
+/* XP + achievements */
+let xp=0;const got=new Set();
+const xpn=document.getElementById('xpn'),xpb=document.getElementById('xpb'),toast=document.getElementById('toast'),tt=document.getElementById('tt'),ts=document.getElementById('ts');
+const A={powerups:['Conheceu os power-ups',150],fases:['Modo história liberado',150],missoes:['Viu as missões',150],passe:['Pegou o passe',150],player:['Conheceu o Player 1',100],dicas:['Leu as dicas',100],continue:['Chegou no final',100],pick:['Escolheu um power-up',50],chat:['Testou o agente',50]};
+let tid;
+const gain=k=>{if(got.has(k)||!A[k])return;got.add(k);xp=Math.min(1000,xp+A[k][1]);xpn.textContent='XP '+String(xp).padStart(4,'0');xpb.style.width=xp/10+'%';tt.textContent='Conquista: '+A[k][0];ts.textContent=xp>=1000?'Nível máximo! Hora de chamar no WhatsApp.':'+'+A[k][1]+' XP';toast.classList.add('on');clearTimeout(tid);tid=setTimeout(()=>toast.classList.remove('on'),2200)};
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)gain(e.target.id)}),{threshold:.35});
+Object.keys(A).forEach(k=>{const el=document.getElementById(k);if(el&&el.tagName==='SECTION')io.observe(el)});
+
+/* level track follows scroll */
+const fs=document.getElementById('fases'),trk=document.getElementById('trk');
+const onScroll=()=>{const r=fs.getBoundingClientRect(),h=innerHeight;const p=Math.max(0,Math.min(1,(h*.8-r.top)/(r.height)));trk.style.width=(p*100)+'%'};
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+/* continue countdown */
+const cn=document.getElementById('count');let n=9;
+if(!reduce)setInterval(()=>{n=n<=0?9:n-1;cn.textContent=n},1000);
+}
+</script>
+</body>
+</html>
