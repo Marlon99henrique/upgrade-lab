@@ -204,13 +204,15 @@ A sua foto (`site/img/foto.webp`) e as imagens dos projetos (`projeto-reforlar.w
 
 As imagens em `site/img/capturas/` (`prumo.webp`, `talude.webp`, `ondalta.webp`) são capturas de tela dos três sites de exemplo, usadas nos cartões de Serviços. Se mudar um exemplo, tire a captura de novo (960 × 577, formato webp).
 
-## Página inicial: cidade 3D com carro (dez/2026)
+## Página inicial: laboratório de tecnologia 3D (dez/2026)
 
-- `site/index.html` é a cidade 3D à noite: quem só rola vê o site normal em cartões, e o carro percorre a cidade parando em cada prédio quando a seção dele chega ao meio da tela. O botão "Dirigir" liga o modo jogo (botões na tela ou setas/WASD), com 3 paradas (Site, Chatbot, Agente de IA) e chegada na torre do WhatsApp. Sem WebGL, o fundo some e o site continua normal.
-- Usa `site/js/vendor/three.min.js` (Three.js r128, licença MIT, guardado no próprio site) e as fontes locais `site/fonts/pixelify-sans-*.woff2` (licença OFL em `pixelify-sans-LICENCA-OFL.txt`) e Manrope.
+- `site/index.html` é um laboratório escuro e cinematográfico em 7 etapas (entrada, sites, IA, automação, ecossistema, projetos, contato). A câmera 3D acompanha a rolagem; não há botão para avançar. Os textos ficam em painéis por cima e funcionam sem o 3D.
+- Botão "Efeitos" no topo: completos, leves ou desligados (fica salvo no navegador). No celular e com "reduzir movimento" o padrão é o modo leve, com o 3D ligado. Sem WebGL, o fundo vira um degradê e o site continua normal.
+- Projetos: só os reais (Upgrade Lab e Reforlar), com capturas em `site/img/laboratorio/`. Não inventar projetos nem resultados.
+- Usa `site/js/vendor/three.min.js` (Three.js r128, MIT), `gsap.min.js` e `ScrollTrigger.min.js`, e as fontes locais Space Grotesk e Inter (`site/fonts/*-variavel.woff2`, licença OFL nos arquivos `*-LICENCA-OFL.txt`).
 
 ## Protótipos
 
-- `site/prototipos/` guarda toda versão já feita, com `noindex`, e tem uma página índice em `/prototipos/`: `laboratorio-3d/` (jogo 3D do laboratório), `fliperama/`, `rpg/` e `site-anterior/` (site premium só de sites).
-- Ramos de reserva: `backup-site-premium-2026-12-18` (antes do laboratório) e `backup-laboratorio-3d-2026-12-19` (antes da cidade).
-- Os testes do site premium leem a cópia em protótipos (`ANTERIOR` em `testes/test_site.py`); a cidade fica em `TestCidade3D` e os protótipos em `TestPrototipos`.
+- `site/prototipos/` guarda toda versão já feita, com `noindex`, e tem uma página índice em `/prototipos/`: `cidade/` (cidade 3D com carro), `laboratorio-3d/` (jogo 3D do laboratório), `fliperama/`, `rpg/` e `site-anterior/` (site premium só de sites).
+- Ramos de reserva: `backup-site-premium-2026-12-18` (antes do laboratório) `backup-laboratorio-3d-2026-12-19` (antes da cidade) e `backup-cidade-3d-2026-12-19` (antes do laboratório de tecnologia).
+- Os testes do site premium leem a cópia em protótipos (`ANTERIOR` em `testes/test_site.py`); a página inicial fica em `TestLaboratorio`, a cidade em `TestCidade3D` e os protótipos em `TestPrototipos`.

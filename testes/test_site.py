@@ -74,7 +74,7 @@ class TestIdentidade(unittest.TestCase):
 
     def test_fontes_antigas_removidas(self):
         antigas = [p.name for p in (SITE / "fonts").glob("*")
-                   if p.name.startswith(("sora-", "inter-"))]
+                   if p.name.startswith("sora-")]  # Inter voltou com o laboratório (dez/2026)
         self.assertEqual(antigas, [])
 
     def test_logo_e_favicon_svg(self):
@@ -1034,42 +1034,52 @@ class TestLeiame(unittest.TestCase):
 
 
 # ---------------------------------------------------------------- Cidade 3D
-class TestCidade3D(unittest.TestCase):
-    """A página inicial é a cidade 3D com o carro (dez/2026): rola ou dirige."""
+class TestLaboratorio(unittest.TestCase):
+    """A página inicial é o laboratório de tecnologia 3D (dez/2026): a câmera segue a rolagem."""
 
     @classmethod
     def setUpClass(cls):
         cls.html = ler("index.html")
         cls.p = analisar("index.html")
 
-    def test_three_local(self):
+    def test_scripts_locais(self):
         srcs = [s.get("src") for s in self.p.todas("script") if s.get("src")]
-        self.assertEqual(srcs, ["js/vendor/three.min.js"])
+        self.assertEqual(sorted(srcs), ["js/vendor/ScrollTrigger.min.js", "js/vendor/gsap.min.js",
+                                "js/vendor/three.min.js"])
         self.assertIn("Three.js Authors", ler("js/vendor/three.min.js")[:300])
 
     def test_fontes_locais(self):
-        for nome in ("pixelify-sans-500.woff2", "pixelify-sans-700.woff2", "manrope-variavel.woff2"):
+        for nome in ("space-grotesk-variavel.woff2", "inter-variavel.woff2"):
             self.assertIn(f"fonts/{nome}", self.html, nome)
             self.assertTrue((SITE / "fonts" / nome).is_file(), nome)
-        self.assertTrue((SITE / "fonts" / "pixelify-sans-LICENCA-OFL.txt").is_file())
+        for nome in ("space-grotesk-LICENCA-OFL.txt", "inter-LICENCA-OFL.txt"):
+            self.assertTrue((SITE / "fonts" / nome).is_file(), nome)
 
-    def test_conteudo_sem_jogar(self):
-        """Quem não quer dirigir vê o site normal, seção por seção."""
+    def test_sete_etapas(self):
         ids = [a.get("id") for a in self.p.todas("section")]
-        self.assertEqual(ids, ["inicio", "site", "chatbot", "agente", "como-funciona",
-                               "trabalhos", "quem-faz", "contato"])
-        for termo in ("Chatbot", "Agente de IA", "61981788041", "(61) 98178-8041",
-                      "Olá! Vi o site da Upgrade Lab", 'href="privacidade.html"', 'href="termos.html"'):
+        self.assertEqual(ids, ["inicio", "web", "ia", "automacao", "ecossistema",
+                               "projetos", "contato"])
+
+    def test_textos_do_briefing(self):
+        for termo in ("Seu laboratório de tecnologia.",
+                      "Sua empresa merece uma presença digital profissional.",
+                      "Inteligência que trabalha com sua empresa.",
+                      "Menos tarefas repetitivas. Mais eficiência.",
+                      "Tecnologia que evolui junto com seu negócio.",
+                      "Vamos desenvolver o próximo upgrade do seu negócio?",
+                      "61981788041", 'href="privacidade.html"', 'href="termos.html"'):
             self.assertIn(termo, self.html, termo)
 
-    def test_modo_dirigir(self):
-        for termo in ("data-play", "Sair e rolar", 'data-k="gas"', 'data-k="left"', "Como dirigir"):
+    def test_efeitos_podem_ser_reduzidos(self):
+        for termo in ('id="fx"', "prefers-reduced-motion", "lite", "off"):
             self.assertIn(termo, self.html, termo)
 
-    def test_sem_precos_inventados(self):
+    def test_so_projetos_reais(self):
         self.assertNotIn("R$", self.html)
+        for termo in ("Upgrade Lab", "Reforlar", "https://marlon99henrique.github.io/reforlar/"):
+            self.assertIn(termo, self.html, termo)
 
-    def test_imagens_do_jogo_existem(self):
+    def test_imagens_existem(self):
         for ref in set(re.findall(r"img/[\w/-]+\.webp", self.html)):
             self.assertTrue((SITE / ref).is_file(), ref)
 
@@ -1078,10 +1088,30 @@ class TestCidade3D(unittest.TestCase):
         self.assertIn('<link rel="canonical" href="' + BASE + '">', self.html)
 
 
+class TestCidade3D(unittest.TestCase):
+    """A cidade 3D com o carro (foi a página inicial em dez/2026) fica em protótipos."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.html = ler("prototipos/cidade/index.html")
+
+    def test_three_local(self):
+        self.assertIn('src="../../js/vendor/three.min.js"', self.html)
+
+    def test_modo_dirigir(self):
+        for termo in ("data-play", "Sair e rolar", 'data-k="gas"', "Como dirigir", "61981788041"):
+            self.assertIn(termo, self.html, termo)
+
+    def test_caminhos_da_pasta(self):
+        for termo in ('"../../fonts/pixelify-sans-700.woff2"', 'href="../../privacidade.html"'):
+            self.assertIn(termo, self.html, termo)
+        self.assertNotRegex(self.html, r"""["'(`](img|fonts|js)/""")
+
+
 class TestPrototipos(unittest.TestCase):
     """Toda versão feita fica guardada em site/prototipos/, fora do Google."""
 
-    VERSOES = ["laboratorio-3d", "fliperama", "rpg", "site-anterior"]
+    VERSOES = ["cidade", "laboratorio-3d", "fliperama", "rpg", "site-anterior"]
 
     def test_cada_versao_guardada(self):
         indice = ler("prototipos/index.html")
