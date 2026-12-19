@@ -161,7 +161,7 @@ p{margin:0}a{color:inherit}
   <div class="title">
     <h1>Ops!</h1>
     <p>Este aparelho não conseguiu abrir o jogo em 3D. Você ainda pode falar com a Upgrade Lab direto no WhatsApp: (61) 98178-8041.</p>
-    <a class="btn wa" id="waFail" href="#" target="_blank" rel="noopener">Chamar no WhatsApp ▶</a>
+    <div class="row"><a class="btn wa" id="waFail" href="#" target="_blank" rel="noopener">Chamar no WhatsApp ▶</a><a class="btn alt" href="prototipos/site-anterior/">Ver o site sem o jogo</a></div>
   </div>
 </div>
 
@@ -188,7 +188,8 @@ const WA='https://wa.me/5561981788041?text=';
 const wa=t=>WA+encodeURIComponent('Olá! Vi o site da Upgrade Lab e '+t);
 $('waMenu').href=wa('quero saber mais.');$('waWin').href=wa('joguei até o fim e quero um orçamento sem compromisso.');$('waFail').href=wa('quero saber mais.');
 
-if(!window.THREE){$('intro').classList.remove('on');$('fail').classList.add('on');throw new Error('three')}
+const fail=()=>{$('intro').classList.remove('on');$('fail').classList.add('on');$('menuBtn').hidden=true};
+if(!window.THREE){fail();throw new Error('three')}
 const T3=THREE;
 
 /* ================= content ================= */
@@ -228,7 +229,7 @@ let mode='intro';
 
 /* ================= three setup ================= */
 let R;
-try{R=new T3.WebGLRenderer({antialias:true});}catch(e){$('intro').classList.remove('on');$('fail').classList.add('on');throw e}
+try{R=new T3.WebGLRenderer({antialias:true});}catch(e){fail();throw e}
 R.setPixelRatio(Math.min(devicePixelRatio||1,2));
 R.outputEncoding=T3.sRGBEncoding;
 R.shadowMap.enabled=true;R.shadowMap.type=T3.PCFSoftShadowMap;
