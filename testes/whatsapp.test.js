@@ -96,7 +96,7 @@ test('todas as mensagens começam com "Olá! Vi o site da Upgrade Lab"', () => {
 });
 
 test('toda chave data-wa do index.html existe em CONFIG.mensagens', () => {
-  const arquivo = path.join(SITE, 'index.html');
+  const arquivo = path.join(SITE, 'prototipos', 'site-anterior', 'index.html');
   if (!fs.existsSync(arquivo)) return; // index.html chega na Task 3
   const html = fs.readFileSync(arquivo, 'utf8');
   const chaves = [...html.matchAll(/data-wa="(\w+)"/g)].map((m) => m[1]);
@@ -106,7 +106,7 @@ test('toda chave data-wa do index.html existe em CONFIG.mensagens', () => {
 });
 
 test('o href de reserva de cada data-wa é igual ao link que o JS monta', () => {
-  const arquivo = path.join(SITE, 'index.html');
+  const arquivo = path.join(SITE, 'prototipos', 'site-anterior', 'index.html');
   if (!fs.existsSync(arquivo)) return;
   const html = fs.readFileSync(arquivo, 'utf8');
   const tags = [...html.matchAll(/<a\b[^>]*data-wa="(\w+)"[^>]*>/g)];

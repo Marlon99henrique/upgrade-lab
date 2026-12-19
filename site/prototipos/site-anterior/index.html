@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="sem-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Upgrade Lab | Estúdio de tecnologia que cria sites profissionais</title>
+  <meta name="description" content="Criamos sites profissionais, rápidos e feitos sob medida para pequenas e médias empresas. Você contrata por assinatura e tem suporte todo mês.">
+  <link rel="canonical" href="https://marlon99henrique.github.io/upgrade-lab/prototipos/site-anterior/">
+  <meta name="theme-color" content="#0A0F1D">
+
+  <!-- Prévia ao compartilhar no WhatsApp, Instagram e Facebook -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:site_name" content="Upgrade Lab">
+  <meta property="og:title" content="Upgrade Lab | Estúdio de tecnologia que cria sites profissionais">
+  <meta property="og:description" content="Criamos sites profissionais, rápidos e feitos sob medida para pequenas e médias empresas. Você contrata por assinatura e tem suporte todo mês.">
+  <meta property="og:url" content="https://marlon99henrique.github.io/upgrade-lab/">
+  <meta property="og:image" content="https://marlon99henrique.github.io/upgrade-lab/img/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <!-- Ficha da empresa para o Google (schema.org) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ProfessionalService",
+    "name": "Upgrade Lab",
+    "slogan": "Upgrade Lab, seu laboratório de tecnologia.",
+    "description": "Estúdio de tecnologia que cria sites profissionais para pequenas e médias empresas.",
+    "url": "https://marlon99henrique.github.io/upgrade-lab/",
+    "image": "https://marlon99henrique.github.io/upgrade-lab/img/og-image.png",
+    "telephone": "+5561981788041"
+  }
+  </script>
+
+  <link rel="icon" href="../../img/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../../img/apple-touch-icon.png">
+  <link rel="preload" href="../../fonts/manrope-variavel.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../../css/cores-e-fontes.css">
+  <link rel="stylesheet" href="../../css/estilo.css">
+  <link rel="stylesheet" href="../../css/telas.css">
+  <link rel="stylesheet" href="../../css/premium.css">
+  <link rel="stylesheet" href="../../css/movimento.css">
+</head>
+<body>
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+
+  <!-- ===== SEÇÃO: TOPO ===== -->
+  <header class="topo" id="topo">
+    <div class="container topo__linha">
+      <a class="marca" href="#inicio" aria-label="Upgrade Lab, voltar ao início">
+          <svg class="marca__simbolo" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><rect x="0" y="18" width="11" height="22" fill="#315EF7"/><rect x="14" y="29" width="11" height="11" fill="#315EF7"/><polygon points="28,6 39,0 39,40 28,40" fill="#315EF7"/></svg>
+          <span class="marca__nome"><b>Upgrade</b> Lab</span>
+        </a>
+
+      <button class="topo__menu-botao" type="button" popovertarget="menu-principal" aria-controls="menu-principal">
+        <span class="topo__menu-icone" aria-hidden="true"></span>
+        Menu
+      </button>
+
+      <nav class="topo__nav" id="menu-principal" aria-label="Principal" popover>
+        <ul>
+          <li><a href="#inicio">Início</a></li>
+          <li><a href="#servicos">Serviços</a></li>
+          <li><a href="#como-funciona">Como funciona</a></li>
+          <li><a href="#projetos" data-depende="projetos">Projetos</a></li>
+          <li><a href="#contato">Contato</a></li>
+        </ul>
+        <a class="botao botao--pequeno" href="#contato">Solicitar orçamento</a>
+      </nav>
+    </div>
+  </header>
+  <!-- ===== FIM: TOPO ===== -->
+
+  <main id="conteudo">
+
+    <!-- ===== SEÇÃO: INICIO ===== -->
+    <section class="secao inicio" id="inicio">
+      <!-- Fundo do laboratório: grade de planta, brilho azul e a luz que
+           segue o mouse (premium.css e movimento.js). Só enfeite. -->
+      <div class="inicio__fundo" aria-hidden="true">
+        <span class="inicio__planta"></span>
+        <span class="inicio__brilho"></span>
+        <span class="inicio__luz"></span>
+      </div>
+      <div class="container inicio__grade">
+        <div class="inicio__texto">
+          <p class="selo">Estúdio de tecnologia</p>
+          <h1>Seu negócio merece um site <span class="destaque">à altura.</span></h1>
+          <p class="inicio__apoio">Criamos sites profissionais, rápidos e estratégicos para transformar sua presença digital em novas oportunidades.</p>
+          <div class="inicio__acoes">
+            <a class="botao" href="#contato">Quero meu site <svg class="botao__seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+            <a class="link-secundario" href="#projetos" data-depende="projetos">Conhecer projetos</a>
+          </div>
+        </div>
+
+        <!-- As três telas: sites de exemplo de verdade, em miniatura (css/telas.css).
+             Cada tela é um link só; o que vai dentro é enfeite (aria-hidden).
+             As camadas data-camada (rascunho, blocos, cores, conteudo) ficam
+             empilhadas e o site pronto aparece por cima. A animação (Task 11)
+             monta uma camada depois da outra. Sem JS, tudo aparece pronto. -->
+        <div class="inicio__vitrine">
+          <div class="telas">
+            <svg class="telas__linhas" viewBox="0 0 2112 1430" aria-hidden="true" focusable="false">
+              <path data-linha d="M1880 180 V300 H1720 V520"/>
+              <rect x="1714" y="514" width="12" height="12"/>
+              <path class="telas__linha-extra" data-linha d="M1260 1110 H150 V1400"/>
+              <rect class="telas__linha-extra" x="144" y="1394" width="12" height="12"/>
+              <path class="telas__linha-extra" data-linha d="M1932 900 H1990 V620 H2112"/>
+              <rect class="telas__linha-extra" x="1926" y="894" width="12" height="12"/>
+            </svg>
+
+            <a class="tela tela--computador" data-exemplo="arquitetura" href="../../exemplos/arquitetura/" aria-label="Ver o site de exemplo de arquitetura">
+              <div class="tela__corpo" aria-hidden="true">
+                <div class="tela__barra"><i></i><i></i><i></i></div>
+                <div class="tela__tela">
+                  <div class="ms ms--talude">
+                    <div class="ms__camada" data-camada="rascunho">
+                      <i class="ms__caixa" style="--x:5;--y:2.5;--l:90;--a:2"></i>
+                      <i class="ms__caixa" style="--x:44;--y:9;--l:52;--a:50"></i>
+                      <i class="ms__caixa" style="--x:5;--y:19;--l:35;--a:11.5"></i>
+                      <i class="ms__caixa" style="--x:5;--y:36;--l:13.5;--a:4"></i>
+                    </div>
+                    <div class="ms__camada" data-camada="blocos">
+                      <i class="ms__caixa" style="--x:44;--y:9;--l:52;--a:50"></i>
+                      <i class="ms__caixa" style="--x:5;--y:19;--l:35;--a:11.5"></i>
+                      <i class="ms__caixa" style="--x:5;--y:36;--l:13.5;--a:4"></i>
+                    </div>
+                    <div class="ms__camada ms__cores" data-camada="cores">
+                      <i class="ms__caixa ms__caixa--superficie" style="--x:0;--y:7;--l:100;--a:55"></i>
+                      <i class="ms__caixa ms__caixa--botao" style="--x:5.3;--y:36.2;--l:13;--a:3.4"></i>
+                    </div>
+                    <div class="ms__conteudo talude" data-camada="conteudo">
+                      <div class="talude__menu"><b>Talude</b><span>Projetos</span><span>Sobre</span><span>Contato</span></div>
+                      <div class="talude__topo">
+                        <img src="../../img/exemplos/talude-casa-noite-640.webp" width="640" height="593" alt="" fetchpriority="low" decoding="async">
+                        <div class="talude__chamada">
+                          <strong>Projetos que nascem do terreno.</strong>
+                          <span>Arquitetura residencial e interiores.</span>
+                          <em>Ver projetos</em>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </a>
+
+            <a class="tela tela--navegador" data-exemplo="catalogo" href="../../exemplos/catalogo/" aria-label="Ver o site de exemplo de catálogo de produtos">
+              <div class="tela__corpo" aria-hidden="true">
+                <div class="tela__barra"><i></i><i></i><i></i><span class="tela__endereco">upgrade-lab/exemplos/catalogo</span></div>
+                <div class="tela__tela">
+                  <div class="ms ms--ondalta">
+                    <div class="ms__camada" data-camada="rascunho">
+                      <i class="ms__caixa" style="--x:5;--y:2.7;--l:9;--a:2.6"></i>
+                      <i class="ms__caixa" style="--x:68;--y:3.2;--l:27;--a:1.6"></i>
+                      <i class="ms__caixa" style="--x:5;--y:14;--l:38;--a:7.4"></i>
+                      <i class="ms__caixa" style="--x:52;--y:9.5;--l:44;--a:23"></i>
+                      <i class="ms__caixa" style="--x:5;--y:26.8;--l:12;--a:3.6"></i>
+                      <i class="ms__caixa" style="--x:4;--y:40.5;--l:92;--a:18.5"></i>
+                    </div>
+                    <div class="ms__camada" data-camada="blocos">
+                      <i class="ms__caixa" style="--x:5;--y:14;--l:38;--a:7.4"></i>
+                      <i class="ms__caixa" style="--x:52;--y:9.5;--l:44;--a:23"></i>
+                      <i class="ms__caixa" style="--x:5;--y:26.8;--l:12;--a:3.6"></i>
+                      <i class="ms__caixa" style="--x:4;--y:40.5;--l:92;--a:18.5"></i>
+                    </div>
+                    <div class="ms__camada ms__cores" data-camada="cores">
+                      <i class="ms__caixa ms__caixa--cabecalho" style="--x:0;--y:0;--l:100;--a:8"></i>
+                      <i class="ms__caixa ms__caixa--faixa" style="--x:0;--y:8;--l:100;--a:26"></i>
+                      <i class="ms__caixa ms__caixa--botao" style="--x:5.2;--y:26.8;--l:11.5;--a:3.5"></i>
+                    </div>
+                    <div class="ms__conteudo ondalta" data-camada="conteudo">
+                      <div class="ondalta__menu"><b>Ondalta</b><span>Fones</span><span>Caixas</span><span>Relógios</span><span>Acessórios</span></div>
+                      <div class="ondalta__topo">
+                        <div class="ondalta__chamada">
+                          <small>No ar</small>
+                          <strong>Som sem fio, do jeito certo.</strong>
+                          <span>Fones, caixas e acessórios escolhidos a dedo.</span>
+                          <em>Ver catálogo</em>
+                        </div>
+                        <img src="../../img/exemplos/ondalta-fone-destaque-480.webp" width="480" height="471" alt="" fetchpriority="low" loading="lazy" decoding="async">
+                      </div>
+                      <div class="ondalta__catalogo">
+                        <div class="ondalta__filtros"><i>Todas</i><i>Fones</i><i>Caixas</i><i>Relógios</i></div>
+                        <ul class="ondalta__grade">
+                          <li><img src="../../img/exemplos/ondalta-fone-estudio-200.webp" width="200" height="135" alt="" fetchpriority="low" loading="lazy" decoding="async"><b>Fone Estúdio</b><span>Fones</span></li>
+                          <li><img src="../../img/exemplos/ondalta-caixa-som-200.webp" width="200" height="208" alt="" fetchpriority="low" loading="lazy" decoding="async"><b>Caixa Mini</b><span>Caixas de som</span></li>
+                          <li><img src="../../img/exemplos/ondalta-fones-intra-200.webp" width="200" height="128" alt="" fetchpriority="low" loading="lazy" decoding="async"><b>Fone Leve</b><span>Fones</span></li>
+                          <li><img src="../../img/exemplos/ondalta-relogio-200.webp" width="200" height="245" alt="" fetchpriority="low" loading="lazy" decoding="async"><b>Relógio Pulso</b><span>Relógios</span></li>
+                        </ul>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </a>
+
+            <a class="tela tela--celular" data-exemplo="servicos" href="../../exemplos/servicos/" aria-label="Ver o site de exemplo de clínica de fisioterapia e pilates">
+              <div class="tela__corpo" aria-hidden="true">
+                <div class="tela__tela">
+                  <div class="ms ms--prumo">
+                    <div class="ms__camada" data-camada="rascunho">
+                      <i class="ms__caixa" style="--x:7;--y:14;--l:86;--a:7"></i>
+                      <i class="ms__caixa" style="--x:7;--y:32;--l:80;--a:24.5"></i>
+                      <i class="ms__caixa" style="--x:7;--y:81;--l:86;--a:14"></i>
+                      <i class="ms__caixa" style="--x:7;--y:101;--l:86;--a:72"></i>
+                    </div>
+                    <div class="ms__camada" data-camada="blocos">
+                      <i class="ms__caixa" style="--x:7;--y:14;--l:86;--a:7"></i>
+                      <i class="ms__caixa" style="--x:7;--y:32;--l:80;--a:24.5"></i>
+                      <i class="ms__caixa" style="--x:7;--y:81;--l:86;--a:14"></i>
+                      <i class="ms__caixa" style="--x:7;--y:101;--l:86;--a:72"></i>
+                    </div>
+                    <div class="ms__camada ms__cores" data-camada="cores">
+                      <i class="ms__caixa ms__caixa--botao" style="--x:7.3;--y:81.3;--l:85.4;--a:13.4"></i>
+                    </div>
+                    <div class="ms__conteudo prumo" data-camada="conteudo">
+                      <div class="prumo__menu"><b>Prumo</b><i></i></div>
+                      <strong class="prumo__titulo">Seu corpo em prumo.</strong>
+                      <span class="prumo__texto">Fisioterapia e pilates com atenção a cada movimento.</span>
+                      <em class="prumo__botao">Agendar avaliação</em>
+                      <img src="../../img/exemplos/prumo-estudio-pilates-360.webp" width="360" height="300" alt="" fetchpriority="low" decoding="async">
+                      <b class="prumo__secao">Tratamentos</b>
+                      <ul class="prumo__lista"><li>Fisioterapia</li><li>Pilates em aparelhos</li><li>Pilates no solo</li></ul>
+                      <div class="prumo__horarios"><b>Horários</b><span>Segunda a sábado, com hora marcada.</span></div>
+                      <div class="prumo__final"><b>Vamos começar?</b><em>Agendar avaliação</em></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </a>
+          </div>
+          <p class="telas__legenda">Exemplos criados pela Upgrade Lab</p>
+        </div>
+
+        <ul class="diferenciais">
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 3h12l4 6-10 13L2 9Z"/><path d="M11 3 8 9l4 13 4-13-3-6"/><path d="M2 9h20"/></svg>
+            <div><strong>Design sob medida</strong><p>Um site único para o seu negócio.</p></div>
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+            <div><strong>Rápido e responsivo</strong><p>Performance em todos os dispositivos.</p></div>
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m8 11 2 2 4-4"/><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            <div><strong>Pronto para o Google</strong><p>Estrutura preparada para mecanismos de busca.</p></div>
+          </li>
+        </ul>
+      </div>
+
+      <a class="inicio__rolar" href="#por-que" aria-label="Rolar para a próxima seção"><span aria-hidden="true"></span></a>
+    </section>
+    <!-- ===== FIM: INICIO ===== -->
+
+    <!-- ===== SEÇÃO: POR-QUE ===== -->
+    <section class="secao secao--branca" id="por-que">
+      <div class="container">
+        <svg class="linha-planta linha-planta--esquerda" viewBox="0 0 200 120" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path data-linha d="M0 20 H60 V100" fill="none" stroke="currentColor" stroke-width="1" vector-effect="non-scaling-stroke"/><rect x="57.5" y="97.5" width="5" height="5" fill="#315EF7"/></svg>
+        <div class="porque__grade">
+          <div>
+            <div class="rotulo" data-entrada="subir"><span>01</span>Presença</div>
+            <h2 data-entrada="mascara">Quem procura o seu negócio precisa te achar</h2>
+          </div>
+          <div class="porque__texto" data-entrada="subir">
+            <p class="texto-destaque">Hoje, muita gente começa a busca no Google. Se o cliente procura a sua empresa e não encontra nada, ele segue para quem aparece.</p>
+            <p>Só ter Instagram ajuda, mas sozinho não passa confiança. Falta um lugar que seja seu: com o que você faz, como te chamar e tudo no ar, organizado, a qualquer hora.</p>
+          </div>
+        </div>
+        <ul class="porque__pontos">
+          <li data-entrada="subir"><h3>Aparecer na busca</h3><p>Um site bem feito dá ao Google o que ele precisa para mostrar o seu negócio.</p></li>
+          <li data-entrada="subir"><h3>Passar confiança</h3><p>Quem pesquisa quer ver quem você é, o que faz e se vale chamar.</p></li>
+          <li data-entrada="subir"><h3>Receber pedidos</h3><p>Cada página leva a um botão de WhatsApp com a mensagem já escrita.</p></li>
+        </ul>
+      </div>
+    </section>
+    <!-- ===== FIM: POR-QUE ===== -->
+
+    <!-- ===== SEÇÃO: SERVICOS ===== -->
+    <section class="secao secao--escura secao--noite" id="servicos">
+      <div class="container">
+        <div class="rotulo" data-entrada="subir"><span>02</span>Formatos</div>
+        <h2 data-entrada="mascara">Qual site combina com o seu negócio?</h2>
+        <p class="texto-destaque servicos__intro">São três formatos. Se ficar na dúvida, a gente conversa e escolhe junto.</p>
+        <div class="servicos__grade">
+          <article class="tipo cartao" data-exemplo="servicos" data-entrada="subir">
+            <div class="tipo__previa" aria-hidden="true"><span class="tipo__barra"><i></i><i></i><i></i><b>Prumo · página única</b></span><img src="../../img/capturas/prumo.webp" width="960" height="577" alt="" loading="lazy" decoding="async"></div>
+            <div class="tipo__topo"><span class="tipo__num">01</span><span class="tipo__selo">1 página</span></div>
+            <h3>Página única</h3>
+            <p class="tipo__para">Para quem presta serviços e quer ser chamado.</p>
+            <p>Tudo em uma página só: o que você faz, como funciona e um botão para chamar no WhatsApp. Simples e direto.</p>
+            <ul class="tipo__itens"><li>Serviços, como funciona e depoimentos</li><li>Rápido de abrir no celular</li><li>Botão do WhatsApp com mensagem pronta</li></ul>
+            <a class="tipo__link" href="../../exemplos/servicos/">Ver site de exemplo <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+          </article>
+          <article class="tipo cartao" data-exemplo="arquitetura" data-entrada="subir">
+            <div class="tipo__previa" aria-hidden="true"><span class="tipo__barra"><i></i><i></i><i></i><b>Talude · institucional</b></span><img src="../../img/capturas/talude.webp" width="960" height="577" alt="" loading="lazy" decoding="async"></div>
+            <div class="tipo__topo"><span class="tipo__num">02</span><span class="tipo__selo">Várias seções</span></div>
+            <h3>Institucional</h3>
+            <p class="tipo__para">Para quem precisa mostrar a empresa com mais profundidade.</p>
+            <p>Várias seções: quem somos, trabalhos, diferenciais e contato. Passa a seriedade de um negócio estabelecido.</p>
+            <ul class="tipo__itens"><li>Quem somos, trabalhos e diferenciais</li><li>Galeria para mostrar o que você já fez</li><li>Contato no fim de cada parte</li></ul>
+            <a class="tipo__link" href="../../exemplos/arquitetura/">Ver site de exemplo <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+          </article>
+          <article class="tipo cartao" data-exemplo="catalogo" data-entrada="subir">
+            <div class="tipo__previa" aria-hidden="true"><span class="tipo__barra"><i></i><i></i><i></i><b>Ondalta · catálogo</b></span><img src="../../img/capturas/ondalta.webp" width="960" height="577" alt="" loading="lazy" decoding="async"></div>
+            <div class="tipo__topo"><span class="tipo__num">03</span><span class="tipo__selo">Produtos e detalhes</span></div>
+            <h3>Catálogo</h3>
+            <p class="tipo__para">Para quem tem produtos para mostrar.</p>
+            <p>Os produtos organizados por categoria, cada um com a sua página de detalhes. O cliente escolhe e fecha pelo WhatsApp.</p>
+            <ul class="tipo__itens"><li>Produtos separados por categoria</li><li>Uma página para cada produto</li><li>Pedido pelo WhatsApp com o nome do produto</li></ul>
+            <a class="tipo__link" href="../../exemplos/catalogo/">Ver site de exemplo <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+          </article>
+        </div>
+        <p class="servicos__nota">Os sites de exemplo foram criados pela Upgrade Lab para mostrar o estilo de cada formato. Não são clientes.</p>
+        <p class="servicos__fecho"><a class="botao" data-wa="servicos" href="https://wa.me/5561981788041?text=Ol%C3%A1!%20Vi%20o%20site%20da%20Upgrade%20Lab%20e%20quero%20um%20site%20para%20o%20meu%20neg%C3%B3cio." target="_blank" rel="noopener">Quero um site para o meu negócio <svg class="botao__seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a></p>
+      </div>
+    </section>
+    <!-- ===== FIM: SERVICOS ===== -->
+
+        <!-- ===== SEÇÃO: COMO-FUNCIONA ===== -->
+    <section class="secao secao--escura" id="como-funciona">
+      <div class="container">
+        <svg class="linha-planta linha-planta--direita" viewBox="0 0 200 120" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path data-linha d="M200 20 H140 V100" fill="none" stroke="currentColor" stroke-width="1" vector-effect="non-scaling-stroke"/><rect x="137.5" y="97.5" width="5" height="5" fill="#315EF7"/></svg>
+        <div class="rotulo" data-entrada="subir"><span>03</span>Método</div>
+        <h2 data-entrada="mascara">Como o seu site sai do papel</h2>
+        <div class="metodo">
+          <ol class="etapas">
+            <li data-etapa="1">
+              <span class="etapas__numero" aria-hidden="true">01</span>
+              <div><h3>Diagnóstico</h3><p>Conversamos sobre o seu negócio, o seu público e o que o site precisa fazer. Você envia logotipo, textos, fotos e o que mais tiver.</p></div>
+            </li>
+            <li data-etapa="2">
+              <span class="etapas__numero" aria-hidden="true">02</span>
+              <div><h3>Versão beta</h3><p>Montamos uma primeira versão para você abrir no celular e no computador e ver como está ficando.</p></div>
+            </li>
+            <li data-etapa="3">
+              <span class="etapas__numero" aria-hidden="true">03</span>
+              <div><h3>Testes</h3><p>Conferimos em várias telas, a velocidade, os links e o botão do WhatsApp, antes de você precisar pedir.</p></div>
+            </li>
+            <li data-etapa="4">
+              <span class="etapas__numero" aria-hidden="true">04</span>
+              <div><h3>Aprovação</h3><p>Você olha, pede os ajustes e só seguimos quando disser que está bom.</p></div>
+            </li>
+            <li data-etapa="5">
+              <span class="etapas__numero" aria-hidden="true">05</span>
+              <div><h3>No ar</h3><p>Publicamos o site. O prazo é de até 10 dias corridos depois que recebemos todos os materiais (pode variar conforme o projeto).</p></div>
+            </li>
+            <li data-etapa="6">
+              <span class="etapas__numero" aria-hidden="true">06</span>
+              <div><h3>Cuidado todo mês</h3><p>O site continua com a gente: ajustes de texto e foto, pequenas melhorias e suporte técnico.</p></div>
+            </li>
+          </ol>
+          <div class="tela-montagem" role="img" aria-label="O site de exemplo Prumo, de fisioterapia e pilates, pronto e no ar">
+            <div class="tela-montagem__barra" aria-hidden="true"><span><i></i><i></i><i></i></span><b>prumo</b></div>
+            <div class="tela-montagem__pagina tm-prumo" aria-hidden="true">
+              <!-- O site de exemplo Prumo, montado etapa por etapa pela animação
+                   (movimento.css). Aqui fica no estado final, "pronto". O
+                   rascunho (tracejado) fica com hidden: a animação o mostra no começo. -->
+              <div class="tm-rascunho" data-camada="rascunho" hidden></div>
+              <div class="tm-topo" data-camada="blocos"><b class="tm-logo" data-camada="cores">Prumo</b><span data-camada="conteudo"><span>Tratamentos</span><span>Espaço</span><span>Contato</span></span></div>
+              <div class="tm-hero" data-camada="blocos">
+                <div class="tm-texto">
+                  <span class="tm-titulo" data-camada="conteudo">Seu corpo</span><span class="tm-titulo tm-titulo--curto" data-camada="conteudo">em prumo.</span>
+                  <span class="tm-linha" data-camada="conteudo">Fisioterapia e pilates com</span><span class="tm-linha tm-linha--curta" data-camada="conteudo">atenção a cada movimento.</span>
+                  <span class="tm-botao" data-camada="cores">Agendar avaliação</span>
+                </div>
+                <img class="tm-imagem" data-camada="cores" src="../../img/exemplos/prumo-estudio-pilates-360.webp" width="360" height="300" alt="" loading="lazy" decoding="async">
+              </div>
+              <div class="tm-cards" data-camada="blocos"><span data-camada="conteudo"><b>Fisioterapia</b>Dor e reabilitação</span><span data-camada="conteudo"><b>Pilates</b>Em aparelhos</span><span data-camada="conteudo"><b>Pilates</b>No solo</span></div>
+              <div class="tm-faixa"><span class="tm-selo" data-selo>No ar</span><span class="tm-cuidado" data-cuidado><i></i>Cuidado todo mês</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- ===== FIM: COMO-FUNCIONA ===== -->
+
+    <!-- ===== SEÇÃO: ASSINATURA ===== -->
+    <section class="secao" id="assinatura">
+      <div class="container">
+        <svg class="linha-planta linha-planta--esquerda" viewBox="0 0 200 120" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path data-linha d="M0 20 H60 V100" fill="none" stroke="currentColor" stroke-width="1" vector-effect="non-scaling-stroke"/><rect x="57.5" y="97.5" width="5" height="5" fill="#315EF7"/></svg>
+        <div class="rotulo" data-entrada="subir"><span>04</span>Assinatura</div>
+        <h2 data-entrada="mascara">Como contratar</h2>
+        <p class="texto-destaque assinatura__abertura">Seu site é contratado como uma assinatura: uma adesão reduzida e uma mensalidade fixa.</p>
+        <p>É uma assinatura de desenvolvimento e manutenção de sites. Não é só hospedagem: o seu site é criado e, depois, continua sendo cuidado por nós.</p>
+        <ol class="passos">
+            <li data-entrada="subir"><span class="passos__numero" aria-hidden="true">1</span><h3>Adesão</h3><p>Você começa com uma adesão reduzida, sem pagar um valor alto de uma vez.</p></li>
+            <li data-entrada="subir"><span class="passos__numero" aria-hidden="true">2</span><h3>Site no ar</h3><p>Com todos os materiais em mãos, o seu site fica pronto em até 10 dias corridos (pode variar conforme o projeto).</p></li>
+            <li data-entrada="subir"><span class="passos__numero" aria-hidden="true">3</span><h3>Cuidado todo mês</h3><p>Pagando a mensalidade fixa, o site fica no ar e a gente cuida de tudo.</p></li>
+            <li data-entrada="subir"><span class="passos__numero" aria-hidden="true">4</span><h3>Depois de 12 meses</h3><p>Segue mês a mês, sem nova fidelidade.</p></li>
+        </ol>
+        <div class="assinatura__duas">
+          <div class="assinatura__cobre" data-entrada="subir">
+            <h3>O que a mensalidade cobre</h3>
+            <ul class="lista-visto">
+              <li><svg class="icone-visto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg>O site no ar</li>
+              <li><svg class="icone-visto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg>Domínio (o endereço do site)</li>
+              <li><svg class="icone-visto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg>Ajustes de texto e foto</li>
+              <li><svg class="icone-visto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg>Pequenas melhorias</li>
+              <li><svg class="icone-visto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg>Suporte técnico</li>
+            </ul>
+          </div>
+          <div class="assinatura__vantagens" data-entrada="subir">
+            <h3>Por que assinar</h3>
+            <p><strong>Fácil de começar.</strong> Sem investir um valor alto de uma vez.</p>
+            <p><strong>Custo previsível.</strong> O valor é fixo todo mês.</p>
+            <p><strong>Tranquilidade.</strong> Você tem suporte técnico e não se preocupa com a parte técnica.</p>
+          </div>
+        </div>
+        <p class="assinatura__regra">O primeiro contrato é de <strong>12 meses</strong>. Depois, segue <strong>mês a mês</strong>, sem fidelidade. Se precisar cancelar antes, valem as condições de rescisão do contrato.</p>
+        <p class="assinatura__fecho"><a class="botao" data-wa="assinatura" href="https://wa.me/5561981788041?text=Ol%C3%A1!%20Vi%20o%20site%20da%20Upgrade%20Lab%20e%20quero%20saber%20os%20valores%20da%20assinatura." target="_blank" rel="noopener">Quero saber os valores <svg class="botao__seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a></p>
+        <p class="assinatura__nota">Os valores são passados na conversa, sem compromisso.</p>
+      </div>
+    </section>
+    <!-- ===== FIM: ASSINATURA ===== -->
+
+    <!-- ===== SEÇÃO: PROJETOS ===== -->
+    <section class="secao secao--escura secao--noite" id="projetos">
+      <!-- Aparece por padrão (sem JS também). O main.js a esconde só se
+           CONFIG.upgradeLab.mostrarPortfolio for false. Só trabalho real, no ar. NUNCA coloque números ou clientes inventados aqui. -->
+      <div class="container">
+        <div class="rotulo" data-entrada="subir"><span>05</span>No ar</div>
+        <h2 data-entrada="mascara">Trabalhos reais, no ar</h2>
+        <p class="texto-destaque">Um site que você pode abrir e conferir agora.</p>
+        <div class="vitrine">
+          <article class="projeto projeto--destaque" data-entrada="subir">
+            <div class="projeto__palco">
+              <figure class="projeto__tela">
+                <div class="navegador__barra" aria-hidden="true"><span class="navegador__bolinhas"><i></i><i></i><i></i></span><span class="navegador__endereco">marlon99henrique.github.io/reforlar</span></div>
+                <img src="../../img/projeto-reforlar.webp" width="1280" height="800" style="--projeto-fundo: #15110F" alt="Página inicial do site da Reforlar, com o título Casa nova, sem mudar de casa sobre a foto de uma sala com sanca iluminada" loading="lazy">
+              </figure>
+              <img class="projeto__celular" src="../../img/projeto-reforlar-celular.webp" width="300" height="612" alt="" loading="lazy">
+            </div>
+            <div class="projeto__corpo">
+              <h3>Site da Reforlar</h3>
+              <p class="projeto__ramo">Reformas de casa: pintura, elétrica e gesso</p>
+              <p>Um site de uma página com visual próprio, demonstrações de cada serviço, o passo a passo da obra e um formulário que abre o WhatsApp com o pedido de orçamento pronto.</p>
+              <a class="link-secundario" href="https://marlon99henrique.github.io/reforlar/" target="_blank" rel="noopener">Ver o site no ar</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+    <!-- ===== FIM: PROJETOS ===== -->
+
+    <!-- ===== SEÇÃO: SOBRE ===== -->
+    <section class="secao" id="sobre">
+      <div class="container">
+        <div class="sobre__grade">
+          <figure class="sobre__retrato" data-entrada="subir">
+            <img class="sobre__foto" src="../../img/foto.webp" width="320" height="380" alt="Foto de Marlon, fundador da Upgrade Lab" loading="lazy">
+            <figcaption>
+              <strong>Marlon Henrique</strong>
+              <span>Fundador da Upgrade Lab</span>
+            </figcaption>
+          </figure>
+          <div class="sobre__texto">
+            <div class="rotulo" data-entrada="subir"><span>06</span>Quem faz</div>
+            <h2 data-entrada="mascara">Quem está por trás</h2>
+            <p class="sobre__lead">Sou Marlon Henrique. Antes de trabalhar com tecnologia, passei anos no varejo de celulares.</p>
+            <p>Comecei como funcionário, me tornei sócio e cheguei a montar minha própria loja. Conheço de perto a rotina de quem atende clientes, prepara orçamentos, controla estoque, negocia com fornecedores e fecha o caixa. Já estive do outro lado do balcão e sei como o excesso de tarefas pode consumir o tempo de quem empreende.</p>
+            <p>Minha relação com a tecnologia e a ciência começou antes mesmo da faculdade. Sempre tive afinidade com exatas e participei de um programa de <strong>iniciação científica júnior</strong> em um laboratório da <strong>Universidade Católica de Brasília</strong>. Foi ali que desenvolvi uma maneira de pensar que continua presente no meu trabalho: observar, investigar, experimentar e buscar soluções baseadas em resultados.</p>
+            <p>Em <strong>2016</strong>, entrei na faculdade de Análise e Desenvolvimento de Sistemas e, desde então, continuo estudando e explorando novas tecnologias. Atualmente, estudo Ciência de Dados, aprofundando meus conhecimentos em Python, automação, análise de dados e inteligência artificial.</p>
+            <p>Além disso, meu trabalho no iFood me proporciona contato frequente com diferentes estabelecimentos e empreendedores. Essa vivência reforça uma percepção: muitos negócios têm potencial para crescer, mas ainda perdem tempo com processos manuais, tarefas repetitivas e atendimentos que poderiam ser automatizados.</p>
+            <p>Foi dessa combinação de experiências que nasceu a Upgrade Lab: a união entre conhecimento tecnológico e compreensão das necessidades reais de uma empresa.</p>
+            <p>Meu objetivo é desenvolver soluções que simplifiquem processos, economizem tempo e ajudem negócios a evoluir. Sempre seguindo o mesmo princípio: entender, testar, validar e evoluir sempre.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- ===== FIM: SOBRE ===== -->
+
+    <!-- ===== SEÇÃO: PERGUNTAS ===== -->
+    <section class="secao secao--branca" id="perguntas">
+      <div class="container">
+        <div class="rotulo" data-entrada="subir"><span>07</span>Dúvidas</div>
+        <h2 data-entrada="mascara">Perguntas frequentes</h2>
+        <div class="perguntas__lista" data-entrada="subir">
+          <details>
+            <summary>Quanto custa?</summary>
+            <p>Você paga uma adesão reduzida para começar e uma mensalidade fixa. Os valores são passados no orçamento, sem compromisso, depois que a gente entende o que o seu negócio precisa. É só chamar no WhatsApp.</p>
+          </details>
+          <details>
+            <summary>Quanto tempo leva para ficar pronto?</summary>
+            <p>Até 10 dias corridos, contados a partir do momento em que recebemos todos os materiais: informações, imagens, textos e logotipo. O prazo pode variar conforme a complexidade do projeto ou se algum material atrasar.</p>
+          </details>
+          <details>
+            <summary>Preciso entender de tecnologia?</summary>
+            <p>Não. Você conta como o seu negócio funciona; a parte técnica fica com a gente e tudo é explicado em linguagem simples.</p>
+          </details>
+          <details>
+            <summary>Vocês atendem fora da minha cidade?</summary>
+            <p>Sim. O trabalho é todo online e a conversa é pelo WhatsApp, então atendemos empresas de qualquer cidade.</p>
+          </details>
+          <details>
+            <summary>O que a mensalidade cobre?</summary>
+            <p>Não é só hospedagem. A mensalidade inclui o desenvolvimento do site, o site no ar, o domínio, ajustes de texto e foto, pequenas melhorias e suporte técnico. A Upgrade Lab cuida de tudo.</p>
+          </details>
+          <details>
+            <summary>Tem fidelidade?</summary>
+            <p>O primeiro contrato é de <strong>12 meses</strong>. Depois, segue <strong>mês a mês</strong>, sem fidelidade. Se precisar cancelar antes, valem as condições de rescisão do contrato.</p>
+          </details>
+          <details>
+            <summary>Meus dados e os dos meus clientes ficam seguros?</summary>
+            <p>Sim. Usamos os dados só para fazer o serviço combinado, não repassamos para ninguém e seguimos a LGPD. Os detalhes estão na <a href="../../privacidade.html">Política de Privacidade</a>.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+    <!-- ===== FIM: PERGUNTAS ===== -->
+
+    <!-- ===== SEÇÃO: CONTATO ===== -->
+    <section class="secao secao--escura secao--noite" id="contato">
+      <div class="container">
+        <svg class="linha-planta linha-planta--esquerda" viewBox="0 0 200 120" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path data-linha d="M0 20 H60 V100" fill="none" stroke="currentColor" stroke-width="1" vector-effect="non-scaling-stroke"/><rect x="57.5" y="97.5" width="5" height="5" fill="#315EF7"/></svg>
+        <div class="contato__grade">
+          <div class="contato__texto">
+            <div class="rotulo" data-entrada="subir"><span>08</span>Contato</div>
+            <h2 data-entrada="mascara">Solicitar orçamento</h2>
+            <p class="texto-destaque">Conte rapidinho sobre a sua empresa. O formulário abre o WhatsApp com a mensagem já escrita e você só aperta enviar.</p>
+            <p>O orçamento é sem compromisso.</p>
+            <p class="contato__direto">Se preferir chamar direto no WhatsApp, <a class="contato__link" data-wa="final" href="https://wa.me/5561981788041?text=Ol%C3%A1!%20Vi%20o%20site%20da%20Upgrade%20Lab%20e%20quero%20um%20or%C3%A7amento%20sem%20compromisso." target="_blank" rel="noopener">clique aqui</a>.</p>
+          </div>
+          <form class="formulario" id="form-contato" novalidate>
+            <div class="campo">
+              <label for="campo-nome">Seu nome</label>
+              <input id="campo-nome" name="nome" type="text" autocomplete="name" required aria-describedby="erro-nome">
+              <p class="form-erro" id="erro-nome" aria-live="polite"></p>
+            </div>
+            <div class="campo">
+              <label for="campo-negocio">Nome da empresa</label>
+              <input id="campo-negocio" name="negocio" type="text" autocomplete="organization" required aria-describedby="erro-negocio">
+              <p class="form-erro" id="erro-negocio" aria-live="polite"></p>
+            </div>
+            <div class="campo">
+              <label for="campo-precisa">O que você precisa no site? <span class="campo__opcional">(opcional)</span></label>
+              <textarea id="campo-precisa" name="precisa" rows="3" placeholder="Ex.: mostrar meus serviços e receber pedidos de orçamento"></textarea>
+            </div>
+            <button class="botao" type="submit">Enviar pelo WhatsApp <svg class="botao__seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></button>
+            <p class="formulario__nota">Nada fica guardado no site: o formulário só abre o WhatsApp.</p>
+          </form>
+        </div>
+      </div>
+    </section>
+    <!-- ===== FIM: CONTATO ===== -->
+
+  </main>
+
+  <!-- ===== SEÇÃO: RODAPE ===== -->
+  <footer class="rodape" id="rodape">
+    <div class="container rodape__grade">
+      <div>
+        <a class="marca" href="../../index.html" aria-label="Upgrade Lab, voltar à página inicial">
+          <svg class="marca__simbolo" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><rect x="0" y="18" width="11" height="22" fill="#315EF7"/><rect x="14" y="29" width="11" height="11" fill="#315EF7"/><polygon points="28,6 39,0 39,40 28,40" fill="#315EF7"/></svg>
+          <span class="marca__nome"><b>Upgrade</b> Lab</span>
+        </a>
+        <p class="rodape__slogan">Upgrade Lab, seu laboratório de tecnologia.</p>
+        <p>Estúdio de tecnologia que cria sites profissionais para pequenas e médias empresas.</p>
+        <p><a data-wa="padrao" href="https://wa.me/5561981788041?text=Ol%C3%A1!%20Vi%20o%20site%20da%20Upgrade%20Lab%20e%20quero%20saber%20mais." target="_blank" rel="noopener">Falar pelo WhatsApp</a></p>
+      </div>
+      <ul class="rodape__links">
+        <li><a href="../../privacidade.html">Política de Privacidade</a></li>
+        <li><a href="../../termos.html">Termos de uso</a></li>
+      </ul>
+    </div>
+    <div class="container">
+      <p class="rodape__marca" aria-hidden="true">Upgrade Lab</p>
+      <p class="rodape__final">© <span data-ano>2026</span> Upgrade Lab</p>
+    </div>
+  </footer>
+  <!-- ===== FIM: RODAPE ===== -->
+
+  <a class="flutuante" data-wa="flutuante" href="https://wa.me/5561981788041?text=Ol%C3%A1!%20Vi%20o%20site%20da%20Upgrade%20Lab%20e%20tenho%20uma%20d%C3%BAvida." target="_blank" rel="noopener" aria-label="Falar pelo WhatsApp">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>
+  </a>
+
+  <script src="../../js/config.js" defer></script>
+  <script src="../../js/whatsapp.js" defer></script>
+  <script src="../../js/main.js" defer></script>
+  <!-- Movimento (Task 11): GSAP, ScrollTrigger e Lenis guardados no projeto
+       (js/vendor/), nunca de CDN. O movimento.js não faz nada se eles faltarem
+       ou se a pessoa pediu "reduzir movimento". -->
+  <script src="../../js/vendor/gsap.min.js" defer></script>
+  <script src="../../js/vendor/ScrollTrigger.min.js" defer></script>
+  <script src="../../js/vendor/lenis.min.js" defer></script>
+  <script src="../../js/movimento.js" defer></script>
+</body>
+</html>

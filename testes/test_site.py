@@ -13,6 +13,24 @@ import json
 
 from comum import SITE, analisar, ler, paginas_html, tamanho_png
 
+# O site de antes (sites só) foi guardado como reserva na área de protótipos.
+# A página inicial agora é o jogo 3D (ver TestJogo3D).
+ANTERIOR = "prototipos/site-anterior/index.html"
+
+
+def ler_anterior():
+    """O site de antes, com os caminhos "../../" tirados (como era na raiz).
+
+    Os testes de página inteira (TestTodasAsPaginas) conferem os caminhos reais."""
+    return ler(ANTERIOR).replace('="../../', '="')
+
+
+def analisar_anterior():
+    from comum import Pagina
+    pagina = Pagina()
+    pagina.feed(ler_anterior())
+    return pagina
+
 
 # ---------------------------------------------------------------- Task 2
 class TestIdentidade(unittest.TestCase):
@@ -96,8 +114,8 @@ def _link(pagina, rel):
 class TestIndice(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.html = ler("index.html")
-        cls.p = analisar("index.html")
+        cls.html = ler_anterior()
+        cls.p = analisar_anterior()
 
     def test_lang_um_h1_sem_js(self):
         html_tag = re.search(r"<html\b[^>]*>", self.html).group(0)
@@ -383,12 +401,12 @@ def _secao_html(html, sid):
 def _secao(sid):
     from comum import Pagina
     p = Pagina()
-    p.feed(_secao_html(ler("index.html"), sid))
+    p.feed(_secao_html(ler_anterior(), sid))
     return p
 
 
 def _texto_fora_do_sobre():
-    html = ler("index.html")
+    html = ler_anterior()
     html = html.replace(_secao_html(html, "sobre"), "")
     html = re.sub(r"<script\b.*?</script>", "", html, flags=re.S)
     from comum import Pagina
@@ -400,7 +418,7 @@ def _texto_fora_do_sobre():
 class TestConteudo(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.html = ler("index.html")
+        cls.html = ler_anterior()
 
     def test_tipos_de_site(self):
         sec = _secao_html(self.html, "servicos")
@@ -447,7 +465,7 @@ class TestConteudo(unittest.TestCase):
         self.assertNotIn("quase todo", p.texto_limpo)
 
     def test_ctas_whatsapp(self):
-        p = analisar("index.html")
+        p = analisar_anterior()
         for chave in ("servicos", "assinatura", "final", "flutuante"):
             achados = [a for a in p.todas("a") if a.get("data-wa") == chave]
             self.assertTrue(achados, chave)
@@ -474,7 +492,7 @@ class TestConteudo(unittest.TestCase):
         achar("mensalidade")
 
     def test_sem_preco(self):
-        texto = analisar("index.html").texto_limpo
+        texto = analisar_anterior().texto_limpo
         self.assertNotIn("R$", texto)
         self.assertNotRegex(texto, r"\d\s*reais")
         self.assertNotRegex(texto, r"(?i)\bmil\s+reais\b")
@@ -535,7 +553,7 @@ class TestConteudo(unittest.TestCase):
             self.assertRegex(sec, r'<p\b(?=[^>]*id="%s")(?=[^>]*class="form-erro")[^>]*></p>' % erro)
 
     def test_sem_brasilia_como_limite(self):
-        html = ler("index.html")
+        html = ler_anterior()
         resto = html.replace(_secao_html(html, "sobre"), "")
         self.assertNotIn("Brasília", resto)
 
@@ -574,7 +592,7 @@ def _telas(sec):
 class TestTopo(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.html = ler("index.html")
+        cls.html = ler_anterior()
         cls.sec = _secao_html(cls.html, "inicio")
         cls.p = _secao("inicio")
 
@@ -662,7 +680,7 @@ class TestSemJavaScript(unittest.TestCase):
     """O site precisa continuar usável se o JavaScript falhar."""
 
     def test_menu_do_celular_funciona_sem_main_js(self):
-        for pagina in ("index.html", "privacidade.html", "termos.html"):
+        for pagina in (ANTERIOR, "privacidade.html", "termos.html"):
             html = ler(pagina)
             self.assertRegex(html, r'<button[^>]*class="topo__menu-botao"[^>]*popovertarget="menu-principal"', pagina)
             self.assertRegex(html, r'<nav[^>]*id="menu-principal"[^>]*\bpopover\b', pagina)
@@ -682,7 +700,7 @@ class TestSemJavaScript(unittest.TestCase):
         self.assertIn("sessionStorage", ler("privacidade.html"))
 
     def test_prazo_de_10_dias_sempre_com_ressalva(self):
-        html = ler("index.html")
+        html = ler_anterior()
         trechos = re.findall(r"<(?:p|li)\b[^>]*>(?:(?!</(?:p|li)>).)*?10 dias corridos.*?</(?:p|li)>", html, re.S)
         self.assertGreaterEqual(len(trechos), 3)
         for t in trechos:
@@ -691,7 +709,7 @@ class TestSemJavaScript(unittest.TestCase):
     def test_formulario_escondido_sem_js_e_link_direto_visivel(self):
         css = ler("css/estilo.css")
         self.assertRegex(css, r"\.sem-js \.formulario\s*{[^}]*display:\s*none")
-        sec = _secao_html(ler("index.html"), "contato")
+        sec = _secao_html(ler_anterior(), "contato")
         link = re.search(r'<a\b[^>]*data-wa="final"[^>]*>', sec).group(0)
         self.assertNotIn("hidden", link)
         self.assertNotRegex(css, r"\.sem-js[^{]*\[data-wa\][^{]*{[^}]*display:\s*none")
@@ -715,7 +733,7 @@ class TestScriptsEPrevia(unittest.TestCase):
         self.assertNotIn("insertAdjacentHTML", js)
 
     def test_scripts_classicos(self):
-        html = ler("index.html")
+        html = ler_anterior()
         for tag in re.findall(r"<script\b[^>]*\bsrc=[^>]*>", html):
             self.assertNotIn("module", tag)
             self.assertIn("defer", tag)
@@ -766,8 +784,8 @@ def _blocos_que_contem(texto, marca):
 class TestMovimento(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.html = ler("index.html")
-        cls.p = analisar("index.html")
+        cls.html = ler_anterior()
+        cls.p = analisar_anterior()
         cls.js = ler("js/movimento.js")
         cls.css = ler("css/movimento.css")
 
@@ -892,7 +910,7 @@ class TestMovimentoII(unittest.TestCase):
 
     @classmethod
     def setUpClass(cls):
-        cls.html = ler("index.html")
+        cls.html = ler_anterior()
         cls.sec = _secao_html(cls.html, "como-funciona")
         cls.js = ler("js/movimento.js")
         cls.css = ler("css/movimento.css")
@@ -1013,6 +1031,52 @@ class TestLeiame(unittest.TestCase):
         # Não descreve mais o site antigo.
         for antigo in ("máquina do topo", "Sora", "upgradelabdf.com.br/\"", "automações funcionarem"):
             self.assertNotIn(antigo, self.texto, antigo)
+
+
+# ---------------------------------------------------------------- Jogo 3D
+class TestJogo3D(unittest.TestCase):
+    """A página inicial é o jogo 3D do laboratório (dez/2026)."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.html = ler("index.html")
+        cls.p = analisar("index.html")
+
+    def test_three_local(self):
+        srcs = [s.get("src") for s in self.p.todas("script") if s.get("src")]
+        self.assertEqual(srcs, ["js/vendor/three.min.js"])
+        self.assertIn("Three.js Authors", ler("js/vendor/three.min.js")[:300])
+
+    def test_fontes_locais(self):
+        for nome in ("pixelify-sans-500.woff2", "pixelify-sans-700.woff2", "manrope-variavel.woff2"):
+            self.assertIn(f"fonts/{nome}", self.html, nome)
+            self.assertTrue((SITE / "fonts" / nome).is_file(), nome)
+        self.assertTrue((SITE / "fonts" / "pixelify-sans-LICENCA-OFL.txt").is_file())
+
+    def test_tres_ofertas_e_contato(self):
+        for termo in ("Site", "Chatbot", "Agente de IA", "wa.me/5561981788041",
+                      "Olá! Vi o site da Upgrade Lab", "privacidade.html", "termos.html"):
+            self.assertIn(termo, self.html, termo)
+
+    def test_tutorial(self):
+        for termo in ("Toque no chão para andar", "Role o mouse para aproximar",
+                      "Arraste para girar a câmera", "Faça pinça para aproximar"):
+            self.assertIn(termo, self.html, termo)
+
+    def test_sem_precos_inventados(self):
+        self.assertNotIn("R$", self.html)
+
+    def test_imagens_do_jogo_existem(self):
+        for ref in set(re.findall(r"img/[\w/-]+\.webp", self.html)):
+            self.assertTrue((SITE / ref).is_file(), ref)
+
+    def test_compartilhamento(self):
+        self.assertIn('property="og:image"', self.html)
+        self.assertIn('<link rel="canonical" href="' + BASE + '">', self.html)
+
+    def test_site_anterior_guardado(self):
+        self.assertTrue((SITE / ANTERIOR).is_file())
+        self.assertIn('name="robots" content="noindex"', ler(ANTERIOR))
 
 
 if __name__ == "__main__":

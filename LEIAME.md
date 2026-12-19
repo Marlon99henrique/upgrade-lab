@@ -203,3 +203,10 @@ As fotos dos sites de exemplo são do Unsplash (uso livre). A lista de cada foto
 A sua foto (`site/img/foto.webp`) e as imagens dos projetos (`projeto-reforlar.webp`, `projeto-reforlar-celular.webp`) são suas.
 
 As imagens em `site/img/capturas/` (`prumo.webp`, `talude.webp`, `ondalta.webp`) são capturas de tela dos três sites de exemplo, usadas nos cartões de Serviços. Se mudar um exemplo, tire a captura de novo (960 × 577, formato webp).
+
+## Página inicial: jogo 3D (dez/2026)
+
+- `site/index.html` agora é o jogo 3D do laboratório: tutorial no começo, estações Site, Chatbot e Agente de IA (dão 3 chips), painel "Como funciona", parede de trabalhos e portal que leva ao WhatsApp. Menu de pausa com atalhos, privacidade e termos.
+- Usa `site/js/vendor/three.min.js` (Three.js r128, licença MIT, guardado no próprio site) e as fontes locais `site/fonts/pixelify-sans-*.woff2` (licença OFL em `pixelify-sans-LICENCA-OFL.txt`) e Manrope.
+- O site de antes ficou guardado inteiro em `site/prototipos/site-anterior/` (com `noindex`), no ar em `/prototipos/site-anterior/`. O ramo `backup-site-premium-2026-12-18` guarda o repositório como estava antes da troca.
+- Os testes do site de antes leem a cópia em protótipos (`ANTERIOR` em `testes/test_site.py`); os do jogo ficam em `TestJogo3D`.
