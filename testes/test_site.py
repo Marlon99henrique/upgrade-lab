@@ -1111,7 +1111,7 @@ class TestCidade3D(unittest.TestCase):
 class TestPrototipos(unittest.TestCase):
     """Toda versão feita fica guardada em site/prototipos/, fora do Google."""
 
-    VERSOES = ["cidade", "laboratorio-3d", "fliperama", "rpg", "site-anterior"]
+    VERSOES = ["laboratorio-grafite", "cidade", "laboratorio-3d", "fliperama", "rpg", "site-anterior"]
 
     def test_cada_versao_guardada(self):
         indice = ler("prototipos/index.html")
