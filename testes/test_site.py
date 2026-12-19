@@ -1044,9 +1044,22 @@ class TestLaboratorio(unittest.TestCase):
 
     def test_scripts_locais(self):
         srcs = [s.get("src") for s in self.p.todas("script") if s.get("src")]
-        self.assertEqual(sorted(srcs), ["js/vendor/ScrollTrigger.min.js", "js/vendor/gsap.min.js",
-                                "js/vendor/three.min.js"])
-        self.assertIn("Three.js Authors", ler("js/vendor/three.min.js")[:300])
+        self.assertEqual(sorted(srcs), ["js/vendor/ScrollTrigger.min.js", "js/vendor/gsap.min.js"])
+
+    def test_cena_3d_em_arquivo_proprio(self):
+        # A cena 3D mora em js/laboratorio.js e só carrega depois do texto (import dinâmico).
+        self.assertIn("import('./js/laboratorio.js')", self.html)
+        js = ler("js/laboratorio.js")
+        self.assertIn("from './vendor/three.module.min.js'", js)
+        self.assertIn("export function iniciar", js)
+        self.assertIn("MODELOS", js)
+        self.assertIn("exportar", js)
+        self.assertIn("Three.js Authors", ler("js/vendor/three.module.min.js")[:300])
+        self.assertIn("GLTFExporter", ler("js/vendor/gltf-exporter.min.js")[:300])
+
+    def test_poster_antes_do_3d(self):
+        self.assertIn("img/laboratorio/poster.webp", self.html)
+        self.assertTrue((SITE / "img" / "laboratorio" / "poster.webp").is_file())
 
     def test_fontes_locais(self):
         for nome in ("space-grotesk-variavel.woff2", "inter-variavel.woff2"):
@@ -1076,7 +1089,8 @@ class TestLaboratorio(unittest.TestCase):
 
     def test_paleta_obsidiana_e_ambar(self):
         for cor in ("#0E1113", "#181C20", "#22272D", "#E5A93C", "#38BDF8", "#F3F4F6", "#9CA3AF", "#2E343B"):
-            self.assertIn(cor.lower(), self.html.lower(), cor)
+            tudo = (self.html + ler("js/laboratorio.js").replace("0x", "#")).lower()
+            self.assertIn(cor.lower(), tudo, cor)
         self.assertNotIn('id="pal"', self.html)
 
     def test_topo_e_abertura(self):

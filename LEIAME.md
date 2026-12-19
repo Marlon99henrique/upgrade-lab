@@ -214,7 +214,32 @@ As imagens em `site/img/capturas/` (`prumo.webp`, `talude.webp`, `ondalta.webp`)
 - `site/index.html` é um laboratório escuro e cinematográfico em 7 etapas (entrada, sites, IA, automação, ecossistema, projetos, contato). A câmera 3D acompanha a rolagem; não há botão para avançar. Os textos ficam em painéis por cima e funcionam sem o 3D.
 - Botão "Efeitos" no topo: completos, leves ou desligados (fica salvo no navegador). No celular e com "reduzir movimento" o padrão é o modo leve, com o 3D ligado. Sem WebGL, o fundo vira um degradê e o site continua normal.
 - Projetos: só os reais (Upgrade Lab e Reforlar), com capturas em `site/img/laboratorio/`. Não inventar projetos nem resultados.
-- Usa `site/js/vendor/three.min.js` (Three.js r128, MIT), `gsap.min.js` e `ScrollTrigger.min.js`, e as fontes locais Space Grotesk e Inter (`site/fonts/*-variavel.woff2`, licença OFL nos arquivos `*-LICENCA-OFL.txt`).
+- Usa `gsap.min.js` e `ScrollTrigger.min.js`, e as fontes locais Space Grotesk e Inter (`site/fonts/*-variavel.woff2`, licença OFL nos arquivos `*-LICENCA-OFL.txt`).
+
+### A cena 3D (`site/js/laboratorio.js`)
+
+- Todo o 3D fica em `site/js/laboratorio.js`. O `index.html` só guarda os textos, o menu e a rolagem, e chama o 3D quando o texto já apareceu.
+- **Ordem de carregamento:** primeiro aparece o pôster `site/img/laboratorio/poster.webp` (uma foto parada da cena). Quando o navegador fica livre, o 3D carrega e aparece por cima, devagar. Em "Efeitos desligados" o 3D nem é baixado.
+- **Precisa de servidor para ver o 3D:** abrir o `index.html` com dois cliques não carrega o 3D (fica só o pôster). Use o Live Server ou, dentro de `site/`, `python -m http.server 8000` e abra `http://localhost:8000`.
+- **Cores da cena** (no topo do arquivo, objeto `C`): `ambar` (assinatura), `cinza`, `branco`, `grafite`, `chumbo`, `fundo` e `dado` (azul gelo, só em dados).
+- **Three.js r187** (MIT) em `site/js/vendor/three.module.min.js`. O leitor de modelos (`gltf-loader.min.js`) e o exportador (`gltf-exporter.min.js`) ficam em arquivos separados e só são baixados quando precisa (modelo ligado em `MODELOS` ou `?exportar=glb`). O `three.min.js` antigo (r128) fica só para os protótipos e os testes. Não apague.
+- **As 3 zonas da cena** seguem as 7 etapas da página: Zona 01 é o portal (etapa 1); Zona 02 é o corredor com as estações Web, IA e Automação (etapas 2 a 4); Zona 03 é a sala de oito lados com o núcleo, a galeria e o contato (etapas 5 a 7). Na sala, cada peça tem o seu canto para não ficar uma em cima da outra: o núcleo no fundo, no meio; a galeria na parede da direita; o contato na parede da esquerda. A câmera de cada etapa mostra a peça do lado oposto ao painel de texto. Se mudar uma peça de lugar, mude também a câmera daquela etapa (`KP`) e o ponto que ela olha no celular (`FOCO`).
+- **Notebook de tela baixa:** no `index.html`, duas regras `@media(... max-height:860px)` e `max-height:700px` deixam o texto do topo menor e parado, para caber inteiro na primeira tela (testado em 1366 × 768, 1280 × 720 e 1366 × 600).
+
+### Modelos do Blender
+
+1. **Levar a cena para o Blender:** com o site rodando, abra `http://localhost:8000/?exportar=glb`. O navegador baixa `laboratorio.glb`. No Blender: Arquivo › Importar › glTF 2.0.
+2. **Trazer um modelo de volta:** exporte do Blender como `.glb` (glTF binário), salve em `site/modelos/` e ligue no objeto `MODELOS`, perto do topo de `laboratorio.js`. Exemplo: `const MODELOS={portal:'modelos/portal.glb'};`
+3. As partes que podem ser trocadas: `portal` (entrada), `corredor`, `web` (estação dos sites), `ia` (estação da IA), `auto` (estação de automação), `sala` (sala de oito lados), `nucleo` (núcleo), `gal` (galeria de projetos) e `fin` (contato). O modelo entra no lugar das formas feitas por código daquela parte. Se o arquivo não abrir, as formas antigas ficam e o site não quebra.
+4. Mantenha cada `.glb` pequeno (até uns 2 MB) para o celular.
+
+### Refazer o pôster
+
+Se a cena mudar, tire uma nova captura da entrada, só da área do 3D (1366 × 768, sem textos por cima), e salve como `site/img/laboratorio/poster.webp` (qualidade 55, perto de 10 a 20 KB; o atual tem 9 KB).
+
+### Atualizar o Three.js
+
+Numa pasta fora do site: `npm install three@<versão> esbuild`. Crie `entry.js` com `export * from 'three';` e rode `npx esbuild entry.js --bundle --format=esm --minify --legal-comments=inline --outfile=three.module.min.js`. Para o leitor, `entry-ld.js` com `export { GLTFLoader } from './node_modules/three/examples/jsm/loaders/GLTFLoader.js';` e o mesmo comando com `--external:three --outfile=gltf-loader.min.js`; para o exportador, `entry-exp.js` com `export { GLTFExporter } from './node_modules/three/examples/jsm/exporters/GLTFExporter.js';` e `--outfile=gltf-exporter.min.js`. Nos dois, troque o `from "three"` do resultado por `from "./three.module.min.js"`. Copie os três para `site/js/vendor/`, rode os testes e confira a cena no navegador.
 
 ## Protótipos
 
