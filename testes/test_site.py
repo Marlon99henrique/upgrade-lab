@@ -1035,7 +1035,7 @@ class TestLeiame(unittest.TestCase):
 
 # ---------------------------------------------------------------- Cidade 3D
 class TestLaboratorio(unittest.TestCase):
-    """A página inicial é o laboratório de tecnologia 3D (dez/2026): a câmera segue a rolagem."""
+    """A página inicial é o laboratório de tecnologia 3D (dez/2026), na paleta obsidiana e âmbar."""
 
     @classmethod
     def setUpClass(cls):
@@ -1074,6 +1074,11 @@ class TestLaboratorio(unittest.TestCase):
         for termo in ('id="fx"', "prefers-reduced-motion", "lite", "off"):
             self.assertIn(termo, self.html, termo)
 
+    def test_paleta_obsidiana_e_ambar(self):
+        for cor in ("#0E1113", "#181C20", "#22272D", "#E5A93C", "#38BDF8", "#F3F4F6", "#9CA3AF", "#2E343B"):
+            self.assertIn(cor.lower(), self.html.lower(), cor)
+        self.assertNotIn('id="pal"', self.html)
+
     def test_so_projetos_reais(self):
         self.assertNotIn("R$", self.html)
         for termo in ("Upgrade Lab", "Reforlar", "https://marlon99henrique.github.io/reforlar/"):
@@ -1111,7 +1116,7 @@ class TestCidade3D(unittest.TestCase):
 class TestPrototipos(unittest.TestCase):
     """Toda versão feita fica guardada em site/prototipos/, fora do Google."""
 
-    VERSOES = ["laboratorio-grafite", "cidade", "laboratorio-3d", "fliperama", "rpg", "site-anterior"]
+    VERSOES = ["laboratorio-azul", "laboratorio-grafite", "cidade", "laboratorio-3d", "fliperama", "rpg", "site-anterior"]
 
     def test_cada_versao_guardada(self):
         indice = ler("prototipos/index.html")

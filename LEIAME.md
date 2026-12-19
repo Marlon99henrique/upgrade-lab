@@ -206,6 +206,8 @@ As imagens em `site/img/capturas/` (`prumo.webp`, `talude.webp`, `ondalta.webp`)
 
 ## Página inicial: laboratório de tecnologia 3D (dez/2026)
 
+- Paleta obsidiana e âmbar: fundos #0E1113, #181C20 e #22272D, âmbar #E5A93C como assinatura (botões, indicadores, anéis, logo), azul gelo #38BDF8 só em dados e status, texto #F3F4F6 e #9CA3AF, bordas #2E343B.
+
 - `site/index.html` é um laboratório escuro e cinematográfico em 7 etapas (entrada, sites, IA, automação, ecossistema, projetos, contato). A câmera 3D acompanha a rolagem; não há botão para avançar. Os textos ficam em painéis por cima e funcionam sem o 3D.
 - Botão "Efeitos" no topo: completos, leves ou desligados (fica salvo no navegador). No celular e com "reduzir movimento" o padrão é o modo leve, com o 3D ligado. Sem WebGL, o fundo vira um degradê e o site continua normal.
 - Projetos: só os reais (Upgrade Lab e Reforlar), com capturas em `site/img/laboratorio/`. Não inventar projetos nem resultados.
@@ -213,6 +215,6 @@ As imagens em `site/img/capturas/` (`prumo.webp`, `talude.webp`, `ondalta.webp`)
 
 ## Protótipos
 
-- `site/prototipos/` guarda toda versão já feita, com `noindex`, e tem uma página índice em `/prototipos/`: `laboratorio-grafite/` (laboratório na paleta grafite e verde-lima), `cidade/` (cidade 3D com carro), `laboratorio-3d/` (jogo 3D do laboratório), `fliperama/`, `rpg/` e `site-anterior/` (site premium só de sites).
-- Ramos de reserva: `backup-site-premium-2026-12-18` (antes do laboratório) `backup-laboratorio-3d-2026-12-19` (antes da cidade) e `backup-cidade-3d-2026-12-19` (antes do laboratório de tecnologia).
+- `site/prototipos/` guarda toda versão já feita, com `noindex`, e tem uma página índice em `/prototipos/`: `laboratorio-azul/` (laboratório na paleta azul, foi a inicial antes do âmbar), `laboratorio-grafite/` (laboratório na paleta grafite e verde-lima), `cidade/` (cidade 3D com carro), `laboratorio-3d/` (jogo 3D do laboratório), `fliperama/`, `rpg/` e `site-anterior/` (site premium só de sites).
+- Ramos de reserva: `backup-site-premium-2026-12-18` (antes do laboratório) `backup-laboratorio-3d-2026-12-19` (antes da cidade) `backup-cidade-3d-2026-12-19` (antes do laboratório de tecnologia) e `backup-laboratorio-azul-2026-12-19` (antes do âmbar).
 - Os testes do site premium leem a cópia em protótipos (`ANTERIOR` em `testes/test_site.py`); a página inicial fica em `TestLaboratorio`, a cidade em `TestCidade3D` e os protótipos em `TestPrototipos`.
