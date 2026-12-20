@@ -380,6 +380,186 @@ Total no celular: **1,45 s** depois do tempo 0 (1,60 s depois do `DOMContentLoad
 - Nada pisca, nada gira sem parar, nada anima em laço além da flutuação (6 px) e da rolagem do celular.
 - A montagem do topo roda **uma vez** por visita à página.
 
+## Laboratório interativo (2026-12-19)
+
+Autor: diretor-de-arte. Base: spec `docs/superpowers/specs/2026-12-19-laboratorio-interativo-design.md` (aprovada pelo Marlon em 2026-12-19).
+Esta parte manda na página inicial (`site/index.html`, o laboratório 3D). As seções acima continuam valendo para os exemplos e os protótipos guardados.
+Os textos de cada estação estão em `docs/textos-laboratorio.md`. Copiar de lá, palavra por palavra.
+
+### Identidade: "Estação acesa"
+
+**Conceito:** a câmera atravessa o laboratório e estaciona em cada bancada. Só quando ela para, o painel daquela estação acende e explica o tema, com uma interação que dá para tocar.
+Por quê: o defeito de hoje é o texto chegar antes da sala. Aqui a regra é uma só: **câmera parada = painel aceso**. O visitante nunca lê sobre algo que ainda não vê.
+
+**Para quem é:** dono de pequena empresa que não entende de tecnologia. Em 5 segundos ele precisa sentir: "isso é coisa séria, e eu entendi o que eles fazem".
+
+**O pico (o momento que ele vai lembrar):** a estação Atendimento 24h (k 4). A conversa de exemplo entra no celular do painel, mensagem por mensagem, enquanto ele rola. É ali que ele vê o robô atendendo um cliente às 23h.
+**Movimento-assinatura:** o painel que acende quando a câmera estaciona e apaga quando ela parte. Nenhum outro site da pasta faz isso.
+
+**Mantém (não mudar):**
+- Paleta obsidiana e âmbar: `#0E1113` fundo, `#181C20` painel, `#22272D` superfície, `#E5A93C` âmbar (destaque e botão principal), `#38BDF8` azul-dado (foco e dado vivo), `#F3F4F6` texto, `#9CA3AF` texto de apoio, `#2E343B` linha.
+- Fontes Space Grotesk (títulos, números, nomes das estações) e Inter (texto, botões, campos). As duas já estão em `site/fonts/`. A spec fala em Manrope, mas o laboratório no ar usa estas duas e o teste `test_fontes_locais` confere. Trocar só com o "sim" do Marlon.
+- O botão de efeitos (`#fx`, completos, leves e desligados) e o pôster `img/laboratorio/poster.webp`.
+- Componentes atuais: `.panel` (vidro escuro, borda `#2E343B`, raio 18 px), `.btn.pri` (âmbar com texto `#0E1113`), `.btn.sec`, `.step` (rótulo com tracinho), `.svc` (pílulas), `.card` (projetos).
+
+**Cores com função nas estações:**
+- Âmbar `#E5A93C`: o que está ativo agora (aba escolhida, etapa atual, ponto do trilho, botão principal, "Depois").
+- Azul-dado `#38BDF8`: só foco do teclado e o "digitando" do chat. Nunca em texto longo.
+- `#9CA3AF`: o que está esperando (etapa futura, aba não escolhida, "Antes").
+- "Feito": âmbar cheio com um visto (✓) em `#0E1113`.
+
+**O que evitar:** robô com cara, cérebro, circuito, roxo, degradê de arco-íris, números gigantes inventados, ícones de "IA" brilhando, painel que pisca, texto que some enquanto a pessoa lê.
+
+### Ordem e zonas
+
+| k | Estação | Zona | Lado do painel (computador) | Tipo |
+|---|---|---|---|---|
+| 0 | Entrada | 01 · Sites | esquerda, sem moldura (como o topo de hoje) | topo |
+| 1 | Presença | 01 · Sites | esquerda | painel preso, 3 passos |
+| 2 | Formatos | 01 · Sites | esquerda | painel preso, abas |
+| 3 | Método | 01 · Sites | esquerda | painel preso, 6 etapas |
+| 4 | Atendimento 24h | 02 · WhatsApp e automação | direita | painel preso, chat |
+| 5 | Automação | 02 · WhatsApp e automação | direita | painel preso, antes/depois |
+| 6 | Como contratar | 03 · Núcleo | esquerda | rola normal |
+| 7 | Projetos | 03 · Núcleo | esquerda | rola normal |
+| 8 | Quem está por trás | 03 · Núcleo | esquerda | rola normal |
+| 9 | Dúvidas | 03 · Núcleo | esquerda | rola normal |
+| 10 | Contato | 03 · Núcleo | direita | rola normal, formulário |
+
+Por quê: o lado muda por zona, não por estação. Assim a câmera de cada zona olha sempre para o lado livre da tela, e a troca de lado avisa "mudou de sala".
+
+### O painel no computador
+
+- Largura: `min(560px, 100%)`. Nas estações de rolar normal (6 a 10): `min(680px, 100%)`.
+- Preso com `position: sticky; top: 96px` (abaixo do cabeçalho).
+- **Altura máxima:** `calc(100svh - 120px)`. Se o conteúdo passar disso, o painel rola por dentro (`overflow-y: auto`, barra fina `#2E343B`). Em 1366×768 o painel inteiro tem que caber: a borda de baixo nunca passa da janela.
+- Ordem dentro do painel: rótulo (`.step`, âmbar, 13 px) → título (h2, Space Grotesk 600, `clamp(28px, 3.4vw, 44px)`) → texto (Inter 17 px, `#D1D5DB`) → a interação → botões.
+- Espaço interno: `clamp(22px, 3vw, 36px)`. Intervalo entre blocos: 16 px.
+- Notebook de tela baixa (até 860 px de altura): título no máximo 36 px, texto 16 px, intervalo 12 px.
+
+### O painel no celular (até 820 px)
+
+- A câmera fica em cima (os 40% de cima da tela) e o painel embaixo, preso com `bottom: 12px`.
+- Altura máxima do painel: `58svh`. Passou disso, rola por dentro.
+- Título 26 px, texto 15,5 px, espaço interno 18 px.
+- Todo alvo de toque com pelo menos 44 px de altura. Nada depende de passar o mouse.
+- Botões principais ocupam a largura toda.
+- O botão do WhatsApp do cabeçalho ("Falar no WhatsApp") fica sempre visível: o WhatsApp está sempre a um toque.
+
+### Como o painel entra e sai
+
+- **Entra** quando a câmera chega perto da estação (|P − k| < 0,35): opacidade 0 → 1 e sobe 16 px, em 450 ms, curva de saída (`cubic-bezier(.2,.7,.2,1)`). Os blocos de dentro entram um depois do outro, com 60 ms de intervalo.
+- **Sai** quando a câmera parte: opacidade 1 → 0 e sobe 8 px, em 250 ms. Sai mais rápido do que entra.
+- **Nunca sai no meio do uso:** com foco num campo, aba escolhida há pouco ou pergunta aberta, o painel fica aceso.
+- As estações 6 a 10 não somem: entram uma vez e ficam, porque rolam normal.
+- **Sem JS:** nada começa escondido no CSS. Todo painel aparece aberto, um embaixo do outro.
+- **Reduzir movimento:** sem subir e sem esmaecer. O painel aparece na hora, a câmera corta seco para a estação e todos os passos de dentro ficam visíveis.
+
+### As interações
+
+**Entrada (k 0): três portas.**
+- Três cartões lado a lado (empilhados no celular), cada um um link para a sua estação (`#presenca`, `#atendimento`, `#automacao`).
+- Cartão: fundo `rgba(24,28,32,.7)`, borda `#2E343B`, raio 14 px, espaço 16 px. Em cima, o número da zona em Space Grotesk âmbar ("01", "02", "02"); depois o nome do serviço (18 px, `#F3F4F6`) e uma linha de apoio (14 px, `#9CA3AF`); no fim uma seta.
+- Hover e foco: a borda vira âmbar e a seta anda 3 px. No toque, nada muda de tamanho.
+
+**Presença (k 1): três passos que acendem.**
+- Lista de 3 linhas com um quadradinho de 10 px à esquerda.
+- Esperando: quadradinho só contorno `#9CA3AF`, título `#9CA3AF`. Ativo: quadradinho âmbar cheio, título `#F3F4F6`, texto aparece. Feito: quadradinho âmbar com visto.
+- O texto de apoio dos passos que esperam continua legível (`#9CA3AF`), nunca abaixo de 4,5:1.
+
+**Formatos (k 2): abas.**
+- Três abas em pílula (Prumo, Talude, Ondalta), com `role="tablist"`. Altura 44 px.
+- Aba escolhida: fundo `#22272D`, texto `#F3F4F6`, linha âmbar de 2 px embaixo. Aba não escolhida: sem fundo, texto `#9CA3AF`.
+- Teclado: setas trocam a aba, Home e End vão para a primeira e a última.
+- O conteúdo da aba: a captura (`img/capturas/*.webp`) numa moldura de navegador (barra de 24 px com 3 bolinhas `#2E343B` e o nome do formato), raio 10 px, proporção da imagem; embaixo, "para quem é", 3 itens com ✓ âmbar e o link "Ver o site de exemplo →".
+- Troca de aba: o conteúdo esmaece em 200 ms (sem deslizar).
+- Com efeitos ligados, a tela 3D da zona 01 mostra a mesma captura.
+- **Sem JS:** as três abas viram três blocos, um embaixo do outro, cada um com o seu título.
+- No celular, a captura fica com no máximo 150 px de altura (corte pelo topo da imagem).
+
+**Método (k 3): linha do tempo de 6 etapas.**
+- Linha vertical de 1 px `#2E343B` à esquerda, com 6 pontos de 10 px. A parte já percorrida da linha fica âmbar.
+- Etapa feita: ponto âmbar com visto. Etapa atual: ponto âmbar com anel de brilho (`0 0 0 4px rgba(229,169,60,.18)`), título `#F3F4F6` e o texto aberto. Etapa futura: ponto só contorno, título `#9CA3AF`, texto fechado.
+- A rolagem dentro da seção escolhe a etapa atual.
+- Embaixo da linha, o prazo numa faixa fina com borda âmbar à esquerda.
+- **Sem JS e reduzir movimento:** as 6 etapas abertas, todas com ponto âmbar.
+- No celular, só a etapa atual mostra o texto; as outras mostram só o título.
+
+**Atendimento 24h (k 4): o chat no celular (o pico).**
+- Um celular desenhado dentro do painel: 260 × 420 px (no celular da pessoa, largura total e altura máxima 300 px), raio 28 px, borda 6 px `#22272D`, fundo `#0E1113`.
+- Barra de cima do celular: nome da empresa de exemplo e "online" com bolinha âmbar.
+- Balão do cliente: à direita, fundo `#22272D`, texto `#F3F4F6`, raio 14 px (canto de baixo à direita 4 px).
+- Balão do robô: à esquerda, fundo `rgba(229,169,60,.12)`, borda `rgba(229,169,60,.35)`, texto `#F3F4F6`.
+- Hora de cada mensagem: 11 px `#9CA3AF`.
+- As mensagens entram uma a uma com a rolagem (sobem 8 px e aparecem, 300 ms). Antes de cada resposta do robô, três pontinhos `#38BDF8` "digitando" por 400 ms.
+- Em cima do celular, o selo fixo "Exemplo de conversa" (pílula, 12 px, `#9CA3AF`). No `modo: "real"` a conversa vira ilustração parada e o selo continua.
+- Ao lado do celular (embaixo, no celular da pessoa): a lista "o que ele faz" em pílulas (`.svc`) e o ganho em tempo e dinheiro.
+- **Sem JS e reduzir movimento:** todas as mensagens visíveis, sem "digitando".
+
+**Automação (k 5): botão Antes/Depois.**
+- Um seletor de duas partes (Antes | Depois), botões com `aria-pressed`, 44 px de altura. Antes escolhido: texto `#F3F4F6` sobre `#22272D`. Depois escolhido: fundo âmbar, texto `#0E1113`.
+- Os casos aparecem em cartões. Lado "Antes": borda tracejada `#2E343B`, texto `#9CA3AF`, ícone de relógio. Lado "Depois": borda âmbar sólida, texto `#F3F4F6`, ícone de visto.
+- Troca: esmaece em 200 ms, sem deslizar.
+- O seletor vale para todos os casos ao mesmo tempo (um toque mostra o "Depois" de tudo).
+- **Sem JS:** cada caso mostra os dois lados, "Antes" e "Depois", com o rótulo escrito.
+
+**Como contratar (k 6): dois cartões.**
+- Lado a lado no computador, empilhados no celular. Raio 16 px, espaço 24 px.
+- Cartão 1 (Assinatura): borda `rgba(229,169,60,.4)`, selo âmbar "Sites e atendimento". Cartão 2 (Sob encomenda): borda `#2E343B`, selo contorno "Automação".
+- Dentro: título, a frase de cobrança em Space Grotesk 20 px âmbar, e a lista com ✓.
+- Nenhum valor em reais. Um botão só, embaixo dos dois: "Quero saber os valores".
+
+**Projetos (k 7):** os `.card` atuais (captura à esquerda, texto à direita). A Reforlar ganha o selo "No ar". O cartão "o próximo pode ser o seu" fica tracejado.
+
+**Quem está por trás (k 8):** foto `img/foto.webp` (320 × 380, raio 14 px, sem moldura deslocada, sem aurora) e o texto. Sem botão de WhatsApp nesta estação (recusado pelo Marlon). Texto em 16 px, largura até 62 caracteres.
+
+**Dúvidas (k 9):** `<details>` com linha `#2E343B` entre elas. Pergunta em Inter 600 17 px com um "+" âmbar que vira "−" aberto. Abre sem JS.
+
+**Contato (k 10): formulário.**
+- Campos: nome, empresa, qual serviço (4 pílulas de rádio: Site, Atendimento 24h, Automação, Ainda não sei) e o que precisa (texto de 3 linhas, opcional).
+- Campo: fundo `#0E1113`, borda `#2E343B`, raio 10 px, altura 48 px, rótulo em cima (14 px `#D1D5DB`). Foco: borda âmbar e contorno azul-dado.
+- Erro: texto `#F3F4F6` com ícone âmbar, embaixo do campo (sem vermelho, para não brigar com a paleta). O erro também diz o que fazer.
+- Botão "Enviar pelo WhatsApp" âmbar, largura total no celular.
+- **Sem JS:** o formulário não aparece e fica no lugar um link direto para o WhatsApp.
+
+### Trilho lateral agrupado
+
+- À direita, centralizado na altura. Três grupos, um por zona, com 18 px entre os grupos e 10 px entre os pontos.
+- Em cima de cada grupo, o nome da zona: Inter 600, 11 px, maiúsculas, espaçamento `.14em`, `#9CA3AF` ("01 Sites", "02 WhatsApp", "03 Núcleo").
+- Ponto: 8 px, contorno `#9CA3AF`. Ativo: âmbar cheio com brilho leve. O nome da estação aparece à esquerda do ponto ativo e no hover/foco.
+- Os nomes do trilho são os nomes das estações (veja `docs/textos-laboratorio.md`).
+- Some no celular (até 820 px). Lá, o rótulo do painel já diz onde a pessoa está.
+
+### Faixa de prévia
+
+- Texto: "Prévia: fotos, textos e depoimentos de exemplo".
+- Só com `modo: "prototipo"`.
+- Uma pílula discreta, presa embaixo à esquerda no computador (`left: 16px; bottom: 16px`), fundo `rgba(24,28,32,.85)`, borda `#2E343B`, 12,5 px, `#9CA3AF`, bolinha âmbar de 6 px antes do texto.
+- No celular ela não fica presa (cobriria o painel): aparece no topo do painel de Entrada e no rodapé.
+- Nunca chama atenção mais do que o botão do WhatsApp.
+
+### Contraste conferido
+
+| Texto | Fundo | Contraste |
+|---|---|---|
+| `#F3F4F6` | `#181C20` | 15,6:1 |
+| `#D1D5DB` | `#181C20` | 11,6:1 |
+| `#9CA3AF` | `#181C20` | 6,7:1 |
+| `#9CA3AF` | `#22272D` | 5,9:1 |
+| `#9CA3AF` | `#0E1113` | 7,5:1 |
+| `#E5A93C` | `#181C20` | 8,2:1 |
+| `#38BDF8` | `#181C20` | 8,0:1 |
+| `#0E1113` | `#E5A93C` | 9,1:1 |
+
+Todos passam de 4,5:1. O painel de vidro fica sobre a cena 3D: a opacidade do fundo do painel nunca baixa de `.62`, para o contraste continuar valendo.
+
+### Acessibilidade
+
+- Ordem de leitura = ordem da página (k 0 a 10). O painel é a seção; a cena 3D é enfeite (`aria-hidden`).
+- Foco visível em tudo: contorno 2 px `#38BDF8`, afastado 3 px.
+- Abas, seletor Antes/Depois e formulário funcionam com o teclado.
+- O chat tem o selo "Exemplo de conversa" lido pelo leitor de tela.
+
 ## Mudanças
 - 2026-12-12: o site da Upgrade Lab também segue a regra do protótipo. Pode ter fotos, depoimentos e números de exemplo atrás de `modo: "prototipo"`. Fica 100% real quando o Marlon comprar o domínio.
 - 2026-12-16: versão premium (prévia, no ramo `site-premium`). Novo arquivo `css/premium.css`, carregado depois de `telas.css`. Novas cores de apoio: noite `#0A0F1D`, noite clara `#111A30`, azul brilho `#5B7FFF`. Topo escuro em tela cheia, começando por trás do cabeçalho de vidro escuro, com grade de planta, brilho azul que segue o mouse e as telas recuando ao rolar (computador). Seções com rótulo numerado (01 a 09). Serviços, Projetos e Contato em fundo noite; cartões de Serviços com captura real de cada exemplo; Reforlar em destaque com o celular por cima. Botões em pílula com brilho. Rodapé com a marca grande em degradê.
@@ -391,3 +571,4 @@ Total no celular: **1,45 s** depois do tempo 0 (1,60 s depois do `DOMContentLoad
 - 2026-12-16: saiu a prévia da mensagem abaixo do formulário de contato (pedido do Marlon).
 - 2026-12-16: no topo, o selo, o texto de apoio e os botões agora surgem na carga (sobem com desfoque, um depois do outro), igual ao resto da página. O título (h1) continua aparecendo na hora, para a página não parecer lenta no Google. Parte `entradaDoTopo` do movimento.js; não roda com "reduzir movimento" nem se a página já foi vista nesta aba.
 - 2026-12-16: o celular do topo começa a rolar 0,3 s depois de montado (antes esperava 2 s e parecia parado) e desce em 10 s (antes 14 s). Parte `criarLacos` em `movimento.js`.
+- 2026-12-19: nova seção "Laboratório interativo (2026-12-19)": a página inicial vira 11 estações em 3 zonas, cada painel acende só quando a câmera estaciona. Paleta e fontes do laboratório mantidas (Space Grotesk e Inter). Textos em `docs/textos-laboratorio.md`.

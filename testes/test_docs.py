@@ -5,6 +5,7 @@ Rodar da raiz do projeto:
 
 - docs/direcao-de-arte.md: as seções que as outras tarefas leem.
 - docs/usabilidade.md: as regras de uso no celular.
+- docs/textos-laboratorio.md: os textos das 11 estações do laboratório.
 """
 import re
 import unittest
@@ -74,6 +75,33 @@ class TestDocs(unittest.TestCase):
         existentes = titulos(texto)
         for titulo in SECOES_USABILIDADE:
             self.assertIn(titulo, existentes, f"Falta a seção '{titulo}' na usabilidade.")
+
+
+ESTACOES = [
+    "Entrada", "Presença", "Formatos", "Método",
+    "Atendimento 24h", "Automação",
+    "Como contratar", "Projetos", "Quem está por trás", "Dúvidas", "Contato",
+]
+
+
+class TestTextosLaboratorio(unittest.TestCase):
+    def setUp(self):
+        self.texto = ler_doc("textos-laboratorio.md")
+
+    def test_onze_estacoes_em_ordem(self):
+        achados = [l.strip() for l in self.texto.splitlines() if re.match(r"## \d+ · ", l)]
+        esperados = [f"## {k} · {nome}" for k, nome in enumerate(ESTACOES)]
+        self.assertEqual(achados, esperados, "As 11 estações precisam estar em ordem, de 0 a 10.")
+
+    def test_sem_preco_e_termos_proibidos(self):
+        self.assertNotIn("R$", self.texto)
+        self.assertNotRegex(self.texto, r"\d\s*reais")
+        for palavra in ("formado", "semestre", "bike", "Brasília"):
+            self.assertNotIn(palavra, self.texto, f"Palavra proibida: {palavra}")
+
+    def test_modelos_de_cobranca(self):
+        for trecho in ("adesão + mensalidade", "orçamento por problema", "até 10 dias corridos"):
+            self.assertIn(trecho, self.texto, f"Falta '{trecho}' nos textos.")
 
 
 if __name__ == "__main__":
