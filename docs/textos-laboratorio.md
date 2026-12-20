@@ -11,7 +11,7 @@ Base: spec `docs/superpowers/specs/2026-12-19-laboratorio-interativo-design.md`,
 - O nome depois do `·` em cada `## k · Nome` é o nome da estação no trilho lateral.
 
 Escolhas do redator (uma linha cada):
-- A voz é "a gente" (a Upgrade Lab), como no site anterior. Só "Quem está por trás" fala em primeira pessoa, porque é o Marlon contando a história dele.
+- A voz é a primeira pessoa do singular ("eu", "faço", "entrego"): o Marlon faz cada projeto, do começo ao fim. Assim o site todo fala igual a "Quem está por trás".
 - Nenhum preço. A cobrança aparece só como "adesão + mensalidade" (site e atendimento) e "orçamento por problema" (automação).
 - Nenhum número de resultado inventado, nem como exemplo: o ganho do atendimento é dito em palavras, para o texto valer igual no modo real.
 - A plataforma do robô não aparece (o Marlon ainda não escolheu).
@@ -91,7 +91,7 @@ Texto: Hoje, muita gente começa a busca no Google. Se o cliente procura a sua e
 
 Rótulo: Zona 01 · Sites
 Título: Qual site combina com o seu negócio?
-Texto: São três formatos. Se ficar na dúvida, a gente conversa e escolhe junto.
+Texto: São três formatos. Se ficar na dúvida, eu converso com você e escolhemos junto.
 
 **Abas:**
 
@@ -143,14 +143,14 @@ Título: Como o seu site sai do papel.
 Texto: Seis etapas, e você acompanha todas. Nada vai para o ar sem o seu "pode publicar".
 
 **Seis etapas** (acendem uma a uma com a rolagem):
-1. **Diagnóstico.** A gente conversa sobre o seu negócio, o seu público e o que o site precisa fazer. Você envia logotipo, textos, fotos e o que mais tiver.
-2. **Versão beta.** A gente monta uma primeira versão para você abrir no celular e no computador e ver como está ficando.
-3. **Testes.** A gente confere em várias telas a velocidade, os links e o botão do WhatsApp, antes de você precisar pedir.
-4. **Aprovação.** Você olha, pede os ajustes, e só seguimos quando disser que está bom.
+1. **Diagnóstico.** Eu converso com você sobre o seu negócio, o seu público e o que o site precisa fazer. Você envia logotipo, textos, fotos e o que mais tiver.
+2. **Versão beta.** Eu monto uma primeira versão para você abrir no celular e no computador e ver como está ficando.
+3. **Testes.** Eu confiro em várias telas a velocidade, os links e o botão do WhatsApp, antes de você precisar pedir.
+4. **Aprovação.** Você olha, pede os ajustes, e eu só sigo quando você disser que está bom.
 5. **No ar.** O site é publicado e já pode receber clientes.
-6. **Cuidado todo mês.** O site continua com a gente: ajustes de texto e foto, pequenas melhorias e suporte técnico.
+6. **Cuidado todo mês.** O site continua comigo: ajustes de texto e foto, pequenas melhorias e suporte técnico.
 
-**Prazo (faixa embaixo da linha do tempo):** Prazo: até 10 dias corridos depois que recebemos todos os materiais. Pode variar conforme o projeto.
+**Prazo (faixa embaixo da linha do tempo):** Prazo: até 10 dias corridos depois que eu recebo todos os materiais. Pode variar conforme o projeto.
 
 **Botão:**
 - Quero começar o meu site
@@ -198,8 +198,8 @@ Texto: Um atendente automático no seu WhatsApp. Ele responde o cliente em segun
 ## 5 · Automação
 
 Rótulo: Zona 02 · Automação
-Título: Você conta a dor. A gente entrega a cura.
-Texto: Toda empresa tem uma tarefa que se repete e toma o dia de alguém. A gente estuda o seu caso e faz essa tarefa andar sozinha. Cada problema tem o seu orçamento.
+Título: Você conta a dor. Eu entrego a cura.
+Texto: Toda empresa tem uma tarefa que se repete e toma o dia de alguém. Eu estudo o seu caso e faço essa tarefa andar sozinha. O preço é por problema: cada um tem o seu orçamento.
 
 **Seletor:** Antes | Depois
 
@@ -250,7 +250,7 @@ Texto: Site e atendimento 24h são assinatura. Automação é sob encomenda. Os 
 - Nome: Solução sob encomenda
 - Cobrança: orçamento por problema
 - Itens:
-  - Você conta o problema. A gente estuda e diz quanto custa resolver.
+  - Você conta o problema. Eu estudo e digo quanto custa resolver.
   - Um valor para cada problema, sem mensalidade.
   - Você só fecha depois de ver o orçamento.
 
@@ -322,21 +322,21 @@ Título: Perguntas frequentes
 **Perguntas** (cada uma num `<details>`, nesta ordem):
 
 1. **Quanto custa?**
-   Site e atendimento 24h são por assinatura: adesão + mensalidade. Automação tem orçamento por problema. Os valores são passados na conversa, sem compromisso, depois que a gente entende o que o seu negócio precisa. É só chamar no WhatsApp.
+   Site e atendimento 24h são por assinatura: adesão + mensalidade. Automação tem orçamento por problema. Os valores são passados na conversa, sem compromisso, depois que eu entendo o que o seu negócio precisa. É só chamar no WhatsApp.
 2. **Quanto tempo leva para o site ficar pronto?**
-   Até 10 dias corridos, contados a partir do momento em que recebemos todos os materiais: informações, imagens, textos e logotipo. O prazo pode variar conforme a complexidade do projeto ou se algum material atrasar.
+   Até 10 dias corridos, contados a partir do momento em que eu recebo todos os materiais: informações, imagens, textos e logotipo. O prazo pode variar conforme a complexidade do projeto ou se algum material atrasar.
 3. **Preciso entender de tecnologia?**
-   Não. Você conta como o seu negócio funciona; a parte técnica fica com a gente, e tudo é explicado em linguagem simples.
+   Não. Você conta como o seu negócio funciona; a parte técnica fica comigo, e eu explico tudo em linguagem simples.
 4. **Vocês atendem fora da minha cidade?**
-   Sim. O trabalho é todo online e a conversa é pelo WhatsApp, então atendemos empresas de qualquer cidade.
+   Sim. O trabalho é todo online e a conversa é pelo WhatsApp, então eu atendo empresas de qualquer cidade.
 5. **O que a mensalidade do site cobre?**
-   Não é só hospedagem. A mensalidade inclui o desenvolvimento do site, o site no ar, o domínio, ajustes de texto e foto, pequenas melhorias e suporte técnico. A Upgrade Lab cuida de tudo.
+   Não é só hospedagem. A mensalidade inclui o desenvolvimento do site, o site no ar, o domínio, ajustes de texto e foto, pequenas melhorias e suporte técnico. Eu cuido de tudo.
 6. **E a automação, como cobra?**
-   A automação não é assinatura. Você conta o problema, a gente estuda o caso e passa um orçamento por problema: um valor para resolver aquela tarefa. Você só fecha se o orçamento fizer sentido.
+   A automação não é assinatura. Você conta o problema, eu estudo o caso e passo um orçamento por problema: um valor para resolver aquela tarefa. Você só fecha se o orçamento fizer sentido.
 7. **Tem fidelidade?**
    Na assinatura, o primeiro contrato é de 12 meses. Depois, segue mês a mês, sem fidelidade. Se precisar cancelar antes, valem as condições de rescisão do contrato.
 8. **Meus dados e os dos meus clientes ficam seguros?**
-   Sim. Usamos os dados só para fazer o serviço combinado, não repassamos para ninguém e seguimos a LGPD. Os detalhes estão na Política de Privacidade (link para `privacidade.html`).
+   Sim. Eu uso os dados só para fazer o serviço combinado, não repasso para ninguém e sigo a LGPD. Os detalhes estão na Política de Privacidade (link para `privacidade.html`).
 
 ---
 
@@ -360,7 +360,7 @@ Texto: Conte rapidinho sobre a sua empresa. O formulário abre o WhatsApp com a 
 - Nota: Nada fica guardado no site: o formulário só abre o WhatsApp.
 
 **Erros (embaixo do campo):**
-- Nome vazio: Escreva o seu nome para a gente saber com quem fala.
+- Nome vazio: Escreva o seu nome para eu saber com quem falo.
 - Empresa vazia: Escreva o nome da empresa.
 
 **Mensagem que o formulário monta** (as partes vazias somem):
@@ -381,7 +381,7 @@ Texto: Conte rapidinho sobre a sua empresa. O formulário abre o WhatsApp com a 
 | Onde | O que é | O que pedir no lugar |
 |---|---|---|
 | 4 · Atendimento 24h | A conversa da "Clínica Prumo" `[EXEMPLO]` | Uma conversa real de um cliente (com autorização), ou manter como ilustração com o selo "Exemplo de conversa" |
-| 5 · Automação | Os 3 casos de antes e depois (marcados como exemplo na própria tela) | Casos reais de clientes, quando houver |
+| 5 · Automação | Os 3 casos de antes e depois. Não são `[EXEMPLO]`: mostram o tipo de tarefa que dá para automatizar, não clientes nem resultados, e ficam nos dois modos com a nota "Casos de exemplo" na tela | Casos reais de clientes, quando houver |
 | 2 · Formatos | Prumo, Talude e Ondalta (sites de demonstração, avisados na nota) | Nada: são demonstrações e ficam |
 
 Não há depoimentos nem números de resultado nesta versão. A Reforlar é projeto real e fica nos dois modos.

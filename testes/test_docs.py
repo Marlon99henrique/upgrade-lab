@@ -95,9 +95,9 @@ class TestTextosLaboratorio(unittest.TestCase):
 
     def test_sem_preco_e_termos_proibidos(self):
         self.assertNotIn("R$", self.texto)
-        self.assertNotRegex(self.texto, r"\d\s*reais")
-        for palavra in ("formado", "semestre", "bike", "Brasília"):
-            self.assertNotIn(palavra, self.texto, f"Palavra proibida: {palavra}")
+        self.assertNotRegex(self.texto, r"(?i)\d\s*(mil\s+)?reais")
+        for palavra in ("formado", "semestre", "bike", "brasília"):
+            self.assertNotIn(palavra, self.texto.lower(), f"Palavra proibida: {palavra}")
 
     def test_modelos_de_cobranca(self):
         for trecho in ("adesão + mensalidade", "orçamento por problema", "até 10 dias corridos"):
