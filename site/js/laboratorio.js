@@ -1,6 +1,6 @@
 /* Laboratório 3D da Upgrade Lab (Three.js r187).
    A página (index.html) carrega este arquivo só depois do texto, e só se os efeitos não estiverem desligados.
-   Ela chama iniciar() passando: P() = onde o visitante está na rolagem (0 a 6), mobile, reduce
+   Ela chama iniciar() passando: P() = onde o visitante está na rolagem (0 a 10, uma unidade por estação), mobile, reduce
    (pediu menos movimento) e falhou() (desliga os efeitos se o aparelho não tiver WebGL). */
 import * as T from './vendor/three.module.min.js';
 
@@ -120,7 +120,10 @@ const web=new T.Group();web.position.set(5.1,0,19);web.rotation.y=-.62;scene.add
   g.fillStyle='rgba(229,169,60,.7)';g.fillRect(72,72,140,12);g.fillRect(72,170,180,8);g.fillRect(72,190,120,8)});
  const gm=new T.Mesh(new T.PlaneGeometry(4.1,5.28),new T.MeshBasicMaterial({map:gt,transparent:true,toneMapped:false,depthWrite:false}));gm.position.z=.04;pn.add(gm);
  const sc=new T.Mesh(new T.PlaneGeometry(4,.025),new T.MeshBasicMaterial({color:C.ambar,transparent:true,opacity:.7,toneMapped:false}));sc.position.z=.05;pn.add(sc);web.userData.scan=sc;
- const l=box(4,.04,.06,mAmber);l.castShadow=false;l.position.set(0,-2.82,.08);pn.add(l)}
+ const l=box(4,.04,.06,mAmber);l.castShadow=false;l.position.set(0,-2.82,.08);pn.add(l);
+ /* tela da zona 01: a captura do formato escolhido em Formatos (mostrarCaptura, mais abaixo) */
+ const cm=new T.MeshBasicMaterial({transparent:true,opacity:0,toneMapped:false,depthWrite:false});
+ const cap=new T.Mesh(new T.PlaneGeometry(3.86,3.86*577/960),cm);cap.position.set(0,1.32,.06);cap.visible=false;cap.renderOrder=1;pn.add(cap);web.userData.cap=cap} /* renderOrder: a captura desenha depois da grade, por cima dela */
 
 /* ===== 03 AI: titanium server columns with amber / ice beams ===== */
 const ia=new T.Group();ia.position.set(-5.4,0,4);scene.add(ia);{const f=new T.PointLight(C.branco,.6*LUZ,10,1);f.position.set(2.2,6.5,1);ia.add(f)}const feixes=[];
@@ -167,6 +170,14 @@ const tl=new T.TextureLoader();const screens=[];
  const fr=box(6.2,4.1,.18,metal(0x15191c));g.add(fr);let sm;if(src){const t=tl.load(src);t.colorSpace=T.SRGBColorSpace;sm=new T.MeshBasicMaterial({map:t,toneMapped:false})}else{sm=new T.MeshBasicMaterial({map:ctex(640,400,(c,W,H)=>{c.fillStyle='#15191c';c.fillRect(0,0,W,H);c.strokeStyle='rgba(229,169,60,.45)';c.setLineDash([14,10]);c.lineWidth=3;c.strokeRect(20,20,W-40,H-40);c.setLineDash([]);c.strokeStyle='#E5A93C';c.lineWidth=6;c.beginPath();c.moveTo(W/2-34,H/2-20);c.lineTo(W/2+34,H/2-20);c.moveTo(W/2,H/2-54);c.lineTo(W/2,H/2+14);c.stroke();c.fillStyle='#9CA3AF';c.font=`500 34px ${HEAD}`;c.textAlign='center';c.fillText('Próximo projeto',W/2,H/2+80)}),toneMapped:false})}
  const sc=new T.Mesh(new T.PlaneGeometry(5.9,3.69),sm);sc.position.z=.1;g.add(sc);const ed=new T.LineSegments(new T.EdgesGeometry(new T.BoxGeometry(6.22,4.12,.2)),new T.LineBasicMaterial({color:C.ambar,transparent:true,opacity:.25}));g.add(ed);g.userData.edge=ed;
  const st=box(.2,2.2,.2,metal(0x15191c));st.position.y=-3.1;g.add(st);screens.push(g)});
+/* Formatos: troca a captura da tela da zona 01. Cada imagem carrega uma vez só; nome desconhecido é ignorado.
+   A troca só acontece quando a imagem nova já chegou: até lá fica a anterior (sem piscar escuro). */
+const CAPTURAS=['prumo','talude','ondalta'],capTex={};let capDesde=-1e9,capPedida='';
+const mostrarCaptura=nome=>{if(!CAPTURAS.includes(nome))return;capPedida=nome;
+ const trocar=t=>{if(capPedida!==nome)return;const m=web.userData.cap.material;if(m.map===t)return;m.map=t;m.needsUpdate=true;capDesde=performance.now()};
+ let t=capTex[nome];if(t){if(t.userData.pronta)trocar(t);return}
+ t=capTex[nome]=tl.load(`img/capturas/${nome}.webp`,()=>{t.userData.pronta=true;trocar(t)});t.colorSpace=T.SRGBColorSpace;t.anisotropy=4};
+mostrarCaptura('prumo');
 let hiScreen=-1;document.querySelectorAll('[data-screen]').forEach(c=>{const i=+c.dataset.screen;c.addEventListener('pointerenter',()=>hiScreen=i);c.addEventListener('pointerleave',()=>hiScreen=-1);c.addEventListener('focusin',()=>hiScreen=i);c.addEventListener('focusout',()=>hiScreen=-1)});
 
 /* ===== 07 contact core ===== */
@@ -182,12 +193,35 @@ const dust=new T.Points(dG,new T.PointsMaterial({color:0x9CA3AF,size:.05,transpa
 
 /* ---------- camera path ---------- */
 const V=(x,y,z)=>new T.Vector3(x,y,z);
-const KP=[[V(-2.6,3.8,55),V(-5.6,4.4,37.3)],[V(-2.2,4.6,29),V(3,4.3,11.8)],[V(2.4,4.8,13.5),V(-3.8,4.2,-3.4)],[V(-2.2,4.4,-2.5),V(4.3,2.8,-19.2)],[V(4,6.5,-30),V(6,8.5,-53)],[V(-6,5.5,-41),V(4,4,-48)],[V(9,6,-38),V(-9,3,-50)]];
-/* celular em pé: a câmera recua e olha para a peça de cada etapa */
-const FOCO=[V(0,5,33),V(5.1,4.4,19),V(-5.4,4.4,4),V(5.9,3.1,-12),V(0,9,-53),V(10.5,4,-49),V(-10,3,-50)];
-const KPm=KP.map(([p,l],i)=>{const d=p.clone().sub(l);d.y=0;d.normalize().multiplyScalar(4);return[p.clone().add(d).add(V(0,1.2,0)),FOCO[i].clone().add(V(0,-1.6,0))]});
+/* uma parada por estação (k 0 a 10): [onde a câmera fica, para onde olha].
+   No computador o painel fica à esquerda (k 0-3 e 6-9) ou à direita (k 4, 5 e 10):
+   cada parada deixa a peça da estação do lado livre da tela. */
+const KP=[
+ [V(-2.6,3.8,55),V(-5.6,4.4,37.3)],   /* 0 Entrada: o portal */
+ [V(-2.2,4.6,29),V(3,4.3,11.8)],      /* 1 Presença: a tela da zona 01, de longe */
+ [V(-0.8,4.9,25.5),V(1.6,4.6,16.5)],  /* 2 Formatos: a tela de perto, com a captura */
+ [V(-3,6.4,24),V(3,4.2,14.5)],        /* 3 Método: a bancada inteira, vista do alto */
+ [V(1.2,5.2,10.5),V(-3,4.4,-2)],      /* 4 Atendimento 24h: as colunas de servidor */
+ [V(-1.2,4.2,-27),V(-2.8,3.4,-6)],    /* 5 Automação: passa dos trilhos e olha para trás */
+ [V(-2,6,-24),V(6,6,-47)],            /* 6 Como contratar: a entrada da sala */
+ [V(5,6.5,-37),V(-4,8,-53)],          /* 7 Projetos: o núcleo */
+ [V(-4,5.5,-43),V(3,4.5,-50)],        /* 8 Quem está por trás: a galeria */
+ [V(-9,8,-37),V(6,5,-56)],            /* 9 Dúvidas: a sala vista de lado */
+ [V(3,6,-40),V(-3,3.5,-51)]           /* 10 Contato: o ponto de contato */
+];
+/* celular em pé: a câmera recua e olha para a peça de cada estação */
+const FOCO=[V(0,5,33),V(5.1,4.4,19),V(5.1,5.4,19),V(5.1,3.6,19),V(-5.4,4.4,4),V(5.9,0,-12),V(0,6,-47),V(0,9,-53),V(10.5,4,-49),V(0,6,-50),V(-10,3,-50)];
+/* na sala octogonal (centro 0,-47; paredes a 17 do centro), a câmera recuada nunca passa de 15,5 do centro (senão fica atrás da parede) */
+const naSala=p=>{if(p.z>-30)return p;const dx=p.x,dz=p.z+47;let m=0;for(let k=1;k<8;k++){const a=k*Math.PI/4;m=Math.max(m,dx*Math.sin(a)+dz*Math.cos(a))}if(m>15.5){const s=15.5/m;p.x=dx*s;p.z=-47+dz*s}return p};
+const KPm=KP.map(([p,l],i)=>{const d=p.clone().sub(l);d.y=0;d.normalize().multiplyScalar(4);return[naSala(p.clone().add(d).add(V(0,1.2,0))),FOCO[i].clone().add(V(0,-1.6,0))]});
 const sstep=x=>x<=0?0:x>=1?1:x*x*(3-2*x);
-const camAt=(c,out,look)=>{const keys=innerWidth<innerHeight?KPm:KP;c=Math.max(0,Math.min(keys.length-1,c));const i=Math.min(keys.length-2,Math.floor(c));let f=c-i;f=sstep((f-.2)/.6);out.lerpVectors(keys[i][0],keys[i+1][0],f);look.lerpVectors(keys[i][1],keys[i+1][1],f);if(f>0&&f<1){out.y+=Math.sin(f*Math.PI)*1.2}};
+/* direção do olhar de cada parada (giro, inclinação, distância). Entre duas paradas o olhar gira por ângulo,
+   num ritmo constante: a meia-volta entre Automação (5) e Como contratar (6) não dá mais um "chicote" no meio */
+const angulos=K=>K.map(([p,l])=>{const dx=l.x-p.x,dy=l.y-p.y,dz=l.z-p.z,h=Math.hypot(dx,dz);return[Math.atan2(dx,dz),Math.atan2(dy,h),Math.hypot(h,dy)]});
+const ANG=angulos(KP),ANGm=angulos(KPm);
+const camAt=(c,out,look)=>{const m=innerWidth<innerHeight,keys=m?KPm:KP,A=m?ANGm:ANG;c=Math.max(0,Math.min(keys.length-1,c));const i=Math.min(keys.length-2,Math.floor(c));let f=c-i;f=sstep((f-.2)/.6);out.lerpVectors(keys[i][0],keys[i+1][0],f);
+ const[g0,i0,d0]=A[i],[g1,i1,d1]=A[i+1];let dg=g1-g0;dg-=Math.round(dg/(2*Math.PI))*2*Math.PI;const g=g0+dg*f,inc=i0+(i1-i0)*f,d=d0+(d1-d0)*f;
+ look.set(out.x+Math.sin(g)*Math.cos(inc)*d,out.y+Math.sin(inc)*d,out.z+Math.cos(g)*Math.cos(inc)*d);if(f>0&&f<1){out.y+=Math.sin(f*Math.PI)*1.2}};
 const camPos=new T.Vector3(),camLook=new T.Vector3(),tPos=new T.Vector3(),tLook=new T.Vector3();
 camAt(0,camPos,camLook);
 let mx=0,my=0;addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;mx=e.clientX/innerWidth*2-1;my=e.clientY/innerHeight*2-1},{passive:true});
@@ -199,7 +233,7 @@ let lite=false;
 const setMode=m=>{running=m!=='off';lite=m==='lite';R.setPixelRatio(Math.min(devicePixelRatio||1,lite?1:1.75));key.castShadow=!lite&&R.shadowMap.enabled;dust.visible=!lite;pts.forEach((l,i)=>l.visible=!lite||i===1);portal.userData.luz.visible=!lite;
  scene.traverse(o=>{if(!o.isMesh)return;if(o.material&&o.material.isMeshPhysicalMaterial&&!o.userData.glass)o.userData.glass=o.material;if(o.userData.glass)o.material=lite?glassLite:o.userData.glass});
  resize();if(running&&!looping){looping=true;last=performance.now();requestAnimationFrame(loop)}};
-window.__lab={setMode};
+window.__lab={setMode,mostrarCaptura};
 addEventListener('resize',resize);
 document.fonts?.load?.(`600 64px ${HEAD}`).then(()=>words.forEach(w=>w.userData.redraw()));
 words.forEach(w=>w.userData.redraw());
@@ -213,7 +247,9 @@ const loop=now=>{if(!running||document.hidden){looping=false;return}looping=true
  /* 01 portas abrem */
  const open=sstep((c-.05)/.6);doors.forEach((d,i)=>d.position.x=(i?1:-1)*(2.6+open*3.2));
  /* núcleo acende na zona 03 */
- coreL.intensity=LUZ*(1.4+1.8*sstep(c-3.3));
+ coreL.intensity=LUZ*(1.4+1.8*sstep(c-5.3));
+ /* tela da zona 01: a captura aparece em Formatos e Método e esmaece rápido ao trocar */
+ {const cp=web.userData.cap,o=sstep((c-1.4)/.5)*(1-sstep((c-3.5)/.5))*(reduce?1:Math.min(1,(now-capDesde)/250));cp.material.opacity=o;cp.visible=o>.01&&!!cp.material.map}
  /* 06 galeria */
  screens.forEach((s,i)=>{const on=hiScreen===i?1:0;s.userData.edge.material.opacity=lerp(s.userData.edge.material.opacity,.25+on*.75,.15);s.position.y=lerp(s.position.y,4.2+on*.25,.12)});
  /* animações secundárias: só no modo completo e sem "reduzir movimento" */

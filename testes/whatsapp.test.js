@@ -14,7 +14,8 @@ const {
 } = require(path.join(SITE, 'js', 'whatsapp.js'));
 const CONFIG = require(path.join(SITE, 'js', 'config.js'));
 const CHAVES = ['padrao', 'flutuante', 'servicos', 'assinatura', 'final',
-  'exemploArquitetura', 'exemploServicos', 'exemploCatalogo'];
+  'exemploArquitetura', 'exemploServicos', 'exemploCatalogo',
+  'atendimento', 'automacao', 'valores', 'contato'];
 
 test('limparNumero: número com parênteses e traço ganha o 55', () => {
   assert.equal(limparNumero('(61) 99999-9999'), '5561999999999');
@@ -134,4 +135,36 @@ test('aplicarLinksWhatsApp: troca href, target e rel de cada a[data-wa]', () => 
   assert.equal(b.href, montarLinkWhatsApp(CONFIG.geral.whatsapp, CONFIG.mensagens.padrao));
   assert.equal(a.target, '_blank');
   assert.equal(a.rel, 'noopener');
+});
+
+test('CONFIG.modo começa em "prototipo"', () => {
+  assert.equal(CONFIG.modo, 'prototipo');
+});
+
+test('montarMensagemFormulario: o serviço escolhido entra na mensagem', () => {
+  const m = montarMensagemFormulario({ nome: 'Ana', servico: 'Automação', precisa: 'planilha & pedidos #2 ✅' });
+  assert.ok(m.startsWith('Olá! Vi o site da Upgrade Lab'));
+  assert.ok(m.includes('Automação'));
+  assert.ok(m.includes('planilha & pedidos #2 ✅'));
+});
+
+test('montarLinkWhatsApp: & e # da mensagem do formulário saem codificados e voltam iguais', () => {
+  const m = montarMensagemFormulario({ nome: 'Ana', servico: 'Automação', precisa: 'planilha & pedidos #2 ✅' });
+  const link = montarLinkWhatsApp('61981788041', m);
+  assert.ok(link.includes('%26'));
+  assert.ok(link.includes('%23'));
+  assert.equal(decodeURIComponent(link.split('?text=')[1]), m);
+});
+
+test('montarMensagemFormulario: com servico informado e tudo vazio, ainda devolve a mensagem', () => {
+  const m = montarMensagemFormulario({ nome: '', negocio: '', servico: '', precisa: '' });
+  assert.ok(m.length > 0);
+  assert.ok(m.startsWith('Olá! Vi o site da Upgrade Lab'));
+  assert.ok(!m.includes('undefined'));
+  assert.ok(!m.includes('\n\n\n'));
+});
+
+test('montarMensagemFormulario: campos vazios não deixam buracos', () => {
+  const m = montarMensagemFormulario({ nome: 'Ana', servico: 'uma automação' });
+  assert.equal(m, 'Olá! Vi o site da Upgrade Lab e quero conversar sobre uma automação. Meu nome é Ana.');
 });
