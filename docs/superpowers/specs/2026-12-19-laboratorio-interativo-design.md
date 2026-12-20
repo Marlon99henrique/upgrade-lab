@@ -108,6 +108,14 @@ Ordem e conteúdo. O texto final é do redator, partindo do site anterior.
 - **Sem JS:** as seções viram blocos normais, um embaixo do outro, com todo o conteúdo à vista (abas viram lista, antes/depois mostra os dois lados, o chat mostra todas as mensagens).
 - **Equipe:** diretor-de-arte (ajusta a direção para as estações e interações) → redator (textos das 11 estações, a partir do site anterior) → construtor → animador → lapidador → revisor → testador.
 
+## Respostas da checagem do construtor
+
+- **Tela barata ou construção completa?** Construção completa agora. O Marlon disse: "se puder resolver tudo agora pode arrochar".
+- **A oferta de 3 serviços vai para o site no ar?** Sim. O Marlon já vai oferecer site, chatbot e agente de IA para WhatsApp e automação sob encomenda. A regra antiga "vende só sites" (CLAUDE.md da pasta `sites` e cérebro) será atualizada depois do "sim" dele.
+- **Modo do site (decisão do Claude):** o laboratório ganha uma chave `modo` simples (inline no `index.html`, ou carregando o `config.js`). Fica em `"prototipo"`, com a faixa "Prévia: fotos, textos e depoimentos de exemplo", porque ainda não há domínio. O chat de exemplo aparece marcado como exemplo e some em `"real"`. A Reforlar é projeto real e fica; Prumo, Talude e Ondalta aparecem como formatos de demonstração.
+- **Estações longas (decisão do Claude):** Como contratar, Projetos, Quem está por trás, Dúvidas e Contato rolam normalmente, sem painel preso. A câmera fica parada na estação enquanto a seção está na tela.
+- **Painel sumindo durante uso (decisão do Claude):** se o visitante está interagindo (foco num campo, aba escolhida, pergunta aberta), o painel continua visível. O sumir pela posição da câmera só vale quando não há interação.
+
 ## Fica para quem constrói
 
 - As posições exatas da câmera em cada estação e o caminho entre elas.
