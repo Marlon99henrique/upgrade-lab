@@ -1,6 +1,6 @@
 # Laboratório interativo: cada seção na hora certa
 
-Data: 2026-12-19. Aprovação: pendente (Marlon).
+Data: 2026-12-19. Aprovação: aprovado (Marlon, 2026-12-19).
 
 ## Intenção e porquê
 
