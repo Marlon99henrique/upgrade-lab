@@ -1096,6 +1096,21 @@ class TestLaboratorio(unittest.TestCase):
         self.assertIn("Three.js Authors", ler("js/vendor/three.module.min.js")[:300])
         self.assertIn("GLTFExporter", ler("js/vendor/gltf-exporter.min.js")[:300])
 
+    def test_camera_onze_paradas(self):
+        # Uma parada da câmera por estação (k 0 a 10): 11 pares posição/alvo e 11 focos do celular.
+        js = ler("js/laboratorio.js")
+        kp = re.search(r"const KP=\[(.*?)\];", js, re.S)
+        foco = re.search(r"const FOCO=\[(.*?)\];", js, re.S)
+        self.assertIsNotNone(kp)
+        self.assertIsNotNone(foco)
+        self.assertEqual(foco.group(1).count("V("), 11)
+        self.assertEqual(kp.group(1).count("V("), 22)
+        # A aba de Formatos troca a captura na tela da zona 01.
+        self.assertIn("mostrarCaptura", js)
+        lab = re.search(r"window\.__lab=\{(.*?)\}", js)
+        self.assertIsNotNone(lab)
+        self.assertIn("mostrarCaptura", lab.group(1))
+
     def test_poster_antes_do_3d(self):
         self.assertIn("img/laboratorio/poster.webp", self.html)
         self.assertTrue((SITE / "img" / "laboratorio" / "poster.webp").is_file())
