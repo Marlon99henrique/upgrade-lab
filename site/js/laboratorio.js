@@ -123,7 +123,7 @@ const web=new T.Group();web.position.set(5.1,0,19);web.rotation.y=-.62;scene.add
  const l=box(4,.04,.06,mAmber);l.castShadow=false;l.position.set(0,-2.82,.08);pn.add(l);
  /* tela da zona 01: a captura do formato escolhido em Formatos (mostrarCaptura, mais abaixo) */
  const cm=new T.MeshBasicMaterial({transparent:true,opacity:0,toneMapped:false,depthWrite:false});
- const cap=new T.Mesh(new T.PlaneGeometry(3.86,3.86*577/960),cm);cap.position.set(0,1.32,.06);cap.visible=false;pn.add(cap);web.userData.cap=cap}
+ const cap=new T.Mesh(new T.PlaneGeometry(3.86,3.86*577/960),cm);cap.position.set(0,1.32,.06);cap.visible=false;cap.renderOrder=1;pn.add(cap);web.userData.cap=cap} /* renderOrder: a captura desenha depois da grade, por cima dela */
 
 /* ===== 03 AI: titanium server columns with amber / ice beams ===== */
 const ia=new T.Group();ia.position.set(-5.4,0,4);scene.add(ia);{const f=new T.PointLight(C.branco,.6*LUZ,10,1);f.position.set(2.2,6.5,1);ia.add(f)}const feixes=[];
@@ -170,10 +170,13 @@ const tl=new T.TextureLoader();const screens=[];
  const fr=box(6.2,4.1,.18,metal(0x15191c));g.add(fr);let sm;if(src){const t=tl.load(src);t.colorSpace=T.SRGBColorSpace;sm=new T.MeshBasicMaterial({map:t,toneMapped:false})}else{sm=new T.MeshBasicMaterial({map:ctex(640,400,(c,W,H)=>{c.fillStyle='#15191c';c.fillRect(0,0,W,H);c.strokeStyle='rgba(229,169,60,.45)';c.setLineDash([14,10]);c.lineWidth=3;c.strokeRect(20,20,W-40,H-40);c.setLineDash([]);c.strokeStyle='#E5A93C';c.lineWidth=6;c.beginPath();c.moveTo(W/2-34,H/2-20);c.lineTo(W/2+34,H/2-20);c.moveTo(W/2,H/2-54);c.lineTo(W/2,H/2+14);c.stroke();c.fillStyle='#9CA3AF';c.font=`500 34px ${HEAD}`;c.textAlign='center';c.fillText('Próximo projeto',W/2,H/2+80)}),toneMapped:false})}
  const sc=new T.Mesh(new T.PlaneGeometry(5.9,3.69),sm);sc.position.z=.1;g.add(sc);const ed=new T.LineSegments(new T.EdgesGeometry(new T.BoxGeometry(6.22,4.12,.2)),new T.LineBasicMaterial({color:C.ambar,transparent:true,opacity:.25}));g.add(ed);g.userData.edge=ed;
  const st=box(.2,2.2,.2,metal(0x15191c));st.position.y=-3.1;g.add(st);screens.push(g)});
-/* Formatos: troca a captura da tela da zona 01. Cada imagem carrega uma vez só; nome desconhecido é ignorado. */
-const CAPTURAS=['prumo','talude','ondalta'],capTex={};let capDesde=-1e9;
-const mostrarCaptura=nome=>{if(!CAPTURAS.includes(nome))return;let t=capTex[nome];if(!t){t=capTex[nome]=tl.load(`img/capturas/${nome}.webp`);t.colorSpace=T.SRGBColorSpace;t.anisotropy=4}
- const m=web.userData.cap.material;if(m.map===t)return;m.map=t;m.needsUpdate=true;capDesde=performance.now()};
+/* Formatos: troca a captura da tela da zona 01. Cada imagem carrega uma vez só; nome desconhecido é ignorado.
+   A troca só acontece quando a imagem nova já chegou: até lá fica a anterior (sem piscar escuro). */
+const CAPTURAS=['prumo','talude','ondalta'],capTex={};let capDesde=-1e9,capPedida='';
+const mostrarCaptura=nome=>{if(!CAPTURAS.includes(nome))return;capPedida=nome;
+ const trocar=t=>{if(capPedida!==nome)return;const m=web.userData.cap.material;if(m.map===t)return;m.map=t;m.needsUpdate=true;capDesde=performance.now()};
+ let t=capTex[nome];if(t){if(t.userData.pronta)trocar(t);return}
+ t=capTex[nome]=tl.load(`img/capturas/${nome}.webp`,()=>{t.userData.pronta=true;trocar(t)});t.colorSpace=T.SRGBColorSpace;t.anisotropy=4};
 mostrarCaptura('prumo');
 let hiScreen=-1;document.querySelectorAll('[data-screen]').forEach(c=>{const i=+c.dataset.screen;c.addEventListener('pointerenter',()=>hiScreen=i);c.addEventListener('pointerleave',()=>hiScreen=-1);c.addEventListener('focusin',()=>hiScreen=i);c.addEventListener('focusout',()=>hiScreen=-1)});
 
@@ -208,9 +211,17 @@ const KP=[
 ];
 /* celular em pé: a câmera recua e olha para a peça de cada estação */
 const FOCO=[V(0,5,33),V(5.1,4.4,19),V(5.1,5.4,19),V(5.1,3.6,19),V(-5.4,4.4,4),V(5.9,0,-12),V(0,6,-47),V(0,9,-53),V(10.5,4,-49),V(0,6,-50),V(-10,3,-50)];
-const KPm=KP.map(([p,l],i)=>{const d=p.clone().sub(l);d.y=0;d.normalize().multiplyScalar(4);return[p.clone().add(d).add(V(0,1.2,0)),FOCO[i].clone().add(V(0,-1.6,0))]});
+/* na sala octogonal (centro 0,-47; paredes a 17 do centro), a câmera recuada nunca passa de 15,5 do centro (senão fica atrás da parede) */
+const naSala=p=>{if(p.z>-30)return p;const dx=p.x,dz=p.z+47;let m=0;for(let k=1;k<8;k++){const a=k*Math.PI/4;m=Math.max(m,dx*Math.sin(a)+dz*Math.cos(a))}if(m>15.5){const s=15.5/m;p.x=dx*s;p.z=-47+dz*s}return p};
+const KPm=KP.map(([p,l],i)=>{const d=p.clone().sub(l);d.y=0;d.normalize().multiplyScalar(4);return[naSala(p.clone().add(d).add(V(0,1.2,0))),FOCO[i].clone().add(V(0,-1.6,0))]});
 const sstep=x=>x<=0?0:x>=1?1:x*x*(3-2*x);
-const camAt=(c,out,look)=>{const keys=innerWidth<innerHeight?KPm:KP;c=Math.max(0,Math.min(keys.length-1,c));const i=Math.min(keys.length-2,Math.floor(c));let f=c-i;f=sstep((f-.2)/.6);out.lerpVectors(keys[i][0],keys[i+1][0],f);look.lerpVectors(keys[i][1],keys[i+1][1],f);if(f>0&&f<1){out.y+=Math.sin(f*Math.PI)*1.2}};
+/* direção do olhar de cada parada (giro, inclinação, distância). Entre duas paradas o olhar gira por ângulo,
+   num ritmo constante: a meia-volta entre Automação (5) e Como contratar (6) não dá mais um "chicote" no meio */
+const angulos=K=>K.map(([p,l])=>{const dx=l.x-p.x,dy=l.y-p.y,dz=l.z-p.z,h=Math.hypot(dx,dz);return[Math.atan2(dx,dz),Math.atan2(dy,h),Math.hypot(h,dy)]});
+const ANG=angulos(KP),ANGm=angulos(KPm);
+const camAt=(c,out,look)=>{const m=innerWidth<innerHeight,keys=m?KPm:KP,A=m?ANGm:ANG;c=Math.max(0,Math.min(keys.length-1,c));const i=Math.min(keys.length-2,Math.floor(c));let f=c-i;f=sstep((f-.2)/.6);out.lerpVectors(keys[i][0],keys[i+1][0],f);
+ const[g0,i0,d0]=A[i],[g1,i1,d1]=A[i+1];let dg=g1-g0;dg-=Math.round(dg/(2*Math.PI))*2*Math.PI;const g=g0+dg*f,inc=i0+(i1-i0)*f,d=d0+(d1-d0)*f;
+ look.set(out.x+Math.sin(g)*Math.cos(inc)*d,out.y+Math.sin(inc)*d,out.z+Math.cos(g)*Math.cos(inc)*d);if(f>0&&f<1){out.y+=Math.sin(f*Math.PI)*1.2}};
 const camPos=new T.Vector3(),camLook=new T.Vector3(),tPos=new T.Vector3(),tLook=new T.Vector3();
 camAt(0,camPos,camLook);
 let mx=0,my=0;addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;mx=e.clientX/innerWidth*2-1;my=e.clientY/innerHeight*2-1},{passive:true});
@@ -238,7 +249,7 @@ const loop=now=>{if(!running||document.hidden){looping=false;return}looping=true
  /* núcleo acende na zona 03 */
  coreL.intensity=LUZ*(1.4+1.8*sstep(c-5.3));
  /* tela da zona 01: a captura aparece em Formatos e Método e esmaece rápido ao trocar */
- {const cp=web.userData.cap,o=sstep((c-1.4)/.5)*(1-sstep((c-3.5)/.5))*(reduce?1:Math.min(1,(now-capDesde)/250));cp.material.opacity=o;cp.visible=o>.01}
+ {const cp=web.userData.cap,o=sstep((c-1.4)/.5)*(1-sstep((c-3.5)/.5))*(reduce?1:Math.min(1,(now-capDesde)/250));cp.material.opacity=o;cp.visible=o>.01&&!!cp.material.map}
  /* 06 galeria */
  screens.forEach((s,i)=>{const on=hiScreen===i?1:0;s.userData.edge.material.opacity=lerp(s.userData.edge.material.opacity,.25+on*.75,.15);s.position.y=lerp(s.position.y,4.2+on*.25,.12)});
  /* animações secundárias: só no modo completo e sem "reduzir movimento" */

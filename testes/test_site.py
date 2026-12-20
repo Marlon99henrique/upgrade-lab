@@ -899,6 +899,8 @@ class TestMovimento(unittest.TestCase):
         nomes = [f.__name__ for f in conferir.CHECAGENS]
         self.assertIn("checar_ancora_visivel", nomes)
         self.assertIn("checar_sem_esconder", nomes)
+        # Laboratório interativo: cada estação acende o seu painel e cabe na tela.
+        self.assertIn("checar_estacoes", nomes)
 
     def test_autoteste_blocos(self):
         css = "@media (x) { a { b: c } @media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } } }"

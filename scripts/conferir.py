@@ -55,21 +55,29 @@ _MEDIR_TOPO = """() => {
   if (!sec) return null;
   const caixa = (el) => { if (!el) return null; const r = el.getBoundingClientRect();
     return {top: r.top, bottom: r.bottom, left: r.left, right: r.right}; };
-  const texto = [...sec.querySelectorAll('p')].find(p => p.textContent.includes('Criamos sites'));
-  return {
+  // Laboratório (página inicial desde 2026-12-19): texto .lead, botão .btn.pri
+  // e link .btn.sec; a cena 3D não é HTML, então não há telas para medir.
+  const lab = !!sec.closest('main') && !!document.querySelector('main [data-k]');
+  const texto = lab ? sec.querySelector('p.lead')
+    : [...sec.querySelectorAll('p')].find(p => p.textContent.includes('Criamos sites'));
+  const medidas = {
     h1: caixa(sec.querySelector('h1')),
     texto: caixa(texto),
-    botao: caixa(sec.querySelector('a.botao[href="#contato"]')),
-    link: caixa(sec.querySelector('a.link-secundario[href="#projetos"]')),
-    telas: caixa(sec.querySelector('.telas')),
+    botao: caixa(sec.querySelector(lab ? 'a.btn.pri' : 'a.botao[href="#contato"]')),
+    link: caixa(sec.querySelector(lab ? 'a.btn.sec[href="#projetos"]' : 'a.link-secundario[href="#projetos"]')),
   };
+  if (!lab) medidas.telas = caixa(sec.querySelector('.telas'));
+  // No celular do laboratório, o WhatsApp do cabeçalho é o botão sempre à vista.
+  if (lab) medidas.whatsapp = caixa(document.querySelector('body > header a.diag'));
+  return medidas;
 }"""
 
 
 def checar_topo_cabe(page, url):
     """No índice: em 1366x768, título, texto e os dois botões aparecem sem
     rolar e não ficam embaixo das telas. Em 360 px, o título e o botão
-    principal cabem num celular de 640 px de altura."""
+    principal cabem num celular de 640 px de altura (no laboratório, o
+    botão do WhatsApp do cabeçalho, que fica sempre à vista)."""
     if urlparse(url).path != "/index.html":  # só o índice principal (não os exemplos)
         return []
     largura = page.evaluate("window.innerWidth")
@@ -82,17 +90,19 @@ def checar_topo_cabe(page, url):
     if falhas:
         return falhas
     if largura == 360:
-        for nome in ("h1", "botao"):
+        # No laboratório, as três portas vêm antes dos botões; o WhatsApp
+        # fica no cabeçalho, sempre à vista (direção de arte, 2026-12-19).
+        for nome in ("h1", "whatsapp" if "whatsapp" in medidas else "botao"):
             if medidas[nome]["bottom"] > 640:
                 falhas.append(f"topo: {nome} termina em {medidas[nome]['bottom']:.0f}px (> 640)")
         return falhas
-    telas = medidas["telas"]
+    telas = medidas.get("telas")
     for nome in ("h1", "texto", "botao", "link"):
         caixa = medidas[nome]
         if caixa["bottom"] > 768:
             falhas.append(f"topo: {nome} termina em {caixa['bottom']:.0f}px (> 768)")
-        cruza = (caixa["left"] < telas["right"] and caixa["right"] > telas["left"]
-                 and caixa["top"] < telas["bottom"] and caixa["bottom"] > telas["top"])
+        cruza = telas and (caixa["left"] < telas["right"] and caixa["right"] > telas["left"]
+                           and caixa["top"] < telas["bottom"] and caixa["bottom"] > telas["top"])
         if cruza:
             falhas.append(f"topo: {nome} fica embaixo das telas")
     return falhas
@@ -128,6 +138,7 @@ _ESCONDIDOS = """() => {
     '.tela-montagem:not(.etapa-mini__tela) [data-cuidado], .etapa-mini')]);
   for (const el of alvos) {
     if (!visivel(el)) continue;
+    if (el.closest('.visualmente-escondido')) continue;  // título só para leitor de tela
     const o = opacidade(el);
     const cs = getComputedStyle(el);
     if (o < 0.999) ruins.push(nome(el) + ' com opacidade ' + o.toFixed(2));
@@ -164,13 +175,28 @@ def _movimento_ligado(page):
     return page.evaluate("document.documentElement.classList.contains('movimento-ligado')")
 
 
+# O laboratório (página inicial) com JS, movimento e efeitos ligados: cada
+# painel só acende quando a câmera estaciona na estação dele (de propósito).
+_LAB_ANIMADO = """() => !!document.querySelector('main [data-k]')
+  && document.documentElement.classList.contains('js')
+  && !document.documentElement.classList.contains('fx-off')
+  && !matchMedia('(prefers-reduced-motion: reduce)').matches"""
+
+
 def checar_sem_esconder(page, url):
     """Todo h2, toda tela do topo (com as suas camadas) e todo [data-entrada]
     terminam visíveis: opacidade 1, sem corte e linhas desenhadas.
     - Com --js off ou --movimento off: confere na hora (nada pode começar
       escondido).
     - Com o movimento ligado: desce a página inteira, espera e confere
-      (nenhuma animação pode deixar algo escondido para trás)."""
+      (nenhuma animação pode deixar algo escondido para trás).
+    - Não confere as versões guardadas em prototipos/ (ficam como estavam).
+    - No laboratório animado, os painéis acendem só com a câmera parada
+      neles: lá quem confere é checar_estacoes."""
+    if urlparse(url).path.startswith("/prototipos/"):
+        return []  # versões antigas guardadas como estavam: não se mexe nelas
+    if page.evaluate(_LAB_ANIMADO):
+        return []  # no laboratório animado, quem confere é checar_estacoes
     if _movimento_ligado(page):
         page.evaluate(_DESCER_TUDO)
     ruins = page.evaluate(_ESCONDIDOS)
@@ -180,7 +206,7 @@ def checar_sem_esconder(page, url):
     return [f"escondido: {r}" for r in ruins]
 
 
-_LINKS_DO_MENU = """() => [...document.querySelectorAll('#menu-principal ul a[href^="#"]')]
+_LINKS_DO_MENU = """() => [...document.querySelectorAll('#menu-principal ul a[href^="#"], nav#menu a[href^="#"]')]
   .filter((a) => !a.closest('[hidden]')).map((a) => a.getAttribute('href'))"""
 
 
@@ -204,7 +230,7 @@ _MEDIR_TITULO = """(alvo) => {
   const r = titulo.getBoundingClientRect();
   // Onde o cabeçalho termina na tela. Preso no alto, é a altura dele; sem
   // JS ele não gruda (rola junto) e pode já ter saído da tela (0).
-  const topo = document.querySelector('.topo');
+  const topo = document.querySelector('.topo, body > header');
   const fim = topo ? Math.max(0, topo.getBoundingClientRect().bottom) : 0;
   return { top: r.top, bottom: r.bottom, altura: innerHeight, cabecalho: Math.round(fim) };
 }"""
@@ -219,9 +245,9 @@ def checar_ancora_visivel(page, url):
         return []
     falhas = []
     for alvo in page.evaluate(_LINKS_DO_MENU):
-        link = page.locator(f'#menu-principal ul a[href="{alvo}"]')
+        link = page.locator(f'#menu-principal ul a[href="{alvo}"], nav#menu a[href="{alvo}"]')
         if not link.is_visible():
-            botao = page.locator(".topo__menu-botao")
+            botao = page.locator(".topo__menu-botao, .menubtn")
             if botao.is_visible():
                 botao.click()
         if not link.is_visible():
@@ -294,6 +320,8 @@ def checar_como_funciona(page, url):
         return []
     if page.evaluate("window.innerWidth") != 1366:
         return []
+    if not page.query_selector("#como-funciona"):
+        return []  # o laboratório (desde 2026-12-19) não tem esta seção
     if not page.query_selector("#como-funciona .tela-montagem"):
         return ["#como-funciona sem a tela-montagem"]
     falhas = []
@@ -339,8 +367,84 @@ def checar_como_funciona(page, url):
     return falhas
 
 
+# ---------- Laboratório interativo: as 11 estações (2026-12-19) ----------
+
+_LER_ESTACAO = """(k) => {
+  const sec = document.querySelector('[data-k="' + k + '"]');
+  const pn = sec && sec.querySelector('.panel');
+  if (!pn) return null;
+  let o = 1;
+  for (let e = pn; e && e.nodeType === 1; e = e.parentElement) o *= parseFloat(getComputedStyle(e).opacity);
+  const titulo = pn.querySelector('h1, h2');
+  const P = (window.Estacoes && window.__faixas) ? Estacoes.progressoDe(scrollY, window.__faixas) : null;
+  return {
+    id: sec.id, ativo: pn.classList.contains('ativo'), fixa: getComputedStyle(pn).position === 'sticky',
+    fundo: pn.getBoundingClientRect().bottom, altura: innerHeight,
+    rolaDentro: getComputedStyle(pn).overflowY === 'auto', opacidade: o,
+    tituloVisivel: !!titulo && titulo.getClientRects().length > 0, P: P,
+  };
+}"""
+
+
+def checar_estacoes(page, url):
+    """Na página inicial (o laboratório), em todas as larguras:
+    - para cada estação k (0 a 10): rola até o começo da faixa dela
+      (window.__faixas[k].ini + 1) e confere que o painel dela está aceso
+      (.panel.ativo), opaco (opacidade >= 0,99) e, se o painel está preso
+      (position: sticky), que a borda de baixo cabe na janela ou que ele
+      rola por dentro (overflow-y: auto). Os painéis que rolam junto com a
+      página (estações 6 a 10, e a Entrada no celular) podem ser mais
+      altos que a janela.
+    - abre index.html#contato direto: o painel do contato está aceso e
+      P (a estação da câmera) é 10.
+    Sem JS: só confere que o texto de toda estação está visível (opaco)."""
+    if urlparse(url).path != "/index.html":
+        return []
+    total = page.evaluate("document.querySelectorAll('main [data-k]').length")
+    if total != 11:
+        return [f"estações: {total} na página (esperado 11)"]
+    falhas = []
+    js = page.evaluate("!!window.Estacoes && !!window.__faixas")
+    if not js:
+        for k in range(total):
+            m = page.evaluate(_LER_ESTACAO, k)
+            if m["opacidade"] < 0.99 or not m["tituloVisivel"]:
+                falhas.append(f"estação {k} ({m['id']}) sem JS: texto escondido "
+                              f"(opacidade {m['opacidade']:.2f})")
+        return falhas
+
+    for k in range(total):
+        ini = page.evaluate("(k) => window.__faixas[k].ini", k)
+        page.evaluate("(y) => window.scrollTo({ top: y, behavior: 'instant' })", ini + 1)
+        _esperar_parar(page)
+        page.wait_for_timeout(900)  # o painel acende em 0,45 s, mais 0,3 s de escada
+        m = page.evaluate(_LER_ESTACAO, k)
+        nome = f"estação {k} ({m['id']})"
+        if not m["ativo"]:
+            falhas.append(f"{nome}: painel apagado com a câmera parada nela (P={m['P']})")
+        if m["opacidade"] < 0.99:
+            falhas.append(f"{nome}: painel com opacidade {m['opacidade']:.2f}")
+        if m["fixa"] and m["fundo"] > m["altura"] + 1 and not m["rolaDentro"]:
+            falhas.append(f"{nome}: painel termina em {m['fundo']:.0f}px, fora da janela "
+                          f"({m['altura']}px), e não rola por dentro")
+    page.evaluate("window.scrollTo({ top: 0, behavior: 'instant' })")
+
+    # Entrar direto por um link com #contato.
+    page.goto(url + "#contato", wait_until="load")
+    _esperar_parar(page)
+    page.wait_for_timeout(900)
+    m = page.evaluate(_LER_ESTACAO, 10)
+    if not m["ativo"] or m["opacidade"] < 0.99:
+        falhas.append(f"#contato direto: painel do contato apagado (opacidade {m['opacidade']:.2f})")
+    if m["P"] is None or abs(m["P"] - 10) > 1e-6:
+        falhas.append(f"#contato direto: a câmera está em P={m['P']} (esperado 10)")
+    page.goto(url, wait_until="load")
+    return falhas
+
+
 CHECAGENS = [checar_rolagem_horizontal, checar_topo_cabe,
-             checar_sem_esconder, checar_ancora_visivel, checar_como_funciona]
+             checar_sem_esconder, checar_ancora_visivel, checar_como_funciona,
+             checar_estacoes]
 
 
 class _Silencioso(http.server.SimpleHTTPRequestHandler):

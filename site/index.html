@@ -70,7 +70,7 @@ nav a{text-decoration:none}nav a:hover{color:var(--ice)}
 .btn.pri{background:var(--lime);color:#0E1113}
 .btn.pri:hover{background:#EDBB5E;box-shadow:0 8px 24px rgba(229,169,60,.18);transform:translateY(-1px)}
 .btn.sec{background:var(--bg2);color:var(--ice);border-color:#2E343B}
-.btn.sec:hover{border-color:var(--lime);color:#fff}
+.btn.sec:hover{border-color:var(--lime);color:var(--ice)}
 .btn svg{width:18px;height:18px}
 :focus-visible{outline:2px solid var(--data);outline-offset:3px}
 
@@ -102,7 +102,7 @@ footer .fxbtn{min-height:36px}
 .menubtn{display:none;width:44px;height:40px;border-radius:12px;border:1px solid var(--line);background:var(--bg2);cursor:pointer;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:0}
 .menubtn i{display:block;width:18px;height:1.5px;background:var(--ice);transition:transform .25s,opacity .25s}
 .menubtn[aria-expanded=true] i:nth-child(1){transform:translateY(5.5px) rotate(45deg)}.menubtn[aria-expanded=true] i:nth-child(2){opacity:0}.menubtn[aria-expanded=true] i:nth-child(3){transform:translateY(-5.5px) rotate(-45deg)}
-@media(max-width:900px){.menubtn{display:inline-flex}
+@media(max-width:900px){html.js .menubtn{display:inline-flex}
  nav#menu{display:none;position:absolute;top:calc(100% - 4px);right:clamp(16px,4vw,40px);flex-direction:column;gap:0;min-width:220px;background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:6px;box-shadow:0 20px 50px rgba(0,0,0,.5)}
  nav#menu.open{display:flex}nav#menu a{padding:12px 14px;border-radius:10px;color:var(--ice)}nav#menu a:hover{background:var(--surf)}}
 @media(max-width:420px){.diag{padding:0 12px;font-size:13px}header{gap:8px}}
@@ -224,7 +224,7 @@ footer .fxbtn{min-height:36px}
     <div class="panel">
       <span class="step">Zona 01 · Sites</span>
       <h2>Como o seu site sai do papel.</h2>
-      <p>Seis etapas, e você acompanha todas. Nada vai para o ar sem o seu "pode publicar".</p>
+      <p>Seis etapas, e você acompanha todas. Nada vai para o ar sem o seu “pode publicar”.</p>
       <ol class="etapas">
         <li data-passo="0"><strong>Diagnóstico.</strong><p>Eu converso com você sobre o seu negócio, o seu público e o que o site precisa fazer. Você envia logotipo, textos, fotos e o que mais tiver.</p></li>
         <li data-passo="1"><strong>Versão beta.</strong><p>Eu monto uma primeira versão para você abrir no celular e no computador e ver como está ficando.</p></li>
@@ -265,7 +265,7 @@ footer .fxbtn{min-height:36px}
             <li class="msg cliente" data-passo="2"><span class="txt">Fisioterapia. Estou com dor nas costas.<time>23:13</time></span></li>
             <li class="msg robo" data-passo="3"><span class="txt">Tenho sábado às 9h ou às 10h30. Qual fica melhor para você?<time>23:13</time></span></li>
             <li class="msg cliente" data-passo="4"><span class="txt">9h<time>23:14</time></span></li>
-            <li class="msg robo" data-passo="5"><span class="txt">Pronto, marcado: sábado às 9h, avaliação de fisioterapia. Se quiser falar com uma pessoa, é só escrever "atendente".<time>23:14</time></span></li>
+            <li class="msg robo" data-passo="5"><span class="txt">Pronto, marcado: sábado às 9h, avaliação de fisioterapia. Se quiser falar com uma pessoa, é só escrever “atendente”.<time>23:14</time></span></li>
           </ol>
         </div>
       </figure>
@@ -410,8 +410,8 @@ footer .fxbtn{min-height:36px}
 </main>
 <footer><span>Upgrade Lab · Seu laboratório de tecnologia.</span><button class="fxbtn" id="fx" type="button" aria-live="polite">Efeitos: <b id="fxName">completos</b></button><span><a href="privacidade.html" target="_blank" rel="noopener">Política de privacidade</a> · <a href="termos.html" target="_blank" rel="noopener">Termos de uso</a></span><span class="previa so-prototipo">Prévia: fotos, textos e depoimentos de exemplo</span></footer>
 
-<script src="js/vendor/gsap.min.js"></script>
-<script src="js/vendor/ScrollTrigger.min.js"></script>
+<script src="js/vendor/gsap.min.js" defer></script>
+<script src="js/vendor/ScrollTrigger.min.js" defer></script>
 <script src="js/config.js" defer></script>
 <script src="js/whatsapp.js" defer></script>
 <script src="js/estacoes.js" defer></script>
@@ -464,8 +464,12 @@ const tudoAceso=()=>{paineis.forEach(p=>{p.classList.add('ativo');p.classList.re
 /* a conversa rola dentro do celular para a mensagem nova ficar à vista */
 const rolarChat=m=>{const c=m.parentElement;if(!c.classList.contains('chat'))return;c.scrollTop=Math.max(0,m.offsetTop+m.offsetHeight-c.clientHeight+10)};
 const vistas=new Set();
+/* painel preso que rola por dentro: a borda de baixo esmaece enquanto ainda tem conteúdo para ver (.tem-mais) */
+const presos=paineis.filter(p=>p.parentElement.classList.contains('fixa'));
+const marcarMais=()=>presos.forEach(p=>p.classList.toggle('tem-mais',p.scrollHeight-p.clientHeight-p.scrollTop>8));
+presos.forEach(p=>p.addEventListener('scroll',marcarMais,{passive:true}));
 const atualizar=()=>{
- const y=scrollY;P=Estacoes.progressoDe(y,faixas);
+ const y=scrollY;P=Estacoes.progressoDe(y,faixas);marcarMais();
  const max=raiz.scrollHeight-innerHeight;$('bar').style.width=(max>0?Math.min(100,y/max*100):0)+'%';
  const a=Math.round(P);railLinks.forEach((l,i)=>l.classList.toggle('on',i===a));
  if(estatico())return;
@@ -474,7 +478,8 @@ const atualizar=()=>{
   /* as estações que rolam normal (6 a 10) entram uma vez e ficam */
   if(!s.classList.contains('fixa')){if(ver)vistas.add(k);ver=vistas.has(k)}
   const pn=paineis[k];
-  if(ver!==pn.classList.contains('ativo')){pn.classList.toggle('ativo',ver);pn.classList.toggle('saiu',!ver)}
+  /* sempre as duas classes: a Entrada começa acesa pelo CSS e precisa ganhar .saiu ao ficar para trás */
+  pn.classList.toggle('ativo',ver);pn.classList.toggle('saiu',!ver);
   const total=passos[k].length;
   if(total){const atual=Estacoes.passoAtivo(y,faixas[k],total);passos[k].forEach((e,i)=>{e.classList.toggle('ativo',i===atual);e.classList.toggle('feito',i<atual)});rolarChat(passos[k][atual])}
  });
