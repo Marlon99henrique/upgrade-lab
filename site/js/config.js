@@ -4,6 +4,13 @@
    fica aqui. Troque os valores entre aspas.
    ===================================================================== */
 const CONFIG = {
+  // ---------- Modo do site ----------
+  // 'prototipo': mostra o conteúdo de exemplo (conversa, números, depoimentos)
+  //   e a faixa "Prévia: fotos, textos e depoimentos de exemplo".
+  // 'real': todo exemplo some sozinho e fica só o que é verdadeiro.
+  // Só troque para 'real' antes de publicar de verdade (com o "sim" do Marlon).
+  modo: 'prototipo',
+
   // ---------- Geral ----------
   geral: {
     nomeEmpresa: 'Upgrade Lab',
@@ -26,6 +33,10 @@ const CONFIG = {
     final: 'Olá! Vi o site da Upgrade Lab e quero um orçamento sem compromisso.',
     exemploArquitetura: 'Olá! Vi o site da Upgrade Lab e quero um site como o exemplo de arquitetura.',
     exemploServicos: 'Olá! Vi o site da Upgrade Lab e quero um site como o exemplo de clínica de fisioterapia e pilates.',
+    atendimento: 'Olá! Vi o site da Upgrade Lab e quero o atendimento 24h no WhatsApp da minha empresa.',
+    automacao: 'Olá! Vi o site da Upgrade Lab e quero uma automação para a minha empresa.',
+    valores: 'Olá! Vi o site da Upgrade Lab e quero saber os valores.',
+    contato: 'Olá! Vi o site da Upgrade Lab e quero conversar sobre um projeto.',
     exemploCatalogo: 'Olá! Vi o site da Upgrade Lab e quero um site como o exemplo de catálogo de produtos.',
   },
 

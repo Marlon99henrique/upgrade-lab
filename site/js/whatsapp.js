@@ -28,18 +28,40 @@ function montarLinkWhatsApp(numero, mensagem) {
 }
 
 /**
- * Monta a mensagem do formulário de contato.
- * Devolve null se faltar o nome ou o tipo de negócio.
+ * Monta a mensagem do formulário de contato. Sempre começa com
+ * "Olá! Vi o site da Upgrade Lab".
+ *
+ * Sem o campo `servico` (formulário antigo, main.js): devolve null se
+ * faltar o nome ou o tipo de negócio, e o texto é o de sempre.
+ * Com `servico` (mesmo vazio, como no formulário do laboratório): nunca
+ * devolve null. Campo vazio só some da frase, sem buraco e sem "undefined".
+ * `servico` entra como veio: quem chama já traz a frase pronta
+ * (ex.: "uma automação").
  */
-function montarMensagemFormulario({ nome = '', negocio = '', precisa = '' }) {
-  nome = nome.trim();
-  negocio = negocio.trim();
-  precisa = precisa.trim();
-  if (!nome || !negocio) return null;
+function montarMensagemFormulario({ nome = '', negocio = '', servico, precisa = '' } = {}) {
+  nome = String(nome).trim();
+  negocio = String(negocio).trim();
+  precisa = String(precisa).trim();
   // Se a pessoa já terminou com ponto, não repete o ponto.
-  const fimEmpresa = /[.!?]$/.test(negocio) ? '' : '.';
-  let mensagem = `Olá! Vi o site da Upgrade Lab. Meu nome é ${nome}. Minha empresa: ${negocio}${fimEmpresa}`;
-  if (precisa) mensagem += ` O que preciso no site: ${precisa}`;
+  const ponto = (texto) => (/[.!?]$/.test(texto) ? '' : '.');
+
+  if (servico === undefined) {
+    if (!nome || !negocio) return null;
+    let mensagem = `Olá! Vi o site da Upgrade Lab. Meu nome é ${nome}. Minha empresa: ${negocio}${ponto(negocio)}`;
+    if (precisa) mensagem += ` O que preciso no site: ${precisa}`;
+    return mensagem;
+  }
+
+  servico = String(servico).trim();
+  let mensagem = 'Olá! Vi o site da Upgrade Lab';
+  mensagem += servico ? ` e quero conversar sobre ${servico}.` : '.';
+  if (nome) {
+    mensagem += ` Meu nome é ${nome}`;
+    mensagem += negocio ? `, da empresa ${negocio}${ponto(negocio)}` : '.';
+  } else if (negocio) {
+    mensagem += ` Minha empresa: ${negocio}${ponto(negocio)}`;
+  }
+  if (precisa) mensagem += ` O que preciso: ${precisa}`;
   return mensagem;
 }
 
