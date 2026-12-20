@@ -1,4 +1,61 @@
-# Revisão final do site novo (Task 13)
+# Revisão do laboratório interativo (Task 6)
+
+Data: 2026-12-20. Ramo `laboratorio-interativo`. Lapidador, revisor e testador da equipe, nesta ordem, na página inicial (`site/index.html`, 11 estações).
+
+As skills `impeccable` e `hallmark` estão instaladas na pasta `sites/.claude/skills/`, mas não carregaram como skill nesta sessão (ela foi aberta dentro de `site minha loja`). A revisão seguiu o roteiro delas lendo os arquivos. A `hallmark` rodou só no modo auditoria, com o script `sloplint.mjs`, numa cópia do `index.html` e do `estacoes.css` fora do projeto (apagada no fim). Nada pago foi usado.
+
+As notas do Lighthouse estão em `docs/lapidacao.md`. As capturas para o Marlon estão em `docs/capturas-laboratorio/`.
+
+## Problemas encontrados e o que foi feito
+
+### Grave
+
+1. **"Reduzir movimento" ainda esmaecia os painéis.** A regra do painel aceso (`html.js .panel.ativo`) é mais específica que a regra de "reduzir movimento", então o painel subia e esmaecia em 0,45 s com escada de 60 ms. O `conferir.py --movimento off` pegou os títulos com opacidade 0,4. **Corrigido** em `site/css/estacoes.css`: no bloco `prefers-reduced-motion`, `transition:none!important` e `transform:none!important`.
+2. **Sem JavaScript, no celular, o menu não abria.** O botão de três traços aparecia, mas precisa de JS; os links do menu ficavam inacessíveis. **Corrigido:** o botão só aparece com JS (`html.js .menubtn` no `index.html`); sem JS, os links ficam numa linha embaixo do logo, o cabeçalho entra no fluxo da página e a faixa de prévia fica acima dele (`estacoes.css`, bloco "sem JS, tela estreita").
+3. **No celular, a câmera da estação Dúvidas (k 9) ficava atrás da parede da sala.** A câmera recuada do celular parava a 17,4 do centro da sala; a parede está a 17. **Corrigido** em `site/js/laboratorio.js`: a trava `naSala` segura a câmera recuada a até 15,5 do centro. Conferido com uma conta em planta (vista de cima) de todas as 11 paradas e de todo o caminho entre elas, no computador e no celular: nenhuma parada nem trecho do caminho passa de parede, teto ou fachada.
+4. **O topo demorava 8 s para aparecer no celular** (LCP do Lighthouse). O painel da Entrada começava apagado e só acendia depois do JS, que ainda esperava o GSAP e o ScrollTrigger (scripts que travavam a página). **Corrigido:** a Entrada já nasce acesa pelo CSS (`html.js .hero .panel:not(.saiu)`), o JS sempre põe `.ativo` e `.saiu` (para ela apagar ao ficar para trás) e os dois scripts do GSAP ganharam `defer`. LCP 8,0 s → 1,1 s; desempenho no celular 43 → 69.
+
+### Médio
+
+5. **A faixa de prévia encostava no pé do painel preso** (até 27 px em 1366 × 768, nas estações 1 a 4). O texto não ficava coberto (caía no espaço interno), mas a pílula montava na borda do painel. **Corrigido:** no computador, com a faixa visível (modo protótipo ou sem JS), o painel preso termina 36 px mais acima (`max-height: calc(100svh - 156px)`). Para compensar, no notebook de tela baixa o espaço interno do painel ficou 26 × 30 px.
+6. **Painéis que rolam por dentro não avisavam que tinham mais.** No celular, o painel do Atendimento esconde até 700 px (a conversa e a lista); no notebook 1366 × 768, o Método passa uns 30 px. **Corrigido:** o JS marca `.tem-mais` no painel preso enquanto ainda há conteúdo embaixo, e o CSS esmaece os últimos 64 px (máscara). Some quando a pessoa chega ao fim do painel. Nada fica cortado: tudo se alcança rolando dentro do painel.
+7. **Meia-volta brusca entre Automação (5) e Como contratar (6).** A câmera mirava um ponto que passava perto dela no meio do caminho, e o giro se concentrava num trecho curto: pico de 10,9° a cada 0,5% da rolagem (e 7,3° entre 4 e 5). **Corrigido:** entre duas paradas o olhar gira por ângulo, num ritmo constante. Pico agora 2,1° (5 → 6) e 2,0° (4 → 5). As paradas não mudaram.
+8. **Piscar escuro ao trocar para Talude ou Ondalta pela primeira vez.** A tela 3D trocava para a imagem nova antes de ela chegar. **Corrigido:** a troca só acontece quando a imagem carregou; até lá fica a anterior. Conferido bloqueando a imagem do Talude: a tela continua no Prumo.
+9. **A grade âmbar da tela 3D aparecia por cima da captura do site** (as duas camadas são transparentes e a ordem de desenho variava). **Corrigido:** `renderOrder = 1` na captura.
+10. **Os nomes do trilho sumiam sobre a tela 3D clara** (ex.: "02 WhatsApp" em Formatos). **Corrigido:** sombra escura no texto do trilho.
+
+### Detalhe
+
+11. Aspas retas no texto do Método e da conversa ("pode publicar", "atendente") viraram aspas tipográficas (“ ”), no `index.html` e em `docs/textos-laboratorio.md`.
+12. O botão secundário ficava branco puro no hover (`#fff`); agora usa o `#F3F4F6` da paleta.
+13. Títulos com quebra equilibrada (`text-wrap: balance`), botões com estado de toque (`:active` desce 1 px) e colunas do celular em `minmax(0, 1fr)` (imagem nunca alarga a coluna).
+14. O `scripts/conferir.py` ainda conferia a página inicial antiga (telas do topo, "Como funciona", menu `#menu-principal`). Agora ele entende o laboratório: o topo mede o título, o texto e os botões da Entrada (no celular, o WhatsApp do cabeçalho, que fica sempre à vista); o teste de "nada escondido" fica com a nova `checar_estacoes` quando a câmera comanda os painéis; o teste de âncoras clica no menu novo; e as versões guardadas em `site/prototipos/` não são mais conferidas (ficam como estavam). O título "Manifesto" do exemplo Talude, escondido de propósito para leitor de tela, deixou de ser contado como erro.
+
+## Auditoria de "cara de IA" (hallmark, só relatório)
+
+Ficaram como estão, porque a direção de arte (`docs/direcao-de-arte.md`, "Laboratório interativo") ou o Marlon pediram assim:
+
+- Painel de vidro escuro com desfoque, borda fina e sombra larga (componente `.panel` da direção de arte).
+- Selo "Laboratório de tecnologia" antes do título e rótulos do trilho em maiúsculas espaçadas (pedidos na direção de arte).
+- Setas "→" nos links ("Ver o site de exemplo →") e nas portas da Entrada (texto do redator e direção de arte).
+- Pílulas em rótulos (`.svc`, `.selo`) e no seletor Antes/Depois (direção de arte).
+- 1.778 palavras na página e parágrafo do topo com 23 palavras: os textos foram aprovados pelo Marlon em `docs/textos-laboratorio.md`.
+- Dois botões cheios no topo ("Iniciar projeto" âmbar e "Ver projetos" escuro com borda): é o par `.btn.pri` + `.btn.sec` da direção de arte.
+- "UPGRADE" em maiúsculas no logo: é a marca.
+
+Avisos só de código (cores fora dos tokens, espaçamentos fora da escala de 4 px, falta do carimbo da hallmark) não aparecem para o visitante e não entraram.
+
+## Sugestões que não eram minhas para decidir
+
+- **Desempenho no celular (69):** quem segura a nota é a montagem da cena 3D (`laboratorio.js` usa 7,3 s de processador no celular simulado do Lighthouse; tempo de bloqueio de 5,8 s). Montar a sala da zona 03 só quando a câmera chega perto, ou dividir a montagem em pedaços, deve subir a nota. É mudança grande na cena: fica para o Marlon decidir.
+- **GSAP e ScrollTrigger (120 KB)** hoje só servem para o aviso de `refresh`. Dá para tirar os dois da página inicial (o `resize` e o `load` já medem as faixas de novo). O teste `test_scripts_locais` lista os dois: tirar precisa do "sim" do Marlon.
+- **Atendimento no celular:** a conversa (o pico da página) começa no pé do painel, depois do texto, como a direção de arte pede. Pôr a conversa antes do parágrafo, só no celular, mostraria o pico sem rolar dentro do painel. Mudança de direção de arte.
+- **Spec do laboratório:** a linha 86 diz que, no modo real, a conversa vira ilustração com o aviso de exemplo; a linha 115 diz que ela some. O site segue a linha 86 e a direção de arte. Vale o Marlon confirmar.
+
+---
+
+# Histórico: revisão do site anterior (Task 13, 2026-12-12)
+
 
 Data: 2026-12-12. Ramo `site-novo`. Revisor e testador da equipe.
 

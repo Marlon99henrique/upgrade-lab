@@ -2,7 +2,7 @@
 
 Este guia explica como o site novo funciona e como mexer nele sozinho. Leia com calma: cada parte diz qual arquivo abrir e o que trocar.
 
-O site novo apresenta a Upgrade Lab como estúdio de tecnologia que cria sites, com criação + mensalidade. Ele tem o topo com três telas de sites de exemplo, os tipos de site, "Como funciona", a assinatura, os projetos reais, "Quem está por trás", perguntas e contato.
+A página inicial é o **laboratório interativo** (desde 2026-12-19): uma cena 3D em que a câmera estaciona em 11 estações, em 3 zonas. A Upgrade Lab vende 3 serviços: **site** e **atendimento 24h no WhatsApp** por assinatura (adesão + mensalidade) e **automação** sob encomenda (orçamento por problema). Nenhum preço aparece no site. O jeito de mexer nas estações está em "Página inicial: as 11 estações", mais abaixo.
 
 ## Como o projeto está organizado
 
@@ -87,15 +87,15 @@ No fim aparece `Tudo certo.` ou uma lista de linhas `FALHA: ...`. As fotos ficam
 
 ## Como trocar textos
 
-Quase todo texto está no `site/index.html`. Abra o arquivo, procure a seção (ex.: `SEÇÃO: ASSINATURA`) e troque o texto entre as marcas, sem apagar as marcas (`<p>`, `<h2>` etc.).
+Quase todo texto está no `site/index.html`. Abra o arquivo, procure a seção (ex.: `SEÇÃO: COMO CONTRATAR`) e troque o texto entre as marcas, sem apagar as marcas (`<p>`, `<h2>` etc.). Os textos aprovados de cada estação também estão em `docs/textos-laboratorio.md`: se mudar no site, mude lá também.
 
-- **Título e texto do topo:** na seção `INICIO`. Se mudar o título, confira no celular e no notebook se ele ainda cabe na primeira tela (o `conferir.py` avisa).
-- **Perguntas frequentes:** na seção `PERGUNTAS`. Cada pergunta é um `<details>`: o `<summary>` é a pergunta, o `<p>` é a resposta.
+- **Título e texto do topo:** na seção `ENTRADA`. Se mudar o título, confira no celular e no notebook se ele ainda cabe na primeira tela (o `conferir.py` avisa).
+- **Perguntas frequentes:** na seção `DÚVIDAS`. Cada pergunta é um `<details>`: o `<summary>` é a pergunta, o `<p>` é a resposta.
 - **Quem está por trás:** é o seu texto, igual ao do site antigo. Pode mudar quando quiser. (O teste confere esse texto; se você mudar, atualize também a lista `SOBRE_PARAGRAFOS` em `testes/test_site.py`.)
 - **Páginas legais:** `privacidade.html` e `termos.html`.
 - **Título e descrição para o Google:** no começo do `index.html` (`<title>` e `<meta name="description">`).
 
-Regras que valem sempre: nada de preço, nada de número, opinião ou cliente inventado, e nada de anunciar atendimento com IA, automações ou loja virtual (hoje a Upgrade Lab vende só sites). Os testes avisam se escapar algo assim.
+Regras que valem sempre: nada de preço (nem "R$", nem "reais"), nada de número, opinião ou cliente inventado fora do modo protótipo, e nada de loja virtual. Hoje a Upgrade Lab vende 3 serviços e o site pode anunciar os três: **site** e **atendimento 24h no WhatsApp** (chatbot ou agente de IA) por assinatura, sempre com as palavras "adesão + mensalidade"; e **automação** sob encomenda, sempre com "orçamento por problema". Os testes avisam se escapar algo assim.
 
 ### Número e mensagens do WhatsApp
 
@@ -204,17 +204,64 @@ A sua foto (`site/img/foto.webp`) e as imagens dos projetos (`projeto-reforlar.w
 
 As imagens em `site/img/capturas/` (`prumo.webp`, `talude.webp`, `ondalta.webp`) são capturas de tela dos três sites de exemplo, usadas nos cartões de Serviços. Se mudar um exemplo, tire a captura de novo (960 × 577, formato webp).
 
-## Página inicial: laboratório de tecnologia 3D (dez/2026)
+## Página inicial: as 11 estações (laboratório interativo, dez/2026)
 
-- Topo: logo com "LAB" em âmbar, menu Soluções · Como funciona (vai para a etapa de automação) · Ecossistema · Projetos, botão "Solicitar diagnóstico" para o WhatsApp; no celular o menu vira um botão de três traços. O botão Efeitos fica no rodapé.
-- Abertura (Etapa 01): selo "Engenharia digital & automação", título "Tecnologia sob medida para escalar as vendas e a operação da sua empresa.", botões "Iniciar projeto no WhatsApp" e "Ver projetos no ar" e três micro-dados.
+A câmera 3D atravessa o laboratório e **estaciona** em cada estação. Só quando ela para, o painel daquela estação acende. As estações, na ordem (o número é o `data-k` da seção no `index.html`):
 
-- Paleta obsidiana e âmbar: fundos #0E1113, #181C20 e #22272D, âmbar #E5A93C como assinatura (botões, indicadores, anéis, logo), azul gelo #38BDF8 só em dados e status, texto #F3F4F6 e #9CA3AF, bordas #2E343B.
+| k | Estação | Seção no `index.html` | Zona |
+|---|---|---|---|
+| 0 | Entrada | `ENTRADA` (`#inicio`) | 01 Sites |
+| 1 | Presença | `PRESENÇA` (`#presenca`) | 01 Sites |
+| 2 | Formatos (abas Prumo, Talude, Ondalta) | `FORMATOS` (`#formatos`) | 01 Sites |
+| 3 | Método (6 etapas) | `MÉTODO` (`#metodo`) | 01 Sites |
+| 4 | Atendimento 24h (a conversa no celular) | `ATENDIMENTO 24H` (`#atendimento`) | 02 WhatsApp e automação |
+| 5 | Automação (Antes / Depois) | `AUTOMAÇÃO` (`#automacao`) | 02 WhatsApp e automação |
+| 6 | Como contratar | `COMO CONTRATAR` (`#contratar`) | 03 Núcleo |
+| 7 | Projetos | `PROJETOS` (`#projetos`) | 03 Núcleo |
+| 8 | Quem está por trás | `QUEM ESTÁ POR TRÁS` (`#quem`) | 03 Núcleo |
+| 9 | Dúvidas | `DÚVIDAS` (`#duvidas`) | 03 Núcleo |
+| 10 | Contato (formulário) | `CONTATO` (`#contato`) | 03 Núcleo |
 
-- `site/index.html` é um laboratório escuro e cinematográfico em 7 etapas (entrada, sites, IA, automação, ecossistema, projetos, contato). A câmera 3D acompanha a rolagem; não há botão para avançar. Os textos ficam em painéis por cima e funcionam sem o 3D.
-- Botão "Efeitos" no topo: completos, leves ou desligados (fica salvo no navegador). No celular e com "reduzir movimento" o padrão é o modo leve, com o 3D ligado. Sem WebGL, o fundo vira um degradê e o site continua normal.
+### Como trocar o texto de uma estação
+
+1. Abra `site/index.html` e procure `SEÇÃO: ` com o nome da estação (tabela acima).
+2. Troque só o texto entre as marcas. Não mude o `id`, o `data-k`, o `data-passo` nem o `data-passos` (eles ligam a seção à câmera e aos passos que acendem).
+3. Os passos que acendem com a rolagem (Presença, Método e as mensagens da conversa) são os itens com `data-passo="0"`, `"1"`... Se tirar ou somar um passo, mude também o número em `data-passos` da seção.
+4. Os nomes do trilho da direita ficam no fim do `index.html`, na lista `NAMES`, e o nome das zonas na lista `ZONAS`.
+5. Rode os testes e o `conferir.py` (ele confere, em cada tamanho de tela, que cada painel acende e cabe na tela).
+
+Se um painel ficar alto demais para a tela, ele rola por dentro e a parte de baixo esmaece, avisando que tem mais.
+
+### O modo do site: `CONFIG.modo`
+
+Em `site/js/config.js`, a linha `modo: 'prototipo'` diz em que modo o site está:
+
+- `'prototipo'` (hoje): aparece a faixa "Prévia: fotos, textos e depoimentos de exemplo" (embaixo à esquerda no computador, no alto da Entrada no celular, e no rodapé) e a conversa de exemplo toca mensagem por mensagem.
+- `'real'`: a faixa some e a conversa vira uma ilustração parada, com todas as mensagens e o selo "Exemplo de conversa".
+
+Troque para `'real'` só quando for publicar de verdade, com domínio próprio e sem nada de exemplo na tela.
+
+### Itens de exemplo para trocar antes do modo real
+
+- **A conversa do Atendimento 24h** (k 4): "Clínica Prumo", com os horários e as respostas. É uma conversa inventada para mostrar como o robô atende. Quando tiver um cliente de verdade (e a autorização dele), troque pelas mensagens reais, ou deixe como está com o selo "Exemplo de conversa".
+- **Os 3 casos da Automação** (k 5): "Relatório do mês", "Pedidos no WhatsApp" e "Lembrete de horário". Estão marcados como "Casos de exemplo". Quando fizer uma automação de verdade, troque um deles pelo caso real.
+- **Os 3 formatos** (k 2): Prumo, Talude e Ondalta são sites de exemplo feitos pela Upgrade Lab (o painel avisa que não são clientes). Ficam no modo real também; só troque a captura (`site/img/capturas/`) se mudar o exemplo.
+- **A faixa de prévia:** some sozinha no modo real.
+- **Projetos** (k 7): só trabalho real (Reforlar e o próprio site). Não entra exemplo aqui.
+
+### Como desligar os efeitos
+
+- **Para o visitante:** o botão "Efeitos" no rodapé troca entre completos, leves e desligados (fica salvo no navegador). Desligados: some o 3D e todos os painéis ficam acesos.
+- **Esmaecer do painel que rola por dentro:** em `site/css/estacoes.css`, apague a regra `html.js .panel.tem-mais{...}`.
+- **Painel que acende e apaga:** é o coração do laboratório; para desligar de vez, mude no `index.html` a linha `const estatico=()=>reduce||mode==='off';` para `const estatico=()=>true;` (todos os painéis ficam sempre acesos).
+- Quem pediu "reduzir movimento" no aparelho já vê tudo parado: a câmera corta seco para cada estação e os painéis aparecem na hora.
+
+### Paleta, efeitos e bibliotecas
+
+- Paleta obsidiana e âmbar: fundos #0E1113, #181C20 e #22272D, âmbar #E5A93C como assinatura (botões, indicadores, anéis, logo), azul gelo #38BDF8 só em dados, status e foco, texto #F3F4F6 e #9CA3AF, bordas #2E343B. As cores e as letras da página inicial ficam no começo do `index.html` (bloco `<style>`, linha `:root`), e o visual das estações em `site/css/estacoes.css`.
+- Botão "Efeitos": no celular e com "reduzir movimento" o padrão é o modo leve, com o 3D ligado. Sem WebGL, o fundo vira um degradê e o site continua normal.
 - Projetos: só os reais (Upgrade Lab e Reforlar), com capturas em `site/img/laboratorio/`. Não inventar projetos nem resultados.
-- Usa `gsap.min.js` e `ScrollTrigger.min.js`, e as fontes locais Space Grotesk e Inter (`site/fonts/*-variavel.woff2`, licença OFL nos arquivos `*-LICENCA-OFL.txt`).
+- Usa `gsap.min.js` e `ScrollTrigger.min.js` (carregados com `defer`, sem travar a página), e as fontes locais Space Grotesk e Inter (`site/fonts/*-variavel.woff2`, licença OFL nos arquivos `*-LICENCA-OFL.txt`).
 
 ### A cena 3D (`site/js/laboratorio.js`)
 
@@ -223,7 +270,8 @@ As imagens em `site/img/capturas/` (`prumo.webp`, `talude.webp`, `ondalta.webp`)
 - **Precisa de servidor para ver o 3D:** abrir o `index.html` com dois cliques não carrega o 3D (fica só o pôster). Use o Live Server ou, dentro de `site/`, `python -m http.server 8000` e abra `http://localhost:8000`.
 - **Cores da cena** (no topo do arquivo, objeto `C`): `ambar` (assinatura), `cinza`, `branco`, `grafite`, `chumbo`, `fundo` e `dado` (azul gelo, só em dados).
 - **Three.js r187** (MIT) em `site/js/vendor/three.module.min.js`. O leitor de modelos (`gltf-loader.min.js`) e o exportador (`gltf-exporter.min.js`) ficam em arquivos separados e só são baixados quando precisa (modelo ligado em `MODELOS` ou `?exportar=glb`). O `three.min.js` antigo (r128) fica só para os protótipos e os testes. Não apague.
-- **As 3 zonas da cena** seguem as 7 etapas da página: Zona 01 é o portal (etapa 1); Zona 02 é o corredor com as estações Web, IA e Automação (etapas 2 a 4); Zona 03 é a sala de oito lados com o núcleo, a galeria e o contato (etapas 5 a 7). Na sala, cada peça tem o seu canto para não ficar uma em cima da outra: o núcleo no fundo, no meio; a galeria na parede da direita; o contato na parede da esquerda. A câmera de cada etapa mostra a peça do lado oposto ao painel de texto. Se mudar uma peça de lugar, mude também a câmera daquela etapa (`KP`) e o ponto que ela olha no celular (`FOCO`).
+- **As paradas da câmera:** uma por estação (k 0 a 10), na lista `KP` de `laboratorio.js` (onde a câmera fica e para onde olha). No celular em pé, a câmera recua e olha para o ponto da lista `FOCO`. Zona 01 é o portal e a tela dos sites (k 0 a 3); Zona 02 é o corredor com as colunas do atendimento e os trilhos da automação (k 4 e 5); Zona 03 é a sala de oito lados com o núcleo, a galeria e o contato (k 6 a 10). A câmera de cada estação mostra a peça do lado oposto ao painel de texto. Se mudar uma peça de lugar, mude também a parada (`KP`) e o `FOCO` daquela estação.
+- **Entre duas paradas** a câmera anda em linha e gira o olhar num ritmo constante (a meia-volta entre Automação e Como contratar não dá um "chicote"). No celular, uma trava (`naSala`) impede que a câmera recuada saia pela parede da sala.
 - **Notebook de tela baixa:** no `index.html`, duas regras `@media(... max-height:860px)` e `max-height:700px` deixam o texto do topo menor e parado, para caber inteiro na primeira tela (testado em 1366 × 768, 1280 × 720 e 1366 × 600).
 
 ### Modelos do Blender

@@ -140,7 +140,7 @@ Texto: São três formatos. Se ficar na dúvida, eu converso com você e escolhe
 
 Rótulo: Zona 01 · Sites
 Título: Como o seu site sai do papel.
-Texto: Seis etapas, e você acompanha todas. Nada vai para o ar sem o seu "pode publicar".
+Texto: Seis etapas, e você acompanha todas. Nada vai para o ar sem o seu “pode publicar”.
 
 **Seis etapas** (acendem uma a uma com a rolagem):
 1. **Diagnóstico.** Eu converso com você sobre o seu negócio, o seu público e o que o site precisa fazer. Você envia logotipo, textos, fotos e o que mais tiver.
@@ -173,7 +173,7 @@ Texto: Um atendente automático no seu WhatsApp. Ele responde o cliente em segun
 3. Cliente, 23:13: Fisioterapia. Estou com dor nas costas.
 4. Robô, 23:13: Tenho sábado às 9h ou às 10h30. Qual fica melhor para você?
 5. Cliente, 23:14: 9h
-6. Robô, 23:14: Pronto, marcado: sábado às 9h, avaliação de fisioterapia. Se quiser falar com uma pessoa, é só escrever "atendente".
+6. Robô, 23:14: Pronto, marcado: sábado às 9h, avaliação de fisioterapia. Se quiser falar com uma pessoa, é só escrever “atendente”.
 
 **O que ele faz** (pílulas):
 - Responde na hora, 24h
