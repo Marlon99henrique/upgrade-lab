@@ -1169,11 +1169,18 @@ class TestLaboratorio(unittest.TestCase):
 
     def test_modo_prototipo(self):
         classes = [a.get("class", "") for t, a in self.p.tags if "so-prototipo" in a.get("class", "").split()]
-        self.assertTrue(any("chat" in c.split() for c in classes), "a conversa precisa de so-prototipo")
         self.assertTrue(any("previa" in c.split() for c in classes), "a faixa precisa de so-prototipo")
         self.assertIn("Prévia: fotos, textos e depoimentos de exemplo", self.p.texto_limpo)
-        self.assertRegex(ler("css/estacoes.css"), r'\[data-modo="real"\] \.so-prototipo\s*\{[^}]*display:\s*none')
-        self.assertIn("CONFIG.modo", _script_do_laboratorio(self.html))
+        css = ler("css/estacoes.css")
+        self.assertRegex(css, r'\[data-modo="real"\] \.so-prototipo\s*\{[^}]*display:\s*none')
+        js = _script_do_laboratorio(self.html)
+        self.assertIn("CONFIG.modo", js)
+        # Spec: no modo real a conversa vira ilustração parada, com o selo "Exemplo de conversa".
+        self.assertFalse(any("chat" in c.split() or "celular-wrap" in c.split() for c in classes),
+                         "a conversa não some no modo real")
+        self.assertRegex(self.html, r'<figcaption class="selo">Exemplo de conversa</figcaption>')
+        self.assertRegex(css, r'\[data-modo="real"\] \.chat \.msg[^{]*\{[^}]*opacity:\s*1')
+        self.assertIn("chatParado", js)
 
     def test_cobranca_sem_preco(self):
         texto = self.p.texto_limpo
@@ -1198,6 +1205,9 @@ class TestLaboratorio(unittest.TestCase):
         self.assertNotIn("top 92%", self.html)
         self.assertNotIn('class="rv', self.html)
         self.assertRegex(js, r"addEventListener\(\s*'resize'\s*,[^\n]*\blayout\(")
+        # Só a altura mudou (barra de endereço do celular): mede de novo, mas não pula a rolagem.
+        self.assertRegex(js, r"addEventListener\(\s*'resize'[^\n]*innerWidth!==largura[^\n]*if\(girou\)")
+        self.assertNotIn("overscroll-behavior:contain", ler("css/estacoes.css").replace(" ", ""))
 
     def test_interacoes(self):
         abas = [a for a in self.p.todas("button") if a.get("role") == "tab"]

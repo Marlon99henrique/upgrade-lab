@@ -19,7 +19,7 @@
 .panel{width:min(560px,100%);display:grid;gap:16px;align-content:start;background:rgba(24,28,32,.62);border:1px solid var(--line);border-radius:18px;padding:clamp(22px,3vw,36px);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 30px 80px rgba(0,0,0,.4),inset 0 1px 0 rgba(243,244,246,.05)}
 .panel.largo{width:min(780px,100%)}
 .stage:not(.fixa) .panel{width:min(680px,100%)}
-.fixa .panel{position:sticky;top:96px;max-height:calc(100vh - 120px);max-height:calc(100svh - 120px);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+.fixa .panel{position:sticky;top:96px;max-height:calc(100vh - 120px);max-height:calc(100svh - 120px);overflow-y:auto;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
 .contact .panel{border-color:rgba(229,169,60,.4)}
 
 .step{font:500 13px var(--body);color:var(--lime);display:flex;align-items:center;gap:10px}
@@ -225,6 +225,8 @@ html.js .casos.trocando{opacity:0;transition:none}
 .previa:before{content:"";flex:none;width:6px;height:6px;border-radius:50%;background:var(--lime)}
 body > .previa{position:fixed;left:16px;bottom:16px;z-index:16}
 [data-modo="real"] .so-prototipo{display:none}
+/* no modo real a conversa vira ilustração parada: todas as mensagens, sem "digitando" */
+[data-modo="real"] .chat .msg,[data-modo="real"] .chat .msg .txt{opacity:1;transform:none}
 
 /* ---------- trilho lateral agrupado por zona ---------- */
 .rail{gap:18px}

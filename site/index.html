@@ -259,7 +259,7 @@ footer .fxbtn{min-height:36px}
         <figcaption class="selo">Exemplo de conversa</figcaption>
         <div class="celular">
           <div class="celular-topo"><i></i>Clínica Prumo · online</div>
-          <ol class="chat so-prototipo">
+          <ol class="chat">
             <li class="msg cliente" data-passo="0"><span class="txt">Oi, vocês atendem sábado?<time>23:12</time></span></li>
             <li class="msg robo" data-passo="1"><span class="txt">Oi! Atendemos sim, das 8h às 13h. Quer marcar uma avaliação de fisioterapia ou de pilates?<time>23:12</time></span></li>
             <li class="msg cliente" data-passo="2"><span class="txt">Fisioterapia. Estou com dor nas costas.<time>23:13</time></span></li>
@@ -434,6 +434,9 @@ const mobile=matchMedia('(pointer:coarse)').matches||innerWidth<820;
 const secs=[...document.querySelectorAll('.stage')];
 const paineis=secs.map(s=>s.querySelector('.panel'));
 const passos=secs.map(s=>[...s.querySelectorAll('[data-passo]')]);
+/* modo real: a conversa de exemplo vira ilustração parada (todas as mensagens, sem passo a passo) */
+const chatParado=raiz.dataset.modo==='real';
+if(chatParado){const k=secs.indexOf($('atendimento'));passos[k].forEach(e=>e.classList.add('ativo'));passos[k]=[]}
 
 /* ---------- trilho lateral, agrupado por zona ---------- */
 const NAMES=['Entrada','Presença','Formatos','Método','Atendimento 24h','Automação','Como contratar','Projetos','Quem está por trás','Dúvidas','Contato'];
@@ -478,12 +481,17 @@ const atualizar=()=>{
 };
 const medir=()=>{layout();atualizar()};
 /* onde a pessoa está (estação e quanto já rolou dentro dela), para não perder o lugar quando a tela muda */
-let ancora={k:0,frac:0};
-const lembrar=()=>{const k=Math.round(P),f=faixas[k];if(!f)return;const len=f.fim-f.ini;ancora={k,frac:len>0?Math.min(1,Math.max(0,(scrollY-f.ini)/len)):0}};
+/* guarda P e, se a câmera está parada numa estação, quanto já rolou dentro dela */
+let ancora={P:0,frac:0},largura=innerWidth;
+const lembrar=()=>{const k=Math.floor(P),f=faixas[k];if(!f)return;const len=f.fim-f.ini;ancora={P,frac:len>0?Math.min(1,Math.max(0,(scrollY-f.ini)/len)):0}};
+/* a rolagem que dá o mesmo P nas faixas atuais (inclusive no meio do caminho entre duas estações) */
+const rolagemDe=({P:p,frac})=>{const k=Math.floor(p),t=p-k,f=faixas[k];if(!f)return scrollY;if(t<1e-6||!faixas[k+1])return f.ini+frac*(f.fim-f.ini);return f.fim+t*(faixas[k+1].ini-f.fim)};
 const irPara=y=>scrollTo({top:y,behavior:'instant'});
 addEventListener('scroll',()=>{atualizar();lembrar()},{passive:true});
 /* tela girou ou mudou de tamanho: mede as faixas de novo e volta para a mesma estação */
-addEventListener('resize',()=>{const a=ancora;layout();const f=faixas[a.k];if(f&&Math.round(Estacoes.progressoDe(scrollY,faixas))!==a.k)irPara(f.ini+a.frac*(f.fim-f.ini));atualizar()});
+/* Tela girou ou mudou de largura: mede as faixas de novo e volta para o mesmo P.
+   Só a altura mudou (a barra de endereço do celular aparecendo ou sumindo): mede de novo, sem pular. */
+addEventListener('resize',()=>{const a=ancora,girou=innerWidth!==largura;largura=innerWidth;layout();if(girou){const y=rolagemDe(a);if(Math.abs(y-scrollY)>2)irPara(y)}atualizar()});
 /* entrou por um link com # (ex.: index.html#contato): o navegador às vezes ainda está rolando devagar;
    depois de tudo carregado, vai direto para o topo da estação */
 addEventListener('load',()=>{layout();const alvo=location.hash&&document.getElementById(decodeURIComponent(location.hash.slice(1)));if(alvo&&alvo.classList.contains('stage')){const t=alvo.getBoundingClientRect().top;if(Math.abs(t)<innerHeight||scrollY<innerHeight)irPara(scrollY+t)}atualizar();lembrar()});
@@ -522,7 +530,7 @@ ad.addEventListener('click',()=>{
 $('antesdepois-grupo').hidden=false;
 
 /* ---------- Atendimento: os três pontinhos antes de cada resposta do robô ---------- */
-document.querySelectorAll('.msg.robo').forEach(m=>{const d=document.createElement('span');d.className='digitando';d.setAttribute('aria-hidden','true');d.append(...[0,1,2].map(()=>document.createElement('i')));m.prepend(d)});
+if(!chatParado)document.querySelectorAll('.msg.robo').forEach(m=>{const d=document.createElement('span');d.className='digitando';d.setAttribute('aria-hidden','true');d.append(...[0,1,2].map(()=>document.createElement('i')));m.prepend(d)});
 
 /* ---------- Contato: o formulário monta a mensagem e abre o WhatsApp ---------- */
 const SERVICOS={'Site':'um site','Atendimento 24h':'o atendimento 24h no WhatsApp','Automação':'uma automação','Ainda não sei':'um projeto para a minha empresa'};
