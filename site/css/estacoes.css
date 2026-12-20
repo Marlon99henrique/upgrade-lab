@@ -1,0 +1,285 @@
+/* =====================================================================
+   ESTAÇÕES DO LABORATÓRIO (página inicial)
+   As 11 estações, os painéis, as interações e a faixa de prévia.
+   Regra de ouro: sem JS, nada fica escondido. Tudo que some ou espera
+   a câmera começa com "html.js" (o script põe a classe "js" no <html>).
+   Direção de arte: docs/direcao-de-arte.md, "Laboratório interativo".
+   ===================================================================== */
+
+/* ---------- estação e painel ---------- */
+.stage{position:relative;display:flex;align-items:flex-start;padding:96px clamp(16px,6vw,96px) 24px}
+.stage.fixa{min-height:220vh}
+#inicio{min-height:150vh}
+#presenca{min-height:260vh}
+#metodo,#atendimento{min-height:360vh}
+.stage:not(.fixa){min-height:100vh;min-height:100svh;padding-bottom:72px}
+.stage.r{justify-content:flex-end}
+@media(min-width:821px){.stage.r{padding-right:max(clamp(16px,6vw,96px),170px)}}
+
+.panel{width:min(560px,100%);display:grid;gap:16px;align-content:start;background:rgba(24,28,32,.62);border:1px solid var(--line);border-radius:18px;padding:clamp(22px,3vw,36px);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 30px 80px rgba(0,0,0,.4),inset 0 1px 0 rgba(243,244,246,.05)}
+.panel.largo{width:min(780px,100%)}
+.stage:not(.fixa) .panel{width:min(680px,100%)}
+.fixa .panel{position:sticky;top:96px;max-height:calc(100vh - 120px);max-height:calc(100svh - 120px);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+.contact .panel{border-color:rgba(229,169,60,.4)}
+
+.step{font:500 13px var(--body);color:var(--lime);display:flex;align-items:center;gap:10px}
+.step:before{content:"";width:22px;height:1px;background:var(--lime)}
+.panel h2{font-size:clamp(28px,3.4vw,44px)}
+.panel p{color:#D1D5DB;font-size:17px}
+.panel h3{font-size:19px}
+.row{display:flex;gap:12px;flex-wrap:wrap}
+.svc{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.svc li{font-size:14px;padding:7px 12px;border:1px solid var(--line);border-radius:999px;background:rgba(34,39,45,.45);display:flex;align-items:center;gap:8px}
+.svc li:before{content:"";width:6px;height:6px;border-radius:1px;background:var(--lime)}
+.checks{list-style:none;margin:0;padding:0;display:grid;gap:6px;font-size:15px;color:#D1D5DB}
+.checks li{display:flex;gap:9px;line-height:1.45}
+.checks li:before{content:"✓";color:var(--lime);font-weight:700}
+.selo{display:inline-flex;align-items:center;justify-self:start;align-self:start;font:500 12px var(--body);color:var(--mute);border:1px solid var(--line);border-radius:999px;padding:4px 10px;background:rgba(24,28,32,.7);letter-spacing:0}
+.selo.cheio{background:var(--lime);border-color:var(--lime);color:var(--bg);font-weight:600}
+.link{font:600 15px var(--body);color:var(--lime);text-decoration:none}
+.link:hover{text-decoration:underline}
+.cobra{font-size:15.5px}
+.cobra b{color:var(--lime);font-weight:600}
+.phone{font-family:var(--head);font-size:20px;color:var(--ice)}
+
+/* ---------- painel acende quando a câmera estaciona (só com JS) ---------- */
+html.js .panel{opacity:0;transform:translateY(16px);pointer-events:none;transition:opacity .25s ease-in,transform .25s ease-in}
+html.js .panel.saiu{transform:translateY(-8px)}
+html.js .panel.ativo{opacity:1;transform:none;pointer-events:auto;transition:opacity .45s cubic-bezier(.2,.7,.2,1),transform .45s cubic-bezier(.2,.7,.2,1)}
+html.js .panel > *{transition:opacity .3s,transform .45s cubic-bezier(.2,.7,.2,1)}
+html.js .panel:not(.ativo) > *{opacity:0;transform:translateY(10px)}
+html.js .panel.ativo > :nth-child(2){transition-delay:60ms}
+html.js .panel.ativo > :nth-child(3){transition-delay:120ms}
+html.js .panel.ativo > :nth-child(4){transition-delay:180ms}
+html.js .panel.ativo > :nth-child(5){transition-delay:240ms}
+html.js .panel.ativo > :nth-child(n+6){transition-delay:300ms}
+
+/* ---------- Entrada (k 0) ---------- */
+.hero .panel{width:min(700px,100%);background:none;border:0;backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:none;padding:0;gap:18px}
+.hero h1{font-size:clamp(34px,4.3vw,58px);letter-spacing:-.03em;max-width:18ch}
+.hero .lead{font-size:18px;max-width:50ch}
+.portas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.porta{position:relative;display:grid;gap:4px;align-content:start;padding:16px 16px 34px;border:1px solid var(--line);border-radius:14px;background:rgba(24,28,32,.7);text-decoration:none;transition:border-color .25s}
+.porta b{font-family:var(--head);font-weight:600;color:var(--lime);font-size:15px}
+.porta strong{font-size:18px;font-weight:600;color:var(--ice);line-height:1.2}
+.porta small{font-size:14px;color:var(--mute);line-height:1.45}
+.porta i{position:absolute;left:16px;bottom:10px;font-style:normal;color:var(--lime);transition:transform .25s}
+.porta:hover,.porta:focus-visible{border-color:var(--lime)}
+.porta:hover i,.porta:focus-visible i{transform:translateX(3px)}
+
+/* ---------- Presença (k 1): três passos ---------- */
+.passos{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.passos li{display:grid;grid-template-columns:14px minmax(0,1fr);column-gap:14px;align-items:start}
+.passos li:before{content:"✓";display:grid;place-items:center;width:14px;height:14px;margin-top:5px;border-radius:3px;background:var(--lime);color:var(--bg);font-size:10px;font-weight:700;line-height:1}
+.passos strong{font-family:var(--head);font-weight:600;font-size:18px;color:var(--ice)}
+.passos p{grid-column:2;font-size:15.5px;transition:color .3s}
+.fecho{font-family:var(--head);color:var(--ice)}
+html.js .passos li.ativo:before{content:""}
+html.js .passos li:not(.ativo):not(.feito):before{content:"";background:none;border:1px solid var(--mute)}
+html.js .passos li:not(.ativo):not(.feito) strong,html.js .passos li:not(.ativo):not(.feito) p{color:var(--mute)}
+
+/* ---------- Formatos (k 2): abas ---------- */
+.abas:not([hidden]){display:flex;flex-wrap:wrap;gap:6px}
+.abas button{min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:none;color:var(--mute);font:600 15px var(--body);cursor:pointer;transition:background .2s,color .2s}
+.abas button:hover{color:var(--ice)}
+.abas button[aria-selected=true]{background:var(--surf);color:var(--ice);box-shadow:inset 0 -2px 0 var(--lime)}
+.abas-conteudo{display:grid;gap:22px;transition:opacity .2s}
+.aba{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:12px 20px;align-items:start}
+.aba h3{grid-column:1/-1}
+.aba-texto{display:grid;gap:10px}
+.aba-texto p{font-size:15.5px}
+.aba .para-quem{color:var(--ice);font-weight:600}
+.navegador{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--bg)}
+.navegador .barra{height:24px;display:flex;align-items:center;gap:5px;padding:0 9px;background:var(--surf);font-size:11px;color:var(--mute)}
+.navegador .barra i{width:7px;height:7px;border-radius:50%;background:var(--line)}
+.navegador .barra i:nth-child(3){margin-right:6px}
+.navegador img{width:100%;height:auto;aspect-ratio:960/577;object-fit:cover;object-position:top}
+html.js .aba:not(.ativo){display:none}
+html.js .aba h3{display:none}
+html.js .abas-conteudo.trocando{opacity:0;transition:none}
+
+/* ---------- Método (k 3): linha do tempo ---------- */
+.etapas{list-style:none;margin:0;padding:0;display:grid}
+.etapas li{position:relative;margin-left:5px;padding:0 0 12px 24px;border-left:1px solid var(--lime)}
+.etapas li:last-child{border-left-color:transparent;padding-bottom:0}
+.etapas li:before{content:"✓";position:absolute;left:-7px;top:4px;width:13px;height:13px;display:grid;place-items:center;border-radius:50%;background:var(--lime);color:var(--bg);font-size:9px;font-weight:700;line-height:1}
+.etapas strong{font-family:var(--head);font-weight:600;font-size:17px;color:var(--ice)}
+.etapas p{font-size:15px;margin-top:2px}
+.prazo{border-left:2px solid var(--lime);padding:8px 12px;border-radius:0 8px 8px 0;background:rgba(34,39,45,.45);font-size:14.5px}
+html.js .etapas li:not(.feito){border-left-color:var(--line)}
+html.js .etapas li.ativo:before{content:"";box-shadow:0 0 0 4px rgba(229,169,60,.18)}
+html.js .etapas li:not(.ativo):not(.feito):before{content:"";background:var(--bg2);border:1px solid var(--mute)}
+html.js .etapas li:not(.ativo):not(.feito) strong{color:var(--mute)}
+html.js .etapas li:not(.ativo) p{display:none}
+
+/* ---------- Atendimento 24h (k 4): o chat no celular ---------- */
+.panel.atend{width:min(880px,100%)}
+.atend{grid-template-columns:minmax(0,1fr) 260px;gap:24px;align-items:start}
+.atend-texto{display:grid;gap:14px;align-content:start}
+.atend-texto p{font-size:16px}
+.tipos{margin:0;display:grid;gap:6px;font-size:15px;color:#D1D5DB}
+.tipos dt{display:inline;font-weight:600;color:var(--ice)}
+.tipos dd{display:inline;margin:0 0 0 4px}
+.ganho{font-family:var(--head);color:var(--ice)}
+.celular-wrap{margin:0;display:grid;gap:8px;justify-items:center}
+.celular{width:260px;height:420px;border-radius:28px;border:6px solid var(--surf);background:var(--bg);display:flex;flex-direction:column;overflow:hidden}
+.celular-topo{display:flex;align-items:center;gap:8px;padding:12px 14px 10px;border-bottom:1px solid var(--line);font-size:13px;font-weight:600;color:var(--ice)}
+.celular-topo i{width:7px;height:7px;border-radius:50%;background:var(--lime)}
+.chat{position:relative;list-style:none;margin:0;padding:10px;flex:1;min-height:0;display:flex;flex-direction:column;gap:7px;overflow-y:auto;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+.msg{position:relative;max-width:88%;padding:6px 10px 4px;border-radius:14px;font-size:12.5px;line-height:1.4;color:var(--ice)}
+.msg.cliente{align-self:flex-end;background:var(--surf);border-bottom-right-radius:4px}
+.msg.robo{align-self:flex-start;background:rgba(229,169,60,.12);border:1px solid rgba(229,169,60,.35);border-bottom-left-radius:4px}
+.msg .txt{display:block}
+.msg time{display:block;text-align:right;font-size:11px;color:var(--mute)}
+html.js .msg{transition:opacity .3s,transform .3s}
+html.js .msg:not(.ativo):not(.feito){opacity:0;transform:translateY(8px)}
+html.js .digitando{position:absolute;left:10px;top:50%;display:flex;gap:4px;margin-top:-3px;opacity:0;pointer-events:none}
+html.js .digitando i{width:6px;height:6px;border-radius:50%;background:var(--data);animation:digita 1s ease-in-out infinite}
+html.js .digitando i:nth-child(2){animation-delay:.15s}
+html.js .digitando i:nth-child(3){animation-delay:.3s}
+html.js .msg.robo:not(.ativo):not(.feito) .digitando{opacity:1}
+html.js .msg.robo:not(.ativo):not(.feito) .txt{opacity:0}
+html.js .msg.robo.ativo .digitando{transition:opacity .1s .4s}
+html.js .msg.robo.ativo .txt{transition:opacity .2s .4s}
+@keyframes digita{50%{transform:translateY(-3px)}}
+
+/* ---------- Automação (k 5): Antes | Depois ---------- */
+.seletor{justify-self:start}
+#antesdepois{display:inline-flex;padding:3px;border-radius:999px;border:1px solid var(--line);background:var(--bg);cursor:pointer;font:600 15px var(--body)}
+#antesdepois span{min-height:38px;display:inline-flex;align-items:center;padding:0 18px;border-radius:999px;color:var(--mute);transition:background .2s,color .2s}
+#antesdepois[aria-pressed=false] span:first-child{background:var(--surf);color:var(--ice)}
+#antesdepois[aria-pressed=true] span:last-child{background:var(--lime);color:var(--bg)}
+.casos{list-style:none;margin:0;padding:0;display:grid;gap:12px;transition:opacity .2s}
+.panel.largo .casos{grid-template-columns:repeat(3,minmax(0,1fr))}
+.caso{display:grid;gap:6px;align-content:start}
+.caso h3{font-size:16px}
+.panel .lado{font-size:14.5px;line-height:1.45;padding:9px 12px;border-radius:12px}
+.panel .lado-antes{border:1px dashed var(--line);color:var(--mute)}
+.panel .lado-depois{border:1px solid var(--lime);color:var(--ice)}
+.lado b{font-weight:600}
+.lado-antes b{color:var(--mute)}
+.lado-depois b{color:var(--lime)}
+html.js #automacao[data-lado="antes"] .lado-depois,html.js #automacao[data-lado="depois"] .lado-antes{display:none}
+html.js .casos.trocando{opacity:0;transition:none}
+
+/* ---------- Como contratar (k 6) ---------- */
+.planos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.plano{display:grid;gap:10px;align-content:start;padding:24px;border:1px solid var(--line);border-radius:16px;background:rgba(14,17,19,.5)}
+.plano.assinatura{border-color:rgba(229,169,60,.4)}
+.plano h3{font-size:22px}
+.panel .cobranca{font-family:var(--head);font-size:20px;color:var(--lime)}
+.panel .cobre-titulo{font-size:14px;color:var(--mute)}
+.plano .svc li{font-size:13px;padding:5px 10px}
+
+/* ---------- Projetos (k 7) ---------- */
+.proj{display:grid;gap:14px}
+.card{display:grid;grid-template-columns:150px minmax(0,1fr);gap:16px;align-items:center;border:1px solid var(--line);border-radius:14px;padding:12px;background:rgba(14,17,19,.5);transition:border-color .25s}
+.card:hover,.card:focus-within{border-color:rgba(229,169,60,.55)}
+.card img{border-radius:8px;aspect-ratio:16/10;object-fit:cover;width:100%;height:auto;object-position:top}
+.card h3{font-size:20px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.panel .card p{font-size:14px;color:var(--mute);margin:4px 0 10px}
+.card a{font:600 14px var(--body);color:var(--lime);text-decoration:none}
+.card a:hover{text-decoration:underline}
+.card.next{grid-template-columns:1fr;text-align:center;border-style:dashed;padding:16px}
+.card.next h3{justify-content:center;font-size:18px}
+
+/* ---------- Quem está por trás (k 8) ---------- */
+.foto{margin:0;display:grid;gap:8px;justify-items:start}
+.foto img{width:220px;height:auto;aspect-ratio:320/380;object-fit:cover;border-radius:14px}
+.foto figcaption{font-size:14px;color:var(--mute)}
+.foto strong{color:var(--ice)}
+.bio{display:grid;gap:12px;max-width:62ch}
+.panel .bio p{font-size:16px}
+.bio strong{color:var(--ice);font-weight:600}
+
+/* ---------- Dúvidas (k 9) ---------- */
+.faq{display:grid}
+.faq details{border-bottom:1px solid var(--line)}
+.faq details:first-child{border-top:1px solid var(--line)}
+.faq summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:52px;padding:12px 0;font-weight:600;font-size:17px}
+.faq summary:after{content:"+";flex:none;color:var(--lime);font-family:var(--head);font-size:24px;line-height:1}
+.faq details[open] summary:after{content:"−"}
+.panel .faq p{padding:0 0 14px;font-size:15.5px}
+.faq a{color:var(--lime)}
+
+/* ---------- Contato (k 10): formulário ---------- */
+.form:not([hidden]){display:grid;gap:14px}
+.campo{display:grid;gap:6px;margin:0;padding:0;border:0}
+.campo label,.campo legend{font-size:14px;color:#D1D5DB;padding:0}
+.campo legend{margin-bottom:6px}
+.campo input[type=text],.campo textarea{width:100%;min-height:48px;padding:10px 14px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ice);font:16px/1.4 var(--body)}
+.campo textarea{resize:vertical;min-height:96px}
+.campo input[type=text]:focus,.campo textarea:focus{border-color:var(--lime)}
+.campo input[type=text]::placeholder,.campo textarea::placeholder{color:#6B7280}
+.pilulas{display:flex;flex-wrap:wrap;gap:8px}
+.pilula{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:999px;cursor:pointer;font-size:15px;color:var(--ice)}
+.pilula input{margin:0;accent-color:var(--lime)}
+.pilula:has(input:checked){border-color:var(--lime);background:rgba(229,169,60,.1)}
+.panel .erro{font-size:14px;color:var(--ice);display:flex;align-items:center;gap:8px}
+.panel .erro:not(:empty):before{content:"!";flex:none;display:grid;place-items:center;width:16px;height:16px;border-radius:50%;background:var(--lime);color:var(--bg);font-size:11px;font-weight:700}
+.panel .direto{font-size:15.5px}
+.direto a{color:var(--lime)}
+
+/* ---------- faixa de prévia (só no modo protótipo) ---------- */
+.previa{display:inline-flex;align-items:center;gap:8px;margin:0;padding:6px 12px;border:1px solid var(--line);border-radius:999px;background:rgba(24,28,32,.85);font-size:12.5px;color:var(--mute)}
+.previa:before{content:"";flex:none;width:6px;height:6px;border-radius:50%;background:var(--lime)}
+body > .previa{position:fixed;left:16px;bottom:16px;z-index:16}
+[data-modo="real"] .so-prototipo{display:none}
+
+/* ---------- trilho lateral agrupado por zona ---------- */
+.rail{gap:18px}
+.rail .grupo{display:grid;gap:10px;justify-items:end}
+.rail .grupo b{font:600 11px var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+
+/* ---------- notebook de tela baixa ---------- */
+@media(min-width:821px) and (max-height:860px){
+ .panel{gap:12px}
+ .panel h2{font-size:min(36px,3.4vw)}
+ .panel p{font-size:16px}
+ .hero .panel{gap:14px}
+ .hero h1{font-size:clamp(32px,3.4vw,48px);max-width:22ch}
+ .hero .lead{font-size:16.5px;max-width:60ch}
+ .porta{padding:12px 14px 30px}
+ .celular{height:380px}
+ .atend-texto{gap:10px}
+ .atend .svc li{font-size:13px;padding:5px 10px}
+ .tipos,.atend-texto p{font-size:15px}
+}
+
+/* ---------- celular (até 820 px) ---------- */
+@media(max-width:820px){
+ .stage{flex-direction:column;justify-content:flex-end;align-items:stretch;padding:0 14px 12px}
+ .stage.r{justify-content:flex-end}
+ .stage:not(.fixa){justify-content:flex-start;padding-top:80px}
+ .fixa .panel{top:auto;bottom:12px;max-height:58svh;max-height:58vh}
+ .panel{padding:18px;gap:12px}
+ .panel h2{font-size:26px}
+ .panel p{font-size:15.5px}
+ .row .btn{flex:1 1 100%}
+ .hero{justify-content:flex-start}
+ .hero .panel{position:relative;bottom:auto;max-height:none;overflow:visible;margin-top:36svh;padding:18px;background:rgba(14,17,19,.74);border:1px solid var(--line);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+ .hero h1{font-size:27px}
+ .hero .lead{font-size:15.5px}
+ .portas{grid-template-columns:1fr}
+ .porta{padding:12px 14px;grid-template-columns:auto minmax(0,1fr) auto;column-gap:10px}
+ .porta b{grid-row:1/3}
+ .porta strong,.porta small{grid-column:2}
+ .porta i{position:static;grid-column:3;grid-row:1/3;align-self:center}
+ .aba,.atend,.planos,.panel.largo .casos{grid-template-columns:1fr}
+ .navegador img{max-height:150px}
+ .celular-wrap{justify-items:stretch}
+ /* no celular da pessoa, o chat vem logo depois do texto; a lista fica embaixo */
+ .atend-texto{display:contents}
+ .atend .celular-wrap{order:1}
+ .atend .svc,.atend .tipos,.atend .ganho,.atend .cobra,.atend .row{order:2}
+ .celular{width:100%;height:auto;max-height:300px}
+ .card{grid-template-columns:110px minmax(0,1fr);gap:12px}
+ .foto img{width:160px}
+ body > .previa{position:absolute;top:76px;bottom:auto;left:14px}
+}
+
+/* ---------- reduzir movimento: tudo aparece na hora ---------- */
+@media(prefers-reduced-motion:reduce){
+ html.js .panel,html.js .panel > *,html.js .msg,html.js .msg .txt,html.js .digitando,.abas-conteudo,.casos,.porta i{transition:none;transform:none}
+ html.js .digitando i{animation:none}
+}

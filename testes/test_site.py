@@ -331,7 +331,10 @@ def _problemas_de_css(nome, texto):
             continue
         for parte in seletor.split(","):
             parte = " ".join(parte.split())
-            if parte.startswith((".movimento-ligado", "html.movimento-ligado")):
+            # html.js: só esconde com o JS rodando (o laboratório troca o painel
+            # aceso). [data-modo="real"]: exemplo que some no modo real.
+            if parte.startswith((".movimento-ligado", "html.movimento-ligado", "html.js",
+                                 '[data-modo="real"]')):
                 continue
             if "[hidden]" in parte or ".visualmente-escondido" in parte:
                 continue
@@ -1034,6 +1037,34 @@ class TestLeiame(unittest.TestCase):
 
 
 # ---------------------------------------------------------------- Cidade 3D
+ESTACOES_LAB = ["inicio", "presenca", "formatos", "metodo", "atendimento", "automacao",
+                "contratar", "projetos", "quem", "duvidas", "contato"]
+
+# Regras do <style> do laboratório que escondem enfeite, não texto.
+ENFEITES_DO_LABORATORIO = {
+    "#gl canvas": "a cena 3D aparece quando fica pronta (o pôster fica por baixo)",
+    ".fx-off #gl": "efeitos desligados: some a cena 3D",
+    ".backdrop": "fundo liso, só com os efeitos desligados",
+    ".rail a span": "nome da estação no trilho, aparece no ponto ativo",
+    ".rail": "o trilho some no celular",
+    "nav": "menu em linha some em tela estreita (o botão de menu assume)",
+    "nav#menu": "menu do celular fechado",
+    ".menubtn": "botão do menu, só em tela estreita",
+    ".menubtn[aria-expanded=true] i:nth-child(2)": "traço do meio do ícone do menu",
+    ".scrollcue": "aviso de rolagem some no celular",
+    ".logo span": "nome escrito da marca some em tela muito estreita (o link tem aria-label)",
+    "60%": "quadro da animação do aviso de rolagem",
+}
+
+
+def _script_do_laboratorio(html):
+    """O <script> sem src e sem tipo (o que liga a rolagem às estações)."""
+    for m in re.finditer(r"<script>(.*?)</script>", html, re.S):
+        if "Estacoes" in m.group(1) or "NAMES" in m.group(1):
+            return m.group(1)
+    return ""
+
+
 class TestLaboratorio(unittest.TestCase):
     """A página inicial é o laboratório de tecnologia 3D (dez/2026), na paleta obsidiana e âmbar."""
 
@@ -1044,7 +1075,15 @@ class TestLaboratorio(unittest.TestCase):
 
     def test_scripts_locais(self):
         srcs = [s.get("src") for s in self.p.todas("script") if s.get("src")]
-        self.assertEqual(sorted(srcs), ["js/vendor/ScrollTrigger.min.js", "js/vendor/gsap.min.js"])
+        self.assertEqual(sorted(srcs), ["js/config.js", "js/estacoes.js", "js/vendor/ScrollTrigger.min.js",
+                                        "js/vendor/gsap.min.js", "js/whatsapp.js"])
+        for s in self.p.todas("script"):
+            if s.get("src") in ("js/config.js", "js/whatsapp.js", "js/estacoes.js"):
+                self.assertIn("defer", s, s["src"])
+                self.assertNotEqual(s.get("type"), "module", s["src"])
+        fim = self.html.index(_script_do_laboratorio(self.html))
+        for src in ("js/config.js", "js/whatsapp.js", "js/estacoes.js"):
+            self.assertLess(self.html.index(f'src="{src}"'), fim, src)
 
     def test_cena_3d_em_arquivo_proprio(self):
         # A cena 3D mora em js/laboratorio.js e só carrega depois do texto (import dinâmico).
@@ -1068,20 +1107,131 @@ class TestLaboratorio(unittest.TestCase):
         for nome in ("space-grotesk-LICENCA-OFL.txt", "inter-LICENCA-OFL.txt"):
             self.assertTrue((SITE / "fonts" / nome).is_file(), nome)
 
-    def test_sete_etapas(self):
-        ids = [a.get("id") for a in self.p.todas("section")]
-        self.assertEqual(ids, ["inicio", "web", "ia", "automacao", "ecossistema",
-                               "projetos", "contato"])
+    def _estacoes(self):
+        return [a for a in self.p.todas("section") if "stage" in a.get("class", "").split()]
 
-    def test_textos_do_briefing(self):
-        for termo in ("Seu laboratório de tecnologia.",
-                      "Sua empresa merece uma presença digital profissional.",
-                      "Inteligência que trabalha com sua empresa.",
-                      "Menos tarefas repetitivas. Mais eficiência.",
-                      "Tecnologia que evolui junto com seu negócio.",
-                      "Vamos desenvolver o próximo upgrade do seu negócio?",
-                      "61981788041", 'href="privacidade.html"', 'href="termos.html"'):
+    def test_onze_estacoes(self):
+        secs = self._estacoes()
+        self.assertEqual([a.get("id") for a in secs], ESTACOES_LAB)
+        self.assertEqual([a.get("data-k") for a in secs], [str(k) for k in range(11)])
+        self.assertEqual([a.get("data-zona") for a in secs], list("11112233333"))
+        self.assertNotIn('id="ecossistema"', self.html)
+        for a in secs:
+            presa = int(a["data-k"]) <= 5
+            self.assertEqual("fixa" in a["class"].split(), presa, a["id"])
+            self.assertEqual(_secao_html(self.html, a["id"]).count('class="panel'), 1, a["id"])
+            if "data-passos" in a:
+                passos = re.findall(r'data-passo="(\d+)"', _secao_html(self.html, a["id"]))
+                self.assertEqual(passos, [str(i) for i in range(int(a["data-passos"]))], a["id"])
+        com_passos = [a["id"] for a in secs if "data-passos" in a]
+        self.assertEqual(com_passos, ["presenca", "metodo", "atendimento"])
+
+    def test_textos_da_redacao(self):
+        doc = (SITE.parent / "docs" / "textos-laboratorio.md").read_text(encoding="utf-8")
+        titulos = [l.split("Título:", 1)[1].strip() for l in doc.splitlines() if l.startswith("Título:")]
+        self.assertEqual(len(titulos), 11)
+        for t in titulos:
+            self.assertIn(t, self.p.texto_limpo, t)
+        for termo in ("Feito sob medida", "Sem pagar tudo de uma vez", "Atendimento online, em qualquer cidade",
+                      "Role para entrar no laboratório", "Contar a minha dor", "Quero saber os valores",
+                      "Enviar pelo WhatsApp", "Se preferir, chame direto no WhatsApp.", "(61) 98178-8041"):
+            self.assertIn(termo, self.p.texto_limpo, termo)
+
+    def test_sem_js_tudo_visivel(self):
+        estilo = "\n".join(re.findall(r"<style>(.*?)</style>", self.html, re.S))
+        self.assertIn('href="css/estacoes.css"', self.html)
+        problemas = []
+        for nome, texto in (("index.html", estilo), ("estacoes.css", ler("css/estacoes.css"))):
+            for seletor, corpo in _regras_css(texto):
+                if not re.search(r"(?<![-\w])(opacity\s*:\s*0\s*(;|$)|display\s*:\s*none)", corpo.strip()):
+                    continue
+                for parte in seletor.split(","):
+                    parte = " ".join(parte.split())
+                    if parte.startswith(("html.js", '[data-modo="real"]')):
+                        continue
+                    if nome == "index.html" and parte in ENFEITES_DO_LABORATORIO:
+                        continue
+                    problemas.append(f"{nome}: {parte} {{ {corpo.strip()} }}")
+        self.assertEqual(problemas, [])
+        # Escondido no HTML só o que depende de JS: abas, seletor e formulário.
+        escondidos = sorted(a.get("id") or a.get("role") for t, a in self.p.tags if "hidden" in a)
+        self.assertEqual(escondidos, ["antesdepois-grupo", "form-contato", "tablist"])
+        for nome in ("prumo", "talude", "ondalta"):
+            self.assertIn(f'src="img/capturas/{nome}.webp"', self.html, nome)
+        doc = (SITE.parent / "docs" / "textos-laboratorio.md").read_text(encoding="utf-8")
+        mensagens = re.findall(r"^\d\. (?:Cliente|Robô), \d\d:\d\d: (.+)$", doc, re.M)
+        lados = re.findall(r"^\s+- (?:Antes|Depois): (.+)$", doc, re.M)
+        self.assertEqual((len(mensagens), len(lados)), (6, 6))
+        for trecho in mensagens + lados:
+            self.assertIn(trecho, self.p.texto_limpo, trecho)
+        self.assertGreaterEqual(len(self.p.todas("details")), 7)
+        self.assertRegex(self.html, r"(?s)<noscript>(?:(?!</noscript>).)*wa\.me/5561981788041")
+
+    def test_modo_prototipo(self):
+        classes = [a.get("class", "") for t, a in self.p.tags if "so-prototipo" in a.get("class", "").split()]
+        self.assertTrue(any("chat" in c.split() for c in classes), "a conversa precisa de so-prototipo")
+        self.assertTrue(any("previa" in c.split() for c in classes), "a faixa precisa de so-prototipo")
+        self.assertIn("Prévia: fotos, textos e depoimentos de exemplo", self.p.texto_limpo)
+        self.assertRegex(ler("css/estacoes.css"), r'\[data-modo="real"\] \.so-prototipo\s*\{[^}]*display:\s*none')
+        self.assertIn("CONFIG.modo", _script_do_laboratorio(self.html))
+
+    def test_cobranca_sem_preco(self):
+        texto = self.p.texto_limpo
+        self.assertNotIn("R$", self.html)
+        self.assertNotRegex(texto, r"(?i)\d\s*reais")
+        for termo in ("adesão + mensalidade", "orçamento por problema"):
+            self.assertIn(termo, texto, termo)
+        baixo = texto.lower()
+        achados = [m.start() for m in re.finditer("até 10 dias corridos", baixo)]
+        self.assertGreaterEqual(len(achados), 2)
+        for i in achados:
+            self.assertIn("pode variar", baixo[i:i + 200], baixo[i:i + 200])
+        for palavra in ("formado", "semestre", "bike", "brasília"):
+            self.assertNotIn(palavra, baixo, palavra)
+
+    def test_rolagem_pelas_estacoes(self):
+        js = _script_do_laboratorio(self.html)
+        for termo in ("Estacoes.faixasDe", "Estacoes.progressoDe", "Estacoes.painelVisivel",
+                      "Estacoes.passoAtivo", "window.__faixas", "document.fonts", "'refresh'",
+                      "classList.add('js')", "matchMedia('(prefers-reduced-motion: reduce)')"):
+            self.assertIn(termo, js + self.html, termo)
+        self.assertNotIn("top 92%", self.html)
+        self.assertNotIn('class="rv', self.html)
+        self.assertRegex(js, r"addEventListener\(\s*'resize'\s*,[^\n]*\blayout\(")
+
+    def test_interacoes(self):
+        abas = [a for a in self.p.todas("button") if a.get("role") == "tab"]
+        self.assertEqual([a.get("data-captura") for a in abas], ["prumo", "talude", "ondalta"])
+        botao = [a for a in self.p.todas("button") if a.get("id") == "antesdepois"]
+        self.assertEqual(len(botao), 1)
+        self.assertIn("aria-pressed", botao[0])
+        self.assertIn('<form id="form-contato"', self.html)
+        js = _script_do_laboratorio(self.html)
+        for termo in ("montarMensagemFormulario", "montarLinkWhatsApp", "mostrarCaptura?.(",
+                      "um projeto para a minha empresa", "uma automação", "ArrowRight", "ArrowLeft"):
+            self.assertIn(termo, js, termo)
+        self.assertIn("Nada fica guardado no site", self.p.texto_limpo)
+        portas = re.findall(r'class="porta[^"]*" href="(#\w+)"', self.html)
+        self.assertEqual(portas, ["#presenca", "#atendimento", "#automacao"])
+
+    def test_trilho_agrupado(self):
+        js = _script_do_laboratorio(self.html)
+        nomes = re.findall(r"'([^']+)'", re.search(r"const NAMES=\[(.*?)\]", js).group(1))
+        doc = (SITE.parent / "docs" / "textos-laboratorio.md").read_text(encoding="utf-8")
+        self.assertEqual(nomes, re.findall(r"^## \d+ · (.+)$", doc, re.M))
+        for zona in ("Zona 01", "Zona 02", "Zona 03"):
+            self.assertIn(zona, self.html, zona)
+        for grupo in ("01 Sites", "02 WhatsApp", "03 Núcleo"):
+            self.assertIn(grupo, js, grupo)
+        self.assertIn("Math.round(P)", js)
+
+    def test_topo_e_rodape(self):
+        for termo in ('id="menubtn"', "Falar no WhatsApp", 'href="#presenca"', 'href="#automacao"',
+                      'href="#contratar"', 'href="#duvidas"', "Iniciar projeto no WhatsApp",
+                      "Ver projetos no ar", 'href="#projetos"', "61981788041",
+                      'href="privacidade.html"', 'href="termos.html"'):
             self.assertIn(termo, self.html, termo)
+        self.assertLess(self.html.index('<footer'), self.html.index('id="fx"'))
 
     def test_efeitos_podem_ser_reduzidos(self):
         for termo in ('id="fx"', "prefers-reduced-motion", "lite", "off"):
@@ -1092,15 +1242,6 @@ class TestLaboratorio(unittest.TestCase):
             tudo = (self.html + ler("js/laboratorio.js").replace("0x", "#")).lower()
             self.assertIn(cor.lower(), tudo, cor)
         self.assertNotIn('id="pal"', self.html)
-
-    def test_topo_e_abertura(self):
-        for termo in ("Solicitar diagnóstico", "Como funciona", 'href="#automacao"', "ENGENHARIA DIGITAL &amp; AUTOMAÇÃO",
-                      "Tecnologia sob medida para escalar as vendas e a operação da sua empresa.",
-                      "Iniciar projeto no WhatsApp", "Ver projetos no ar", 'href="#projetos"',
-                      "Projetos 100% personalizados", "Atendimento automatizado 24/7",
-                      "Arquitetura preparada para escalar", 'id="menubtn"'):
-            self.assertIn(termo, self.html, termo)
-        self.assertLess(self.html.index('<footer'), self.html.index('id="fx"'))
 
     def test_so_projetos_reais(self):
         self.assertNotIn("R$", self.html)
