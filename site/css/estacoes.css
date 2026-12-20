@@ -263,7 +263,10 @@ body > .previa{position:fixed;left:16px;bottom:16px;z-index:16}
  .stage{flex-direction:column;justify-content:flex-end;align-items:stretch;padding:0 14px 12px}
  .stage.r{justify-content:flex-end}
  .stage:not(.fixa){justify-content:flex-start;padding-top:80px}
- .fixa .panel{top:auto;bottom:12px;max-height:58svh;max-height:58vh}
+ /* sem rolagem por dentro no celular (2026-12-20): o painel preso tem a altura do conteúdo, gruda pela borda de baixo
+    e, se for mais alto que a tela, sobe junto com a página até a borda de baixo aparecer. O dedo sempre rola a página. */
+ .stage.fixa:not(.hero){padding-top:76px}
+ .fixa .panel{top:auto;bottom:12px;max-height:none;overflow:visible}
  .panel{padding:18px;gap:12px}
  .panel h2{font-size:26px}
  .panel p{font-size:15.5px}
@@ -280,11 +283,14 @@ body > .previa{position:fixed;left:16px;bottom:16px;z-index:16}
  .aba,.atend,.planos,.panel.largo .casos{grid-template-columns:minmax(0,1fr)}
  .navegador img{max-height:150px}
  .celular-wrap{justify-items:stretch}
- /* no celular da pessoa, o chat vem logo depois do texto; a lista fica embaixo */
+ /* no celular: texto e lista em cima, a conversa embaixo, logo antes do preço e do botão. Quando o painel para,
+    é a parte de baixo que fica à vista: a conversa anda à vista. Sem rolagem dentro do celular desenhado. */
  .atend-texto{display:contents}
- .atend .celular-wrap{order:1}
- .atend .svc,.atend .tipos,.atend .ganho,.atend .cobra,.atend .row{order:2}
- .celular{width:100%;height:auto;max-height:300px}
+ .atend .svc,.atend .tipos,.atend .ganho{order:1}
+ .atend .celular-wrap{order:2}
+ .atend .cobra,.atend .row{order:3}
+ .celular{width:100%;height:auto;max-height:none}
+ .chat{overflow:visible}
  .card{grid-template-columns:110px minmax(0,1fr);gap:12px}
  .foto img{width:160px}
  body > .previa{position:absolute;top:76px;bottom:auto;left:14px}

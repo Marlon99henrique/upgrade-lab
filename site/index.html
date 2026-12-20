@@ -32,7 +32,9 @@
   "telephone": "+5561981788041"
 }
 </script>
-<script>document.documentElement.classList.add('js')</script>
+<script>/* esconder os painéis só vale se o script principal rodar: ele marca window.__estacoesOk no fim;
+   se não marcou (erro, navegador antigo), a página volta ao jeito sem JS, com tudo à vista */
+(function(r){r.classList.add('js');addEventListener('DOMContentLoaded',function(){setTimeout(function(){if(!window.__estacoesOk)r.classList.remove('js')},0)})})(document.documentElement)</script>
 <style>
 @font-face{font-family:"Space Grotesk";src:url("fonts/space-grotesk-variavel.woff2") format("woff2");font-weight:300 700;font-display:swap}
 @font-face{font-family:"Inter";src:url("fonts/inter-variavel.woff2") format("woff2");font-weight:100 900;font-display:swap}
@@ -453,8 +455,11 @@ let mode=saved&&MODES[saved]?saved:(!has3d?'off':(mobile||reduce)?'lite':'full')
 if(!has3d)mode='off';
 
 /* ---------- rolagem: P (0 a 10) vem das faixas de cada estação ---------- */
-let faixas=[],P=0;
-const layout=()=>{faixas=Estacoes.faixasDe(secs.map(s=>({topo:Math.round(s.getBoundingClientRect().top+scrollY),altura:s.offsetHeight})),innerHeight);window.__faixas=faixas.map(f=>({ini:f.ini,fim:f.fim}))};
+let faixas=[],P=0,atrasos=[];
+/* no celular, o painel preso gruda pela borda de baixo (bottom) e pode ser mais alto que a tela: ele sobe junto com a
+   página até a borda de baixo aparecer e só então para. Os passos (conversa, etapas) só começam depois que ele parou (antes disso, nenhum passo aceso). */
+const atrasoDe=(s,pn)=>{const c=getComputedStyle(pn);if(c.position!=='sticky'||c.bottom==='auto')return 0;return Math.max(0,Math.round(parseFloat(getComputedStyle(s).paddingTop)+pn.offsetHeight+parseFloat(c.bottom)-innerHeight))};
+const layout=()=>{faixas=Estacoes.faixasDe(secs.map(s=>({topo:Math.round(s.getBoundingClientRect().top+scrollY),altura:s.offsetHeight})),innerHeight);atrasos=secs.map((s,k)=>atrasoDe(s,paineis[k]));window.__faixas=faixas.map(f=>({ini:f.ini,fim:f.fim}))};
 const ultimoUso=secs.map(()=>-1e9);
 const usar=k=>{ultimoUso[k]=performance.now();setTimeout(atualizar,4100)};
 const interagindo=k=>{const s=secs[k],f=document.activeElement;return (f&&f!==document.body&&s.contains(f))||performance.now()-ultimoUso[k]<4000||!!s.querySelector('details[open]')};
@@ -481,7 +486,7 @@ const atualizar=()=>{
   /* sempre as duas classes: a Entrada começa acesa pelo CSS e precisa ganhar .saiu ao ficar para trás */
   pn.classList.toggle('ativo',ver);pn.classList.toggle('saiu',!ver);
   const total=passos[k].length;
-  if(total){const atual=Estacoes.passoAtivo(y,faixas[k],total);passos[k].forEach((e,i)=>{e.classList.toggle('ativo',i===atual);e.classList.toggle('feito',i<atual)});rolarChat(passos[k][atual])}
+  if(total){const f=faixas[k],d=atrasos[k]||0,ini=Math.min(f.fim,f.ini+d),atual=d&&y<ini?-1:Estacoes.passoAtivo(y,{ini,fim:f.fim},total);passos[k].forEach((e,i)=>{e.classList.toggle('ativo',i===atual);e.classList.toggle('feito',i<atual)});if(atual>=0)rolarChat(passos[k][atual])}
  });
 };
 const medir=()=>{layout();atualizar()};
@@ -500,7 +505,7 @@ addEventListener('resize',()=>{const a=ancora,girou=innerWidth!==largura;largura
 /* entrou por um link com # (ex.: index.html#contato): o navegador às vezes ainda está rolando devagar;
    depois de tudo carregado, vai direto para o topo da estação */
 addEventListener('load',()=>{layout();const alvo=location.hash&&document.getElementById(decodeURIComponent(location.hash.slice(1)));if(alvo&&alvo.classList.contains('stage')){const t=alvo.getBoundingClientRect().top;if(Math.abs(t)<innerHeight||scrollY<innerHeight)irPara(scrollY+t)}atualizar();lembrar()});
-document.fonts?.ready?.then(medir);
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(medir);
 document.addEventListener('focusin',atualizar);
 document.addEventListener('focusout',()=>setTimeout(atualizar,0));
 document.addEventListener('toggle',atualizar,true);
@@ -514,7 +519,7 @@ const escolherAba=(i)=>{
  abas.forEach((t,j)=>{const on=i===j;t.setAttribute('aria-selected',on);t.tabIndex=on?0:-1;$(t.getAttribute('aria-controls')).classList.toggle('ativo',on)});
  conteudo.classList.add('trocando');requestAnimationFrame(()=>requestAnimationFrame(()=>conteudo.classList.remove('trocando')));
 };
-abas.forEach((t,i)=>t.addEventListener('click',()=>{escolherAba(i);usar(kFormatos);window.__lab?.mostrarCaptura?.(t.dataset.captura)}));
+abas.forEach((t,i)=>t.addEventListener('click',()=>{escolherAba(i);usar(kFormatos);if(window.__lab&&window.__lab.mostrarCaptura)window.__lab.mostrarCaptura(t.dataset.captura)}));
 document.querySelector('[role=tablist]').addEventListener('keydown',e=>{
  const i=abas.indexOf(document.activeElement);if(i<0)return;
  const n={ArrowRight:i+1,ArrowLeft:i-1,Home:0,End:abas.length-1}[e.key];if(n===undefined)return;
@@ -562,6 +567,8 @@ $('fx').onclick=()=>{if(!has3d){mode='off';applyMode();$('fxName').textContent='
 
 layout();
 applyMode();
+/* tudo montado: o vigia do <head> deixa a classe js ficar */
+window.__estacoesOk=true;
 });
 </script>
 </body>

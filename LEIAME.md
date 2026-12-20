@@ -230,7 +230,7 @@ A câmera 3D atravessa o laboratório e **estaciona** em cada estação. Só qua
 4. Os nomes do trilho da direita ficam no fim do `index.html`, na lista `NAMES`, e o nome das zonas na lista `ZONAS`.
 5. Rode os testes e o `conferir.py` (ele confere, em cada tamanho de tela, que cada painel acende e cabe na tela).
 
-Se um painel ficar alto demais para a tela, ele rola por dentro e a parte de baixo esmaece, avisando que tem mais.
+No computador, se um painel ficar alto demais para a tela, ele rola por dentro e a parte de baixo esmaece, avisando que tem mais. No celular o painel nunca rola por dentro: ele sobe junto com a página até a borda de baixo aparecer e só então para (o dedo sempre rola a página). A conversa e as etapas só começam a andar quando o painel parou.
 
 ### O modo do site: `CONFIG.modo`
 
@@ -246,13 +246,13 @@ Troque para `'real'` só quando for publicar de verdade, com domínio próprio e
 - **A conversa do Atendimento 24h** (k 4): "Clínica Prumo", com os horários e as respostas. É uma conversa inventada para mostrar como o robô atende. Quando tiver um cliente de verdade (e a autorização dele), troque pelas mensagens reais, ou deixe como está com o selo "Exemplo de conversa".
 - **Os 3 casos da Automação** (k 5): "Relatório do mês", "Pedidos no WhatsApp" e "Lembrete de horário". Estão marcados como "Casos de exemplo". Quando fizer uma automação de verdade, troque um deles pelo caso real.
 - **Os 3 formatos** (k 2): Prumo, Talude e Ondalta são sites de exemplo feitos pela Upgrade Lab (o painel avisa que não são clientes). Ficam no modo real também; só troque a captura (`site/img/capturas/`) se mudar o exemplo.
-- **A faixa de prévia:** some sozinha no modo real.
+- **A faixa de prévia:** some sozinha no modo real. Para ela sumir também em quem está sem JavaScript, ao trocar para `'real'` troque no `site/index.html` a primeira linha `<html lang="pt-BR">` por `<html lang="pt-BR" data-modo="real">`.
 - **Projetos** (k 7): só trabalho real (Reforlar e o próprio site). Não entra exemplo aqui.
 
 ### Como desligar os efeitos
 
 - **Para o visitante:** o botão "Efeitos" no rodapé troca entre completos, leves e desligados (fica salvo no navegador). Desligados: some o 3D e todos os painéis ficam acesos.
-- **Esmaecer do painel que rola por dentro:** em `site/css/estacoes.css`, apague a regra `html.js .panel.tem-mais{...}`.
+- **Esmaecer do painel que rola por dentro (só no computador):** em `site/css/estacoes.css`, apague a regra `html.js .panel.tem-mais{...}`.
 - **Painel que acende e apaga:** é o coração do laboratório; para desligar de vez, mude no `index.html` a linha `const estatico=()=>reduce||mode==='off';` para `const estatico=()=>true;` (todos os painéis ficam sempre acesos).
 - Quem pediu "reduzir movimento" no aparelho já vê tudo parado: a câmera corta seco para cada estação e os painéis aparecem na hora.
 

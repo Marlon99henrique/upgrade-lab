@@ -379,11 +379,114 @@ _LER_ESTACAO = """(k) => {
   const P = (window.Estacoes && window.__faixas) ? Estacoes.progressoDe(scrollY, window.__faixas) : null;
   return {
     id: sec.id, ativo: pn.classList.contains('ativo'), fixa: getComputedStyle(pn).position === 'sticky',
-    fundo: pn.getBoundingClientRect().bottom, altura: innerHeight,
+    pelaBase: getComputedStyle(pn).bottom !== 'auto',
+    topo: pn.getBoundingClientRect().top, fundo: pn.getBoundingClientRect().bottom, altura: innerHeight,
     rolaDentro: getComputedStyle(pn).overflowY === 'auto', opacidade: o,
     tituloVisivel: !!titulo && titulo.getClientRects().length > 0, P: P,
   };
 }"""
+
+
+# Passo interno aceso ([data-passo].ativo) de uma estação: onde está na tela,
+# no painel e abaixo do cabeçalho. E quem rola por dentro do painel.
+_LER_PASSO = """(k) => {
+  const sec = document.querySelector('[data-k="' + k + '"]');
+  const pn = sec.querySelector('.panel');
+  const p = pn.getBoundingClientRect();
+  const cab = document.querySelector('body > header');
+  const topoUtil = cab ? Math.max(0, cab.getBoundingClientRect().bottom) : 0;
+  const a = pn.querySelector('[data-passo].ativo');
+  const r = a && a.getBoundingClientRect();
+  const rolam = [pn, ...pn.querySelectorAll('*')].filter((e) => {
+    const o = getComputedStyle(e).overflowY;
+    return (o === 'auto' || o === 'scroll') && e.scrollHeight > e.clientHeight + 1;
+  }).map((e) => e.className || e.tagName);
+  return { passo: a ? +a.dataset.passo : null, top: r && r.top, bottom: r && r.bottom,
+           pTop: p.top, pBottom: p.bottom, topoUtil, altura: innerHeight, rolam,
+           scrollTop: pn.scrollTop, total: pn.querySelectorAll('[data-passo]').length };
+}"""
+
+
+def _estacoes_no_celular(page):
+    """Em 390x800 com movimento: (1) ao longo da faixa de cada estação presa
+    (1 a 5), o passo aceso fica inteiro dentro do painel e da tela (abaixo do
+    cabeçalho); (2) nada rola por dentro do painel, e um gesto de dedo e uma
+    rodinha do mouse em cima do painel rolam a página."""
+    falhas = []
+    presas = [k for k in range(1, 6) if page.evaluate(
+        "(k) => getComputedStyle(document.querySelector('[data-k=\"' + k + '\"] .panel')).position === 'sticky'", k)]
+    for k in presas:
+        f = page.evaluate("(k) => window.__faixas[k]", k)
+        nome = f"estação {k} no celular"
+        vistos = set()
+        for i in range(13):
+            y = f["ini"] + 1 + (f["fim"] - f["ini"] - 2) * i / 12
+            page.evaluate("(y) => window.scrollTo({ top: y, behavior: 'instant' })", y)
+            page.wait_for_timeout(120)
+            m = page.evaluate(_LER_PASSO, k)
+            if m["rolam"]:
+                falhas.append(f"{nome}: rola por dentro ({', '.join(map(str, m['rolam']))})")
+                break
+            if m["passo"] is None:
+                continue
+            vistos.add(m["passo"])
+            cima = max(m["topoUtil"], m["pTop"])
+            baixo = min(m["altura"], m["pBottom"])
+            if m["top"] < cima - 1 or m["bottom"] > baixo + 1:
+                falhas.append(f"{nome}: passo {m['passo']} fora de vista ({m['top']:.0f}–"
+                              f"{m['bottom']:.0f}px; à vista: {cima:.0f}–{baixo:.0f}px)")
+                break
+        total = page.evaluate(_LER_PASSO, k)["total"]
+        if total and not falhas and vistos != set(range(total)):
+            falhas.append(f"{nome}: passos vistos {sorted(vistos)} (esperado 0 a {total - 1})")
+        meio = (f["ini"] + f["fim"]) / 2 if f["fim"] - f["ini"] > 400 else f["ini"] + 1
+        falhas += _gestos_no_painel(page, k, meio, nome)
+    # O dedo só funciona numa aba com toque: abre a mesma página assim.
+    contexto = page.context.browser.new_context(
+        viewport=page.viewport_size, has_touch=True, reduced_motion="no-preference")
+    toque = contexto.new_page()
+    toque.goto(page.url, wait_until="load")
+    toque.wait_for_timeout(1500)
+    for k in presas:
+        f = toque.evaluate("(k) => window.__faixas[k]", k)
+        meio = (f["ini"] + f["fim"]) / 2 if f["fim"] - f["ini"] > 400 else f["ini"] + 1
+        falhas += _gestos_no_painel(toque, k, meio, f"estação {k} no celular", ("dedo",))
+    contexto.close()
+    page.evaluate("window.scrollTo({ top: 0, behavior: 'instant' })")
+    page.wait_for_timeout(150)
+    return falhas
+
+
+def _gestos_no_painel(page, k, meio, nome, gestos=("rodinha",)):
+    """Gesto em cima do painel da estação k, com a rolagem em `meio`: a
+    página precisa rolar (e o painel, não)."""
+    falhas = []
+    for gesto in gestos:
+        page.evaluate("(y) => window.scrollTo({ top: y, behavior: 'instant' })", meio)
+        page.wait_for_timeout(150)
+        caixa = page.evaluate("""(k) => { const r = document.querySelector('[data-k="' + k + '"] .panel')
+          .getBoundingClientRect(); const cima = Math.max(r.top, 90), baixo = Math.min(r.bottom, innerHeight - 10);
+          return { x: r.left + r.width / 2, y: (cima + baixo) / 2 }; }""", k)
+        antes = page.evaluate("scrollY")
+        if gesto == "dedo":
+            # dedo encosta no painel e sobe 150 px (toque de verdade, pelo protocolo do Chrome)
+            cdp = page.context.new_cdp_session(page)
+            x, y0 = caixa["x"], caixa["y"] + 75
+            cdp.send("Input.dispatchTouchEvent", {"type": "touchStart", "touchPoints": [{"x": x, "y": y0}]})
+            for d in range(10, 151, 10):
+                cdp.send("Input.dispatchTouchEvent", {"type": "touchMove", "touchPoints": [{"x": x, "y": y0 - d}]})
+            cdp.send("Input.dispatchTouchEvent", {"type": "touchEnd", "touchPoints": []})
+            cdp.detach()
+        else:
+            page.mouse.move(caixa["x"], caixa["y"])
+            page.mouse.wheel(0, 150)
+        page.wait_for_timeout(500)
+        depois = page.evaluate("scrollY")
+        dentro = page.evaluate(_LER_PASSO, k)["scrollTop"]
+        if depois - antes < 60 or dentro:
+            falhas.append(f"{nome}: {gesto} em cima do painel rolou {depois - antes:.0f}px da página "
+                          f"(painel rolou {dentro:.0f}px por dentro)")
+    return falhas
 
 
 def checar_estacoes(page, url):
@@ -392,9 +495,14 @@ def checar_estacoes(page, url):
       (window.__faixas[k].ini + 1) e confere que o painel dela está aceso
       (.panel.ativo), opaco (opacidade >= 0,99) e, se o painel está preso
       (position: sticky), que a borda de baixo cabe na janela ou que ele
-      rola por dentro (overflow-y: auto). Os painéis que rolam junto com a
-      página (estações 6 a 10, e a Entrada no celular) podem ser mais
-      altos que a janela.
+      rola por dentro (overflow-y: auto, só no computador). No celular o
+      painel preso gruda pela base: pode ser mais alto que a janela, desde
+      que o topo dele esteja na tela no começo da faixa e a borda de baixo
+      no fim. Os painéis que rolam junto com a página (estações 6 a 10, e
+      a Entrada no celular) podem ser mais altos que a janela.
+    - em 390x800 com movimento (_estacoes_no_celular): o passo aceso de cada
+      estação presa fica à vista, nada rola por dentro do painel e um gesto
+      de dedo ou a rodinha em cima do painel rolam a página.
     - abre index.html#contato direto: o painel do contato está aceso e
       P (a estação da câmera) é 10.
     Sem JS: só confere que o texto de toda estação está visível (opaco)."""
@@ -424,10 +532,25 @@ def checar_estacoes(page, url):
             falhas.append(f"{nome}: painel apagado com a câmera parada nela (P={m['P']})")
         if m["opacidade"] < 0.99:
             falhas.append(f"{nome}: painel com opacidade {m['opacidade']:.2f}")
-        if m["fixa"] and m["fundo"] > m["altura"] + 1 and not m["rolaDentro"]:
+        if m["fixa"] and m["pelaBase"] and m["fundo"] > m["altura"] + 1:
+            # Celular: o painel gruda pela base e sobe com a página. No começo da
+            # faixa o topo dele está na tela; no fim, a borda de baixo.
+            if m["topo"] < 0:
+                falhas.append(f"{nome}: no começo da faixa o topo do painel está fora da tela "
+                              f"({m['topo']:.0f}px)")
+            fim = page.evaluate("(k) => window.__faixas[k].fim", k)
+            page.evaluate("(y) => window.scrollTo({ top: y, behavior: 'instant' })", fim - 1)
+            page.wait_for_timeout(150)
+            m2 = page.evaluate(_LER_ESTACAO, k)
+            if m2["fundo"] > m2["altura"] + 1:
+                falhas.append(f"{nome}: no fim da faixa o painel termina em {m2['fundo']:.0f}px, "
+                              f"fora da janela ({m2['altura']}px)")
+        elif m["fixa"] and m["fundo"] > m["altura"] + 1 and not m["rolaDentro"]:
             falhas.append(f"{nome}: painel termina em {m['fundo']:.0f}px, fora da janela "
                           f"({m['altura']}px), e não rola por dentro")
     page.evaluate("window.scrollTo({ top: 0, behavior: 'instant' })")
+    if tuple(page.viewport_size.values()) == (390, 800) and page.evaluate(_LAB_ANIMADO):
+        falhas += _estacoes_no_celular(page)
 
     # Entrar direto por um link com #contato.
     page.goto(url + "#contato", wait_until="load")

@@ -1226,6 +1226,29 @@ class TestLaboratorio(unittest.TestCase):
         self.assertRegex(js, r"addEventListener\(\s*'resize'[^\n]*innerWidth!==largura[^\n]*if\(girou\)")
         self.assertNotIn("overscroll-behavior:contain", ler("css/estacoes.css").replace(" ", ""))
 
+    def test_vigia_do_js(self):
+        """Se o script principal não rodar (erro, iPhone antigo), a classe js sai e tudo fica à vista."""
+        head = self.html.split("</head>")[0]
+        vigia = [m.group(1) for m in re.finditer(r"<script>(.*?)</script>", head, re.S) if "classList.add('js')" in m.group(1)]
+        self.assertEqual(len(vigia), 1, "o <head> põe a classe js num script só")
+        self.assertRegex(vigia[0], r"DOMContentLoaded[\s\S]*setTimeout[\s\S]*if\(!window\.__estacoesOk\)\w+\.classList\.remove\('js'\)")
+        js = _script_do_laboratorio(self.html)
+        # A confirmação é a última coisa do script principal, depois de applyMode().
+        self.assertRegex(js, r"applyMode\(\);\s*(?:/\*.*?\*/\s*)?window\.__estacoesOk=true;\s*\}\);\s*$")
+        # Sintaxe que o Safari antigo (iOS < 13.4) não entende: nada de ?. ou ??
+        codigo = re.sub(r"/\*.*?\*/|`[^`]*`|'[^'\n]*'", "", js, flags=re.S)
+        self.assertNotRegex(codigo, r"\?\.|\?\?")
+
+    def test_celular_sem_rolagem_por_dentro(self):
+        """No celular o painel preso não rola por dentro: o dedo sempre rola a página (revisão final, I2)."""
+        css = re.sub(r"/\*.*?\*/", "", ler("css/estacoes.css"), flags=re.S)
+        celular = css[css.index("@media(max-width:820px)"):]
+        self.assertRegex(celular, r"\.fixa \.panel\{[^}]*bottom:12px[^}]*max-height:none[^}]*overflow:visible")
+        self.assertRegex(celular, r"\.chat\{overflow:visible\}")
+        self.assertNotIn("58svh", css)
+        js = _script_do_laboratorio(self.html)
+        self.assertIn("atrasoDe", js)
+
     def test_interacoes(self):
         abas = [a for a in self.p.todas("button") if a.get("role") == "tab"]
         self.assertEqual([a.get("data-captura") for a in abas], ["prumo", "talude", "ondalta"])
@@ -1234,7 +1257,7 @@ class TestLaboratorio(unittest.TestCase):
         self.assertIn("aria-pressed", botao[0])
         self.assertIn('<form id="form-contato"', self.html)
         js = _script_do_laboratorio(self.html)
-        for termo in ("montarMensagemFormulario", "montarLinkWhatsApp", "mostrarCaptura?.(",
+        for termo in ("montarMensagemFormulario", "montarLinkWhatsApp", "window.__lab.mostrarCaptura(",
                       "um projeto para a minha empresa", "uma automação", "ArrowRight", "ArrowLeft"):
             self.assertIn(termo, js, termo)
         self.assertIn("Nada fica guardado no site", self.p.texto_limpo)

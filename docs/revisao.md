@@ -159,3 +159,9 @@ A skill `impeccable` não está instalada nesta máquina. A revisão foi feita c
 ## Correções finais (2026-12-12)
 - "Dourado" #B8892B trocado por "Petróleo" #0E7490 (azul-esverdeado; branco sobre ele dá 5,4:1). Vinho já existia no simulador, por isso não foi repetido.
 - Menu do celular agora é nativo (atributo popover): abre e fecha sem o main.js.
+
+## Revisão final da branch (2026-12-20)
+
+- **Texto escondido se o script principal não rodar (I1):** corrigido. O script do `<head>` põe a classe `js` e arma um vigia: logo depois do `DOMContentLoaded`, se o script principal não marcou `window.__estacoesOk` (erro de sintaxe, erro no meio, iPhone antigo), a classe sai e a página fica como sem JS, com tudo à vista. O script principal não usa mais `?.` (iOS antes do 13.4 não entende). Testado com erro de sintaxe, `?.` quebrado e erro na execução: nenhum painel apagado.
+- **Painel que rolava por dentro no celular (I2):** corrigido. Ver a linha de 2026-12-20 em `docs/direcao-de-arte.md`. O `conferir.py` agora confere em 390x800 que o passo aceso fica à vista e que o dedo e a rodinha em cima do painel rolam a página.
+- **Faixa de prévia no modo real sem JS (menor):** o modo vem do `config.js`, que só roda com JS. Ficou como passo no LEIAME: ao trocar para `'real'`, pôr `data-modo="real"` no `<html>` do `index.html`.
