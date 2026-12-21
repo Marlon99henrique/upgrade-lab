@@ -5,7 +5,7 @@
    e o véu que escurece onde tem texto. As contas vêm do js/fundo.js
    (window.Fundo) e o número de quadros, do js/cenas-dados.js (window.CENAS).
 
-   Modos: 'full' (tudo), 'lite' (quadros menores, sem mouse, troca simples)
+   Modos: 'full' (tudo), 'lite' (sem mouse, sem fumaça, troca simples)
    e 'off' (imagens paradas). Com "reduzir movimento", sempre parado.
    Uso (no script do index.html):
      Fundo.cena.iniciar({modo, celular, parado});  Fundo.cena.setModo(modo);
@@ -51,7 +51,7 @@
     fx = fumaca.getContext('2d');
   }
 
-  function tipo() { return (celular || modo === 'lite') ? 'cel' : 'pc'; }
+  function tipo() { return celular ? 'cel' : 'pc'; }
   function pad(i) { return ('00' + i).slice(-3); }
 
   /* ---------- carga dos quadros ---------- */

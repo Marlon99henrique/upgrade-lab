@@ -1291,6 +1291,10 @@ class TestFundoVideo(unittest.TestCase):
         # parado: nada de laço de desenho
         self.assertRegex(js, r"if\s*\(\s*parado\s*\|\|\s*modo\s*===\s*'off'\s*\)")
 
+    def test_quadros_do_celular_so_no_celular(self):
+        # os quadros "cel" são recortes em pé: numa tela deitada (computador no modo leve) ficariam borrados
+        self.assertRegex(ler("js/fundo-cena.js"), r"function tipo\(\) \{ return celular \? 'cel' : 'pc'; \}")
+
     def test_fundo_cena_sem_innerHTML(self):
         self.assertNotIn("innerHTML", ler("js/fundo-cena.js"))
 
