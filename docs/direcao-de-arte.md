@@ -560,6 +560,27 @@ Todos passam de 4,5:1. O painel de vidro fica sobre a cena 3D: a opacidade do fu
 - Abas, seletor Antes/Depois e formulário funcionam com o teclado.
 - O chat tem o selo "Exemplo de conversa" lido pelo leitor de tela.
 
+## Fundo em vídeo (2026-12-21)
+
+Substitui a cena 3D do "Laboratório interativo". Desenho em `docs/superpowers/specs/2026-12-20-fundo-video-rolagem-design.md`. As cenas e os cortes ficam em `scripts/cenas.json`.
+
+**Ideia:** o fundo conta a história do que eu faço, em 4 capítulos. Primeiro o laboratório (código rodando), depois o site sendo feito (o site da Reforlar, de verdade, no notebook), depois o WhatsApp atendendo (a conversa do atendimento 24h, no celular) e, por fim, a cidade à noite (atendo em qualquer lugar, a qualquer hora).
+
+| Capítulo | Vídeo (Mixkit, licença livre) | Na tela verde | Cor |
+|---|---|---|---|
+| Entrada | quatro telas e um notebook com código | — | âmbar: preto e branco tingido de âmbar |
+| Sites | mãos digitando num notebook | captura da Reforlar | quente |
+| WhatsApp | um celular na mesa, que uma mão pega | a conversa de exemplo do Atendimento | quente |
+| Núcleo | a cidade à noite, vista de um drone | — | quente |
+
+**Trocas:** Entrada → Sites por névoa (fumaça de verdade, `fumaca.mp4`). Sites → WhatsApp por clarão âmbar (#E5A93C). WhatsApp → Núcleo por névoa. Só esses dois efeitos, sempre iguais.
+
+**Cor:** "quente" dessatura um pouco e puxa para o laranja. "Âmbar" vira preto e branco tingido de âmbar. Nas cenas de dia (Sites e WhatsApp), o véu escuro da página segura a coerência com a obsidiana.
+
+**Regras:** nenhum rosto em primeiro plano. Os três vídeos de pessoa trabalhando com licença livre mostravam o rosto, por isso o Núcleo ficou com a cidade. Nenhuma marca de outra empresa. O texto "ACCESS GRANTED" que aparece apagado na parede da Entrada é genérico e fica. Se o Marlon não gostar, troca-se o vídeo.
+
+**Tela verde:** o site entra com perspectiva, preso aos 4 cantos da tela verde de cada quadro. A mão que passa na frente do celular continua na frente.
+
 ## Mudanças
 - 2026-12-12: o site da Upgrade Lab também segue a regra do protótipo. Pode ter fotos, depoimentos e números de exemplo atrás de `modo: "prototipo"`. Fica 100% real quando o Marlon comprar o domínio.
 - 2026-12-16: versão premium (prévia, no ramo `site-premium`). Novo arquivo `css/premium.css`, carregado depois de `telas.css`. Novas cores de apoio: noite `#0A0F1D`, noite clara `#111A30`, azul brilho `#5B7FFF`. Topo escuro em tela cheia, começando por trás do cabeçalho de vidro escuro, com grade de planta, brilho azul que segue o mouse e as telas recuando ao rolar (computador). Seções com rótulo numerado (01 a 09). Serviços, Projetos e Contato em fundo noite; cartões de Serviços com captura real de cada exemplo; Reforlar em destaque com o celular por cima. Botões em pílula com brilho. Rodapé com a marca grande em degradê.

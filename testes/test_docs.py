@@ -104,5 +104,43 @@ class TestTextosLaboratorio(unittest.TestCase):
             self.assertIn(trecho, self.texto, f"Falta '{trecho}' nos textos.")
 
 
+class TestCenas(unittest.TestCase):
+    """scripts/cenas.json: as 4 cenas do fundo em vídeo (Tarefa 1 do plano de 2026-12-21)."""
+
+    LICENCA = "Mixkit Stock Video Free License"
+
+    def setUp(self):
+        import json
+        caminho = RAIZ / "scripts" / "cenas.json"
+        if not caminho.exists():
+            raise AssertionError("Falta scripts/cenas.json.")
+        self.dados = json.loads(caminho.read_text(encoding="utf-8"))
+        self.cenas = self.dados["cenas"]
+
+    def test_quatro_cenas_em_ordem(self):
+        self.assertEqual([c["nome"] for c in self.cenas], ["entrada", "sites", "whatsapp", "nucleo"])
+
+    def test_licenca_livre(self):
+        for c in self.cenas + [self.dados["fumaca"]]:
+            self.assertEqual(c["licenca"], self.LICENCA, c.get("nome", "fumaca"))
+            self.assertTrue(c["fonte"].startswith("https://mixkit.co/free-stock-video/"), c["fonte"])
+
+    def test_tela_verde_nas_cenas_certas(self):
+        por_nome = {c["nome"]: c for c in self.cenas}
+        for nome in ("sites", "whatsapp"):
+            self.assertIsNotNone(por_nome[nome]["tela"], nome)
+            self.assertTrue((RAIZ / por_nome[nome]["tela"]).exists(), por_nome[nome]["tela"])
+        for nome in ("entrada", "nucleo"):
+            self.assertIsNone(por_nome[nome]["tela"], nome)
+
+    @unittest.skipUnless((RAIZ / "arquivos" / "cenas").exists(), "os vídeos ficam fora do Git (só no computador do Marlon)")
+    def test_videos_existem(self):
+        for c in self.cenas + [self.dados["fumaca"]]:
+            self.assertTrue((RAIZ / c["video"]).exists(), c["video"])
+
+    def test_direcao_cita_o_fundo(self):
+        self.assertIn("Fundo em vídeo (2026-12-21)", ler_doc("direcao-de-arte.md"))
+
+
 if __name__ == "__main__":
     unittest.main()

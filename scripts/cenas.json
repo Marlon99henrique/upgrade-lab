@@ -1,0 +1,24 @@
+{
+  "cenas": [
+    {"nome": "entrada", "video": "arquivos/cenas/entrada.mp4", "inicio": 0, "duracao": 7, "fps": 10,
+     "cor": "ambar", "tela": null, "foco_x": 0.5,
+     "fonte": "https://mixkit.co/free-stock-video/a-laptop-and-four-screens-running-green-text-scripts-50749/",
+     "licenca": "Mixkit Stock Video Free License", "credito": "Telas de código: Mixkit"},
+    {"nome": "sites", "video": "arquivos/cenas/sites.mp4", "inicio": 0, "duracao": 8.5, "fps": 9,
+     "cor": "quente", "tela": "arquivos/telas/reforlar.png", "foco_x": 0.3,
+     "fonte": "https://mixkit.co/free-stock-video/hands-typing-on-a-laptop-with-a-green-screen-display-100321/",
+     "licenca": "Mixkit Stock Video Free License", "credito": "Notebook: Mixkit"},
+    {"nome": "whatsapp", "video": "arquivos/cenas/whatsapp.mp4", "inicio": 0, "duracao": 5.5, "fps": 14,
+     "cor": "quente", "tela": "arquivos/telas/conversa.png", "foco_x": 0.45,
+     "fonte": "https://mixkit.co/free-stock-video/a-hand-reaches-for-a-mobile-phone-featuring-a-green-100070/",
+     "licenca": "Mixkit Stock Video Free License", "credito": "Celular: Mixkit"},
+    {"nome": "nucleo", "video": "arquivos/cenas/nucleo.mp4", "inicio": 0, "duracao": 14.5, "fps": 5,
+     "cor": "quente", "tela": null, "foco_x": 0.6,
+     "fonte": "https://mixkit.co/free-stock-video/aerial-shot-of-a-city-at-night-42342/",
+     "licenca": "Mixkit Stock Video Free License", "credito": "Cidade à noite: Mixkit"}
+  ],
+  "trocas": ["nevoa", "clarao", "nevoa"],
+  "fumaca": {"video": "arquivos/cenas/fumaca.mp4", "inicio": 3, "duracao": 8, "fps": 10,
+     "fonte": "https://mixkit.co/free-stock-video/a-trail-of-smoke-rapidly-twirls-over-a-dark-background-50951/",
+     "licenca": "Mixkit Stock Video Free License", "credito": "Fumaça: Mixkit"}
+}

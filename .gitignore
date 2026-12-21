@@ -4,3 +4,7 @@ __pycache__/
 Thumbs.db
 .superpowers/
 testes/capturas/
+
+# vídeos de banco usados para gerar os quadros (ficam só no computador)
+arquivos/cenas/
+arquivos/*.mp4
