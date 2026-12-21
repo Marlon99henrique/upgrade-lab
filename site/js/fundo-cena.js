@@ -194,7 +194,9 @@
     fundo.hidden = false;
     ligado = true;
     medir();
-    cargaEmOrdem();
+    // os quadros só começam a descer depois que a página carregou (não disputam com o texto)
+    if (document.readyState === 'complete') cargaEmOrdem();
+    else addEventListener('load', cargaEmOrdem, { once: true });
   }
 
   var ouvindo = false;
