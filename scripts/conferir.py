@@ -14,6 +14,7 @@ Para somar uma checagem, escreva uma função checar_<nome>(page, url) que
 devolve uma lista de textos de falha e ponha-a na lista CHECAGENS.
 """
 import argparse
+import re
 import http.server
 import socketserver
 import sys
@@ -486,6 +487,61 @@ def _gestos_no_painel(page, k, meio, nome, gestos=("rodinha",)):
     return falhas
 
 
+# Para cada link/botão dentro de uma seção escura: põe ele no alto da tela,
+# dá o foco (como o Tab faria) e confere se o véu ficou escuro.
+_FOCO_NO_VEU = """async () => {
+  const quadro = () => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
+  const veu = document.querySelector('.fundo .veu');
+  const sel = 'a[href],button,input,select,textarea,summary,[tabindex]:not([tabindex="-1"])';
+  const ruins = [];
+  for (const sec of document.querySelectorAll('[data-veu="escuro"]')) {
+    for (const el of sec.querySelectorAll(sel)) {
+      const r = el.getBoundingClientRect();
+      if (!r.width || !r.height) continue;
+      scrollTo({top: r.top + scrollY - innerHeight * 0.05, behavior: 'instant'});
+      el.focus({preventScroll: true});
+      await quadro();
+      if (document.activeElement === el && veu.getAttribute('data-veu') !== 'escuro')
+        ruins.push(sec.id + ' › ' + (el.textContent || el.name || el.tagName).trim().slice(0, 30));
+    }
+  }
+  document.activeElement && document.activeElement.blur();
+  return ruins;
+}"""
+
+
+def _checar_fundo_rede(page, url):
+    """Rede lenta: os quadros não chegam (bloqueados), mas os 4 pôsteres já
+    vêm logo depois que a página carrega, para nunca ficar tela preta.
+    No celular, só desce a cena do capítulo atual e a do próximo."""
+    falhas = []
+    v = page.viewport_size
+    ctx = page.context.browser.new_context(viewport=v)
+    pg = ctx.new_page()
+    pedidos = []
+    pg.on("request", lambda r: pedidos.append(r.url))
+    pg.route(re.compile(r"/img/cenas/\w+/(pc|cel)/\d+\.webp$"), lambda r: r.abort())
+    pg.goto(url.split("#")[0], wait_until="load")
+    pg.wait_for_timeout(1000)
+    faltam = [n for n in ("entrada", "sites", "whatsapp", "nucleo")
+              if not any(f"/img/cenas/{n}/poster.webp" in u for u in pedidos)]
+    if faltam:
+        falhas.append(f"rede lenta: os pôsteres {faltam} não foram pedidos logo no começo (tela preta na troca)")
+    ctx.close()
+    if v["width"] < 820:
+        ctx = page.context.browser.new_context(viewport=v)
+        pg = ctx.new_page()
+        pedidos = []
+        pg.on("request", lambda r: pedidos.append(r.url))
+        pg.goto(url.split("#")[0], wait_until="load")
+        pg.wait_for_timeout(3000)
+        cedo = [n for n in ("whatsapp", "nucleo") if any(f"/img/cenas/{n}/cel/" in u for u in pedidos)]
+        if cedo:
+            falhas.append(f"celular no topo: já baixou os quadros de {cedo} (só o capítulo atual e o próximo)")
+        ctx.close()
+    return falhas
+
+
 def checar_fundo(page, url):
     """Na página inicial, o fundo em vídeo (plano de 2026-12-21):
     - sem JS: o .fundo não existe e cada capítulo mostra o pôster;
@@ -529,11 +585,22 @@ def checar_fundo(page, url):
     page.wait_for_timeout(300)
     antes = page.evaluate(cena)
     v = page.viewport_size
+    tela_antes = page.evaluate("document.getElementById('cena').height")
     page.set_viewport_size({"width": v["width"], "height": v["height"] - 80})
     page.wait_for_timeout(300)
     if page.evaluate(cena) != antes:
         falhas.append("só a altura mudou e a cena trocou")
+    if page.evaluate("document.getElementById('cena').height") != tela_antes:
+        falhas.append("só a altura mudou e a imagem do fundo mudou de tamanho (dá um pulo de zoom)")
     page.set_viewport_size(v)
+    # teclado: o que está com foco numa seção escura fica sobre o véu escuro
+    page.goto(url.split("#")[0], wait_until="load")
+    page.wait_for_timeout(300)
+    claros = page.evaluate(_FOCO_NO_VEU)
+    if claros:
+        falhas.append(f"foco pelo teclado sobre o véu claro (texto pode não ler bem): {claros[:3]}")
+    if v["width"] in (390, 1366):
+        falhas += _checar_fundo_rede(page, url)
     # efeitos salvos da versão 3D
     page.evaluate("localStorage.setItem('ul-fx2','off');localStorage.removeItem('ul-fundo')")
     page.goto(url.split("#")[0], wait_until="load")

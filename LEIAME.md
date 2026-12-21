@@ -238,7 +238,7 @@ Na troca de um capítulo para o outro o fundo passa por uma névoa (entrada → 
 2. Em `scripts/cenas.json`, na cena certa, ajuste: `inicio` e `duracao` (o trecho do vídeo, em segundos), `fps` (quantos quadros por segundo), `cor` (`ambar` ou `quente`), `foco_x` (de 0 a 1: onde cortar o vídeo para o celular em pé), `fonte`, `licenca` e `credito`.
 3. **Vídeo com tela verde:** em `tela`, ponha a imagem que vai aparecer dentro da tela (ex.: `arquivos/telas/reforlar.png`). O script acha o verde e encaixa a imagem com perspectiva. Se sobrar marquinha verde, use `"preencher": true`.
 4. Rode `python scripts/gerar_cenas.py <nome>` (ex.: `python scripts/gerar_cenas.py sites`). Sem nome, ele gera todas. Precisa do `numpy`, do `Pillow` e do `imageio-ffmpeg` (`python -m pip install --user numpy pillow imageio-ffmpeg`).
-5. O script regrava os quadros, o pôster e o `cenas-dados.js`, e cuida do peso (até 2,5 MB por cena no computador e 1 MB no celular).
+5. O script regrava os quadros, o pôster e o `cenas-dados.js`, e cuida do peso (até 2,5 MB por cena no computador e 1 MB no celular). No celular, o site só baixa a cena do capítulo atual e a do próximo; os 4 pôsteres (fotos paradas) vêm logo no começo, para nunca aparecer tela preta.
 6. Atualize o crédito em `docs/creditos-imagens.md` e confira no navegador.
 
 ### O modo do site: `CONFIG.modo`

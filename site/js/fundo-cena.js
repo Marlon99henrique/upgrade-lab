@@ -24,7 +24,7 @@
   var capitulos = [], partes = [], caps = [];
   var W = 0, H = 0, dpr = 1, larguraMedida = 0;
   var mx = 0, my = 0, ax = 0, ay = 0;
-  var pedido = false, ligado = false, posterAtual = '';
+  var pedido = false, ligado = false, posterAtual = '', podeCarregar = false;
 
   /* quadros: imagens[nome][tipo] = [Image|undefined], prontos[nome][tipo] = [bool] */
   var imagens = {}, prontos = {}, pedidas = {};
@@ -78,15 +78,40 @@
     return pedidas[chave];
   }
 
+  /* pôsteres: pequenos (uns 35 KB cada) e pedidos logo, para a troca de
+     capítulo nunca cair numa tela preta enquanto os quadros não chegam */
+  var posteres = [];
+  function carregarPosteres() {
+    if (posteres.length) return;
+    ORDEM.forEach(function (nome) {
+      var im = new Image();
+      im.src = 'img/cenas/' + nome + '/poster.webp';
+      posteres.push(im);
+    });
+  }
+
+  /* fila: um grupo de quadros de cada vez, na ordem pedida */
+  var fila = Promise.resolve(), naFila = {};
+  function enfileirar(nome) {
+    var t = tipo(), chave = nome + '/' + t;
+    if (naFila[chave]) return;
+    naFila[chave] = true;
+    fila = fila.then(function () { return carregar(nome, t); });
+  }
+
+  /* o capítulo k e o próximo; a fumaça só no modo completo.
+     No computador, depois disso, o resto (no celular o resto espera) */
+  function precisar(k) {
+    if (!podeCarregar) return;
+    enfileirar(ORDEM[k]);
+    if (modo === 'full') enfileirar('fumaca');
+    if (k + 1 < ORDEM.length) enfileirar(ORDEM[k + 1]);
+    if (!celular) F.ordemDeCarga(k, ORDEM.length).forEach(function (i) { enfileirar(ORDEM[i]); });
+  }
+
   function cargaEmOrdem() {
-    var t = tipo();
-    var atual = caps.length ? F.capituloEm(scrollY, caps, H) : 0;
-    var ordem = F.ordemDeCarga(atual, ORDEM.length).map(function (k) { return ORDEM[k]; });
-    // a fumaça entra logo depois do primeiro capítulo
-    ordem.splice(1, 0, 'fumaca');
-    ordem.reduce(function (p, nome) {
-      return p.then(function () { return carregar(nome, t); });
-    }, Promise.resolve());
+    podeCarregar = true;
+    precisar(caps.length ? F.capituloEm(scrollY, caps, H) : 0);
   }
 
   function quadro(nome, p) {
@@ -98,10 +123,16 @@
   }
 
   /* ---------- medidas ---------- */
+  /* o tamanho da tela de desenho só muda quando muda a largura: a barra de
+     endereço do celular aparecendo ou sumindo não dá pulo de zoom
+     (o .fundo tem a altura da tela grande, 100lvh) */
   function medirTela() {
     dpr = Math.min(window.devicePixelRatio || 1, 1.5);
-    W = innerWidth; H = innerHeight;
-    [cena, fumaca].forEach(function (c) { c.width = Math.round(W * dpr); c.height = Math.round(H * dpr); });
+    W = innerWidth; H = fundo.clientHeight || innerHeight;
+    [cena, fumaca].forEach(function (c) {
+      c.width = Math.round(W * dpr); c.height = Math.round(H * dpr);
+      c.style.height = H + 'px';
+    });
   }
   function medirCapitulos() {
     caps = capitulos.map(function (c) {
@@ -141,6 +172,7 @@
     var k = troca ? (troca.t < 0.5 ? troca.k : troca.k + 1) : F.capituloEm(y, caps, H);
     var nome = ORDEM[k];
     var p = F.progressoNoCapitulo(y, F.faixaDoCapitulo(caps[k], H, k === 0));
+    precisar(k);
 
     // pôster por baixo: aparece enquanto os quadros não chegam
     if (posterAtual !== nome) {
@@ -170,9 +202,15 @@
     // modo leve: a troca é um esmaecer simples
     cena.style.opacity = (troca && !completo) ? (1 - pk).toFixed(3) : '1';
 
-    // véu: mais escuro onde tem texto para ler
+    // véu: mais escuro onde tem texto para ler; o que está com foco
+    // (teclado) numa seção escura também deixa o véu escuro
     var alvo = 'claro';
-    for (var i = 0; i < partes.length; i++) {
+    var ativo = document.activeElement, dono = ativo && ativo.closest && ativo.closest('[data-veu]');
+    if (dono && dono.getAttribute('data-veu') === 'escuro') {
+      var ra = ativo.getBoundingClientRect();
+      if (ra.bottom > 0 && ra.top < H) alvo = 'escuro';
+    }
+    if (alvo === 'claro') for (var i = 0; i < partes.length; i++) {
       var r = partes[i].getBoundingClientRect();
       if (r.top <= H * 0.5 && r.bottom > H * 0.5) { alvo = partes[i].getAttribute('data-veu'); break; }
     }
@@ -194,6 +232,7 @@
     fundo.hidden = false;
     ligado = true;
     medir();
+    carregarPosteres();
     // os quadros só começam a descer depois que a página carregou (não disputam com o texto)
     if (document.readyState === 'complete') cargaEmOrdem();
     else addEventListener('load', cargaEmOrdem, { once: true });
@@ -206,11 +245,11 @@
     addEventListener('scroll', pedir, { passive: true });
     addEventListener('resize', function () {
       if (!ligado) return;
-      medirTela();
-      // só a altura mudou (barra de endereço do celular): não mede os capítulos de novo
-      if (innerWidth !== larguraMedida) medirCapitulos();
+      // só a altura mudou (barra de endereço do celular): não mede nada de novo
+      if (innerWidth !== larguraMedida) { medirTela(); medirCapitulos(); }
       pedir();
     });
+    addEventListener('focusin', pedir);
     addEventListener('load', function () { if (ligado) medir(); });
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { if (ligado) medir(); });
     if (fino) addEventListener('pointermove', function (e) {
