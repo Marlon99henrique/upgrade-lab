@@ -59,6 +59,12 @@ Este site é o primeiro nesse estilo e serve de modelo. Desde 2026-12-20, todos 
 - Para as cenas parecerem uma história só, os vídeos devem ter luz quente e fundo escuro, puxando para a obsidiana e o âmbar, e todos levam o mesmo tratamento de cor em código (escurecer e tingir de leve).
 - Os vídeos não podem mostrar rostos em primeiro plano, marcas, logos ou telas com texto legível de outra empresa.
 
+**Decidido depois da prova (2026-12-21):**
+- As cenas mostram o foco da empresa, não paisagens genéricas.
+- Sites e WhatsApp usam vídeos com tela verde (Mixkit, licença livre): a tela verde é trocada, quadro a quadro, pelos sites reais do Marlon (Reforlar, Prumo, Talude) no notebook e pela conversa do atendimento 24h no celular. A troca é feita no computador, antes de gerar os quadros.
+- Só entram vídeos com a "Mixkit Stock Video Free License" (ou licença igual de outro banco). A "Restricted License" fica de fora.
+- A prova está em `site/prototipos/prova-video/` (descartável): cidade, névoa de fumaça real e telas de código.
+
 ### Como o fundo se comporta
 
 - O fundo fica preso atrás da página, em tela inteira. Cada capítulo tem o seu trecho de rolagem: do começo ao fim do capítulo, o vídeo vai do primeiro ao último quadro.
