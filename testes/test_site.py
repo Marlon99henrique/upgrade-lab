@@ -899,6 +899,9 @@ class TestMovimento(unittest.TestCase):
         nomes = [f.__name__ for f in conferir.CHECAGENS]
         self.assertIn("checar_ancora_visivel", nomes)
         self.assertIn("checar_sem_esconder", nomes)
+        # Fundo em vídeo: #contato abre no Núcleo, pôster antes dos quadros, barra do celular, efeitos antigos.
+        self.assertIn("checar_fundo", nomes)
+        self.assertNotIn("checar_estacoes", nomes)
 
     def test_autoteste_blocos(self):
         css = "@media (x) { a { b: c } @media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } } }"
@@ -1263,7 +1266,9 @@ class TestFundoVideo(unittest.TestCase):
         posters = re.findall(r"--poster:url\(([^)]+)\)", self.html)
         self.assertEqual(len(posters), 4)
         for ref in posters:
-            self.assertTrue((SITE / ref).is_file(), ref)
+            # o url() da variável é lido a partir de css/fundo.css (onde o var() é usado)
+            self.assertTrue(ref.startswith("../img/cenas/"), ref)
+            self.assertTrue((SITE / "css" / ref).resolve().is_file(), ref)
 
     def test_sem_js_mostra_o_poster(self):
         css = ler("css/fundo.css")
