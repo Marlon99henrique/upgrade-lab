@@ -14,6 +14,7 @@ Para somar uma checagem, escreva uma função checar_<nome>(page, url) que
 devolve uma lista de textos de falha e ponha-a na lista CHECAGENS.
 """
 import argparse
+import re
 import http.server
 import socketserver
 import sys
@@ -55,9 +56,9 @@ _MEDIR_TOPO = """() => {
   if (!sec) return null;
   const caixa = (el) => { if (!el) return null; const r = el.getBoundingClientRect();
     return {top: r.top, bottom: r.bottom, left: r.left, right: r.right}; };
-  // Laboratório (página inicial desde 2026-12-19): texto .lead, botão .btn.pri
-  // e link .btn.sec; a cena 3D não é HTML, então não há telas para medir.
-  const lab = !!sec.closest('main') && !!document.querySelector('main [data-k]');
+  // Página inicial em capítulos (desde 2026-12-21): texto .lead, botão .btn.pri
+  // e link .btn.sec; o fundo em vídeo não é HTML, então não há telas para medir.
+  const lab = !!sec.closest('main') && !!document.querySelector('.capitulo');
   const texto = lab ? sec.querySelector('p.lead')
     : [...sec.querySelectorAll('p')].find(p => p.textContent.includes('Criamos sites'));
   const medidas = {
@@ -175,12 +176,11 @@ def _movimento_ligado(page):
     return page.evaluate("document.documentElement.classList.contains('movimento-ligado')")
 
 
-# O laboratório (página inicial) com JS, movimento e efeitos ligados: cada
-# painel só acende quando a câmera estaciona na estação dele (de propósito).
-_LAB_ANIMADO = """() => !!document.querySelector('main [data-k]')
-  && document.documentElement.classList.contains('js')
-  && !document.documentElement.classList.contains('fx-off')
-  && !matchMedia('(prefers-reduced-motion: reduce)').matches"""
+def _surge_ao_rolar(page):
+    """Página que mostra os painéis quando eles entram na tela (movimento ou capítulos com JS)."""
+    return _movimento_ligado(page) or page.evaluate(
+        "!!document.querySelector('.capitulo') && document.documentElement.classList.contains('js')"
+        " && !matchMedia('(prefers-reduced-motion: reduce)').matches")
 
 
 def checar_sem_esconder(page, url):
@@ -191,16 +191,14 @@ def checar_sem_esconder(page, url):
     - Com o movimento ligado: desce a página inteira, espera e confere
       (nenhuma animação pode deixar algo escondido para trás).
     - Não confere as versões guardadas em prototipos/ (ficam como estavam).
-    - No laboratório animado, os painéis acendem só com a câmera parada
-      neles: lá quem confere é checar_estacoes."""
+    - Na página inicial, os painéis surgem quando entram na tela: desce tudo antes."""
     if urlparse(url).path.startswith("/prototipos/"):
         return []  # versões antigas guardadas como estavam: não se mexe nelas
-    if page.evaluate(_LAB_ANIMADO):
-        return []  # no laboratório animado, quem confere é checar_estacoes
-    if _movimento_ligado(page):
+    descer = _surge_ao_rolar(page)
+    if descer:
         page.evaluate(_DESCER_TUDO)
     ruins = page.evaluate(_ESCONDIDOS)
-    if _movimento_ligado(page):
+    if descer:
         page.evaluate("window.scrollTo({ top: 0, behavior: 'instant' })")
         page.wait_for_timeout(300)
     return [f"escondido: {r}" for r in ruins]
@@ -489,85 +487,133 @@ def _gestos_no_painel(page, k, meio, nome, gestos=("rodinha",)):
     return falhas
 
 
-def checar_estacoes(page, url):
-    """Na página inicial (o laboratório), em todas as larguras:
-    - para cada estação k (0 a 10): rola até o começo da faixa dela
-      (window.__faixas[k].ini + 1) e confere que o painel dela está aceso
-      (.panel.ativo), opaco (opacidade >= 0,99) e, se o painel está preso
-      (position: sticky), que a borda de baixo cabe na janela ou que ele
-      rola por dentro (overflow-y: auto, só no computador). No celular o
-      painel preso gruda pela base: pode ser mais alto que a janela, desde
-      que o topo dele esteja na tela no começo da faixa e a borda de baixo
-      no fim. Os painéis que rolam junto com a página (estações 6 a 10, e
-      a Entrada no celular) podem ser mais altos que a janela.
-    - em 390x800 com movimento (_estacoes_no_celular): o passo aceso de cada
-      estação presa fica à vista, nada rola por dentro do painel e um gesto
-      de dedo ou a rodinha em cima do painel rolam a página.
-    - abre index.html#contato direto: o painel do contato está aceso e
-      P (a estação da câmera) é 10.
-    Sem JS: só confere que o texto de toda estação está visível (opaco)."""
-    if urlparse(url).path != "/index.html":
-        return []
-    total = page.evaluate("document.querySelectorAll('main [data-k]').length")
-    if total != 11:
-        return [f"estações: {total} na página (esperado 11)"]
+# Para cada link/botão dentro de uma seção escura: põe ele no alto da tela,
+# dá o foco (como o Tab faria) e confere se o véu ficou escuro.
+_FOCO_NO_VEU = """async () => {
+  const quadro = () => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
+  const veu = document.querySelector('.fundo .veu');
+  const sel = 'a[href],button,input,select,textarea,summary,[tabindex]:not([tabindex="-1"])';
+  const ruins = [];
+  for (const sec of document.querySelectorAll('[data-veu="escuro"]')) {
+    for (const el of sec.querySelectorAll(sel)) {
+      const r = el.getBoundingClientRect();
+      if (!r.width || !r.height) continue;
+      scrollTo({top: r.top + scrollY - innerHeight * 0.05, behavior: 'instant'});
+      el.focus({preventScroll: true});
+      await quadro();
+      if (document.activeElement === el && veu.getAttribute('data-veu') !== 'escuro')
+        ruins.push(sec.id + ' › ' + (el.textContent || el.name || el.tagName).trim().slice(0, 30));
+    }
+  }
+  document.activeElement && document.activeElement.blur();
+  return ruins;
+}"""
+
+
+def _checar_fundo_rede(page, url):
+    """Rede lenta: os quadros não chegam (bloqueados), mas os 4 pôsteres já
+    vêm logo depois que a página carrega, para nunca ficar tela preta.
+    No celular, só desce a cena do capítulo atual e a do próximo."""
     falhas = []
-    js = page.evaluate("!!window.Estacoes && !!window.__faixas")
+    v = page.viewport_size
+    ctx = page.context.browser.new_context(viewport=v)
+    pg = ctx.new_page()
+    pedidos = []
+    pg.on("request", lambda r: pedidos.append(r.url))
+    pg.route(re.compile(r"/img/cenas/\w+/(pc|cel)/\d+\.webp$"), lambda r: r.abort())
+    pg.goto(url.split("#")[0], wait_until="load")
+    pg.wait_for_timeout(1000)
+    faltam = [n for n in ("entrada", "sites", "whatsapp", "nucleo")
+              if not any(f"/img/cenas/{n}/poster.webp" in u for u in pedidos)]
+    if faltam:
+        falhas.append(f"rede lenta: os pôsteres {faltam} não foram pedidos logo no começo (tela preta na troca)")
+    ctx.close()
+    if v["width"] < 820:
+        ctx = page.context.browser.new_context(viewport=v)
+        pg = ctx.new_page()
+        pedidos = []
+        pg.on("request", lambda r: pedidos.append(r.url))
+        pg.goto(url.split("#")[0], wait_until="load")
+        pg.wait_for_timeout(3000)
+        cedo = [n for n in ("whatsapp", "nucleo") if any(f"/img/cenas/{n}/cel/" in u for u in pedidos)]
+        if cedo:
+            falhas.append(f"celular no topo: já baixou os quadros de {cedo} (só o capítulo atual e o próximo)")
+        ctx.close()
+    return falhas
+
+
+def checar_fundo(page, url):
+    """Na página inicial, o fundo em vídeo (plano de 2026-12-21):
+    - sem JS: o .fundo não existe e cada capítulo mostra o pôster;
+    - com "reduzir movimento": o <html> tem .fundo-parado;
+    - com movimento: o pôster aparece antes dos quadros; entrar por #contato
+      mostra a cena do Núcleo; só mudar a altura da janela (barra do celular)
+      não troca a cena; quem tinha os efeitos salvos da versão 3D
+      (ul-fx2 = off) começa com os efeitos completos."""
+    if urlparse(url).path not in ("/index.html", "/"):
+        return []
+    falhas = []
+    js = page.evaluate("document.documentElement.classList.contains('js')")
+    tem_fundo = page.evaluate("!!document.querySelector('.fundo')")
     if not js:
-        for k in range(total):
-            m = page.evaluate(_LER_ESTACAO, k)
-            if m["opacidade"] < 0.99 or not m["tituloVisivel"]:
-                falhas.append(f"estação {k} ({m['id']}) sem JS: texto escondido "
-                              f"(opacidade {m['opacidade']:.2f})")
+        if tem_fundo:
+            falhas.append("sem JS: o .fundo não devia existir")
+        fundos = page.evaluate("[...document.querySelectorAll('.capitulo')].map(c=>getComputedStyle(c).backgroundImage)")
+        if len(fundos) != 4 or not all("poster.webp" in f for f in fundos):
+            falhas.append(f"sem JS: os capítulos não mostram o pôster ({fundos})")
         return falhas
-
-    for k in range(total):
-        ini = page.evaluate("(k) => window.__faixas[k].ini", k)
-        page.evaluate("(y) => window.scrollTo({ top: y, behavior: 'instant' })", ini + 1)
-        _esperar_parar(page)
-        page.wait_for_timeout(900)  # o painel acende em 0,45 s, mais 0,3 s de escada
-        m = page.evaluate(_LER_ESTACAO, k)
-        nome = f"estação {k} ({m['id']})"
-        if not m["ativo"]:
-            falhas.append(f"{nome}: painel apagado com a câmera parada nela (P={m['P']})")
-        if m["opacidade"] < 0.99:
-            falhas.append(f"{nome}: painel com opacidade {m['opacidade']:.2f}")
-        if m["fixa"] and m["pelaBase"] and m["fundo"] > m["altura"] + 1:
-            # Celular: o painel gruda pela base e sobe com a página. No começo da
-            # faixa o topo dele está na tela; no fim, a borda de baixo.
-            if m["topo"] < 0:
-                falhas.append(f"{nome}: no começo da faixa o topo do painel está fora da tela "
-                              f"({m['topo']:.0f}px)")
-            fim = page.evaluate("(k) => window.__faixas[k].fim", k)
-            page.evaluate("(y) => window.scrollTo({ top: y, behavior: 'instant' })", fim - 1)
-            page.wait_for_timeout(150)
-            m2 = page.evaluate(_LER_ESTACAO, k)
-            if m2["fundo"] > m2["altura"] + 1:
-                falhas.append(f"{nome}: no fim da faixa o painel termina em {m2['fundo']:.0f}px, "
-                              f"fora da janela ({m2['altura']}px)")
-        elif m["fixa"] and m["fundo"] > m["altura"] + 1 and not m["rolaDentro"]:
-            falhas.append(f"{nome}: painel termina em {m['fundo']:.0f}px, fora da janela "
-                          f"({m['altura']}px), e não rola por dentro")
-    page.evaluate("window.scrollTo({ top: 0, behavior: 'instant' })")
-    if tuple(page.viewport_size.values()) == (390, 800) and page.evaluate(_LAB_ANIMADO):
-        falhas += _estacoes_no_celular(page)
-
-    # Entrar direto por um link com #contato.
-    page.goto(url + "#contato", wait_until="load")
+    if page.evaluate("matchMedia('(prefers-reduced-motion: reduce)').matches"):
+        if not page.evaluate("document.documentElement.classList.contains('fundo-parado')"):
+            falhas.append("reduzir movimento: falta .fundo-parado no <html>")
+        return falhas
+    if not tem_fundo:
+        return ["com JS: o .fundo não foi criado"]
+    cena = "getComputedStyle(document.querySelector('.fundo .poster')).backgroundImage"
+    page.evaluate("window.scrollTo({top:0,behavior:'instant'})")
     _esperar_parar(page)
-    page.wait_for_timeout(900)
-    m = page.evaluate(_LER_ESTACAO, 10)
-    if not m["ativo"] or m["opacidade"] < 0.99:
-        falhas.append(f"#contato direto: painel do contato apagado (opacidade {m['opacidade']:.2f})")
-    if m["P"] is None or abs(m["P"] - 10) > 1e-6:
-        falhas.append(f"#contato direto: a câmera está em P={m['P']} (esperado 10)")
-    page.goto(url, wait_until="load")
+    page.wait_for_timeout(300)
+    if "entrada/poster.webp" not in page.evaluate(cena):
+        falhas.append("no topo: o pôster da Entrada não está por baixo da cena")
+    # entrar por #contato
+    page.goto(url.split("#")[0] + "#contato", wait_until="load")
+    page.wait_for_timeout(600)
+    if "nucleo/poster.webp" not in page.evaluate(cena):
+        falhas.append(f"#contato direto: a cena não é a do Núcleo ({page.evaluate(cena)})")
+    # só a altura muda (barra de endereço do celular): a cena continua a mesma
+    page.evaluate("window.scrollTo({top:document.getElementById('presenca').getBoundingClientRect().top+scrollY,behavior:'instant'})")
+    _esperar_parar(page)
+    page.wait_for_timeout(300)
+    antes = page.evaluate(cena)
+    v = page.viewport_size
+    tela_antes = page.evaluate("document.getElementById('cena').height")
+    page.set_viewport_size({"width": v["width"], "height": v["height"] - 80})
+    page.wait_for_timeout(300)
+    if page.evaluate(cena) != antes:
+        falhas.append("só a altura mudou e a cena trocou")
+    if page.evaluate("document.getElementById('cena').height") != tela_antes:
+        falhas.append("só a altura mudou e a imagem do fundo mudou de tamanho (dá um pulo de zoom)")
+    page.set_viewport_size(v)
+    # teclado: o que está com foco numa seção escura fica sobre o véu escuro
+    page.goto(url.split("#")[0], wait_until="load")
+    page.wait_for_timeout(300)
+    claros = page.evaluate(_FOCO_NO_VEU)
+    if claros:
+        falhas.append(f"foco pelo teclado sobre o véu claro (texto pode não ler bem): {claros[:3]}")
+    if v["width"] in (390, 1366):
+        falhas += _checar_fundo_rede(page, url)
+    # efeitos salvos da versão 3D
+    page.evaluate("localStorage.setItem('ul-fx2','off');localStorage.removeItem('ul-fundo')")
+    page.goto(url.split("#")[0], wait_until="load")
+    page.wait_for_timeout(300)
+    nome = page.evaluate("document.getElementById('fxName').textContent")
+    if nome != "completos":
+        falhas.append(f"efeitos salvos da versão 3D: começou com '{nome}'")
     return falhas
 
 
 CHECAGENS = [checar_rolagem_horizontal, checar_topo_cabe,
              checar_sem_esconder, checar_ancora_visivel, checar_como_funciona,
-             checar_estacoes]
+             checar_fundo]
 
 
 class _Silencioso(http.server.SimpleHTTPRequestHandler):

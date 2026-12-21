@@ -32,9 +32,9 @@
   "telephone": "+5561981788041"
 }
 </script>
-<script>/* esconder os painéis só vale se o script principal rodar: ele marca window.__estacoesOk no fim;
+<script>/* esconder os painéis só vale se o script principal rodar: ele marca window.__paginaOk no fim;
    se não marcou (erro, navegador antigo), a página volta ao jeito sem JS, com tudo à vista */
-(function(r){r.classList.add('js');addEventListener('DOMContentLoaded',function(){setTimeout(function(){if(!window.__estacoesOk)r.classList.remove('js')},0)})})(document.documentElement)</script>
+(function(r){r.classList.add('js');addEventListener('DOMContentLoaded',function(){setTimeout(function(){if(!window.__paginaOk)r.classList.remove('js')},0)})})(document.documentElement)</script>
 <style>
 @font-face{font-family:"Space Grotesk";src:url("fonts/space-grotesk-variavel.woff2") format("woff2");font-weight:300 700;font-display:swap}
 @font-face{font-family:"Inter";src:url("fonts/inter-variavel.woff2") format("woff2");font-weight:100 900;font-display:swap}
@@ -45,14 +45,6 @@ html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ice);font:16px/1.6 var(--body);overflow-x:clip;-webkit-font-smoothing:antialiased}
 h1,h2,h3{font-family:var(--head);font-weight:600;line-height:1.06;letter-spacing:-.02em;margin:0}
 p{margin:0}a{color:inherit}img{max-width:100%;display:block}
-#gl{position:fixed;inset:0;z-index:0;transition:opacity .6s;background:#0E1113 url(img/laboratorio/poster.webp) center/cover no-repeat}
-#gl canvas{display:block;width:100%;height:100%;opacity:0;transition:opacity .8s}
-#gl.pronto canvas{opacity:1}
-.fx-off #gl{opacity:0;pointer-events:none}
-.backdrop{position:fixed;inset:0;z-index:0;background:radial-gradient(120% 80% at 70% 20%,#181C20 0,#0E1113 62%);opacity:0;transition:opacity .6s}
-.fx-off .backdrop{opacity:1}
-.vignette{position:fixed;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,rgba(14,17,19,.82) 0,rgba(14,17,19,.25) 48%,rgba(14,17,19,0) 70%)}
-@media(max-width:820px){.vignette{background:linear-gradient(0deg,rgba(14,17,19,.9) 0,rgba(14,17,19,.2) 55%,rgba(14,17,19,0) 75%)}}
 
 /* header */
 header{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;align-items:center;gap:20px;padding:16px clamp(16px,4vw,40px);background:linear-gradient(180deg,rgba(14,17,19,.85),rgba(14,17,19,0))}
@@ -76,15 +68,8 @@ nav a{text-decoration:none}nav a:hover{color:var(--ice)}
 .btn svg{width:18px;height:18px}
 :focus-visible{outline:2px solid var(--data);outline-offset:3px}
 
-/* progress */
-.rail{position:fixed;right:clamp(12px,2.4vw,30px);top:50%;transform:translateY(-50%);z-index:15;display:grid;gap:14px}
-.rail a{display:flex;align-items:center;justify-content:flex-end;gap:10px;text-decoration:none;color:var(--mute);font-size:13px}
-.rail a span{opacity:0;transform:translateX(6px);transition:.25s}
-.rail a i{width:8px;height:8px;border-radius:50%;border:1px solid var(--mute);transition:.25s}
-.rail a.on{color:var(--ice)}.rail a.on i{background:var(--lime);border-color:var(--lime);box-shadow:0 0 6px rgba(229,169,60,.5)}
-.rail a.on span,.rail a:hover span,.rail a:focus-visible span{opacity:1;transform:none}
+/* barra de progresso da rolagem */
 .bar{position:fixed;left:0;top:0;height:2px;z-index:25;background:var(--lime);width:0}
-@media(max-width:820px){.rail{display:none}}
 
 main{position:relative;z-index:2}
 .scrollcue{display:flex;align-items:center;gap:12px;color:var(--mute);font-size:14px}
@@ -116,12 +101,11 @@ footer .fxbtn{min-height:36px}
 .proof li:before{content:"";width:9px;height:5px;border-left:1.6px solid var(--lime);border-bottom:1.6px solid var(--lime);transform:translateY(-2px) rotate(-45deg)}
 @media(prefers-reduced-motion:reduce){.badge i{animation:none}}
 </style>
-<link rel="stylesheet" href="css/estacoes.css">
+<link rel="stylesheet" href="css/secoes.css">
+<link rel="stylesheet" href="css/fundo.css">
+<link rel="preload" href="img/cenas/entrada/poster.webp" as="image">
 </head>
 <body>
-<div class="backdrop"></div>
-<div id="gl" aria-hidden="true"></div>
-<div class="vignette"></div>
 <div class="bar" id="bar"></div>
 <p class="previa so-prototipo">Prévia: fotos, textos e depoimentos de exemplo</p>
 
@@ -132,11 +116,12 @@ footer .fxbtn{min-height:36px}
   <button class="menubtn" id="menubtn" type="button" aria-expanded="false" aria-controls="menu" aria-label="Abrir menu"><i></i><i></i><i></i></button>
 </header>
 
-<nav class="rail" id="rail" aria-label="Estações do laboratório"></nav>
 
 <main>
+<!-- ===== CAPÍTULO 1: ENTRADA (cena: telas de código) ===== -->
+<div class="capitulo" data-cena="entrada">
   <!-- ===== SEÇÃO: ENTRADA (k 0) ===== -->
-  <section class="stage fixa hero" id="inicio" data-k="0" data-zona="1">
+  <section class="stage hero" id="inicio" data-veu="claro">
     <div class="panel">
       <span class="badge"><i></i>Laboratório de tecnologia</span>
       <h1>Upgrade Lab, seu laboratório de tecnologia.</h1>
@@ -151,15 +136,22 @@ footer .fxbtn{min-height:36px}
         <a class="btn sec" href="#projetos">Ver projetos no ar</a>
       </div>
       <ul class="proof"><li>Feito sob medida</li><li>Sem pagar tudo de uma vez</li><li>Atendimento online, em qualquer cidade</li></ul>
-      <div class="scrollcue"><i></i>Role para entrar no laboratório</div>
+      <div class="scrollcue"><i></i>Role a página</div>
     </div>
   </section>
   <!-- ===== FIM: ENTRADA ===== -->
+</div>
+
+<!-- ===== CAPÍTULO 2: SITES (cena: o notebook com a Reforlar) ===== -->
+<div class="capitulo" data-cena="sites">
+  <section class="abertura" data-veu="claro">
+    <div class="abertura-texto"><span class="step">01 · Sites</span><h2>Seu negócio, no ar.</h2></div>
+  </section>
 
   <!-- ===== SEÇÃO: PRESENÇA (k 1) ===== -->
-  <section class="stage fixa" id="presenca" data-k="1" data-zona="1" data-passos="3">
+  <section class="stage" id="presenca" data-veu="escuro" data-passos="3">
     <div class="panel">
-      <span class="step">Zona 01 · Sites</span>
+      <span class="step">Sites · Presença</span>
       <h2>Quem procura o seu negócio precisa te achar.</h2>
       <p>Hoje, muita gente começa a busca no Google. Se o cliente procura a sua empresa e não encontra nada, ele segue para quem aparece. Só ter Instagram ajuda, mas sozinho não passa confiança.</p>
       <ol class="passos">
@@ -173,9 +165,9 @@ footer .fxbtn{min-height:36px}
   <!-- ===== FIM: PRESENÇA ===== -->
 
   <!-- ===== SEÇÃO: FORMATOS (k 2) ===== -->
-  <section class="stage fixa" id="formatos" data-k="2" data-zona="1">
+  <section class="stage" id="formatos" data-veu="escuro">
     <div class="panel largo">
-      <span class="step">Zona 01 · Sites</span>
+      <span class="step">Sites · Formatos</span>
       <h2>Qual site combina com o seu negócio?</h2>
       <p>São três formatos. Se ficar na dúvida, eu converso com você e escolhemos junto.</p>
       <div class="abas" role="tablist" aria-label="Formatos de site" hidden>
@@ -222,9 +214,9 @@ footer .fxbtn{min-height:36px}
   <!-- ===== FIM: FORMATOS ===== -->
 
   <!-- ===== SEÇÃO: MÉTODO (k 3) ===== -->
-  <section class="stage fixa" id="metodo" data-k="3" data-zona="1" data-passos="6">
+  <section class="stage" id="metodo" data-veu="escuro" data-passos="6">
     <div class="panel">
-      <span class="step">Zona 01 · Sites</span>
+      <span class="step">Sites · Método</span>
       <h2>Como o seu site sai do papel.</h2>
       <p>Seis etapas, e você acompanha todas. Nada vai para o ar sem o seu “pode publicar”.</p>
       <ol class="etapas">
@@ -240,12 +232,19 @@ footer .fxbtn{min-height:36px}
     </div>
   </section>
   <!-- ===== FIM: MÉTODO ===== -->
+</div>
+
+<!-- ===== CAPÍTULO 3: WHATSAPP (cena: o celular com a conversa) ===== -->
+<div class="capitulo" data-cena="whatsapp">
+  <section class="abertura" data-veu="claro">
+    <div class="abertura-texto"><span class="step">02 · WhatsApp e automação</span><h2>Seu WhatsApp trabalhando por você.</h2></div>
+  </section>
 
   <!-- ===== SEÇÃO: ATENDIMENTO 24H (k 4) ===== -->
-  <section class="stage fixa r" id="atendimento" data-k="4" data-zona="2" data-passos="6">
+  <section class="stage r" id="atendimento" data-veu="escuro" data-passos="6">
     <div class="panel largo atend">
       <div class="atend-texto">
-        <span class="step">Zona 02 · WhatsApp</span>
+        <span class="step">WhatsApp · Atendimento 24h</span>
         <h2>Seu WhatsApp responde na hora, até de madrugada.</h2>
         <p>Um atendente automático no seu WhatsApp. Ele responde o cliente em segundos, marca horário e tira as dúvidas de sempre. Quando a conversa pede uma pessoa, ele passa para você.</p>
         <ul class="svc"><li>Responde na hora, 24h</li><li>Marca horários</li><li>Tira dúvidas de preço, endereço e horário</li><li>Passa para uma pessoa quando precisa</li></ul>
@@ -276,9 +275,9 @@ footer .fxbtn{min-height:36px}
   <!-- ===== FIM: ATENDIMENTO 24H ===== -->
 
   <!-- ===== SEÇÃO: AUTOMAÇÃO (k 5) ===== -->
-  <section class="stage fixa r" id="automacao" data-k="5" data-zona="2">
+  <section class="stage r" id="automacao" data-veu="escuro">
     <div class="panel largo">
-      <span class="step">Zona 02 · Automação</span>
+      <span class="step">Automação</span>
       <h2>Você conta a dor. Eu entrego a cura.</h2>
       <p>Toda empresa tem uma tarefa que se repete e toma o dia de alguém. Eu estudo o seu caso e faço essa tarefa andar sozinha. O preço é por problema: cada um tem o seu orçamento.</p>
       <div class="seletor" id="antesdepois-grupo" hidden><button type="button" id="antesdepois" aria-pressed="false"><span>Antes</span><span>Depois</span></button></div>
@@ -299,11 +298,18 @@ footer .fxbtn{min-height:36px}
     </div>
   </section>
   <!-- ===== FIM: AUTOMAÇÃO ===== -->
+</div>
+
+<!-- ===== CAPÍTULO 4: NÚCLEO (cena: a cidade à noite) ===== -->
+<div class="capitulo" data-cena="nucleo">
+  <section class="abertura" data-veu="claro">
+    <div class="abertura-texto"><span class="step">03 · Como eu trabalho</span><h2>De qualquer cidade, direto comigo.</h2></div>
+  </section>
 
   <!-- ===== SEÇÃO: COMO CONTRATAR (k 6) ===== -->
-  <section class="stage" id="contratar" data-k="6" data-zona="3">
+  <section class="stage" id="contratar" data-veu="escuro">
     <div class="panel">
-      <span class="step">Zona 03 · Núcleo</span>
+      <span class="step">Como contratar</span>
       <h2>Dois jeitos de contratar, sem surpresa.</h2>
       <p>Site e atendimento 24h são assinatura. Automação é sob encomenda. Os valores são passados na conversa, sem compromisso.</p>
       <div class="planos">
@@ -330,14 +336,14 @@ footer .fxbtn{min-height:36px}
   <!-- ===== FIM: COMO CONTRATAR ===== -->
 
   <!-- ===== SEÇÃO: PROJETOS (k 7) ===== -->
-  <section class="stage" id="projetos" data-k="7" data-zona="3">
+  <section class="stage" id="projetos" data-veu="escuro">
     <div class="panel">
-      <span class="step">Zona 03 · Núcleo</span>
+      <span class="step">Projetos</span>
       <h2>Projetos reais, no ar.</h2>
       <p>Abra, navegue e confira. É o mesmo cuidado que o seu site vai ter.</p>
       <div class="proj">
-        <article class="card" data-screen="1"><img src="img/laboratorio/reforlar.webp" width="1280" height="800" alt="Captura do site da Reforlar, empresa de reformas" loading="lazy"><div><h3>Reforlar <span class="selo cheio">No ar</span></h3><p>Site de uma página para uma empresa de reformas, com pedido de orçamento direto no WhatsApp.</p><a href="https://marlon99henrique.github.io/reforlar/" target="_blank" rel="noopener">Ver o site no ar →</a></div></article>
-        <article class="card" data-screen="0"><img src="img/laboratorio/upgrade-lab.webp" width="1280" height="800" alt="Captura do site da Upgrade Lab" loading="lazy"><div><h3>Upgrade Lab</h3><p>O site da própria Upgrade Lab. Este laboratório que você está vendo, e cada versão anterior guardada como protótipo.</p><a href="prototipos/" target="_blank" rel="noopener">Ver as versões →</a></div></article>
+        <article class="card" data-screen="1"><img src="img/projetos/reforlar.webp" width="1280" height="800" alt="Captura do site da Reforlar, empresa de reformas" loading="lazy"><div><h3>Reforlar <span class="selo cheio">No ar</span></h3><p>Site de uma página para uma empresa de reformas, com pedido de orçamento direto no WhatsApp.</p><a href="https://marlon99henrique.github.io/reforlar/" target="_blank" rel="noopener">Ver o site no ar →</a></div></article>
+        <article class="card" data-screen="0"><img src="img/projetos/upgrade-lab.webp" width="1280" height="800" alt="Captura do site da Upgrade Lab" loading="lazy"><div><h3>Upgrade Lab</h3><p>O site da própria Upgrade Lab. Este laboratório que você está vendo, e cada versão anterior guardada como protótipo.</p><a href="prototipos/" target="_blank" rel="noopener">Ver as versões →</a></div></article>
         <div class="card next" data-screen="2"><h3>O próximo pode ser o seu</h3><p>Novos projetos entram aqui assim que estiverem no ar.</p><a data-wa="quero que o meu negócio seja o próximo projeto." href="https://wa.me/5561981788041?text=Ol%C3%A1!%20Vi%20o%20site%20da%20Upgrade%20Lab%20e%20quero%20que%20o%20meu%20neg%C3%B3cio%20seja%20o%20pr%C3%B3ximo%20projeto." target="_blank" rel="noopener">Quero ser o próximo</a></div>
       </div>
     </div>
@@ -345,9 +351,9 @@ footer .fxbtn{min-height:36px}
   <!-- ===== FIM: PROJETOS ===== -->
 
   <!-- ===== SEÇÃO: QUEM ESTÁ POR TRÁS (k 8) ===== -->
-  <section class="stage" id="quem" data-k="8" data-zona="3">
+  <section class="stage" id="quem" data-veu="escuro">
     <div class="panel">
-      <span class="step">Zona 03 · Núcleo</span>
+      <span class="step">Quem está por trás</span>
       <h2>Quem está por trás</h2>
       <figure class="foto"><img src="img/foto.webp" width="640" height="760" alt="Foto de Marlon, fundador da Upgrade Lab" loading="lazy"><figcaption><strong>Marlon Henrique</strong> · Fundador da Upgrade Lab</figcaption></figure>
       <div class="bio">
@@ -364,9 +370,9 @@ footer .fxbtn{min-height:36px}
   <!-- ===== FIM: QUEM ESTÁ POR TRÁS ===== -->
 
   <!-- ===== SEÇÃO: DÚVIDAS (k 9) ===== -->
-  <section class="stage" id="duvidas" data-k="9" data-zona="3">
+  <section class="stage" id="duvidas" data-veu="escuro">
     <div class="panel">
-      <span class="step">Zona 03 · Núcleo</span>
+      <span class="step">Dúvidas</span>
       <h2>Perguntas frequentes</h2>
       <div class="faq">
         <details><summary>Quanto custa?</summary><p>Site e atendimento 24h são por assinatura: adesão + mensalidade. Automação tem orçamento por problema. Os valores são passados na conversa, sem compromisso, depois que eu entendo o que o seu negócio precisa. É só chamar no WhatsApp.</p></details>
@@ -383,9 +389,9 @@ footer .fxbtn{min-height:36px}
   <!-- ===== FIM: DÚVIDAS ===== -->
 
   <!-- ===== SEÇÃO: CONTATO (k 10) ===== -->
-  <section class="stage r contact" id="contato" data-k="10" data-zona="3">
+  <section class="stage r contact" id="contato" data-veu="escuro">
     <div class="panel">
-      <span class="step">Zona 03 · Núcleo</span>
+      <span class="step">Contato</span>
       <h2>Vamos fazer o próximo upgrade do seu negócio?</h2>
       <p>Conte rapidinho sobre a sua empresa. O formulário abre o WhatsApp com a mensagem já escrita, e você só aperta enviar. A conversa é sem compromisso.</p>
       <form id="form-contato" class="form" novalidate hidden>
@@ -409,21 +415,22 @@ footer .fxbtn{min-height:36px}
     </div>
   </section>
   <!-- ===== FIM: CONTATO ===== -->
+</div>
 </main>
-<footer><span>Upgrade Lab · Seu laboratório de tecnologia.</span><button class="fxbtn" id="fx" type="button" aria-live="polite">Efeitos: <b id="fxName">completos</b></button><span><a href="privacidade.html" target="_blank" rel="noopener">Política de privacidade</a> · <a href="termos.html" target="_blank" rel="noopener">Termos de uso</a></span><span class="previa so-prototipo">Prévia: fotos, textos e depoimentos de exemplo</span></footer>
+<footer><span>Upgrade Lab · Seu laboratório de tecnologia.</span><span class="creditos">Vídeos do fundo: Mixkit (licença livre).</span><button class="fxbtn" id="fx" type="button" aria-live="polite">Efeitos: <b id="fxName">completos</b></button><span><a href="privacidade.html" target="_blank" rel="noopener">Política de privacidade</a> · <a href="termos.html" target="_blank" rel="noopener">Termos de uso</a></span><span class="previa so-prototipo">Prévia: fotos, textos e depoimentos de exemplo</span></footer>
 
-<script src="js/vendor/gsap.min.js" defer></script>
-<script src="js/vendor/ScrollTrigger.min.js" defer></script>
 <script src="js/config.js" defer></script>
 <script src="js/whatsapp.js" defer></script>
-<script src="js/estacoes.js" defer></script>
+<script src="js/fundo.js" defer></script>
+<script src="js/cenas-dados.js" defer></script>
+<script src="js/fundo-cena.js" defer></script>
 <script>
 addEventListener('DOMContentLoaded',()=>{
 const $=id=>document.getElementById(id);
 const raiz=document.documentElement;
 {const mb=$('menubtn'),mn=$('menu');mb.onclick=()=>{const o=mn.classList.toggle('open');mb.setAttribute('aria-expanded',o);mb.setAttribute('aria-label',o?'Fechar menu':'Abrir menu')};mn.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{mn.classList.remove('open');mb.setAttribute('aria-expanded','false');mb.setAttribute('aria-label','Abrir menu')}))}
-/* Sem o motor das estações, a página fica como sem JS: tudo aberto. */
-if(!window.Estacoes||typeof CONFIG==='undefined'||typeof montarLinkWhatsApp!=='function'){raiz.classList.remove('js');return}
+/* Sem a configuração ou o WhatsApp, a página fica como sem JS: tudo aberto. */
+if(typeof CONFIG==='undefined'||typeof montarLinkWhatsApp!=='function'){raiz.classList.remove('js');return}
 raiz.dataset.modo=CONFIG.modo==='real'?'real':'prototipo';
 
 /* ---------- WhatsApp: todo a[data-wa] vira link com a mensagem pronta ---------- */
@@ -433,93 +440,43 @@ document.querySelectorAll('a[data-wa]').forEach(a=>a.href=montarLinkWhatsApp(NUM
 
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const mobile=matchMedia('(pointer:coarse)').matches||innerWidth<820;
-const secs=[...document.querySelectorAll('.stage')];
-const paineis=secs.map(s=>s.querySelector('.panel'));
-const passos=secs.map(s=>[...s.querySelectorAll('[data-passo]')]);
 /* modo real: a conversa de exemplo vira ilustração parada (todas as mensagens, sem passo a passo) */
 const chatParado=raiz.dataset.modo==='real';
-if(chatParado){const k=secs.indexOf($('atendimento'));passos[k].forEach(e=>e.classList.add('ativo'));passos[k]=[]}
 
-/* ---------- trilho lateral, agrupado por zona ---------- */
-const NAMES=['Entrada','Presença','Formatos','Método','Atendimento 24h','Automação','Como contratar','Projetos','Quem está por trás','Dúvidas','Contato'];
-const ZONAS=['01 Sites','02 WhatsApp','03 Núcleo'];
-$('rail').innerHTML=ZONAS.map((z,i)=>`<div class="grupo"><b>${z}</b>${secs.filter(s=>s.dataset.zona==i+1).map(s=>`<a href="#${s.id}"><span>${NAMES[+s.dataset.k]}</span><i></i></a>`).join('')}</div>`).join('');
-const railLinks=[...$('rail').querySelectorAll('a')];
-
-/* ---------- modo dos efeitos ---------- */
+/* ---------- modo dos efeitos (o fundo em vídeo) ---------- */
 const MODES={full:'completos',lite:'leves',off:'desligados'};
-let has3d=(()=>{try{const c=document.createElement('canvas');return !!(window.WebGLRenderingContext&&(c.getContext('webgl2')||c.getContext('webgl')))}catch(e){return false}})();
-let saved=null;try{saved=localStorage.getItem('ul-fx2')}catch(e){}
-/* 3D sempre ligado por padrão: celular e "reduzir movimento" ficam no modo leve, nunca desligado */
-let mode=saved&&MODES[saved]?saved:(!has3d?'off':(mobile||reduce)?'lite':'full');
-if(!has3d)mode='off';
-
-/* ---------- rolagem: P (0 a 10) vem das faixas de cada estação ---------- */
-let faixas=[],P=0,atrasos=[];
-/* no celular, o painel preso gruda pela borda de baixo (bottom) e pode ser mais alto que a tela: ele sobe junto com a
-   página até a borda de baixo aparecer e só então para. Os passos (conversa, etapas) só começam depois que ele parou (antes disso, nenhum passo aceso). */
-const atrasoDe=(s,pn)=>{const c=getComputedStyle(pn);if(c.position!=='sticky'||c.bottom==='auto')return 0;return Math.max(0,Math.round(parseFloat(getComputedStyle(s).paddingTop)+pn.offsetHeight+parseFloat(c.bottom)-innerHeight))};
-const layout=()=>{faixas=Estacoes.faixasDe(secs.map(s=>({topo:Math.round(s.getBoundingClientRect().top+scrollY),altura:s.offsetHeight})),innerHeight);atrasos=secs.map((s,k)=>atrasoDe(s,paineis[k]));window.__faixas=faixas.map(f=>({ini:f.ini,fim:f.fim}))};
-const ultimoUso=secs.map(()=>-1e9);
-const usar=k=>{ultimoUso[k]=performance.now();setTimeout(atualizar,4100)};
-const interagindo=k=>{const s=secs[k],f=document.activeElement;return (f&&f!==document.body&&s.contains(f))||performance.now()-ultimoUso[k]<4000||!!s.querySelector('details[open]')};
-/* sem câmera (efeitos desligados) ou com "reduzir movimento": tudo aceso, sem troca */
+let saved=null;try{saved=localStorage.getItem('ul-fundo')}catch(e){}
+let mode=saved&&MODES[saved]?saved:(reduce?'off':'full');
 const estatico=()=>reduce||mode==='off';
-const tudoAceso=()=>{paineis.forEach(p=>{p.classList.add('ativo');p.classList.remove('saiu')});passos.flat().forEach(e=>{e.classList.add('ativo');e.classList.remove('feito')})};
+
+/* ---------- painéis e aberturas surgem quando entram na tela ---------- */
+const surgem=[...document.querySelectorAll('.panel,.abertura-texto')];
+/* passos que acendem um a um: Presença, Método e a conversa do Atendimento */
+const grupos=[...document.querySelectorAll('.passos,.etapas,.chat')].map(el=>({el,itens:[...el.querySelectorAll('[data-passo]')],intervalo:el.classList.contains('chat')?900:480,feito:false}));
+const tudoAceso=()=>{surgem.forEach(e=>e.classList.add('ativo'));grupos.forEach(g=>{g.feito=true;g.itens.forEach(e=>e.classList.add('ativo'))})};
+const acender=g=>{if(g.feito)return;g.feito=true;g.itens.forEach((e,i)=>setTimeout(()=>{if(i>0){g.itens[i-1].classList.remove('ativo');g.itens[i-1].classList.add('feito')}e.classList.add('ativo');if(g.el.classList.contains('chat'))rolarChat(e)},i*g.intervalo))};
 /* a conversa rola dentro do celular para a mensagem nova ficar à vista */
-const rolarChat=m=>{const c=m.parentElement;if(!c.classList.contains('chat'))return;c.scrollTop=Math.max(0,m.offsetTop+m.offsetHeight-c.clientHeight+10)};
-const vistas=new Set();
-/* painel preso que rola por dentro: a borda de baixo esmaece enquanto ainda tem conteúdo para ver (.tem-mais) */
-const presos=paineis.filter(p=>p.parentElement.classList.contains('fixa'));
-const marcarMais=()=>presos.forEach(p=>p.classList.toggle('tem-mais',p.scrollHeight-p.clientHeight-p.scrollTop>8));
-presos.forEach(p=>p.addEventListener('scroll',marcarMais,{passive:true}));
-const atualizar=()=>{
- const y=scrollY;P=Estacoes.progressoDe(y,faixas);marcarMais();
- const max=raiz.scrollHeight-innerHeight;$('bar').style.width=(max>0?Math.min(100,y/max*100):0)+'%';
- const a=Math.round(P);railLinks.forEach((l,i)=>l.classList.toggle('on',i===a));
- if(estatico())return;
- secs.forEach((s,k)=>{
-  let ver=Estacoes.painelVisivel(P,k,interagindo(k));
-  /* as estações que rolam normal (6 a 10) entram uma vez e ficam */
-  if(!s.classList.contains('fixa')){if(ver)vistas.add(k);ver=vistas.has(k)}
-  const pn=paineis[k];
-  /* sempre as duas classes: a Entrada começa acesa pelo CSS e precisa ganhar .saiu ao ficar para trás */
-  pn.classList.toggle('ativo',ver);pn.classList.toggle('saiu',!ver);
-  const total=passos[k].length;
-  if(total){const f=faixas[k],d=atrasos[k]||0,ini=Math.min(f.fim,f.ini+d),atual=d&&y<ini?-1:Estacoes.passoAtivo(y,{ini,fim:f.fim},total);passos[k].forEach((e,i)=>{e.classList.toggle('ativo',i===atual);e.classList.toggle('feito',i<atual)});if(atual>=0)rolarChat(passos[k][atual])}
- });
-};
-const medir=()=>{layout();atualizar()};
-/* onde a pessoa está (estação e quanto já rolou dentro dela), para não perder o lugar quando a tela muda */
-/* guarda P e, se a câmera está parada numa estação, quanto já rolou dentro dela */
-let ancora={P:0,frac:0},largura=innerWidth;
-const lembrar=()=>{const k=Math.floor(P),f=faixas[k];if(!f)return;const len=f.fim-f.ini;ancora={P,frac:len>0?Math.min(1,Math.max(0,(scrollY-f.ini)/len)):0}};
-/* a rolagem que dá o mesmo P nas faixas atuais (inclusive no meio do caminho entre duas estações) */
-const rolagemDe=({P:p,frac})=>{const k=Math.floor(p),t=p-k,f=faixas[k];if(!f)return scrollY;if(t<1e-6||!faixas[k+1])return f.ini+frac*(f.fim-f.ini);return f.fim+t*(faixas[k+1].ini-f.fim)};
-const irPara=y=>scrollTo({top:y,behavior:'instant'});
-addEventListener('scroll',()=>{atualizar();lembrar()},{passive:true});
-/* tela girou ou mudou de tamanho: mede as faixas de novo e volta para a mesma estação */
-/* Tela girou ou mudou de largura: mede as faixas de novo e volta para o mesmo P.
-   Só a altura mudou (a barra de endereço do celular aparecendo ou sumindo): mede de novo, sem pular. */
-addEventListener('resize',()=>{const a=ancora,girou=innerWidth!==largura;largura=innerWidth;layout();if(girou){const y=rolagemDe(a);if(Math.abs(y-scrollY)>2)irPara(y)}atualizar()});
-/* entrou por um link com # (ex.: index.html#contato): o navegador às vezes ainda está rolando devagar;
-   depois de tudo carregado, vai direto para o topo da estação */
-addEventListener('load',()=>{layout();const alvo=location.hash&&document.getElementById(decodeURIComponent(location.hash.slice(1)));if(alvo&&alvo.classList.contains('stage')){const t=alvo.getBoundingClientRect().top;if(Math.abs(t)<innerHeight||scrollY<innerHeight)irPara(scrollY+t)}atualizar();lembrar()});
-if(document.fonts&&document.fonts.ready)document.fonts.ready.then(medir);
-document.addEventListener('focusin',atualizar);
-document.addEventListener('focusout',()=>setTimeout(atualizar,0));
-document.addEventListener('toggle',atualizar,true);
-if(window.gsap&&window.ScrollTrigger){gsap.registerPlugin(ScrollTrigger);ScrollTrigger.addEventListener('refresh',medir)}
+const rolarChat=m=>{const c=m.parentElement;c.scrollTop=Math.max(0,m.offsetTop+m.offsetHeight-c.clientHeight+10)};
+if(chatParado)grupos.filter(g=>g.el.classList.contains('chat')).forEach(g=>{g.feito=true;g.itens.forEach(e=>e.classList.add('ativo'))});
+if('IntersectionObserver' in window){
+ const ver=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;e.target.classList.add('ativo');ver.unobserve(e.target)}),{threshold:.12});
+ surgem.forEach(e=>ver.observe(e));
+ const verPassos=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const g=grupos.find(x=>x.el===e.target);if(g&&!estatico())acender(g);verPassos.unobserve(e.target)}),{threshold:.35});
+ grupos.forEach(g=>verPassos.observe(g.el));
+}else tudoAceso();
+
+/* ---------- barra de progresso da rolagem ---------- */
+const barra=()=>{const max=raiz.scrollHeight-innerHeight;$('bar').style.width=(max>0?Math.min(100,scrollY/max*100):0)+'%'};
+addEventListener('scroll',barra,{passive:true});barra();
 
 /* ---------- Formatos: abas (setas trocam o foco, Enter e Espaço escolhem) ---------- */
 const abas=[...document.querySelectorAll('[role=tab]')];
 const conteudo=document.querySelector('.abas-conteudo');
-const kFormatos=secs.indexOf($('formatos'));
 const escolherAba=(i)=>{
  abas.forEach((t,j)=>{const on=i===j;t.setAttribute('aria-selected',on);t.tabIndex=on?0:-1;$(t.getAttribute('aria-controls')).classList.toggle('ativo',on)});
  conteudo.classList.add('trocando');requestAnimationFrame(()=>requestAnimationFrame(()=>conteudo.classList.remove('trocando')));
 };
-abas.forEach((t,i)=>t.addEventListener('click',()=>{escolherAba(i);usar(kFormatos);if(window.__lab&&window.__lab.mostrarCaptura)window.__lab.mostrarCaptura(t.dataset.captura)}));
+abas.forEach((t,i)=>t.addEventListener('click',()=>escolherAba(i)));
 document.querySelector('[role=tablist]').addEventListener('keydown',e=>{
  const i=abas.indexOf(document.activeElement);if(i<0)return;
  const n={ArrowRight:i+1,ArrowLeft:i-1,Home:0,End:abas.length-1}[e.key];if(n===undefined)return;
@@ -535,7 +492,6 @@ ad.addEventListener('click',()=>{
  const depois=ad.getAttribute('aria-pressed')!=='true';
  ad.setAttribute('aria-pressed',depois);auto.dataset.lado=depois?'depois':'antes';
  casos.classList.add('trocando');requestAnimationFrame(()=>requestAnimationFrame(()=>casos.classList.remove('trocando')));
- usar(secs.indexOf(auto));
 });
 $('antesdepois-grupo').hidden=false;
 
@@ -559,16 +515,15 @@ form.addEventListener('submit',e=>{
 });
 form.hidden=false;
 
-/* ---------- laboratório 3D: js/laboratorio.js, carregado depois do texto ---------- */
-let lab=null;
-const carregar3d=()=>{if(lab||mode==='off')return;lab=import('./js/laboratorio.js').then(m=>{m.iniciar({P:()=>P,mobile,reduce,falhou:()=>{has3d=false;mode='off';applyMode()}});applyMode()}).catch(e=>{console.warn('3D não carregou',e);has3d=false;mode='off';applyMode()})};
-const applyMode=()=>{raiz.classList.toggle('fx-off',mode==='off');$('fxName').textContent=MODES[mode];if(window.__lab)window.__lab.setMode(mode);else carregar3d();if(estatico())tudoAceso();else atualizar()};
-$('fx').onclick=()=>{if(!has3d){mode='off';applyMode();$('fxName').textContent='indisponíveis neste aparelho';return}mode=mode==='full'?'lite':mode==='lite'?'off':'full';try{localStorage.setItem('ul-fx2',mode)}catch(e){}applyMode()};
+/* ---------- fundo em vídeo: js/fundo-cena.js desenha; aqui só o liga e troca o modo ---------- */
+const cena=window.Fundo&&window.Fundo.cena;
+const applyMode=()=>{raiz.classList.toggle('fx-off',mode==='off');$('fxName').textContent=MODES[mode];if(cena)cena.setModo(mode);if(estatico())tudoAceso()};
+$('fx').onclick=()=>{mode=mode==='full'?'lite':mode==='lite'?'off':'full';try{localStorage.setItem('ul-fundo',mode)}catch(e){}applyMode()};
+if(cena)cena.iniciar({modo:mode,celular:mobile,parado:reduce});
 
-layout();
 applyMode();
 /* tudo montado: o vigia do <head> deixa a classe js ficar */
-window.__estacoesOk=true;
+window.__paginaOk=true;
 });
 </script>
 </body>

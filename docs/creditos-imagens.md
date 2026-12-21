@@ -77,3 +77,27 @@ Os arquivos em `site/img/capturas/` são capturas de tela dos sites de exemplo
 (feitos pela Upgrade Lab), usados nos cartões de Serviços. As fotos que aparecem
 neles são as mesmas da tabela acima. As imagens `projeto-reforlar.webp` e
 `projeto-reforlar-celular.webp` são capturas do site da Reforlar.
+
+## Vídeos do fundo da página inicial (dez/2026)
+
+Os 4 fundos e a fumaça das trocas vêm da Mixkit, todos com a licença
+"Mixkit Stock Video Free License" (uso livre, inclusive comercial, sem
+precisar dar crédito). Mesmo assim o rodapé do site diz "Vídeos do fundo:
+Mixkit (licença livre)". Vídeos com a licença "Restricted" não servem.
+
+Os vídeos originais ficam em `arquivos/cenas/` (fora do Git). Os quadros
+gerados ficam em `site/img/cenas/<cena>/`. A lista oficial, com o trecho
+usado de cada vídeo, está em `scripts/cenas.json`: toda cena nova precisa
+de `fonte`, `licenca` e `credito` lá e de uma linha nesta tabela.
+
+| Cena (em `site/img/cenas/`) | O que mostra | Página do vídeo |
+|---|---|---|
+| `entrada/` | Notebook e quatro telas com código | https://mixkit.co/free-stock-video/a-laptop-and-four-screens-running-green-text-scripts-50749/ |
+| `sites/` | Mãos digitando num notebook de tela verde (na tela: o site da Reforlar) | https://mixkit.co/free-stock-video/hands-typing-on-a-laptop-with-a-green-screen-display-100321/ |
+| `whatsapp/` | Mão pegando um celular de tela verde (na tela: a conversa de exemplo) | https://mixkit.co/free-stock-video/a-hand-reaches-for-a-mobile-phone-featuring-a-green-100070/ |
+| `nucleo/` | Cidade à noite vista de cima | https://mixkit.co/free-stock-video/aerial-shot-of-a-city-at-night-42342/ |
+| `fumaca/` | Fumaça girando sobre fundo escuro (usada nas trocas) | https://mixkit.co/free-stock-video/a-trail-of-smoke-rapidly-twirls-over-a-dark-background-50951/ |
+
+As imagens postas dentro das telas são do próprio Marlon:
+`arquivos/telas/reforlar.png` (captura do site da Reforlar) e
+`arquivos/telas/conversa.png` (a conversa de exemplo do site).

@@ -45,3 +45,23 @@ Novo nesta lapidação, só como aviso: o esmaecido embaixo do painel que rola p
 - Montar a sala da zona 03 só quando a câmera chega perto (ou montar a cena em pedaços) deve levar o desempenho do celular para perto de 80 a 90. Mexe na cena inteira: precisa do "sim" do Marlon.
 - Tirar o GSAP e o ScrollTrigger da página inicial (120 KB que hoje só avisam o `refresh`). O teste `test_scripts_locais` lista os dois.
 - No celular, pôr a conversa do Atendimento antes do texto (mudança de direção de arte).
+
+---
+
+## Fundo em vídeo (2026-12-21)
+
+Lighthouse no modo celular, em http://127.0.0.1:8765/ (Chromium do Playwright).
+
+| | Velocidade | Acessibilidade | Boas práticas | SEO | Primeiro conteúdo | Bloqueio | Deslocamento |
+|---|---|---|---|---|---|---|---|
+| Antes da lapidação | 98 | 100 | 100 | 100 | 1,2 s | 150 ms | 0 |
+| Depois | 99 | 100 | 100 | 100 | 1,2 s | 130 ms | 0 |
+
+O que mudou:
+- Os quadros do fundo só começam a descer depois que a página carregou. Antes, eles disputavam a internet com o texto e as fontes.
+- O pôster da Entrada é pré-carregado no `<head>`: a primeira cena aparece antes dos quadros.
+- O site não carrega mais o GSAP nem o ScrollTrigger (a prova mostrou que não precisa).
+
+O que fica para depois:
+- A página baixa cerca de 3,8 MB no celular (quase tudo são quadros). Cada cena respeita o limite (1 MB no celular), mas a carga é de todas, uma depois da outra.
+- No notebook da cena de Sites sobra um fio verde na borda direita da tela em alguns quadros.
