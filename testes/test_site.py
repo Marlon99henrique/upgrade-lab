@@ -1284,6 +1284,26 @@ class TestFundoVideo(unittest.TestCase):
         for sid, rotulo in re.findall(r"^- `#(\w+)`: (.+)$", secao, re.M):
             self.assertIn(rotulo, _secao_html(self.html, sid), sid)
 
+    def test_fundo_cena_respeita_reduzir_movimento(self):
+        js = ler("js/fundo-cena.js")
+        self.assertIn("fundo-parado", js)
+        self.assertIn("parado", js)
+        # parado: nada de laço de desenho
+        self.assertRegex(js, r"if\s*\(\s*parado\s*\|\|\s*modo\s*===\s*'off'\s*\)")
+
+    def test_fundo_cena_sem_innerHTML(self):
+        self.assertNotIn("innerHTML", ler("js/fundo-cena.js"))
+
+    def test_mouse_so_no_ponteiro_fino(self):
+        self.assertIn("(pointer: fine)", ler("js/fundo-cena.js"))
+
+    def test_fundo_cena_usa_as_contas_do_fundo(self):
+        js = ler("js/fundo-cena.js")
+        for f in ("trocaEm", "capituloEm", "faixaDoCapitulo", "progressoNoCapitulo", "quadroMaisPerto",
+                  "ordemDeCarga", "zoomDaTroca", "pico"):
+            self.assertIn("F." + f, js, f)
+        self.assertIn("aria-hidden", js)
+
     def test_creditos_no_rodape(self):
         rodape = re.search(r"<footer\b.*?</footer>", self.html, re.S).group(0)
         self.assertIn("Mixkit", rodape)
