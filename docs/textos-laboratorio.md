@@ -385,3 +385,45 @@ Texto: Conte rapidinho sobre a sua empresa. O formulário abre o WhatsApp com a 
 | 2 · Formatos | Prumo, Talude e Ondalta (sites de demonstração, avisados na nota) | Nada: são demonstrações e ficam |
 
 Não há depoimentos nem números de resultado nesta versão. A Reforlar é projeto real e fica nos dois modos.
+
+---
+
+## Página que rola (2026-12-21)
+
+Autor: redator. Vale para a página nova, que rola normal, com o fundo em vídeo (desenho de 2026-12-20). Os textos das seções acima continuam iguais. Aqui só mudam o que era do 3D e as aberturas de cada capítulo.
+
+**Aberturas dos capítulos** (uma tela cheia, com o selo e um título grande por cima da cena):
+
+Capítulo: 1 · Entrada
+Selo: Laboratório de tecnologia
+Título de abertura: Upgrade Lab, seu laboratório de tecnologia.
+(É o h1 de sempre. A Entrada continua com o texto, as três portas e os botões.)
+
+Capítulo: 2 · Sites
+Selo: 01 · Sites
+Título de abertura: Seu negócio, no ar.
+
+Capítulo: 3 · WhatsApp
+Selo: 02 · WhatsApp e automação
+Título de abertura: Seu WhatsApp trabalhando por você.
+
+Capítulo: 4 · Núcleo
+Selo: 03 · Como eu trabalho
+Título de abertura: De qualquer cidade, direto comigo.
+
+**Rótulos pequenos em cima de cada título** (no lugar dos antigos, que citavam zonas):
+- `#inicio`: Laboratório de tecnologia
+- `#presenca`: Sites · Presença
+- `#formatos`: Sites · Formatos
+- `#metodo`: Sites · Método
+- `#atendimento`: WhatsApp · Atendimento 24h
+- `#automacao`: Automação
+- `#contratar`: Como contratar
+- `#projetos`: Projetos
+- `#quem`: Quem está por trás
+- `#duvidas`: Dúvidas
+- `#contato`: Contato
+
+**Aviso de rolagem** (embaixo da Entrada): Role a página
+
+**Rodapé, créditos dos vídeos:** Vídeos do fundo: Mixkit (licença livre).

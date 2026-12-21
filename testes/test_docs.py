@@ -142,5 +142,31 @@ class TestCenas(unittest.TestCase):
         self.assertIn("Fundo em vídeo (2026-12-21)", ler_doc("direcao-de-arte.md"))
 
 
+class TestTextosCapitulos(unittest.TestCase):
+    """docs/textos-laboratorio.md, seção "Página que rola (2026-12-21)"."""
+
+    def setUp(self):
+        texto = ler_doc("textos-laboratorio.md")
+        marca = "## Página que rola (2026-12-21)"
+        self.assertIn(marca, texto)
+        self.secao = texto.split(marca, 1)[1]
+
+    def test_quatro_aberturas(self):
+        aberturas = re.findall(r"^Título de abertura: (.+)$", self.secao, re.M)
+        self.assertEqual(len(aberturas), 4)
+        for a in aberturas:
+            self.assertLessEqual(len(a.split()), 6, a)
+
+    def test_sem_laboratorio_3d(self):
+        for termo in ("Role para entrar", "Zona", "estação"):
+            self.assertNotIn(termo, self.secao)
+
+    def test_rotulos_novos(self):
+        rotulos = re.findall(r"^- `#(\w+)`: (.+)$", self.secao, re.M)
+        self.assertEqual([r[0] for r in rotulos],
+                         ["inicio", "presenca", "formatos", "metodo", "atendimento", "automacao",
+                          "contratar", "projetos", "quem", "duvidas", "contato"])
+
+
 if __name__ == "__main__":
     unittest.main()
