@@ -1,0 +1,34 @@
+/* =====================================================================
+   FUNDO EM VÍDEO (página inicial)
+   Uma tela (canvas) presa atrás da página desenha o quadro do vídeo que
+   combina com a rolagem. Quem desenha é o js/fundo-cena.js; as contas
+   ficam no js/fundo.js; os quadros, em img/cenas/ (gerados pelo
+   scripts/gerar_cenas.py).
+   O próprio js/fundo-cena.js cria o .fundo (sem JavaScript ele nem existe).
+   Camadas, de baixo para cima: pôster, cena, névoa, clarão, fumaça, véu.
+   Sem JavaScript, com "reduzir movimento" ou com os efeitos desligados,
+   cada capítulo mostra a sua imagem parada (o pôster) e o script põe
+   hidden no .fundo.
+   ===================================================================== */
+
+.fundo{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none;background:#0E1113}
+.fundo canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.fundo .poster{position:absolute;inset:0;background:var(--poster-atual,none) center/cover no-repeat;transition:background-image .4s}
+#fumaca{mix-blend-mode:screen}
+html.js #fumaca,html.js .nevoa,html.js .clarao{opacity:0}
+.nevoa{position:absolute;inset:-10%;background:radial-gradient(60% 55% at 50% 50%,rgba(214,196,168,.95),rgba(120,104,84,.85) 55%,rgba(30,26,22,.9))}
+.clarao{position:absolute;inset:0;mix-blend-mode:screen;background:radial-gradient(70% 60% at 50% 50%,#E5A93C,rgba(229,169,60,.55) 45%,rgba(229,169,60,0) 80%)}
+.veu{position:absolute;inset:0;opacity:.55;transition:opacity .6s ease;background:linear-gradient(90deg,rgba(14,17,19,.92) 0%,rgba(14,17,19,.55) 55%,rgba(14,17,19,.3) 100%)}
+.veu:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(14,17,19,.7),transparent 22%,transparent 70%,rgba(14,17,19,.85))}
+.veu[data-veu="claro"]{opacity:.35}
+.veu[data-veu="escuro"]{opacity:.85}
+@media(max-width:820px){.veu{background:linear-gradient(0deg,rgba(14,17,19,.92) 0,rgba(14,17,19,.5) 60%,rgba(14,17,19,.35) 100%)}}
+
+/* capítulo: só um grupo de seções; o fundo é a cena dele */
+.capitulo{position:relative}
+
+/* ---------- sem JS, efeitos desligados ou "reduzir movimento": o pôster de cada capítulo, parado ---------- */
+html:not(.js) .capitulo,.fundo-parado .capitulo,.fx-off .capitulo{background:#0E1113 var(--poster) center/cover no-repeat fixed}
+html:not(.js) .capitulo:before,.fundo-parado .capitulo:before,.fx-off .capitulo:before{content:"";position:absolute;inset:0;background:rgba(14,17,19,.74);pointer-events:none}
+/* no celular o "fixed" do fundo não funciona bem: a imagem rola junto */
+@media(max-width:820px){html:not(.js) .capitulo,.fundo-parado .capitulo,.fx-off .capitulo{background-attachment:scroll}}
