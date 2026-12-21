@@ -1263,11 +1263,15 @@ class TestFundoVideo(unittest.TestCase):
         self.assertLess(self.html.index('src="js/fundo-cena.js"'), self.html.index(_script_do_laboratorio(self.html)))
 
     def test_poster_de_cada_capitulo_existe(self):
-        posters = re.findall(r"--poster:url\(([^)]+)\)", self.html)
-        self.assertEqual(len(posters), 4)
-        for ref in posters:
-            # o url() da variável é lido a partir de css/fundo.css (onde o var() é usado)
-            self.assertTrue(ref.startswith("../img/cenas/"), ref)
+        # declarado no próprio css/fundo.css: url() relativa à folha de estilo
+        # em todos os navegadores (no style="" do HTML, cada navegador lê diferente)
+        self.assertNotIn("--poster:", self.html)
+        css = (SITE / "css" / "fundo.css").read_text(encoding="utf-8")
+        achados = dict(re.findall(
+            r'\.capitulo\[data-cena="?(\w+)"?\]\{--poster:url\(([^)]+)\)\}', css))
+        self.assertEqual(sorted(achados), ["entrada", "nucleo", "sites", "whatsapp"])
+        for nome, ref in achados.items():
+            self.assertEqual(ref, f"../img/cenas/{nome}/poster.webp")
             self.assertTrue((SITE / "css" / ref).resolve().is_file(), ref)
 
     def test_sem_js_mostra_o_poster(self):

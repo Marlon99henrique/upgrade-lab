@@ -28,6 +28,10 @@ html.js #fumaca,html.js .nevoa,html.js .clarao{opacity:0}
 .capitulo{position:relative}
 
 /* ---------- sem JS, efeitos desligados ou "reduzir movimento": o pôster de cada capítulo, parado ---------- */
+.capitulo[data-cena="entrada"]{--poster:url(../img/cenas/entrada/poster.webp)}
+.capitulo[data-cena="sites"]{--poster:url(../img/cenas/sites/poster.webp)}
+.capitulo[data-cena="whatsapp"]{--poster:url(../img/cenas/whatsapp/poster.webp)}
+.capitulo[data-cena="nucleo"]{--poster:url(../img/cenas/nucleo/poster.webp)}
 html:not(.js) .capitulo,.fundo-parado .capitulo,.fx-off .capitulo{background:#0E1113 var(--poster) center/cover no-repeat fixed}
 html:not(.js) .capitulo:before,.fundo-parado .capitulo:before,.fx-off .capitulo:before{content:"";position:absolute;inset:0;background:rgba(14,17,19,.74);pointer-events:none}
 /* no celular o "fixed" do fundo não funciona bem: a imagem rola junto */
