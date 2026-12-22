@@ -61,7 +61,8 @@
 
 
   /* Agente de IA: a conversa acontece "ao vivo". O cliente manda a mensagem, o agente aparece
-     digitando e responde. Repete depois de uma pausa, só enquanto estiver na tela.
+     digitando e responde. Toca uma vez e a conversa fica completa na tela; só recomeça
+     quando o visitante sai da aba Atendimento e volta.
      Com "reduzir movimento" ou sem JavaScript, a conversa fica inteira e parada. */
   function conversaAoVivo() {
     var ia = document.querySelector('.sv-zap--ia');
@@ -72,7 +73,7 @@
     var msgs = Array.prototype.slice.call(conversa.querySelectorAll('.sv-msg'));
     if (!msgs.length) return;
     var statusOriginal = status ? status.textContent : '';
-    var naTela = false, rodando = false, timer = null;
+    var rodando = false, jaTocou = false, podeRepetir = false, timer = null;
 
     function esconderTudo() {
       msgs.forEach(function (m) { m.hidden = true; m.classList.remove('sv-msg--nova'); });
@@ -89,12 +90,12 @@
 
     function passo(i) {
       if (i >= msgs.length) {
-        timer = setTimeout(function () { rodando = false; if (naTela) comecar(); }, 7000);
+        rodando = false;
         return;
       }
       var m = msgs[i];
       if (m.classList.contains('sv-msg--cli')) {
-        timer = setTimeout(function () { mostrar(m); passo(i + 1); }, i === 0 ? 600 : 1300);
+        timer = setTimeout(function () { mostrar(m); passo(i + 1); }, i === 0 ? 250 : 1300);
       } else {
         timer = setTimeout(function () {
           conversa.appendChild(digitando);
@@ -112,12 +113,19 @@
     function comecar() {
       if (rodando) return;
       rodando = true;
+      jaTocou = true;
+      podeRepetir = false;
       esconderTudo();
       passo(0);
     }
     new IntersectionObserver(function (entradas) {
-      naTela = entradas[0].isIntersecting;
-      if (naTela) comecar();
+      var e = entradas[0];
+      if (!e.isIntersecting) {
+        // a aba foi trocada (o celular sumiu da página): na volta, a conversa recomeça
+        if (ia.offsetParent === null) podeRepetir = true;
+        return;
+      }
+      if (!jaTocou || podeRepetir) comecar();
     }, { threshold: 0.4 }).observe(ia);
   }
 

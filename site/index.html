@@ -238,6 +238,11 @@ a:hover { color: var(--cor-azul-royal); }
 .sv-abas[hidden] { display: none; }
 /* as abas descem junto com a leitura (ficam presas logo abaixo do cabeçalho) */
 .sv-com-abas .sv-abas { position: sticky; top: calc(var(--altura-cabecalho, 72px) + 10px); z-index: 20; background: rgba(24, 28, 32, 0.97); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); box-shadow: 0 12px 30px -12px rgba(0, 0, 0, 0.7); }
+@media (min-width: 900px) {
+  /* no computador: faixa fina de ponta a ponta, colada no cabeçalho (parece a segunda linha do menu) */
+  .sv-com-abas .sv-abas { top: var(--altura-cabecalho, 72px); width: auto; max-width: none; padding: 6px 0; border: 0; border-bottom: 1px solid var(--cor-borda); border-radius: 0; background: rgba(14, 17, 19, 0.97); box-shadow: 0 0 0 100vmax rgba(14, 17, 19, 0.97); clip-path: inset(0 -100vmax); }
+  .sv-com-abas .sv-abas button { min-height: 40px; padding: 8px 16px; }
+}
 .sv-abas button {
   display: inline-flex; align-items: center; gap: 10px; min-height: 46px; padding: 10px 18px;
   border: 1px solid transparent; border-radius: 10px; background: transparent; cursor: pointer;
@@ -334,7 +339,7 @@ a:hover { color: var(--cor-azul-royal); }
 /* demonstração: chatbot clicável x agente de IA */
 .sv-topo--so-texto { grid-template-columns: 1fr !important; }
 .sv-topo--so-texto .sv-topo__texto > p:last-child { max-width: 72ch; }
-.sv-demo { display: grid; gap: 24px; margin-top: var(--espaco-7, 48px); }
+.sv-demo { display: grid; gap: 24px; margin-top: 32px; }
 @media (min-width: 900px) { .sv-demo { grid-template-columns: 1fr 1fr; gap: 32px; } }
 .sv-zap { display: flex; flex-direction: column; margin: 0; border: 1px solid var(--cor-borda); border-radius: 20px; overflow: hidden; background: #0B141A; }
 .sv-zap--ia { border-color: rgba(229, 169, 60, 0.4); }
@@ -363,7 +368,7 @@ a:hover { color: var(--cor-azul-royal); }
 .sv-zap__menu button:focus-visible { outline: 2px solid var(--cor-azul); outline-offset: 2px; }
 .sem-js .sv-zap__menu button { cursor: default; }
 
-.sv-tipo .sv-zap { margin: 20px 0 22px; height: 460px; }
+.sv-tipo .sv-zap { margin: 16px 0 18px; height: 400px; }
 .sv-tipo .sv-zap__conversa { flex: 1; height: auto; min-height: 0; }
 @media (max-width: 639px) { .sv-tipo .sv-zap { height: 420px; } }
 .sv-tipo__frase { margin: -6px 0 0; color: var(--cor-off-white); font-weight: 500; }
@@ -383,6 +388,13 @@ a:hover { color: var(--cor-azul-royal); }
 .sv-zap__menu button:disabled b { color: #8696A0; }
 .sv-zap__menu .sv-zap__recomecar { grid-column: 1 / -1; justify-content: center; color: var(--cor-azul); border-style: dashed; }
 @media (prefers-reduced-motion: reduce) { .sv-zap__dica span { animation: none; } }
+
+@media (min-width: 900px) {
+  .sv-tipo { padding: 22px 24px 24px; }
+  .sv-tipo .sv-lista { grid-template-columns: 1fr 1fr; gap: 8px 18px; }
+  .sv-tipo .sv-lista li { font-size: 0.875rem; line-height: 1.4; }
+  .sv-tipo__indicado { margin-bottom: 14px; font-size: 0.9375rem; }
+}
 
 /* automação: esteira (uma tarefa por vez, os 3 passos acendem em sequência) */
 .sv-tarefas { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
