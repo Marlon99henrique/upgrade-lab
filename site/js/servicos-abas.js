@@ -141,12 +141,23 @@
     }
   }
 
-  /* Projetos: os sites rolando recomeçam do topo quando aparecem na tela. */
+  /* Projetos: o site do computador recomeça do topo e o vídeo do celular toca
+     quando aparecem na tela. Com "reduzir movimento", o vídeo fica parado. */
   function rolarAoVer() {
     if (!('IntersectionObserver' in window)) return;
     Array.prototype.forEach.call(document.querySelectorAll('[data-rolar]'), function (bloco) {
       var imgs = bloco.querySelectorAll('.projeto__rola');
+      var videos = bloco.querySelectorAll('video');
+      var semMovimento = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       new IntersectionObserver(function (entradas) {
+        // o vídeo do celular toca do começo ao aparecer e pausa ao sair da tela
+        Array.prototype.forEach.call(videos, function (v) {
+          if (!entradas[0].isIntersecting) { v.pause(); return; }
+          if (semMovimento) return;
+          try { v.currentTime = 0; } catch (e) { /* ainda sem dados */ }
+          var tocando = v.play();
+          if (tocando && tocando.catch) tocando.catch(function () {});
+        });
         if (!entradas[0].isIntersecting) return;
         Array.prototype.forEach.call(imgs, function (img) {
           img.style.animation = 'none';

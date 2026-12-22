@@ -466,7 +466,8 @@ a:hover { color: var(--cor-azul-royal); }
 
 /* projetos: o site da Reforlar descendo no computador e no celular (mesmo movimento da vitrine dos Sites) */
 .projeto__janela { display: block; position: relative; aspect-ratio: 16 / 10; overflow: hidden; container-type: size; background: #15110F; }
-.projeto__janela--celular { aspect-ratio: 300 / 612; border-radius: 17px; }
+.projeto__janela--celular { aspect-ratio: 360 / 780; border-radius: 17px; }
+.projeto__video { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; }
 .projeto__celular { display: block; overflow: hidden; }
 .projeto__rola { display: block; width: 100%; height: auto; animation: sv-rolar var(--dur, 30s) linear infinite; }
 .projeto__palco:hover .projeto__rola { animation-play-state: paused; }
@@ -1014,7 +1015,7 @@ a:hover { color: var(--cor-azul-royal); }
                 <div class="navegador__barra" aria-hidden="true"><span class="navegador__bolinhas"><i></i><i></i><i></i></span><span class="navegador__endereco">marlon99henrique.github.io/reforlar</span></div>
                 <span class="projeto__janela"><img class="projeto__rola" style="--dur:32s" src="img/projeto-reforlar-inteiro.webp" width="720" height="4164" alt="O site da Reforlar descendo da primeira tela, com o título Casa nova, sem mudar de casa, até o formulário de orçamento" loading="lazy" decoding="async"></span>
               </figure>
-              <span class="projeto__celular" aria-hidden="true"><span class="projeto__janela projeto__janela--celular"><img class="projeto__rola" style="--dur:40s" src="img/projeto-reforlar-celular-inteiro.webp" width="320" height="6857" alt="" loading="lazy" decoding="async"></span></span>
+              <span class="projeto__celular" aria-hidden="true"><span class="projeto__janela projeto__janela--celular"><video class="projeto__video" muted loop playsinline preload="none" width="360" height="780" poster="img/projeto-reforlar-celular-poster.webp"><source src="img/projeto-reforlar-celular.mp4" type="video/mp4"></video></span></span>
             </div>
             <div class="projeto__corpo">
               <h3>Site da Reforlar</h3>
