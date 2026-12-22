@@ -1342,9 +1342,25 @@ class TestPaginaInicial(unittest.TestCase):
         self.assertNotIn('content="noindex"', self.html)
         self.assertTrue(_meta(self.p, "property", "og:image").startswith(BASE))
 
+    def test_servicos_em_abas(self):
+        # as 3 soluções, uma por vez; sem JS as abas ficam escondidas e os painéis empilhados
+        self.assertIn('class="sv-abas" role="tablist"', self.html)
+        self.assertIn('aria-label="Escolha a solução" hidden>', self.html)
+        for i in ("sites", "atendimento", "automacao"):
+            self.assertIn(f'id="{i}" role="tabpanel"', self.html, i)
+            self.assertIn(f'aria-controls="{i}"', self.html, i)
+        self.assertNotIn('role="tabpanel" hidden', self.html)
+        for exemplo in ("prumo", "talude", "ondalta"):
+            self.assertIn(f"img/capturas/{exemplo}.webp", self.html, exemplo)
+        self.assertEqual(self.html.count('class="sv-auto"'), 8)
+        self.assertIn('<script src="js/servicos-abas.js" defer></script>', self.html)
+        js = (SITE / "js" / "servicos-abas.js").read_text(encoding="utf-8")
+        self.assertIn("prefers-reduced-motion", js)
+        self.assertNotIn("innerHTML", js)
+
     def test_tres_servicos(self):
         texto = self.p.texto_limpo
-        for termo in ("Sites", "Atendimento 24h no WhatsApp", "Chatbot:", "Agente de IA:", "Automação",
+        for termo in ("Sites", "Atendimento 24h no WhatsApp", "Chatbot", "Agente de IA", "Automação",
                       "adesão + mensalidade", "orçamento por problema"):
             self.assertIn(termo, texto, termo)
         for chave in ("servicos", "atendimento", "automacao", "valores", "contato"):
