@@ -21,6 +21,7 @@ site/                        ← o site. SÓ ESTA PASTA vai para a internet.
   js/whatsapp.js             ← monta os links do WhatsApp
   js/main.js                 ← menu, botão flutuante, formulário
   js/movimento.js            ← as animações (montagem do topo, rolagem, vitrine 3D)
+  js/telas-foco.js           ← no topo, a tela sob o mouse cresce e vem para a frente
   js/vendor/                 ← bibliotecas de animação (GSAP e Lenis), guardadas aqui
   exemplos/                  ← os três sites de exemplo (cada um na sua pasta)
   img/  fonts/               ← imagens e as letras (Space Grotesk e Inter)

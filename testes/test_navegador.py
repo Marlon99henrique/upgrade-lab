@@ -147,6 +147,41 @@ class TestNavegador(unittest.TestCase):
             pag.wait_for_timeout(700)
             self.assertLessEqual(pag.evaluate("document.documentElement.scrollWidth"), 320, pagina)
 
+    # Um ponto de cada tela que aparece com as três paradas (fração da tela)
+    PONTOS = {"computador": (0.5, 0.12), "navegador": (0.7, 0.5), "celular": (0.5, 0.5)}
+
+    def ponto(self, pag, tela):
+        q = pag.locator(".tela--" + tela).bounding_box()
+        fx, fy = self.PONTOS[tela]
+        return q["x"] + q["width"] * fx, q["y"] + q["height"] * fy
+
+    def em_foco(self, pag):
+        return pag.evaluate("[...document.querySelectorAll('.tela--foco')].map(t => t.dataset.exemplo + ' ' + getComputedStyle(t).scale)")
+
+    def test_tela_do_topo_cresce_com_o_mouse(self):
+        nomes = {"computador": "arquitetura", "navegador": "catalogo", "celular": "atendimento"}
+        for rotulo, opcoes, tamanho in (("normal", PC, "1.06"), ("parado", dict(PC, reduced_motion="reduce"), "none")):
+            pag = self.abrir("", **opcoes)
+            pag.wait_for_timeout(ESPERA)
+            pontos = {t: self.ponto(pag, t) for t in nomes}
+            # sem sair das telas entre uma e outra: a Talude na frente não prende o mouse
+            for tela in ("computador", "celular", "navegador", "computador"):
+                pag.mouse.move(*pontos[tela])
+                pag.wait_for_timeout(600)
+                self.assertEqual(self.em_foco(pag), [f"{nomes[tela]} {tamanho}"], (rotulo, tela))
+                self.assertLessEqual(pag.evaluate("document.documentElement.scrollWidth"), 1366)
+            pag.mouse.move(200, 300)
+            pag.wait_for_timeout(300)
+            self.assertEqual(self.em_foco(pag), [], rotulo)
+            self.assertEqual(pag.erros, [])
+
+    def test_tela_do_topo_nao_muda_no_toque(self):
+        pag = self.abrir("", **CELULAR)
+        pag.wait_for_timeout(ESPERA)
+        pag.touchscreen.tap(*self.ponto(pag, "celular"))
+        pag.wait_for_timeout(500)
+        self.assertEqual(self.em_foco(pag), [])
+
 
 def contraste(a, b):
     def brilho(cor):

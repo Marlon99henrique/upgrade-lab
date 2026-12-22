@@ -94,8 +94,7 @@
 .inicio .tela--celular { transform: none; }
 /* celular maior que no desenho original: a letra da conversa fica legível */
 .inicio .telas { --cel-x: 12%; --cel-l: 27%; --cel-y: 30%; }
-/* o celular não flutua nem sobe ao passar o mouse: parado, o texto fica nítido */
-.inicio .tela--celular, .inicio .tela--celular:hover { translate: none; }
+/* o celular não flutua: parado, o texto fica nítido */
 .inicio .tela--celular .tela__corpo { transform: none !important; }
 .zap { -webkit-font-smoothing: antialiased; text-rendering: geometricPrecision; }
 /* conversa sendo escrita (js/topo-conversa.js); sem JS ou com "reduzir movimento", aparece inteira */
@@ -1245,6 +1244,7 @@ p.sv-msg { color: #E9EDEF; } /* mais forte que .secao--escura p, que deixava a l
   <script src="js/movimento.js" defer></script>
   <!-- Topo: a conversa do WhatsApp se escreve no celular e depois a Talude rola no computador -->
   <script src="js/topo-conversa.js" defer></script>
+  <script src="js/telas-foco.js" defer></script>
   <script src="js/servicos-abas.js" defer></script>
   <script src="js/sv-demo.js" defer></script>
 </body>
