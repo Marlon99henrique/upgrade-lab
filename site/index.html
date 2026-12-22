@@ -296,7 +296,6 @@ a:hover { color: var(--cor-azul-royal); }
 .sv-com-vitrine .sv-banner[hidden] { display: none; }
 @media (min-width: 900px) { .sv-banner { grid-template-columns: 1.35fr 1fr; gap: 44px; padding: 24px 40px 24px 24px; } }
 .sv-banner__tela { display: block; border: 1px solid var(--cor-borda); border-radius: 12px; overflow: hidden; background: #0B0D0F; text-decoration: none; box-shadow: 0 30px 60px -30px rgba(0, 0, 0, 0.8); }
-.sv-banner__tela:focus-visible { outline: 2px solid var(--cor-azul); outline-offset: 3px; }
 .sv-banner__janela { display: block; position: relative; aspect-ratio: 16 / 10; overflow: hidden; container-type: size; }
 .sv-banner__site { display: block; width: 100%; height: auto; animation: sv-rolar var(--dur, 26s) ease-in-out infinite; }
 .sv-banner__tela:hover .sv-banner__site { animation-play-state: paused; }
@@ -718,10 +717,10 @@ a:hover { color: var(--cor-azul-royal); }
           <div class="sv-vitrine">
             <div class="sv-escolha" role="tablist" aria-label="Escolha o site de exemplo" hidden><button type="button" role="tab" id="esc-prumo" aria-controls="ex-prumo" aria-selected="true"><b>Prumo</b><span>Página única</span></button><button type="button" role="tab" id="esc-talude" aria-controls="ex-talude" aria-selected="false" tabindex="-1"><b>Talude</b><span>Institucional</span></button><button type="button" role="tab" id="esc-ondalta" aria-controls="ex-ondalta" aria-selected="false" tabindex="-1"><b>Ondalta</b><span>Catálogo</span></button></div>
             <article class="sv-banner" id="ex-prumo" role="tabpanel" aria-labelledby="esc-prumo">
-              <a class="sv-banner__tela" href="exemplos/servicos/" aria-label="Abrir o site de exemplo Prumo (página única)">
+              <div class="sv-banner__tela" aria-hidden="true">
                 <span class="sv-barra" aria-hidden="true"><i></i><i></i><i></i><b>Prumo · página única</b></span>
                 <span class="sv-banner__janela"><img class="sv-banner__site" style="--dur:26s" src="img/capturas/prumo-inteiro.webp" width="720" height="3926" alt="" loading="lazy" decoding="async"></span>
-              </a>
+              </div>
               <div class="sv-banner__texto">
                 <p class="sv-exemplo__fmt">Página única</p>
                 <h4>Prumo <small>Clínica de fisioterapia e pilates</small></h4>
@@ -734,10 +733,10 @@ a:hover { color: var(--cor-azul-royal); }
               </div>
             </article>
             <article class="sv-banner" id="ex-talude" role="tabpanel" aria-labelledby="esc-talude">
-              <a class="sv-banner__tela" href="exemplos/arquitetura/" aria-label="Abrir o site de exemplo Talude (institucional)">
+              <div class="sv-banner__tela" aria-hidden="true">
                 <span class="sv-barra" aria-hidden="true"><i></i><i></i><i></i><b>Talude · institucional</b></span>
                 <span class="sv-banner__janela"><img class="sv-banner__site" style="--dur:30s" src="img/capturas/talude-inteiro.webp" width="720" height="4679" alt="" loading="lazy" decoding="async"></span>
-              </a>
+              </div>
               <div class="sv-banner__texto">
                 <p class="sv-exemplo__fmt">Institucional</p>
                 <h4>Talude <small>Escritório de arquitetura</small></h4>
@@ -750,10 +749,10 @@ a:hover { color: var(--cor-azul-royal); }
               </div>
             </article>
             <article class="sv-banner" id="ex-ondalta" role="tabpanel" aria-labelledby="esc-ondalta">
-              <a class="sv-banner__tela" href="exemplos/catalogo/" aria-label="Abrir o site de exemplo Ondalta (catálogo)">
+              <div class="sv-banner__tela" aria-hidden="true">
                 <span class="sv-barra" aria-hidden="true"><i></i><i></i><i></i><b>Ondalta · catálogo</b></span>
                 <span class="sv-banner__janela"><img class="sv-banner__site" style="--dur:22s" src="img/capturas/ondalta-inteiro.webp" width="720" height="2916" alt="" loading="lazy" decoding="async"></span>
-              </a>
+              </div>
               <div class="sv-banner__texto">
                 <p class="sv-exemplo__fmt">Catálogo</p>
                 <h4>Ondalta <small>Loja de fones e acessórios</small></h4>
