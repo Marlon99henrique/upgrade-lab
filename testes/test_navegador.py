@@ -119,6 +119,18 @@ class TestNavegador(unittest.TestCase):
         self.assertEqual(pag.locator(".etapa-mini").count(), 0)
         self.assertEqual(pag.locator(".tela-montagem").count(), 1)
 
+    def test_ainda_nao_sei_desmarca_os_outros(self):
+        pag = self.abrir("", **dict(PC, reduced_motion="reduce"))
+        marcados = lambda: pag.evaluate(
+            "[...document.querySelectorAll('[name=servico]:checked')].map((c) => c.parentElement.innerText.trim())")
+        pag.click(".pilula:nth-child(1)")
+        pag.click(".pilula:nth-child(3)")
+        self.assertEqual(len(marcados()), 2)
+        pag.click(".pilula:nth-child(4)")
+        self.assertEqual(marcados(), ["Ainda não sei"])
+        pag.click(".pilula:nth-child(2)")
+        self.assertEqual(marcados(), ["Atendimento 24h"])
+
     def test_paginas_legais_dao_para_ler(self):
         for pagina in ("privacidade.html", "termos.html"):
             pag = self.abrir(pagina, **PC)

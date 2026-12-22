@@ -252,7 +252,8 @@ class TestTodasAsPaginas(unittest.TestCase):
         self.assertNotIn("R$", texto)
         for exigido in ("sites profissionais, atendimento 24h no WhatsApp e automação sob encomenda",
                         "adesão + mensalidade", "um orçamento para cada problema e sem mensalidade",
-                        "Na assinatura, o primeiro contrato é de 12 meses"):
+                        "Na assinatura, o primeiro contrato é de 12 meses",
+                        "O domínio fica no nome do cliente desde o começo."):
             self.assertIn(exigido, texto, exigido)
 
     def test_mesmas_cores_nas_3_paginas(self):
@@ -1444,6 +1445,13 @@ class TestPaginaInicial(unittest.TestCase):
         self.assertNotIn("../", self.html)
         # os rascunhos continuam guardados, mas sem link para o cliente
         self.assertNotIn('href="prototipos/"', self.html)
+
+    def test_faixa_em_calibracao(self):
+        faixa = re.search(r'<aside class="calibracao".*?</aside>', self.html, re.S).group(0)
+        self.assertEqual(re.findall(r"<li>(.*?)</li>", faixa),
+                         ["Aplicativos de gestão", "Aplicativos de venda", "Análise de dados"])
+        self.assertIn("Ainda não estão à venda.", faixa)
+        self.assertNotIn("<a ", faixa)
 
     def test_duvidas(self):
         perguntas = re.findall(r"<summary>(.*?)</summary>", self.html)

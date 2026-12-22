@@ -123,6 +123,15 @@ function iniciarFormulario() {
     });
   });
 
+  // "Ainda não sei" não combina com os outros serviços: marcar um desmarca o outro.
+  form.addEventListener('change', (evento) => {
+    const caixa = evento.target;
+    if (caixa.name !== 'servico' || !caixa.checked) return;
+    form.querySelectorAll('input[name="servico"]').forEach((outra) => {
+      if (outra.hasAttribute('data-nao-sei') !== caixa.hasAttribute('data-nao-sei')) outra.checked = false;
+    });
+  });
+
   form.addEventListener('submit', (evento) => {
     evento.preventDefault();
     const dados = {

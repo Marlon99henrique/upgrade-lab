@@ -327,6 +327,14 @@ p.sv-msg { color: #E9EDEF; } /* mais forte que .secao--escura p, que deixava a l
 .sv-tipo--ia .sv-tipo__frase { color: var(--cor-azul); }
 @media (min-width: 900px) { .sv-demo { align-items: stretch; } }
 
+/* faixa "em calibração": áreas futuras, no fim da seção Serviços */
+.calibracao { display: grid; gap: 10px; margin-top: var(--espaco-8); padding-top: var(--espaco-5); border-top: 1px solid var(--cor-borda); }
+#servicos .calibracao p { margin: 0; }
+#servicos .calibracao__titulo { font-size: 0.75rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--cor-azul); }
+.calibracao__areas { display: flex; flex-wrap: wrap; gap: 6px 28px; margin: 0; padding: 0; list-style: none; font-weight: 600; color: var(--cor-off-white); }
+.calibracao__nota { font-size: var(--fs-pequeno); }
+@media (min-width: 1024px) { .calibracao { grid-template-columns: auto 1fr; align-items: baseline; gap: 6px 40px; } .calibracao__nota { grid-column: 2; } }
+
 /* automação: como funciona + exemplos antes/depois */
 .sv-passos { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; counter-reset: passo; }
 .sv-passos li { position: relative; padding-left: 38px; color: var(--cor-cinza); line-height: 1.45; counter-increment: passo; }
@@ -944,6 +952,12 @@ p.sv-msg { color: #E9EDEF; } /* mais forte que .secao--escura p, que deixava a l
           <p class="sv-nota">Casos de exemplo, para mostrar o que dá para automatizar. A sua tarefa pode ser outra: é só contar.</p>
           <p class="sv-acao"><a class="botao" data-wa="automacao" href="https://wa.me/5561981788041?text=Ol%C3%A1!%20Vi%20o%20site%20da%20Upgrade%20Lab%20e%20quero%20uma%20automa%C3%A7%C3%A3o%20para%20a%20minha%20empresa." target="_blank" rel="noopener">Quero automatizar uma tarefa <svg class="botao__seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a></p>
         </div>
+        <!-- Áreas futuras: só informa, sem botão. Quando uma delas for vendida, tire daqui. -->
+        <aside class="calibracao" aria-labelledby="calibracao-titulo">
+          <p class="calibracao__titulo" id="calibracao-titulo">Em calibração no laboratório</p>
+          <ul class="calibracao__areas"><li>Aplicativos de gestão</li><li>Aplicativos de venda</li><li>Análise de dados</li></ul>
+          <p class="calibracao__nota">Ainda não estão à venda. Entram quando passarem nos nossos testes.</p>
+        </aside>
       </div>
     </section>
     <!-- ===== FIM: SERVICOS ===== -->
@@ -954,7 +968,7 @@ p.sv-msg { color: #E9EDEF; } /* mais forte que .secao--escura p, que deixava a l
            CONFIG.upgradeLab.mostrarPortfolio for false. Só trabalho real, no ar. NUNCA coloque números ou clientes inventados aqui. -->
       <div class="container">
         <div class="rotulo" data-entrada="subir"><span>03</span>No ar</div>
-        <h2 data-entrada="mascara">Projetos reais, no ar</h2>
+        <h2 data-entrada="mascara">Projeto real, no ar</h2>
         <p class="texto-destaque">Abra, navegue e confira. É o mesmo cuidado que o seu projeto vai ter.</p>
         <div class="vitrine">
           <article class="projeto projeto--destaque" data-entrada="subir" data-rolar>
@@ -1142,8 +1156,7 @@ p.sv-msg { color: #E9EDEF; } /* mais forte que .secao--escura p, que deixava a l
           <div class="contato__texto">
             <div class="rotulo" data-entrada="subir"><span>08</span>Contato</div>
             <h2 data-entrada="mascara">Vamos fazer o próximo upgrade do seu negócio?</h2>
-            <p class="texto-destaque">Conte rapidinho sobre a sua empresa. O formulário abre o WhatsApp com a mensagem já escrita, e você só aperta enviar.</p>
-            <p>A conversa é sem compromisso. Marque o que você precisa e nós cuidamos do resto.</p>
+            <p class="texto-destaque">Conte rapidinho sobre a sua empresa e marque o que você precisa. O formulário abre o WhatsApp com a mensagem já escrita: é só apertar enviar, sem compromisso.</p>
             <p class="contato__direto">Se preferir chamar direto no WhatsApp, <a class="contato__link" data-wa="contato" href="https://wa.me/5561981788041?text=Ol%C3%A1!%20Vi%20o%20site%20da%20Upgrade%20Lab%20e%20quero%20um%20or%C3%A7amento%20sem%20compromisso." target="_blank" rel="noopener">clique aqui</a>.</p>
           </div>
           <form class="formulario" id="form-contato" novalidate>
@@ -1163,7 +1176,7 @@ p.sv-msg { color: #E9EDEF; } /* mais forte que .secao--escura p, que deixava a l
                 <label class="pilula"><input type="checkbox" name="servico" value="um site"><span>Site</span></label>
                 <label class="pilula"><input type="checkbox" name="servico" value="atendimento 24h no WhatsApp"><span>Atendimento 24h</span></label>
                 <label class="pilula"><input type="checkbox" name="servico" value="automação de uma tarefa"><span>Automação</span></label>
-                <label class="pilula"><input type="checkbox" name="servico" value="o que é melhor para o meu negócio"><span>Ainda não sei</span></label>
+                <label class="pilula"><input type="checkbox" name="servico" value="o que é melhor para o meu negócio" data-nao-sei><span>Ainda não sei</span></label>
               </div>
             </fieldset>
             <div class="campo">
