@@ -464,17 +464,11 @@ a:hover { color: var(--cor-azul-royal); }
 .mini-chat .cli { justify-self: end; background: #005C4B; border-top-right-radius: 3px; }
 .mini-chat .bot { justify-self: start; background: #202C33; border-top-left-radius: 3px; }
 
-/* projetos: o site da Reforlar descendo no computador e no celular (mesmo movimento da vitrine dos Sites) */
+/* projetos: vídeos do site da Reforlar descendo, no computador e no celular (tocam ao aparecer: js/servicos-abas.js) */
 .projeto__janela { display: block; position: relative; aspect-ratio: 16 / 10; overflow: hidden; container-type: size; background: #15110F; }
 .projeto__janela--celular { aspect-ratio: 360 / 780; border-radius: 17px; }
 .projeto__video { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; }
 .projeto__celular { display: block; overflow: hidden; }
-.projeto__rola { display: block; width: 100%; height: auto; animation: sv-rolar var(--dur, 30s) linear infinite; }
-.projeto__palco:hover .projeto__rola { animation-play-state: paused; }
-@media (prefers-reduced-motion: reduce) {
-  .projeto__rola { animation: none; }
-  .projeto__janela { overflow-y: auto; }
-}
 
 /* projetos: o cartão "o próximo pode ser o seu" */
 .projeto-proximo { display: grid; gap: 20px; align-items: center; margin-top: 24px; padding: 28px; border: 1px solid rgba(229, 169, 60, 0.35); border-radius: 20px; background: linear-gradient(120deg, rgba(229, 169, 60, 0.1), transparent 55%), var(--cor-noite-clara); }
@@ -1013,7 +1007,7 @@ a:hover { color: var(--cor-azul-royal); }
             <div class="projeto__palco">
               <figure class="projeto__tela">
                 <div class="navegador__barra" aria-hidden="true"><span class="navegador__bolinhas"><i></i><i></i><i></i></span><span class="navegador__endereco">marlon99henrique.github.io/reforlar</span></div>
-                <span class="projeto__janela"><img class="projeto__rola" style="--dur:32s" src="img/projeto-reforlar-inteiro.webp" width="720" height="4164" alt="O site da Reforlar descendo da primeira tela, com o título Casa nova, sem mudar de casa, até o formulário de orçamento" loading="lazy" decoding="async"></span>
+                <span class="projeto__janela"><video class="projeto__video" muted loop playsinline preload="none" width="960" height="600" poster="img/projeto-reforlar-poster.webp" aria-label="Vídeo do site da Reforlar descendo da primeira tela, com o título Casa nova, sem mudar de casa, até o formulário de orçamento"><source src="img/projeto-reforlar.mp4" type="video/mp4"></video></span>
               </figure>
               <span class="projeto__celular" aria-hidden="true"><span class="projeto__janela projeto__janela--celular"><video class="projeto__video" muted loop playsinline preload="none" width="360" height="780" poster="img/projeto-reforlar-celular-poster.webp"><source src="img/projeto-reforlar-celular.mp4" type="video/mp4"></video></span></span>
             </div>
