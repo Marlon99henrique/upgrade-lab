@@ -560,7 +560,7 @@ p.sv-msg { color: #E9EDEF; } /* mais forte que .secao--escura p, que deixava a l
         </div>
 
         <!-- As três telas: sites de exemplo de verdade, em miniatura (css/telas.css).
-             Os dois sites são links; o celular é só enfeite, sem clique.
+             As três são só enfeite, sem clique (os exemplos abrem em Serviços).
              O que vai dentro de cada tela é aria-hidden.
              As camadas data-camada (rascunho, blocos, cores, conteudo) ficam
              empilhadas e o site pronto aparece por cima. A animação (Task 11)
@@ -576,7 +576,7 @@ p.sv-msg { color: #E9EDEF; } /* mais forte que .secao--escura p, que deixava a l
               <rect class="telas__linha-extra" x="1926" y="894" width="12" height="12"/>
             </svg>
 
-            <a class="tela tela--computador" data-exemplo="arquitetura" href="exemplos/arquitetura/" aria-label="Ver o site de exemplo de arquitetura">
+            <div class="tela tela--computador" data-exemplo="arquitetura" role="img" aria-label="Site de exemplo de um escritório de arquitetura">
               <div class="tela__corpo" aria-hidden="true">
                 <div class="tela__barra"><i></i><i></i><i></i></div>
                 <div class="tela__tela">
@@ -624,9 +624,9 @@ p.sv-msg { color: #E9EDEF; } /* mais forte que .secao--escura p, que deixava a l
                   </div>
                 </div>
               </div>
-            </a>
+            </div>
 
-            <a class="tela tela--navegador" data-exemplo="catalogo" href="exemplos/catalogo/" aria-label="Ver o site de exemplo de catálogo de produtos">
+            <div class="tela tela--navegador" data-exemplo="catalogo" role="img" aria-label="Site de exemplo de um catálogo de produtos">
               <div class="tela__corpo" aria-hidden="true">
                 <div class="tela__barra"><i></i><i></i><i></i><span class="tela__endereco">upgrade-lab/exemplos/catalogo</span></div>
                 <div class="tela__tela">
@@ -658,7 +658,7 @@ p.sv-msg { color: #E9EDEF; } /* mais forte que .secao--escura p, que deixava a l
                   </div>
                 </div>
               </div>
-            </a>
+            </div>
 
             <div class="tela tela--celular" data-parado data-exemplo="atendimento" role="img" aria-label="Conversa de exemplo: um atendente automático responde no WhatsApp e marca um horário">
               <div class="tela__corpo" aria-hidden="true">
