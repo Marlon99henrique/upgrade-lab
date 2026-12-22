@@ -229,6 +229,17 @@ a:hover { color: var(--cor-azul-royal); }
 #por-que .porque__solucao:hover span { transform: translateX(3px); }
 @media (prefers-reduced-motion: reduce) { #por-que .porque__solucao span { transition: none; } }
 
+/* barra de rolagem do site: fina, trilho obsidiana e alça âmbar */
+html { scrollbar-color: rgba(229, 169, 60, 0.75) #0E1113; scrollbar-width: thin; }
+.sv-zap__conversa, .sv-banner__janela, .projeto__janela { scrollbar-color: rgba(229, 169, 60, 0.6) transparent; scrollbar-width: thin; }
+/* Safari (não conhece scrollbar-color) */
+@supports not (scrollbar-color: auto) {
+  ::-webkit-scrollbar { width: 10px; height: 10px; }
+  ::-webkit-scrollbar-track { background: #0E1113; }
+  ::-webkit-scrollbar-thumb { background: rgba(229, 169, 60, 0.75); border: 2px solid #0E1113; border-radius: 999px; }
+  ::-webkit-scrollbar-thumb:hover { background: #E5A93C; }
+}
+
 /* serviços: as 3 soluções em abas (uma por vez). Sem JS, as abas somem e os 3 painéis ficam empilhados */
 .sv-abas {
   display: flex; flex-wrap: wrap; gap: 8px; margin: var(--espaco-6) 0 var(--espaco-5);
