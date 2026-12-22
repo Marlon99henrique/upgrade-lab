@@ -1445,6 +1445,12 @@ class TestPaginaInicial(unittest.TestCase):
         # os rascunhos continuam guardados, mas sem link para o cliente
         self.assertNotIn('href="prototipos/"', self.html)
 
+    def test_quem_faz(self):
+        texto = self.p.texto_limpo
+        for frase in ("Já estive do outro lado do balcão.", "Hoje estudo Ciência de Dados",
+                      "O objetivo é cuidar de toda a tecnologia da sua empresa, um upgrade de cada vez."):
+            self.assertIn(frase, texto, frase)
+
     def test_como_contratar_em_dois_cartoes(self):
         sec = self.html.split("SEÇÃO: ASSINATURA", 1)[1].split("FIM: ASSINATURA", 1)[0]
         self.assertEqual(sec.count('<article class="contratar__cartao'), 2)
