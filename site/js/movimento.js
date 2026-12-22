@@ -465,7 +465,8 @@ function criarLacos(caixa) {
       const tipo = (tela.className.match(/tela--(\w+)/) || [])[1];
       // Só o celular flutua: no computador e no navegador o sobe-e-desce
       // parecia uma rolagem que começa e volta (pedido do Marlon).
-      if (tipo !== 'celular' || !corpo || gsap.isTweening(corpo)) return;
+      // data-parado: a tela fica parada (o celular da conversa, para o texto ficar nítido).
+      if (tipo !== 'celular' || !corpo || tela.hasAttribute('data-parado') || gsap.isTweening(corpo)) return;
       lacos.push(gsap.to(corpo, {
         y: -6, ease: CURVAS.vaieVolta, duration: (ciclos[tipo] || 6) / 2,
         yoyo: true, repeat: -1,
