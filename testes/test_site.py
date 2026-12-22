@@ -1342,6 +1342,16 @@ class TestPaginaInicial(unittest.TestCase):
         self.assertNotIn('content="noindex"', self.html)
         self.assertTrue(_meta(self.p, "property", "og:image").startswith(BASE))
 
+    def test_ordem_nova_das_secoes(self):
+        # ordem combinada em 2026-12-22: Projetos sobe para depois de Serviços
+        ids = re.findall(r'<section\b[^>]*\bid="([\w-]+)"', self.html)
+        self.assertEqual(ids, ["inicio", "por-que", "servicos", "projetos", "como-funciona",
+                               "assinatura", "sobre", "perguntas", "contato"])
+        self.assertIn('class="projeto-proximo"', self.html)
+        # o formulário tem as pílulas dos serviços
+        self.assertEqual(self.html.count('name="servico"'), 4)
+        self.assertIn("input[name=\"servico\"]:checked", (SITE / "js" / "main.js").read_text(encoding="utf-8"))
+
     def test_demo_atendimento(self):
         # chatbot clicável x agente de IA com a conversa pronta (aba Atendimento 24h)
         self.assertIn('class="sv-demo"', self.html)

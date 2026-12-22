@@ -130,7 +130,16 @@ function iniciarFormulario() {
       negocio: form.elements.negocio.value,
       precisa: form.elements.precisa.value,
     };
-    const mensagem = montarMensagemFormulario(dados);
+    let mensagem = montarMensagemFormulario(dados);
+
+    // Serviços marcados nas pílulas (só na página inicial): entram no começo da mensagem.
+    const marcados = Array.from(form.querySelectorAll('input[name="servico"]:checked'))
+      .map((caixa) => caixa.value);
+    if (mensagem !== null && marcados.length) {
+      const servico = marcados.length === 1 ? marcados[0]
+        : `${marcados.slice(0, -1).join(', ')} e ${marcados[marcados.length - 1]}`;
+      mensagem = montarMensagemFormulario({ ...dados, servico });
+    }
 
     if (mensagem === null) {
       let primeiro = null;

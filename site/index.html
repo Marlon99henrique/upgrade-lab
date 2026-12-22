@@ -464,6 +464,26 @@ a:hover { color: var(--cor-azul-royal); }
 .mini-chat .cli { justify-self: end; background: #005C4B; border-top-right-radius: 3px; }
 .mini-chat .bot { justify-self: start; background: #202C33; border-top-left-radius: 3px; }
 
+/* projetos: o cartão "o próximo pode ser o seu" */
+.projeto-proximo { display: grid; gap: 20px; align-items: center; margin-top: 24px; padding: 28px; border: 1px solid rgba(229, 169, 60, 0.35); border-radius: 20px; background: linear-gradient(120deg, rgba(229, 169, 60, 0.1), transparent 55%), var(--cor-noite-clara); }
+@media (min-width: 900px) { .projeto-proximo { grid-template-columns: 1fr auto; padding: 32px 40px; } }
+.projeto-proximo__rotulo { margin: 0 0 6px; font-size: 0.75rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--cor-azul); }
+.projeto-proximo h3 { margin: 0 0 8px; color: var(--cor-off-white); font-size: clamp(1.4rem, 1.1rem + 1vw, 1.875rem); }
+.projeto-proximo p:last-child { margin: 0; color: var(--cor-cinza); max-width: 56ch; }
+
+/* contato: escolha do serviço em pílulas */
+.campo--servicos { margin: 0; padding: 0; border: 0; min-width: 0; }
+.campo--servicos legend { margin-bottom: 10px; padding: 0; font-weight: 600; }
+.pilulas { display: flex; flex-wrap: wrap; gap: 8px; }
+.pilula { position: relative; cursor: pointer; }
+.pilula input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.pilula span { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 8px 16px; border: 1px solid var(--cor-borda); border-radius: 999px; background: var(--cor-noite-clara); color: var(--cor-off-white); font-size: 0.9375rem; transition: border-color 160ms ease, background-color 160ms ease, color 160ms ease; }
+.pilula:hover span { border-color: rgba(229, 169, 60, 0.6); }
+.pilula input:checked + span { border-color: var(--cor-azul); background: var(--cor-azul); color: #0E1113; font-weight: 600; }
+.pilula input:checked + span::before { content: "✓"; }
+.pilula input:focus-visible + span { outline: 2px solid var(--cor-azul); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { .pilula span { transition: none; } }
+
 /* como funciona */
 .tela-montagem { box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.08), 0 50px 100px -40px rgba(0, 0, 0, 0.8), 0 30px 70px -40px rgba(229, 169, 60, 0.25); }
 .tm-selo { color: #0E1113; }
@@ -537,8 +557,8 @@ a:hover { color: var(--cor-azul-royal); }
         <ul>
           <li><a href="#inicio">Início</a></li>
           <li><a href="#servicos">Serviços</a></li>
-          <li><a href="#como-funciona">Como funciona</a></li>
           <li><a href="#projetos" data-depende="projetos">Projetos</a></li>
+          <li><a href="#como-funciona">Como funciona</a></li>
           <li><a href="#contato">Contato</a></li>
         </ul>
         <a class="botao botao--pequeno" href="#contato">Falar no WhatsApp</a>
@@ -968,37 +988,74 @@ a:hover { color: var(--cor-azul-royal); }
     </section>
     <!-- ===== FIM: SERVICOS ===== -->
 
+    <!-- ===== SEÇÃO: PROJETOS ===== -->
+    <section class="secao secao--escura" id="projetos">
+      <!-- Aparece por padrão (sem JS também). O main.js a esconde só se
+           CONFIG.upgradeLab.mostrarPortfolio for false. Só trabalho real, no ar. NUNCA coloque números ou clientes inventados aqui. -->
+      <div class="container">
+        <div class="rotulo" data-entrada="subir"><span>03</span>No ar</div>
+        <h2 data-entrada="mascara">Projetos reais, no ar</h2>
+        <p class="texto-destaque">Abra, navegue e confira. É o mesmo cuidado que o seu projeto vai ter.</p>
+        <div class="vitrine">
+          <article class="projeto projeto--destaque" data-entrada="subir">
+            <div class="projeto__palco">
+              <figure class="projeto__tela">
+                <div class="navegador__barra" aria-hidden="true"><span class="navegador__bolinhas"><i></i><i></i><i></i></span><span class="navegador__endereco">marlon99henrique.github.io/reforlar</span></div>
+                <img src="img/projeto-reforlar.webp" width="1280" height="800" style="--projeto-fundo: #15110F" alt="Página inicial do site da Reforlar, com o título Casa nova, sem mudar de casa sobre a foto de uma sala com sanca iluminada" loading="lazy">
+              </figure>
+              <img class="projeto__celular" src="img/projeto-reforlar-celular.webp" width="300" height="612" alt="" loading="lazy">
+            </div>
+            <div class="projeto__corpo">
+              <h3>Site da Reforlar</h3>
+              <p class="projeto__ramo">Reformas de casa: pintura, elétrica e gesso</p>
+              <p>Um site de uma página com visual próprio, demonstrações de cada serviço, o passo a passo da obra e um formulário que abre o WhatsApp com o pedido de orçamento pronto.</p>
+              <a class="link-secundario" href="https://marlon99henrique.github.io/reforlar/" target="_blank" rel="noopener">Ver o site no ar</a>
+            </div>
+          </article>
+          <aside class="projeto-proximo" data-entrada="subir">
+            <div>
+              <p class="projeto-proximo__rotulo">Em breve aqui</p>
+              <h3>O próximo pode ser o seu.</h3>
+              <p>Conte o que o seu negócio precisa. Montamos o projeto com você e ele entra nesta vitrine, no ar.</p>
+            </div>
+            <a class="botao" data-wa="contato" href="https://wa.me/5561981788041?text=Ol%C3%A1!%20Vi%20o%20site%20da%20Upgrade%20Lab%20e%20quero%20um%20or%C3%A7amento%20sem%20compromisso." target="_blank" rel="noopener">Quero o meu projeto <svg class="botao__seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+          </aside>
+        </div>
+      </div>
+    </section>
+    <!-- ===== FIM: PROJETOS ===== -->
+
         <!-- ===== SEÇÃO: COMO-FUNCIONA ===== -->
-    <section class="secao secao--escura" id="como-funciona">
+    <section class="secao secao--escura secao--noite" id="como-funciona">
       <div class="container">
         <svg class="linha-planta linha-planta--direita" viewBox="0 0 200 120" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path data-linha d="M200 20 H140 V100" fill="none" stroke="currentColor" stroke-width="1" vector-effect="non-scaling-stroke"/><rect x="137.5" y="97.5" width="5" height="5" fill="#E5A93C"/></svg>
-        <div class="rotulo" data-entrada="subir"><span>03</span>Método</div>
-        <h2 data-entrada="mascara">Como o seu site sai do papel</h2>
+        <div class="rotulo" data-entrada="subir"><span>04</span>Método</div>
+        <h2 data-entrada="mascara">Como o seu projeto sai do papel</h2>
         <div class="metodo">
           <ol class="etapas">
             <li data-etapa="1">
               <span class="etapas__numero" aria-hidden="true">01</span>
-              <div><h3>Diagnóstico</h3><p>Eu converso com você sobre o seu negócio, o seu público e o que o site precisa fazer. Você envia logotipo, textos, fotos e o que mais tiver.</p></div>
+              <div><h3>Diagnóstico</h3><p>Conversamos sobre o seu negócio, o seu público e o que você precisa resolver. Você envia logotipo, textos, fotos e o que mais tiver.</p></div>
             </li>
             <li data-etapa="2">
               <span class="etapas__numero" aria-hidden="true">02</span>
-              <div><h3>Versão beta</h3><p>Eu monto uma primeira versão para você abrir no celular e no computador e ver como está ficando.</p></div>
+              <div><h3>Versão beta</h3><p>Montamos uma primeira versão para você ver funcionando, no celular e no computador.</p></div>
             </li>
             <li data-etapa="3">
               <span class="etapas__numero" aria-hidden="true">03</span>
-              <div><h3>Testes</h3><p>Eu confiro em várias telas a velocidade, os links e o botão do WhatsApp, antes de você precisar pedir.</p></div>
+              <div><h3>Testes</h3><p>Conferimos em várias telas a velocidade, os links, os botões e as respostas, antes de você precisar pedir.</p></div>
             </li>
             <li data-etapa="4">
               <span class="etapas__numero" aria-hidden="true">04</span>
-              <div><h3>Aprovação</h3><p>Você olha, pede os ajustes, e eu só sigo quando você disser que está bom.</p></div>
+              <div><h3>Aprovação</h3><p>Você olha e pede os ajustes. Só seguimos quando você disser que está bom.</p></div>
             </li>
             <li data-etapa="5">
               <span class="etapas__numero" aria-hidden="true">05</span>
-              <div><h3>No ar</h3><p>O site é publicado e já pode receber clientes. Prazo: até 10 dias corridos depois que eu recebo todos os materiais (pode variar conforme o projeto).</p></div>
+              <div><h3>No ar</h3><p>Publicamos e já pode receber clientes. Um site fica pronto em até 10 dias corridos depois que recebemos todos os materiais (pode variar conforme o projeto).</p></div>
             </li>
             <li data-etapa="6">
               <span class="etapas__numero" aria-hidden="true">06</span>
-              <div><h3>Cuidado todo mês</h3><p>O site continua comigo: ajustes de texto e foto, pequenas melhorias e suporte técnico.</p></div>
+              <div><h3>Cuidado todo mês</h3><p>Na assinatura, seguimos cuidando: ajustes de conteúdo, pequenas melhorias e suporte técnico.</p></div>
             </li>
           </ol>
           <div class="tela-montagem" role="img" aria-label="O site de exemplo Prumo, de fisioterapia e pilates, pronto e no ar">
@@ -1027,17 +1084,17 @@ a:hover { color: var(--cor-azul-royal); }
     <!-- ===== FIM: COMO-FUNCIONA ===== -->
 
     <!-- ===== SEÇÃO: ASSINATURA ===== -->
-    <section class="secao secao--escura secao--noite" id="assinatura">
+    <section class="secao secao--escura" id="assinatura">
       <div class="container">
         <svg class="linha-planta linha-planta--esquerda" viewBox="0 0 200 120" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path data-linha d="M0 20 H60 V100" fill="none" stroke="currentColor" stroke-width="1" vector-effect="non-scaling-stroke"/><rect x="57.5" y="97.5" width="5" height="5" fill="#E5A93C"/></svg>
-        <div class="rotulo" data-entrada="subir"><span>04</span>Como contratar</div>
+        <div class="rotulo" data-entrada="subir"><span>05</span>Como contratar</div>
         <h2 data-entrada="mascara">Dois jeitos de contratar, sem surpresa</h2>
         <p class="texto-destaque assinatura__abertura">Site e atendimento 24h são assinatura. Automação é sob encomenda.</p>
-        <p>Na assinatura, você não paga um valor alto de uma vez: começa com a adesão e depois só a mensalidade fixa. Não é só hospedagem: o serviço é criado e continua sendo cuidado por mim.</p>
+        <p>Na assinatura, você não paga um valor alto de uma vez: começa com a adesão e depois só a mensalidade fixa. Não é só hospedagem: criamos o serviço e continuamos cuidando dele.</p>
         <ol class="passos">
             <li data-entrada="subir"><span class="passos__numero" aria-hidden="true">1</span><h3>Adesão</h3><p>Você começa com a adesão, sem pagar um valor alto de uma vez.</p></li>
             <li data-entrada="subir"><span class="passos__numero" aria-hidden="true">2</span><h3>No ar</h3><p>Com todos os materiais em mãos, o site fica pronto em até 10 dias corridos (pode variar conforme o projeto).</p></li>
-            <li data-entrada="subir"><span class="passos__numero" aria-hidden="true">3</span><h3>Cuidado todo mês</h3><p>Pagando a mensalidade fixa, fica tudo no ar e eu cuido de tudo.</p></li>
+            <li data-entrada="subir"><span class="passos__numero" aria-hidden="true">3</span><h3>Cuidado todo mês</h3><p>Com a mensalidade fixa, fica tudo no ar e nós cuidamos de tudo.</p></li>
             <li data-entrada="subir"><span class="passos__numero" aria-hidden="true">4</span><h3>Depois de 12 meses</h3><p>Segue mês a mês, sem nova fidelidade.</p></li>
         </ol>
         <div class="assinatura__duas">
@@ -1049,7 +1106,7 @@ a:hover { color: var(--cor-azul-royal); }
             <ul class="lista-visto">
               <li><svg class="icone-visto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg>O site no ar</li>
               <li><svg class="icone-visto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg>Domínio (o endereço do site)</li>
-              <li><svg class="icone-visto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg>Ajustes de texto e foto</li>
+              <li><svg class="icone-visto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg>Ajustes de conteúdo</li>
               <li><svg class="icone-visto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg>Pequenas melhorias</li>
               <li><svg class="icone-visto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg>Suporte técnico</li>
             </ul>
@@ -1058,7 +1115,7 @@ a:hover { color: var(--cor-azul-royal); }
             <span class="contratar__selo">Automação</span>
             <h3>Solução sob encomenda</h3>
             <p class="contratar__cobranca">orçamento por problema</p>
-            <p><strong>Você conta o problema.</strong> Eu estudo e digo quanto custa resolver.</p>
+            <p><strong>Você conta o problema.</strong> Nós estudamos e dizemos quanto custa resolver.</p>
             <p><strong>Um valor para cada problema.</strong> Sem mensalidade.</p>
             <p><strong>Sem surpresa.</strong> Você só fecha depois de ver o orçamento.</p>
           </div>
@@ -1070,34 +1127,6 @@ a:hover { color: var(--cor-azul-royal); }
     </section>
     <!-- ===== FIM: ASSINATURA ===== -->
 
-    <!-- ===== SEÇÃO: PROJETOS ===== -->
-    <section class="secao secao--escura" id="projetos">
-      <!-- Aparece por padrão (sem JS também). O main.js a esconde só se
-           CONFIG.upgradeLab.mostrarPortfolio for false. Só trabalho real, no ar. NUNCA coloque números ou clientes inventados aqui. -->
-      <div class="container">
-        <div class="rotulo" data-entrada="subir"><span>05</span>No ar</div>
-        <h2 data-entrada="mascara">Projetos reais, no ar</h2>
-        <p class="texto-destaque">Abra, navegue e confira. É o mesmo cuidado que o seu projeto vai ter.</p>
-        <div class="vitrine">
-          <article class="projeto projeto--destaque" data-entrada="subir">
-            <div class="projeto__palco">
-              <figure class="projeto__tela">
-                <div class="navegador__barra" aria-hidden="true"><span class="navegador__bolinhas"><i></i><i></i><i></i></span><span class="navegador__endereco">marlon99henrique.github.io/reforlar</span></div>
-                <img src="img/projeto-reforlar.webp" width="1280" height="800" style="--projeto-fundo: #15110F" alt="Página inicial do site da Reforlar, com o título Casa nova, sem mudar de casa sobre a foto de uma sala com sanca iluminada" loading="lazy">
-              </figure>
-              <img class="projeto__celular" src="img/projeto-reforlar-celular.webp" width="300" height="612" alt="" loading="lazy">
-            </div>
-            <div class="projeto__corpo">
-              <h3>Site da Reforlar</h3>
-              <p class="projeto__ramo">Reformas de casa: pintura, elétrica e gesso</p>
-              <p>Um site de uma página com visual próprio, demonstrações de cada serviço, o passo a passo da obra e um formulário que abre o WhatsApp com o pedido de orçamento pronto.</p>
-              <a class="link-secundario" href="https://marlon99henrique.github.io/reforlar/" target="_blank" rel="noopener">Ver o site no ar</a>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-    <!-- ===== FIM: PROJETOS ===== -->
 
     <!-- ===== SEÇÃO: SOBRE ===== -->
     <section class="secao secao--escura secao--noite" id="sobre">
@@ -1113,13 +1142,10 @@ a:hover { color: var(--cor-azul-royal); }
           <div class="sobre__texto">
             <div class="rotulo" data-entrada="subir"><span>06</span>Quem faz</div>
             <h2 data-entrada="mascara">Quem está por trás</h2>
-            <p class="sobre__lead">Sou Marlon Henrique. Antes de trabalhar com tecnologia, passei anos no varejo de celulares.</p>
-            <p>Comecei como funcionário, me tornei sócio e cheguei a montar minha própria loja. Conheço de perto a rotina de quem atende clientes, prepara orçamentos, controla estoque, negocia com fornecedores e fecha o caixa. Já estive do outro lado do balcão e sei como o excesso de tarefas pode consumir o tempo de quem empreende.</p>
-            <p>Minha relação com a tecnologia e a ciência começou antes mesmo da faculdade. Sempre tive afinidade com exatas e participei de um programa de <strong>iniciação científica júnior</strong> em um laboratório da <strong>Universidade Católica (UCB)</strong>. Foi ali que desenvolvi uma maneira de pensar que continua presente no meu trabalho: observar, investigar, experimentar e buscar soluções baseadas em resultados.</p>
-            <p>Em <strong>2016</strong>, entrei na faculdade de Análise e Desenvolvimento de Sistemas e, desde então, continuo estudando e explorando novas tecnologias. Atualmente, estudo Ciência de Dados, aprofundando meus conhecimentos em Python, automação, análise de dados e inteligência artificial.</p>
-            <p>Além disso, meu trabalho no iFood me proporciona contato frequente com diferentes estabelecimentos e empreendedores. Essa vivência reforça uma percepção: muitos negócios têm potencial para crescer, mas ainda perdem tempo com processos manuais, tarefas repetitivas e atendimentos que poderiam ser automatizados.</p>
-            <p>Foi dessa combinação de experiências que nasceu a Upgrade Lab: a união entre conhecimento tecnológico e compreensão das necessidades reais de uma empresa.</p>
-            <p>Meu objetivo é desenvolver soluções que simplifiquem processos, economizem tempo e ajudem negócios a evoluir. Sempre seguindo o mesmo princípio: entender, testar, validar e evoluir sempre.</p>
+            <p class="sobre__lead">Sou Marlon Henrique, fundador da Upgrade Lab. Antes da tecnologia, passei anos no varejo de celulares.</p>
+            <p>Comecei como funcionário, virei sócio e montei minha própria loja. Conheço a rotina de quem atende cliente, faz orçamento, controla estoque e fecha o caixa, e sei como as tarefas repetidas consomem o dia de quem empreende.</p>
+            <p>A tecnologia veio cedo: fiz <strong>iniciação científica júnior</strong> num laboratório da <strong>Universidade Católica (UCB)</strong> e, em <strong>2016</strong>, entrei na faculdade de Análise e Desenvolvimento de Sistemas. Hoje estudo Ciência de Dados, com foco em Python, automação, análise de dados e inteligência artificial. No iFood, convivo todo dia com negócios que poderiam crescer mais se perdessem menos tempo com processos manuais.</p>
+            <p>A Upgrade Lab nasceu dessa mistura: tecnologia a serviço da rotina real de uma empresa. O princípio é sempre o mesmo: entender, testar, validar e evoluir sempre.</p>
           </div>
         </div>
       </div>
@@ -1132,15 +1158,16 @@ a:hover { color: var(--cor-azul-royal); }
         <div class="rotulo" data-entrada="subir"><span>07</span>Dúvidas</div>
         <h2 data-entrada="mascara">Perguntas frequentes</h2>
         <div class="perguntas__lista" data-entrada="subir">
-          <details><summary>Quanto custa?</summary><p>Site e atendimento 24h são por assinatura: adesão + mensalidade. Automação tem orçamento por problema. Os valores são passados na conversa, sem compromisso, depois que eu entendo o que o seu negócio precisa. É só chamar no WhatsApp.</p></details>
+          <details><summary>Quanto custa?</summary><p>Site e atendimento 24h são por assinatura: adesão + mensalidade. Automação tem orçamento por problema. Os valores são passados na conversa, sem compromisso, depois que entendemos o que o seu negócio precisa. É só chamar no WhatsApp.</p></details>
           <details><summary>Qual a diferença entre chatbot e agente de IA?</summary><p>O chatbot responde com mensagens prontas as perguntas de sempre: é o jeito mais simples de começar. O agente de IA entende o que o cliente escreve, do jeito que ele escreve, e conversa de verdade. Nos dois, quando a conversa pede uma pessoa, ele passa para você.</p></details>
-          <details><summary>Quanto tempo leva para o site ficar pronto?</summary><p>Até 10 dias corridos, contados a partir do momento em que eu recebo todos os materiais: informações, imagens, textos e logotipo. O prazo pode variar conforme a complexidade do projeto ou se algum material atrasar.</p></details>
-          <details><summary>Preciso entender de tecnologia?</summary><p>Não. Você conta como o seu negócio funciona; a parte técnica fica comigo, e eu explico tudo em linguagem simples.</p></details>
-          <details><summary>Vocês atendem fora da minha cidade?</summary><p>Sim. O trabalho é todo online e a conversa é pelo WhatsApp, então eu atendo empresas de qualquer cidade.</p></details>
-          <details><summary>O que a mensalidade do site cobre?</summary><p>Não é só hospedagem. A mensalidade inclui o desenvolvimento do site, o site no ar, o domínio, ajustes de texto e foto, pequenas melhorias e suporte técnico. Eu cuido de tudo.</p></details>
-          <details><summary>E a automação, como cobra?</summary><p>A automação não é assinatura. Você conta o problema, eu estudo o caso e passo um orçamento por problema: um valor para resolver aquela tarefa. Você só fecha se o orçamento fizer sentido.</p></details>
+          <details><summary>Posso contratar só um serviço?</summary><p>Sim. Cada serviço é contratado separado: você começa pelo que precisa agora e acrescenta os outros quando fizer sentido.</p></details>
+          <details><summary>Quanto tempo leva para o site ficar pronto?</summary><p>Até 10 dias corridos, contados a partir do momento em que recebemos todos os materiais: informações, imagens, textos e logotipo. O prazo pode variar conforme a complexidade do projeto ou se algum material atrasar.</p></details>
+          <details><summary>Preciso entender de tecnologia?</summary><p>Não. Você conta como o seu negócio funciona; a parte técnica fica com a gente, e explicamos tudo em linguagem simples.</p></details>
+          <details><summary>Vocês atendem fora da minha cidade?</summary><p>Sim. O trabalho é todo online e a conversa é pelo WhatsApp, então atendemos empresas de qualquer cidade.</p></details>
+          <details><summary>O que a mensalidade do site cobre?</summary><p>Não é só hospedagem. A mensalidade inclui o desenvolvimento do site, o site no ar, o domínio, ajustes de conteúdo, pequenas melhorias e suporte técnico. Nós cuidamos de tudo.</p></details>
+          <details><summary>E a automação, como cobra?</summary><p>A automação não é assinatura. Você conta o problema, nós estudamos o caso e passamos um orçamento por problema: um valor para resolver aquela tarefa. Você só fecha se o orçamento fizer sentido.</p></details>
           <details><summary>Tem fidelidade?</summary><p>Na assinatura, o primeiro contrato é de <strong>12 meses</strong>. Depois, segue <strong>mês a mês</strong>, sem fidelidade. Se precisar cancelar antes, valem as condições de rescisão do contrato.</p></details>
-          <details><summary>Meus dados e os dos meus clientes ficam seguros?</summary><p>Sim. Eu uso os dados só para fazer o serviço combinado, não repasso para ninguém e sigo a LGPD. Os detalhes estão na <a href="privacidade.html">Política de Privacidade</a>.</p></details>
+          <details><summary>Meus dados e os dos meus clientes ficam seguros?</summary><p>Sim. Usamos os dados só para fazer o serviço combinado, não repassamos para ninguém e seguimos a LGPD. Os detalhes estão na <a href="privacidade.html">Política de Privacidade</a>.</p></details>
         </div>
       </div>
     </section>
@@ -1155,7 +1182,7 @@ a:hover { color: var(--cor-azul-royal); }
             <div class="rotulo" data-entrada="subir"><span>08</span>Contato</div>
             <h2 data-entrada="mascara">Vamos fazer o próximo upgrade do seu negócio?</h2>
             <p class="texto-destaque">Conte rapidinho sobre a sua empresa. O formulário abre o WhatsApp com a mensagem já escrita, e você só aperta enviar.</p>
-            <p>A conversa é sem compromisso. Site, atendimento 24h ou automação: é só dizer o que precisa.</p>
+            <p>A conversa é sem compromisso. Marque o que você precisa e nós cuidamos do resto.</p>
             <p class="contato__direto">Se preferir chamar direto no WhatsApp, <a class="contato__link" data-wa="contato" href="https://wa.me/5561981788041?text=Ol%C3%A1!%20Vi%20o%20site%20da%20Upgrade%20Lab%20e%20quero%20um%20or%C3%A7amento%20sem%20compromisso." target="_blank" rel="noopener">clique aqui</a>.</p>
           </div>
           <form class="formulario" id="form-contato" novalidate>
@@ -1169,9 +1196,18 @@ a:hover { color: var(--cor-azul-royal); }
               <input id="campo-negocio" name="negocio" type="text" autocomplete="organization" required aria-describedby="erro-negocio">
               <p class="form-erro" id="erro-negocio" aria-live="polite"></p>
             </div>
+            <fieldset class="campo campo--servicos">
+              <legend>Do que você precisa? <span class="campo__opcional">(pode marcar mais de um)</span></legend>
+              <div class="pilulas">
+                <label class="pilula"><input type="checkbox" name="servico" value="um site"><span>Site</span></label>
+                <label class="pilula"><input type="checkbox" name="servico" value="atendimento 24h no WhatsApp"><span>Atendimento 24h</span></label>
+                <label class="pilula"><input type="checkbox" name="servico" value="automação de uma tarefa"><span>Automação</span></label>
+                <label class="pilula"><input type="checkbox" name="servico" value="o que é melhor para o meu negócio"><span>Ainda não sei</span></label>
+              </div>
+            </fieldset>
             <div class="campo">
-              <label for="campo-precisa">O que você precisa? <span class="campo__opcional">(opcional)</span></label>
-              <textarea id="campo-precisa" name="precisa" rows="3" placeholder="Ex.: um site, atendimento 24h no WhatsApp ou automatizar uma tarefa"></textarea>
+              <label for="campo-precisa">Conte um pouco mais <span class="campo__opcional">(opcional)</span></label>
+              <textarea id="campo-precisa" name="precisa" rows="3" placeholder="Ex.: demoro para responder no WhatsApp à noite"></textarea>
             </div>
             <button class="botao" type="submit">Enviar pelo WhatsApp <svg class="botao__seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></button>
             <p class="formulario__nota">Nada fica guardado no site: o formulário só abre o WhatsApp.</p>
