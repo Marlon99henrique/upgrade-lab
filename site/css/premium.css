@@ -180,8 +180,8 @@ h2 { text-wrap: balance; }
   box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.16), 0 40px 80px -30px rgba(0, 0, 0, 0.9);
 }
 @media (hover: hover) and (pointer: fine) {
-  .inicio .tela:hover .tela__corpo,
-  .inicio .tela--celular:hover .tela__corpo {
+  .inicio a.tela:hover .tela__corpo,
+  .inicio a.tela--celular:hover .tela__corpo {
     box-shadow: 0 0 0 1px rgba(143, 168, 255, 0.35), 0 50px 100px -34px rgba(0, 0, 0, 0.9), 0 30px 70px -30px rgba(49, 94, 247, 0.65);
   }
 }

@@ -1446,6 +1446,11 @@ class TestPaginaInicial(unittest.TestCase):
         # os rascunhos continuam guardados, mas sem link para o cliente
         self.assertNotIn('href="prototipos/"', self.html)
 
+    def test_celular_do_topo_sem_clique(self):
+        # pedido do Marlon em 2026-12-22: o clique levava para Serviços e quebrava a imersão
+        self.assertIn('<div class="tela tela--celular"', self.html)
+        self.assertNotIn('<a class="tela tela--celular"', self.html)
+
     def test_faixa_em_calibracao(self):
         faixa = re.search(r'<aside class="calibracao".*?</aside>', self.html, re.S).group(0)
         self.assertEqual(re.findall(r"<li>(.*?)</li>", faixa),

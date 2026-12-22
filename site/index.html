@@ -146,8 +146,7 @@
 .inicio__vitrine::before { background: radial-gradient(closest-side, rgba(229, 169, 60, 0.22), transparent); }
 .inicio .tela__corpo { box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.09), 0 44px 90px -34px rgba(0, 0, 0, 0.85), 0 24px 60px -30px rgba(229, 169, 60, 0.18); }
 @media (hover: hover) and (pointer: fine) {
-  .inicio .tela:hover .tela__corpo,
-  .inicio .tela--celular:hover .tela__corpo { box-shadow: 0 0 0 1px rgba(229, 169, 60, 0.35), 0 50px 100px -34px rgba(0, 0, 0, 0.9), 0 30px 70px -30px rgba(229, 169, 60, 0.3); }
+  .inicio a.tela:hover .tela__corpo { box-shadow: 0 0 0 1px rgba(229, 169, 60, 0.35), 0 50px 100px -34px rgba(0, 0, 0, 0.9), 0 30px 70px -30px rgba(229, 169, 60, 0.3); }
 }
 .inicio .telas__linhas path { stroke: rgba(229, 169, 60, 0.24); }
 .inicio .diferenciais svg { color: var(--cor-azul); }
@@ -561,7 +560,8 @@ p.sv-msg { color: #E9EDEF; } /* mais forte que .secao--escura p, que deixava a l
         </div>
 
         <!-- As três telas: sites de exemplo de verdade, em miniatura (css/telas.css).
-             Cada tela é um link só; o que vai dentro é enfeite (aria-hidden).
+             Os dois sites são links; o celular é só enfeite, sem clique.
+             O que vai dentro de cada tela é aria-hidden.
              As camadas data-camada (rascunho, blocos, cores, conteudo) ficam
              empilhadas e o site pronto aparece por cima. A animação (Task 11)
              monta uma camada depois da outra. Sem JS, tudo aparece pronto. -->
@@ -660,7 +660,7 @@ p.sv-msg { color: #E9EDEF; } /* mais forte que .secao--escura p, que deixava a l
               </div>
             </a>
 
-            <a class="tela tela--celular" data-parado data-exemplo="atendimento" href="#atendimento" aria-label="Ver o atendimento 24h no WhatsApp">
+            <div class="tela tela--celular" data-parado data-exemplo="atendimento" role="img" aria-label="Conversa de exemplo: um atendente automático responde no WhatsApp e marca um horário">
               <div class="tela__corpo" aria-hidden="true">
                 <div class="tela__tela">
                   <div class="ms ms--zap">
@@ -694,7 +694,7 @@ p.sv-msg { color: #E9EDEF; } /* mais forte que .secao--escura p, que deixava a l
                   </div>
                 </div>
               </div>
-            </a>
+            </div>
           </div>
           <p class="telas__legenda">Modelos funcionais desenvolvidos no laboratório</p>
         </div>
