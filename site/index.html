@@ -259,7 +259,11 @@ a:hover { color: var(--cor-azul-royal); }
 .mini-auto p b { display: block; font-size: 0.6875rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--cor-off-white); }
 .mini-auto p.depois { border-color: rgba(229, 169, 60, 0.45); background: rgba(229, 169, 60, 0.06); color: var(--cor-off-white) !important; }
 .mini-auto p.depois b { color: var(--cor-azul); }
-.tipo__previa .mini-chat, .tipo__previa .mini-auto { aspect-ratio: 960 / 577; height: auto; }
+.tipo__previa .mini-chat, .tipo__previa .mini-auto { aspect-ratio: 960 / 577; height: auto; min-height: 0; overflow: hidden; }
+/* as três prévias com a mesma altura: o Antes/Depois fica mais compacto para caber */
+.tipo__previa .mini-auto { gap: 8px; padding: 12px 16px; }
+.tipo__previa .mini-auto p { padding: 7px 11px; line-height: 1.35; }
+@media (hover: hover) and (pointer: fine) { #servicos .tipo:hover { border-color: rgba(229, 169, 60, 0.3); } }
 
 /* como funciona */
 .tela-montagem { box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.08), 0 50px 100px -40px rgba(0, 0, 0, 0.8), 0 30px 70px -40px rgba(229, 169, 60, 0.25); }
@@ -552,8 +556,8 @@ a:hover { color: var(--cor-azul-royal); }
     <section class="secao secao--escura secao--noite" id="servicos">
       <div class="container">
         <div class="rotulo" data-entrada="subir"><span>02</span>Serviços</div>
-        <h2 data-entrada="mascara">Três serviços, cada um contratado separado</h2>
-        <p class="texto-destaque servicos__intro">Você escolhe só o que precisa agora. Se ficar na dúvida, eu converso com você e escolhemos junto.</p>
+        <h2 data-entrada="mascara">Três soluções. Você escolhe por onde começar.</h2>
+        <p class="texto-destaque servicos__intro">Você contrata só o que precisa agora e acrescenta o resto quando fizer sentido. Se ficar na dúvida, a gente conversa e escolhe junto.</p>
         <div class="servicos__grade">
           <article class="tipo cartao" id="sites" data-exemplo="servicos" data-entrada="subir">
             <div class="tipo__previa" aria-hidden="true"><span class="tipo__barra"><i></i><i></i><i></i><b>Prumo · site de exemplo</b></span><img src="img/capturas/prumo.webp" width="960" height="577" alt="" loading="lazy" decoding="async"></div>
@@ -578,8 +582,8 @@ a:hover { color: var(--cor-azul-royal); }
             <div class="tipo__previa" aria-hidden="true"><span class="tipo__barra"><i></i><i></i><i></i><b>Relatório do mês</b></span><div class="mini-auto"><p><b>Antes</b>Horas copiando vendas para uma planilha.</p><p class="depois"><b>Depois</b>O relatório se monta sozinho e chega no seu WhatsApp.</p></div></div>
             <div class="tipo__topo"><span class="tipo__num">03</span><span class="tipo__selo">Sob encomenda</span></div>
             <h3>Automação</h3>
-            <p class="tipo__para">Você conta a dor. Eu entrego a cura.</p>
-            <p>Toda empresa tem uma tarefa que se repete e toma o dia de alguém. Eu estudo o seu caso e faço essa tarefa andar sozinha.</p>
+            <p class="tipo__para">Você apresenta o problema. Nós encontramos a solução.</p>
+            <p>Toda empresa tem uma tarefa que se repete e toma o dia de alguém. Estudamos o seu caso e colocamos essa tarefa para rodar no automático.</p>
             <ul class="tipo__itens"><li>Pedidos do WhatsApp direto na planilha</li><li>Lembrete de horário enviado sozinho</li><li>Orçamento por problema, sem mensalidade</li></ul>
             <a class="tipo__link" data-wa="automacao" href="https://wa.me/5561981788041?text=Ol%C3%A1!%20Vi%20o%20site%20da%20Upgrade%20Lab%20e%20quero%20uma%20automa%C3%A7%C3%A3o%20para%20a%20minha%20empresa." target="_blank" rel="noopener">Contar a minha dor <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
           </article>
