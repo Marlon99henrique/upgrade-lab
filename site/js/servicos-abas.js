@@ -176,7 +176,18 @@
     });
   }
 
-  function tudo() { rolarAoVer(); iniciar(); grupo('.sv-vitrine', 'sv-com-vitrine'); grupo('.sv-esteira', 'sv-com-esteira'); }
+  /* Vitrine dos Sites: no celular, segurar o dedo na tela pausa o site que rola. */
+  function segurarParaPausar() {
+    Array.prototype.forEach.call(document.querySelectorAll('.sv-banner__tela'), function (tela) {
+      function solta() { tela.classList.remove('sv-segurando'); }
+      tela.addEventListener('touchstart', function () { tela.classList.add('sv-segurando'); }, { passive: true });
+      tela.addEventListener('touchend', solta);
+      tela.addEventListener('touchcancel', solta);
+      tela.addEventListener('contextmenu', function (e) { e.preventDefault(); });
+    });
+  }
+
+  function tudo() { segurarParaPausar(); rolarAoVer(); iniciar(); grupo('.sv-vitrine', 'sv-com-vitrine'); grupo('.sv-esteira', 'sv-com-esteira'); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', tudo);
   else tudo();
 })();
