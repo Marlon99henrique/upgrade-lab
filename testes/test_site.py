@@ -1455,8 +1455,10 @@ class TestPaginaInicial(unittest.TestCase):
 
     def test_duvidas(self):
         perguntas = re.findall(r"<summary>(.*?)</summary>", self.html)
-        self.assertEqual(len(perguntas), 10)
-        self.assertEqual(perguntas[:3], ["Quanto custa?", "Tem fidelidade?", "Se eu cancelar, o site é meu?"])
+        self.assertEqual(len(perguntas), 11)
+        self.assertEqual(perguntas[:3], ["Quanto custa?", "Pode ter custo extra de IA ou WhatsApp?", "Tem fidelidade?"])
+        # decidido em 2026-12-22: uso até um volume combinado; nada a mais sem o sim do cliente
+        self.assertIn("nada é cobrado a mais sem o seu sim.", self.p.texto_limpo)
         # decidido em 2026-12-22: domínio do cliente desde o começo; o site, depois de 12 meses
         self.assertIn("O domínio fica no seu nome desde o começo. Depois dos 12 meses, se você quiser sair, "
                       "leva também o site.", self.p.texto_limpo)
@@ -1470,6 +1472,9 @@ class TestPaginaInicial(unittest.TestCase):
     def test_como_contratar_em_dois_cartoes(self):
         sec = self.html.split("SEÇÃO: ASSINATURA", 1)[1].split("FIM: ASSINATURA", 1)[0]
         self.assertEqual(sec.count('<article class="contratar__cartao'), 2)
+        self.assertIn("A mensalidade do site cobre", sec)
+        self.assertIn("A mensalidade do atendimento cobre", sec)
+        self.assertIn("Uso do WhatsApp e da IA até o volume combinado", sec)
         self.assertNotIn('class="passos"', sec)
         # o contrato de 12 meses vale para site e atendimento (decidido em 2026-12-22)
         assinatura = sec.split("<article")[1]
