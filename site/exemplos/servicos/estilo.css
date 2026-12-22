@@ -1142,7 +1142,7 @@ h3 { font-size: var(--p-fs-h3); line-height: 1.05; }
 }
 .flutuante svg { width: 29px; height: 29px; }
 .flutuante:hover { transform: translateY(-3px); }
-/* sai de lado quando o painel do pedido, que tem o seu botão, está na tela */
+/* sai de lado enquanto o botão do topo ou o painel do pedido estão na tela */
 .flutuante[data-escondido] { transform: translateX(120px); }
 .aviso-exemplo {
   position: fixed;
