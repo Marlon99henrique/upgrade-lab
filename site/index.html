@@ -448,8 +448,18 @@ p.sv-msg { color: #E9EDEF; } /* mais forte que .secao--escura p, que deixava a l
 .tm-cuidado { color: #F3F4F6; }
 
 /* como contratar */
-.assinatura__regra { background: var(--cor-noite-clara); color: var(--cor-off-white); }
-.passos__numero { background: rgba(229, 169, 60, 0.12); color: var(--cor-azul); box-shadow: 0 0 0 5px rgba(229, 169, 60, 0.05); }
+#assinatura .assinatura__duas { margin-top: var(--espaco-7); gap: var(--espaco-5); }
+.contratar__cartao { padding: 26px 24px 28px; border: 1px solid var(--cor-borda); border-radius: 18px; background: var(--cor-noite-clara); }
+.contratar__cartao--assinatura { border-color: rgba(229, 169, 60, 0.4); background: linear-gradient(180deg, rgba(229, 169, 60, 0.07), transparent 60%), var(--cor-noite-clara); }
+@media (min-width: 900px) { .contratar__cartao { padding: 34px 36px 36px; } }
+#assinatura .contratar__cartao h3 { margin-bottom: 0; font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem); }
+.contratar__cartao .contratar__titulo { margin: var(--espaco-5) 0 var(--espaco-3); font-size: 0.75rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--cor-off-white); }
+.contratar__prazos { display: grid; gap: var(--espaco-4); margin: var(--espaco-5) 0 0; padding-top: var(--espaco-5); border-top: 1px solid var(--cor-borda); }
+.contratar__prazos dt { font-weight: 600; color: var(--cor-off-white); }
+.contratar__prazos dd { margin: 2px 0 0; color: var(--cor-cinza); }
+.contratar__prazos strong { color: var(--cor-off-white); }
+/* no computador, lista e prazos em duas colunas: os dois cartões ficam com altura parecida */
+@media (min-width: 1100px) { .contratar__cartao--assinatura .lista-visto, .contratar__prazos { grid-template-columns: 1fr 1fr; column-gap: var(--espaco-5); } }
 .contratar__selo {
   display: inline-block; margin-bottom: var(--espaco-3); padding: 4px 10px; border-radius: 999px;
   font-size: 0.6875rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase;
@@ -1037,40 +1047,42 @@ p.sv-msg { color: #E9EDEF; } /* mais forte que .secao--escura p, que deixava a l
         <svg class="linha-planta linha-planta--esquerda" viewBox="0 0 200 120" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path data-linha d="M0 20 H60 V100" fill="none" stroke="currentColor" stroke-width="1" vector-effect="non-scaling-stroke"/><rect x="57.5" y="97.5" width="5" height="5" fill="#E5A93C"/></svg>
         <div class="rotulo" data-entrada="subir"><span>05</span>Como contratar</div>
         <h2 data-entrada="mascara">Dois jeitos de contratar, sem surpresa</h2>
-        <p class="texto-destaque assinatura__abertura">Site e atendimento 24h são assinatura. Automação é sob encomenda.</p>
-        <p>Na assinatura, você não paga um valor alto de uma vez: começa com a adesão e depois só a mensalidade fixa. Não é só hospedagem: criamos o serviço e continuamos cuidando dele.</p>
-        <ol class="passos">
-            <li data-entrada="subir"><span class="passos__numero" aria-hidden="true">1</span><h3>Adesão</h3><p>Você começa com a adesão, sem pagar um valor alto de uma vez.</p></li>
-            <li data-entrada="subir"><span class="passos__numero" aria-hidden="true">2</span><h3>No ar</h3><p>Com todos os materiais em mãos, o site fica pronto em até 10 dias corridos (pode variar conforme o projeto).</p></li>
-            <li data-entrada="subir"><span class="passos__numero" aria-hidden="true">3</span><h3>Cuidado todo mês</h3><p>Com a mensalidade fixa, fica tudo no ar e nós cuidamos de tudo.</p></li>
-            <li data-entrada="subir"><span class="passos__numero" aria-hidden="true">4</span><h3>Depois de 12 meses</h3><p>Segue mês a mês, sem nova fidelidade.</p></li>
-        </ol>
+        <p class="texto-destaque">Você fica sabendo o valor antes de fechar, e a conversa é sem compromisso.</p>
         <div class="assinatura__duas">
-          <div class="assinatura__cobre" data-entrada="subir">
+          <article class="contratar__cartao contratar__cartao--assinatura" data-entrada="subir">
             <span class="contratar__selo">Sites e atendimento 24h</span>
             <h3>Assinatura</h3>
             <p class="contratar__cobranca">adesão + mensalidade</p>
-            <p>O que a mensalidade do site cobre:</p>
+            <p>Você não paga um valor alto de uma vez: começa com a adesão e depois paga só a mensalidade fixa.</p>
+            <p class="contratar__titulo">A mensalidade do site cobre</p>
             <ul class="lista-visto">
-              <li><svg class="icone-visto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg>O site no ar</li>
-              <li><svg class="icone-visto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg>Domínio (o endereço do site)</li>
-              <li><svg class="icone-visto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg>Ajustes de conteúdo</li>
-              <li><svg class="icone-visto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg>Pequenas melhorias</li>
-              <li><svg class="icone-visto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg>Suporte técnico</li>
+              <li><svg class="icone-visto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg><span>O site no ar</span></li>
+              <li><svg class="icone-visto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg><span>Domínio</span></li>
+              <li><svg class="icone-visto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg><span>Ajustes de conteúdo</span></li>
+              <li><svg class="icone-visto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg><span>Pequenas melhorias</span></li>
+              <li><svg class="icone-visto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg><span>Suporte técnico</span></li>
             </ul>
-          </div>
-          <div class="assinatura__vantagens" data-entrada="subir">
+            <dl class="contratar__prazos">
+              <div><dt>Prazo do site</dt><dd>Fica pronto em até 10 dias corridos depois que recebemos todos os materiais (pode variar conforme o projeto).</dd></div>
+              <div><dt>Contrato</dt><dd>O primeiro é de <strong>12 meses</strong>. Depois, segue <strong>mês a mês</strong>, sem fidelidade.</dd></div>
+            </dl>
+          </article>
+          <article class="contratar__cartao" data-entrada="subir">
             <span class="contratar__selo">Automação</span>
-            <h3>Solução sob encomenda</h3>
+            <h3>Sob encomenda</h3>
             <p class="contratar__cobranca">orçamento por problema</p>
-            <p><strong>Você conta o problema.</strong> Nós estudamos e dizemos quanto custa resolver.</p>
-            <p><strong>Um valor para cada problema.</strong> Sem mensalidade.</p>
-            <p><strong>Sem surpresa.</strong> Você só fecha depois de ver o orçamento.</p>
-          </div>
+            <p>Cada problema é diferente, então cada automação tem o seu próprio orçamento.</p>
+            <p class="contratar__titulo">Como funciona</p>
+            <ul class="lista-visto">
+              <li><svg class="icone-visto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg><span>Você conta a tarefa que toma o seu tempo</span></li>
+              <li><svg class="icone-visto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg><span>Estudamos o caso e passamos o orçamento</span></li>
+              <li><svg class="icone-visto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg><span>Você só fecha se fizer sentido</span></li>
+              <li><svg class="icone-visto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg><span>Um valor único, sem mensalidade</span></li>
+            </ul>
+          </article>
         </div>
-        <p class="assinatura__regra">Na assinatura, o primeiro contrato é de <strong>12 meses</strong>. Depois, segue <strong>mês a mês</strong>, sem fidelidade. Se precisar cancelar antes, valem as condições de rescisão do contrato.</p>
         <p class="assinatura__fecho"><a class="botao" data-wa="valores" href="https://wa.me/5561981788041?text=Ol%C3%A1!%20Vi%20o%20site%20da%20Upgrade%20Lab%20e%20quero%20saber%20os%20valores." target="_blank" rel="noopener">Quero saber os valores <svg class="botao__seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a></p>
-        <p class="assinatura__nota">Os valores são passados na conversa, sem compromisso.</p>
+        <p class="assinatura__nota">Se precisar cancelar a assinatura antes dos 12 meses, valem as condições de rescisão do contrato.</p>
       </div>
     </section>
     <!-- ===== FIM: ASSINATURA ===== -->

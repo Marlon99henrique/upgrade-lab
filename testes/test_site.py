@@ -1445,6 +1445,15 @@ class TestPaginaInicial(unittest.TestCase):
         # os rascunhos continuam guardados, mas sem link para o cliente
         self.assertNotIn('href="prototipos/"', self.html)
 
+    def test_como_contratar_em_dois_cartoes(self):
+        sec = self.html.split("SEÇÃO: ASSINATURA", 1)[1].split("FIM: ASSINATURA", 1)[0]
+        self.assertEqual(sec.count('<article class="contratar__cartao'), 2)
+        self.assertNotIn('class="passos"', sec)
+        # o contrato de 12 meses vale para site e atendimento (decidido em 2026-12-22)
+        assinatura = sec.split("<article")[1]
+        for termo in ("Sites e atendimento 24h", "adesão + mensalidade", "12 meses", "mês a mês", "rescisão"):
+            self.assertIn(termo, assinatura if termo != "rescisão" else sec, termo)
+
     def test_metodo_em_5_passos(self):
         sec = self.html.split("SEÇÃO: COMO-FUNCIONA", 1)[1].split("FIM: COMO-FUNCIONA", 1)[0]
         etapas = re.findall(r'<li data-etapa="\d">.*?<h3>(.*?)</h3>', sec, re.S)
