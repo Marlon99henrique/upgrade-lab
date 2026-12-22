@@ -153,6 +153,8 @@ a:hover { color: var(--cor-azul-royal); }
 .zap__escrever i { flex: none; width: 10cqw; height: 10cqw; border-radius: 50%; background: #00A884; }
 /* celular do topo sem giro 3D: o texto da conversa fica nítido */
 .inicio .tela--celular { transform: none; }
+/* celular maior que no desenho original: a letra da conversa fica legível */
+.inicio .telas { --cel-x: 12%; --cel-l: 27%; --cel-y: 30%; }
 /* o celular não flutua nem sobe ao passar o mouse: parado, o texto fica nítido */
 .inicio .tela--celular, .inicio .tela--celular:hover { translate: none; }
 .inicio .tela--celular .tela__corpo { transform: none !important; }
@@ -359,7 +361,7 @@ a:hover { color: var(--cor-azul-royal); }
              empilhadas e o site pronto aparece por cima. A animação (Task 11)
              monta uma camada depois da outra. Sem JS, tudo aparece pronto. -->
         <div class="inicio__vitrine">
-          <div class="telas">
+          <div class="telas" data-sem-inclinar>
             <svg class="telas__linhas" viewBox="0 0 2112 1430" aria-hidden="true" focusable="false">
               <path data-linha d="M1880 180 V300 H1720 V520"/>
               <rect x="1714" y="514" width="12" height="12"/>

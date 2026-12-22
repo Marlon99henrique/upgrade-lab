@@ -502,7 +502,8 @@ function criarLacos(caixa) {
    Y e 3° em X, seguindo o mouse, e voltam ao normal quando ele sai. */
 function inclinarComMouse() {
   const caixa = document.querySelector('.telas');
-  if (!caixa || !window.matchMedia('(pointer: fine)').matches) return;
+  // data-sem-inclinar: as telas ficam retas (o texto do celular borrava inclinado).
+  if (!caixa || caixa.hasAttribute('data-sem-inclinar') || !window.matchMedia('(pointer: fine)').matches) return;
   const largo = window.matchMedia('(min-width: 1024px)');
   let girarY = null;
   let girarX = null;
