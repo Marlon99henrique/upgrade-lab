@@ -127,6 +127,30 @@ a:hover { color: var(--cor-azul-royal); }
 .inicio .destaque { color: var(--cor-azul); }
 /* o título do topo é uma frase longa: letra menor para os botões caberem na primeira tela */
 .inicio h1 { font-size: clamp(2rem, 0.9rem + 2.4vw, 3.25rem); line-height: 1.08; max-width: 22ch; }
+/* celular do topo: o atendimento 24h no WhatsApp (medidas em cqw, como os outros mini-sites) */
+.ms--zap { --ms-fundo: #0B141A; height: 100%; color: #E9EDEF; }
+.ms--zap [data-camada="rascunho"] .ms__caixa { border-color: #2A3942; }
+.ms--zap [data-camada="blocos"] .ms__caixa { background: #202C33; border-radius: 3cqw; }
+.ms--zap .ms__caixa--cabecalho { background: #1F2C34; border-radius: 0; }
+.zap { display: flex; flex-direction: column; height: 100%; }
+.zap__topo { display: flex; align-items: center; gap: 3.5cqw; padding: 13cqw 6cqw 4cqw; background: #1F2C34; }
+.zap__foto { flex: none; width: 10cqw; height: 10cqw; border-radius: 50%; background: #1E7A68; }
+.zap__nome { display: grid; gap: 0.8cqw; line-height: 1.1; }
+.zap__nome b { font-size: 5.6cqw; font-weight: 600; }
+.zap__nome small { font-size: 4.2cqw; color: #8696A0; }
+.ms .zap__conversa { display: flex; flex-direction: column; gap: 3cqw; flex: 1; padding: 4cqw 5cqw; overflow: hidden; }
+.zap__dia { align-self: center; }
+.zap__dia small { display: block; padding: 1cqw 3cqw; border-radius: 2cqw; font-size: 3.8cqw; color: #8696A0; background: #182229; }
+.zap__msg {
+  display: grid; gap: 0.8cqw; align-self: flex-start; max-width: 76%;
+  padding: 2.4cqw 3.4cqw 1.6cqw; border-radius: 0.6cqw 3cqw 3cqw 3cqw; background: #202C33;
+  font-size: 4.9cqw; line-height: 1.3;
+}
+.zap__msg--cliente { align-self: flex-end; border-radius: 3cqw 0.6cqw 3cqw 3cqw; background: #005C4B; }
+.zap__msg small { justify-self: end; font-size: 3.4cqw; color: rgba(233, 237, 239, 0.6); }
+.zap__escrever { display: flex; align-items: center; gap: 3cqw; padding: 3cqw 4cqw 6cqw; }
+.zap__escrever em { flex: 1; padding: 2.6cqw 4cqw; border-radius: 6cqw; font-size: 4.6cqw; color: #8696A0; background: #202C33; }
+.zap__escrever i { flex: none; width: 10cqw; height: 10cqw; border-radius: 50%; background: #00A884; }
 /* legenda mais longa: no computador fica à esquerda, embaixo das telas, para não passar da borda da tela */
 @media (min-width: 1024px) { .inicio .telas__legenda { justify-content: flex-start; } }
 .inicio__vitrine::before { background: radial-gradient(closest-side, rgba(229, 169, 60, 0.22), transparent); }
@@ -382,35 +406,36 @@ a:hover { color: var(--cor-azul-royal); }
               </div>
             </a>
 
-            <a class="tela tela--celular" data-exemplo="servicos" href="exemplos/servicos/" aria-label="Ver o site de exemplo de clínica de fisioterapia e pilates">
+            <a class="tela tela--celular" data-exemplo="atendimento" href="#atendimento" aria-label="Ver o atendimento 24h no WhatsApp">
               <div class="tela__corpo" aria-hidden="true">
                 <div class="tela__tela">
-                  <div class="ms ms--prumo">
+                  <div class="ms ms--zap">
                     <div class="ms__camada" data-camada="rascunho">
-                      <i class="ms__caixa" style="--x:7;--y:14;--l:86;--a:7"></i>
-                      <i class="ms__caixa" style="--x:7;--y:32;--l:80;--a:24.5"></i>
-                      <i class="ms__caixa" style="--x:7;--y:81;--l:86;--a:14"></i>
-                      <i class="ms__caixa" style="--x:7;--y:101;--l:86;--a:72"></i>
+                      <i class="ms__caixa" style="--x:0;--y:0;--l:100;--a:27"></i>
+                      <i class="ms__caixa" style="--x:38;--y:42;--l:55;--a:11"></i>
+                      <i class="ms__caixa" style="--x:7;--y:57;--l:72;--a:24"></i>
+                      <i class="ms__caixa" style="--x:50;--y:85;--l:43;--a:11"></i>
+                      <i class="ms__caixa" style="--x:7;--y:100;--l:68;--a:17"></i>
                     </div>
                     <div class="ms__camada" data-camada="blocos">
-                      <i class="ms__caixa" style="--x:7;--y:14;--l:86;--a:7"></i>
-                      <i class="ms__caixa" style="--x:7;--y:32;--l:80;--a:24.5"></i>
-                      <i class="ms__caixa" style="--x:7;--y:81;--l:86;--a:14"></i>
-                      <i class="ms__caixa" style="--x:7;--y:101;--l:86;--a:72"></i>
+                      <i class="ms__caixa" style="--x:38;--y:42;--l:55;--a:11"></i>
+                      <i class="ms__caixa" style="--x:7;--y:57;--l:72;--a:24"></i>
+                      <i class="ms__caixa" style="--x:50;--y:85;--l:43;--a:11"></i>
+                      <i class="ms__caixa" style="--x:7;--y:100;--l:68;--a:17"></i>
                     </div>
                     <div class="ms__camada ms__cores" data-camada="cores">
-                      <i class="ms__caixa ms__caixa--botao" style="--x:7.3;--y:81.3;--l:85.4;--a:13.4"></i>
+                      <i class="ms__caixa ms__caixa--cabecalho" style="--x:0;--y:0;--l:100;--a:27"></i>
                     </div>
-                    <div class="ms__conteudo prumo" data-camada="conteudo">
-                      <div class="prumo__menu"><b>Prumo</b><i></i></div>
-                      <strong class="prumo__titulo">Seu corpo em prumo.</strong>
-                      <span class="prumo__texto">Fisioterapia e pilates com atenção a cada movimento.</span>
-                      <em class="prumo__botao">Agendar avaliação</em>
-                      <img src="img/exemplos/prumo-estudio-pilates-360.webp" width="360" height="300" alt="" fetchpriority="low" decoding="async">
-                      <b class="prumo__secao">Tratamentos</b>
-                      <ul class="prumo__lista"><li>Fisioterapia</li><li>Pilates em aparelhos</li><li>Pilates no solo</li></ul>
-                      <div class="prumo__horarios"><b>Horários</b><span>Segunda a sábado, com hora marcada.</span></div>
-                      <div class="prumo__final"><b>Vamos começar?</b><em>Agendar avaliação</em></div>
+                    <div class="ms__conteudo zap" data-camada="conteudo">
+                      <div class="zap__topo"><i class="zap__foto"></i><span class="zap__nome"><b>Clínica Prumo</b><small>online</small></span></div>
+                      <ul class="zap__conversa">
+                        <li class="zap__dia"><small>Hoje</small></li>
+                        <li class="zap__msg zap__msg--cliente"><span>Oi, vocês atendem sábado?</span><small>23:12</small></li>
+                        <li class="zap__msg"><span>Atendemos sim, das 8h às 13h. Quer marcar uma avaliação?</span><small>23:12</small></li>
+                        <li class="zap__msg zap__msg--cliente"><span>Quero, às 9h.</span><small>23:13</small></li>
+                        <li class="zap__msg"><span>Pronto, marcado: sábado às 9h.</span><small>23:13</small></li>
+                      </ul>
+                      <div class="zap__escrever"><em>Mensagem</em><i></i></div>
                     </div>
                   </div>
                 </div>
