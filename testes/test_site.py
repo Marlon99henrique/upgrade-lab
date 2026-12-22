@@ -1423,7 +1423,9 @@ class TestPaginaInicial(unittest.TestCase):
 
     def test_sem_preco_e_regras_de_texto(self):
         self.assertNotIn("R$", self.html)
-        baixo = self.p.texto_limpo.lower()
+        # Brasília só no nome da universidade: a cidade não pode parecer limite de atendimento
+        self.assertIn("Universidade Católica de Brasília (UCB)", self.p.texto_limpo)
+        baixo = self.p.texto_limpo.lower().replace("universidade católica de brasília", "")
         for palavra in ("formado", "semestre", "bike", "brasília"):
             self.assertNotIn(palavra, baixo, palavra)
         for i in [m.start() for m in re.finditer("até 10 dias corridos", baixo)]:
