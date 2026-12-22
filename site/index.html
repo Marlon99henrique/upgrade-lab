@@ -330,7 +330,12 @@ a:hover { color: var(--cor-azul-royal); }
 .sv-msg { max-width: 85%; margin: 0; padding: 8px 11px; border-radius: 10px; font-size: 0.875rem; line-height: 1.45; color: #E9EDEF; }
 .sv-msg--cli { align-self: flex-end; background: #005C4B; border-top-right-radius: 3px; }
 .sv-msg--bot { align-self: flex-start; background: #202C33; border-top-left-radius: 3px; }
-.sv-msg--digitando { color: #8696A0; font-style: italic; }
+.sv-msg--digitando { display: flex; gap: 4px; padding: 12px 14px; }
+.sv-msg--digitando i { width: 7px; height: 7px; border-radius: 50%; background: #8696A0; animation: sv-ponto 1s infinite ease-in-out; }
+.sv-msg--digitando i:nth-child(2) { animation-delay: .15s; }
+.sv-msg--digitando i:nth-child(3) { animation-delay: .3s; }
+@keyframes sv-ponto { 0%, 60%, 100% { opacity: .35; transform: none; } 30% { opacity: 1; transform: translateY(-3px); } }
+.sv-msg[hidden] { display: none; }
 .sv-msg.sv-msg--nova { animation: sv-msg-entra 260ms ease-out; }
 @keyframes sv-msg-entra { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) { .sv-msg.sv-msg--nova { animation: none; } .sv-zap__conversa { scroll-behavior: auto; } }
