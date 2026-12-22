@@ -320,8 +320,6 @@ a:hover { color: var(--cor-azul-royal); }
 #servicos .sv-barra b { text-decoration: none; margin-left: 8px; font-size: 0.6875rem; font-weight: 500; color: var(--cor-cinza); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
 /* atendimento: chatbot x agente de IA */
-.sv-tipos { display: grid; gap: 20px; margin-top: var(--espaco-7, 56px); }
-@media (min-width: 900px) { .sv-tipos { grid-template-columns: 1fr 1fr; } }
 .sv-tipo { padding: 26px 26px 28px; border: 1px solid var(--cor-borda); border-radius: 16px; background: var(--cor-noite-clara); }
 .sv-tipo--ia { border-color: rgba(229, 169, 60, 0.4); background: linear-gradient(180deg, rgba(229, 169, 60, 0.07), transparent 60%), var(--cor-noite-clara); }
 .sv-tipo__rotulo { margin: 0 0 4px; font-size: 0.75rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--cor-azul); }
@@ -362,9 +360,13 @@ a:hover { color: var(--cor-azul-royal); }
 .sv-zap__menu button:hover { border-color: var(--cor-azul); }
 .sv-zap__menu button:focus-visible { outline: 2px solid var(--cor-azul); outline-offset: 2px; }
 .sem-js .sv-zap__menu button { cursor: default; }
-.sv-zap figcaption { padding: 14px 16px 16px; border-top: 1px solid var(--cor-borda); background: var(--cor-noite-clara); color: var(--cor-cinza); font-size: 0.9375rem; }
-.sv-zap figcaption b { display: block; margin-bottom: 2px; color: var(--cor-off-white); }
-.sv-zap--ia figcaption b { color: var(--cor-azul); }
+
+.sv-tipo .sv-zap { margin: 20px 0 22px; height: 430px; }
+.sv-tipo .sv-zap__conversa { flex: 1; height: auto; min-height: 0; }
+@media (max-width: 639px) { .sv-tipo .sv-zap { height: 420px; } }
+.sv-tipo__frase { margin: -6px 0 0; color: var(--cor-off-white); font-weight: 500; }
+.sv-tipo--ia .sv-tipo__frase { color: var(--cor-azul); }
+@media (min-width: 900px) { .sv-demo { align-items: stretch; } }
 
 /* automação: como funciona + exemplos antes/depois */
 .sv-passos { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; counter-reset: passo; }
@@ -782,31 +784,19 @@ a:hover { color: var(--cor-azul-royal); }
           <!-- Demonstração: chatbot clicável x agente de IA com a conversa pronta (js/sv-demo.js).
                Sem JS, o chatbot já mostra a resposta de "Horários" e os botões ficam parados. -->
           <div class="sv-demo">
-            <figure class="sv-zap sv-zap--bot">
-              <div class="sv-zap__topo"><span class="sv-zap__foto" aria-hidden="true">P</span><span><b>Clínica Prumo</b><small>Chatbot · respostas prontas</small></span></div>
-              <div class="sv-zap__conversa" aria-live="polite">
-                <p class="sv-msg sv-msg--bot">Olá! Bem-vindo à Clínica Prumo. Escolha uma opção:</p>
-                <p class="sv-msg sv-msg--cli" data-inicial>1 Horários</p>
-                <p class="sv-msg sv-msg--bot" data-inicial>Atendemos de segunda a sexta, das 7h às 20h, e sábado, das 8h às 13h.</p>
-              </div>
-              <div class="sv-zap__menu" role="group" aria-label="Opções do chatbot"><button type="button" data-opcao="1" data-resposta="Atendemos de segunda a sexta, das 7h às 20h, e sábado, das 8h às 13h."><b>1</b> Horários</button><button type="button" data-opcao="2" data-resposta="Rua das Palmeiras, 120, sala 3. Tem estacionamento na frente."><b>2</b> Endereço</button><button type="button" data-opcao="3" data-resposta="Para agendar, envie o seu nome e o melhor dia. A equipe confirma em breve."><b>3</b> Agendar avaliação</button><button type="button" data-opcao="4" data-resposta="Certo! Um atendente vai continuar a conversa com você."><b>4</b> Falar com atendente</button></div>
-              <figcaption><b>Chatbot</b> Você escolhe no menu, uma coisa por vez.</figcaption>
-            </figure>
-            <figure class="sv-zap sv-zap--ia">
-              <div class="sv-zap__topo"><span class="sv-zap__foto" aria-hidden="true">P</span><span><b>Clínica Prumo</b><small>Agente de IA · online</small></span></div>
-              <div class="sv-zap__conversa">
-                <p class="sv-msg sv-msg--cli">Oi! Tô com dor nas costas faz uma semana. Vocês conseguem me atender? Só tenho o sábado livre.</p>
-                <p class="sv-msg sv-msg--bot">Oi! Sinto muito pela dor. Para dor nas costas, o melhor começo é uma avaliação de fisioterapia: vemos a causa e montamos o seu tratamento. Atendemos sábado, das 8h às 13h. Tenho horário às 9h ou às 11h. Qual fica melhor?</p>
-                <p class="sv-msg sv-msg--cli">9h</p>
-                <p class="sv-msg sv-msg--bot">Pronto, marcado: sábado às 9h, avaliação de fisioterapia. Na sexta eu te mando um lembrete. Se a dor piorar antes, é só me chamar aqui.</p>
-              </div>
-              <figcaption><b>Agente de IA</b> Entende a mensagem inteira e resolve de uma vez.</figcaption>
-            </figure>
-          </div>
-          <div class="sv-tipos">
             <article class="sv-tipo">
               <p class="sv-tipo__rotulo">O mais simples para começar</p>
               <h4>Chatbot</h4>
+              <p class="sv-tipo__frase">Você escolhe no menu, uma coisa por vez.</p>
+              <figure class="sv-zap sv-zap--bot">
+                <div class="sv-zap__topo"><span class="sv-zap__foto" aria-hidden="true">P</span><span><b>Clínica Prumo</b><small>Chatbot · respostas prontas</small></span></div>
+                <div class="sv-zap__conversa" aria-live="polite">
+                  <p class="sv-msg sv-msg--bot">Olá! Bem-vindo à Clínica Prumo. Escolha uma opção:</p>
+                  <p class="sv-msg sv-msg--cli" data-inicial>1 Horários</p>
+                  <p class="sv-msg sv-msg--bot" data-inicial>Atendemos de segunda a sexta, das 7h às 20h, e sábado, das 8h às 13h.</p>
+                </div>
+                <div class="sv-zap__menu" role="group" aria-label="Opções do chatbot"><button type="button" data-opcao="1" data-resposta="Atendemos de segunda a sexta, das 7h às 20h, e sábado, das 8h às 13h."><b>1</b> Horários</button><button type="button" data-opcao="2" data-resposta="Rua das Palmeiras, 120, sala 3. Tem estacionamento na frente."><b>2</b> Endereço</button><button type="button" data-opcao="3" data-resposta="Para agendar, envie o seu nome e o melhor dia. A equipe confirma em breve."><b>3</b> Agendar avaliação</button><button type="button" data-opcao="4" data-resposta="Certo! Um atendente vai continuar a conversa com você."><b>4</b> Falar com atendente</button></div>
+              </figure>
               <p class="sv-tipo__indicado"><b>Indicado para</b> negócios em que as perguntas se repetem e as respostas são sempre as mesmas: horário, endereço, preço, cardápio, formas de pagamento.</p>
               <p class="sv-lista-titulo">O que ele faz</p>
               <ul class="sv-lista"><li><svg class="sv-visto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg><span>Responde na hora as perguntas mais comuns</span></li><li><svg class="sv-visto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg><span>Mostra um menu de opções (1, 2, 3) para o cliente escolher</span></li><li><svg class="sv-visto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg><span>Envia cardápio, catálogo, tabela de preços ou localização</span></li><li><svg class="sv-visto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg><span>Anota o nome do cliente e o que ele precisa</span></li><li><svg class="sv-visto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg><span>Marca horário dentro dos horários livres</span></li><li><svg class="sv-visto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg><span>Passa para uma pessoa quando o cliente pede</span></li></ul>
@@ -814,6 +804,16 @@ a:hover { color: var(--cor-azul-royal); }
             <article class="sv-tipo sv-tipo--ia">
               <p class="sv-tipo__rotulo">Conversa de verdade</p>
               <h4>Agente de IA</h4>
+              <p class="sv-tipo__frase">Entende a mensagem inteira e resolve de uma vez.</p>
+              <figure class="sv-zap sv-zap--ia">
+                <div class="sv-zap__topo"><span class="sv-zap__foto" aria-hidden="true">P</span><span><b>Clínica Prumo</b><small>Agente de IA · online</small></span></div>
+                <div class="sv-zap__conversa">
+                  <p class="sv-msg sv-msg--cli">Oi! Tô com dor nas costas faz uma semana. Vocês conseguem me atender? Só tenho o sábado livre.</p>
+                  <p class="sv-msg sv-msg--bot">Oi! Sinto muito pela dor. Para dor nas costas, o melhor começo é uma avaliação de fisioterapia: vemos a causa e montamos o seu tratamento. Atendemos sábado, das 8h às 13h. Tenho horário às 9h ou às 11h. Qual fica melhor?</p>
+                  <p class="sv-msg sv-msg--cli">9h</p>
+                  <p class="sv-msg sv-msg--bot">Pronto, marcado: sábado às 9h, avaliação de fisioterapia. Na sexta eu te mando um lembrete. Se a dor piorar antes, é só me chamar aqui.</p>
+                </div>
+              </figure>
               <p class="sv-tipo__indicado"><b>Indicado para</b> negócios em que cada cliente pergunta de um jeito, com muitas dúvidas diferentes ou conversas mais longas antes de fechar.</p>
               <p class="sv-lista-titulo">O que ele faz</p>
               <ul class="sv-lista"><li><svg class="sv-visto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg><span>Entende o que o cliente escreve, do jeito que ele escreve</span></li><li><svg class="sv-visto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg><span>Responde com base nas informações do seu negócio</span></li><li><svg class="sv-visto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg><span>Tira dúvidas sobre produtos e serviços e indica o mais adequado</span></li><li><svg class="sv-visto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg><span>Marca, remarca e confirma horários</span></li><li><svg class="sv-visto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg><span>Conversa com vários clientes ao mesmo tempo</span></li><li><svg class="sv-visto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg><span>Passa para a sua equipe um resumo de cada conversa</span></li></ul>
