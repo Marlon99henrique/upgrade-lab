@@ -103,6 +103,22 @@ class TestNavegador(unittest.TestCase):
         for letra, fundo in cores:
             self.assertGreaterEqual(contraste(letra, fundo), 4.5, (letra, fundo))
 
+    def test_metodo_acompanha_a_rolagem(self):
+        pag = self.abrir("", **PC)
+        pag.wait_for_timeout(ESPERA)
+        for i, estado in enumerate(("rascunho", "conteudo", "pronto", "no-ar", "cuidado")):
+            pag.evaluate(f"""scrollTo({{behavior: 'instant', top: document.querySelectorAll('[data-etapa]')[{i}]
+                .getBoundingClientRect().top + scrollY - 300}})""")
+            pag.wait_for_timeout(500)
+            self.assertEqual(pag.get_attribute(".tela-montagem", "data-estado"), estado, i + 1)
+        self.assertEqual(pag.erros, [])
+
+    def test_metodo_sem_miniaturas_no_celular(self):
+        pag = self.abrir("", **CELULAR)
+        pag.wait_for_timeout(ESPERA)
+        self.assertEqual(pag.locator(".etapa-mini").count(), 0)
+        self.assertEqual(pag.locator(".tela-montagem").count(), 1)
+
     def test_paginas_legais_dao_para_ler(self):
         for pagina in ("privacidade.html", "termos.html"):
             pag = self.abrir(pagina, **PC)

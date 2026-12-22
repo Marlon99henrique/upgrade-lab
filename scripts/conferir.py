@@ -302,7 +302,7 @@ _ROLAR_COMO_FUNCIONA = """([i, mais]) => {
   window.scrollTo({ top: Math.max(0, alvo), behavior: 'instant' });
 }"""
 
-ESTADOS = ["rascunho", "cores", "conteudo", "pronto", "no-ar", "cuidado"]
+ESTADOS = ["rascunho", "conteudo", "pronto", "no-ar", "cuidado"]
 
 
 def checar_como_funciona(page, url):

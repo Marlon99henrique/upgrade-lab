@@ -93,6 +93,11 @@ test('COMO_FUNCIONA: 6 estados, 0,4 s por troca, presa só a partir de 900 px', 
   assert.ok(c.linha > 0.3 && c.linha < 0.7);
 });
 
+test('estadosDasEtapas: 5 na página inicial, 6 no site anterior, outro número não anima', () => {
+  assert.deepEqual(mv.estadosDasEtapas(5), ['rascunho', 'conteudo', 'pronto', 'no-ar', 'cuidado']);
+  assert.equal(mv.estadosDasEtapas(6).length, 6);
+  assert.equal(mv.estadosDasEtapas(4), null);
+});
 test('etapaAtiva: a última etapa cujo topo passou da linha; antes, a primeira', () => {
   const { etapaAtiva } = mv;
   // topos das etapas, em px a partir do alto da tela; linha em 400 px.

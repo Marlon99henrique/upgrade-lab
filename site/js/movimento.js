@@ -104,11 +104,18 @@ function deveMontar(fcpMs, agoraMs, jaMontou) {
    (0,5 = o meio). */
 const COMO_FUNCIONA = {
   estados: ['rascunho', 'cores', 'conteudo', 'pronto', 'no-ar', 'cuidado'],
+  // página inicial: 5 etapas (a versão beta já aparece com texto e foto)
+  estados5: ['rascunho', 'conteudo', 'pronto', 'no-ar', 'cuidado'],
   troca: 0.4,
   scrub: 0.6,
   largo: '(min-width: 900px)',
   linha: 0.5,
 };
+
+/* Os estados da tela para essa quantidade de etapas (null: não anima). */
+function estadosDasEtapas(total) {
+  return [COMO_FUNCIONA.estados, COMO_FUNCIONA.estados5].find((e) => e.length === total) || null;
+}
 
 /* Vitrine 3D de Projetos (Task 12): as telas giram de -12° a 12° em Y e
    de 6° a 0° em X enquanto passam pela tela, presas à rolagem (scrub 1).
@@ -635,7 +642,7 @@ function fixarComoFunciona() {
   if (!lista || !tela || !aparece(lista)) return;
   const etapas = [...lista.querySelectorAll('li[data-etapa]')];
   const C = COMO_FUNCIONA;
-  if (etapas.length !== C.estados.length) return;
+  if (!estadosDasEtapas(etapas.length)) return;
   gsap.registerPlugin(ScrollTrigger);
 
   comoFunciona = gsap.matchMedia();
@@ -657,6 +664,7 @@ function fixarComoFunciona() {
 
 function montarComoFunciona(largo, lista, etapas, tela) {
   const C = COMO_FUNCIONA;
+  const estados = estadosDasEtapas(etapas.length);
   const versao = ++versaoDaMontagem;
   let ativa = -1;
   lista.setAttribute('data-montagem', largo ? 'largo' : 'estreito');
@@ -669,7 +677,7 @@ function montarComoFunciona(largo, lista, etapas, tela) {
       else li.removeAttribute('aria-current');
       li.toggleAttribute('data-feita', i <= indice);
     });
-    if (largo) tela.setAttribute('data-estado', C.estados[indice]);
+    if (largo) tela.setAttribute('data-estado', estados[indice]);
   }
   const atualizar = () => {
     if (versao !== versaoDaMontagem) return;
@@ -699,7 +707,7 @@ function montarComoFunciona(largo, lista, etapas, tela) {
         },
       });
     }
-  } else {
+  } else if (!lista.hasAttribute('data-sem-mini')) {
     montarMiniTelas(etapas, tela);
   }
 
@@ -722,7 +730,7 @@ function montarComoFunciona(largo, lista, etapas, tela) {
 /* Mini-telas do celular: uma cópia da tela em cada etapa, pequena e
    escondida dos leitores de tela (a lista já diz tudo em texto). */
 function montarMiniTelas(etapas, tela) {
-  const C = COMO_FUNCIONA;
+  const estados = estadosDasEtapas(etapas.length);
   const abaixoDaTela = (el) => el.getBoundingClientRect().top > window.innerHeight;
   etapas.forEach((li, i) => {
     const mini = document.createElement('div');
@@ -736,14 +744,14 @@ function montarMiniTelas(etapas, tela) {
     mini.appendChild(copia);
     li.appendChild(mini);
 
-    const estado = C.estados[i];
+    const estado = estados[i];
     if (!abaixoDaTela(li)) {
       copia.setAttribute('data-estado', estado);
       return;
     }
     // Entra: a mini-tela sobe e, logo depois, troca do estado da etapa
     // anterior para o desta (a troca em si é a transição do CSS).
-    copia.setAttribute('data-estado', i ? C.estados[i - 1] : 'vazio');
+    copia.setAttribute('data-estado', i ? estados[i - 1] : 'vazio');
     gsap.set(mini, { opacity: 0, y: 12 });
     const revelar = () => {
       pendentes.delete(mini);
@@ -1000,5 +1008,5 @@ if (typeof document !== 'undefined') {
 // Linha usada só pelos testes (no navegador ela não faz nada).
 if (typeof module !== 'undefined') {
   module.exports = { TEMPOS, fimDaMontagem, inclinacao, deslocamentoDaAncora, comprimentoNaTela,
-                     deveMontar, COMO_FUNCIONA, VITRINE, etapaAtiva, larguraGirada };
+                     deveMontar, COMO_FUNCIONA, estadosDasEtapas, VITRINE, etapaAtiva, larguraGirada };
 }

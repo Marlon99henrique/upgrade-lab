@@ -1445,6 +1445,12 @@ class TestPaginaInicial(unittest.TestCase):
         # os rascunhos continuam guardados, mas sem link para o cliente
         self.assertNotIn('href="prototipos/"', self.html)
 
+    def test_metodo_em_5_passos(self):
+        sec = self.html.split("SEÇÃO: COMO-FUNCIONA", 1)[1].split("FIM: COMO-FUNCIONA", 1)[0]
+        etapas = re.findall(r'<li data-etapa="\d">.*?<h3>(.*?)</h3>', sec, re.S)
+        self.assertEqual(etapas, ["Diagnóstico", "Versão beta", "Testes", "Aprovação", "Upgrade contínuo"])
+        self.assertIn("Nada vai ao ar sem teste e sem o seu sim.", sec)
+
     def test_resposta_sobre_os_dados(self):
         self.assertNotIn("não repassamos para ninguém", self.p.texto_limpo)
         self.assertIn("Eles passam apenas pelas ferramentas necessárias para isso, como o WhatsApp, "

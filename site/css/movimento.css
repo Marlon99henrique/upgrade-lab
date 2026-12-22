@@ -161,8 +161,8 @@ html.movimento-ligado .tela-montagem[data-estado="no-ar"] [data-cuidado] {
    fica mais larga e a mini-tela vai embaixo dele. A cópia da tela é
    desenhada em 320 px e reduzida (--mini-escala, medida pelo JS). */
 @media (max-width: 899.98px) {
-  html.movimento-ligado #como-funciona .etapas li { grid-template-columns: 4.5rem 1fr; grid-template-rows: auto 1fr; }
-  html.movimento-ligado #como-funciona .etapas li > div:not(.etapa-mini) { grid-row: span 2; }
+  html.movimento-ligado #como-funciona .etapas:not([data-sem-mini]) li { grid-template-columns: 4.5rem 1fr; grid-template-rows: auto 1fr; }
+  html.movimento-ligado #como-funciona .etapas:not([data-sem-mini]) li > div:not(.etapa-mini) { grid-row: span 2; }
 }
 html.movimento-ligado .etapa-mini {
   grid-column: 1; grid-row: 2; position: relative; align-self: start;
