@@ -97,7 +97,8 @@ class TestExemplos(unittest.TestCase):
         for nome, chave, _, html, p in self.exemplos():
             with self.subTest(nome):
                 links = [a for a in p.todas("a") if "data-wa" in a]
-                self.assertGreaterEqual(len(links), 2, "faixa + pelo menos um botão de contato")
+                # na Prumo, só a faixa abre o WhatsApp (os botões da clínica avisam que é exemplo)
+                self.assertGreaterEqual(len(links), 1 if nome == "servicos" else 2)
                 for a in links:
                     self.assertEqual(a["data-wa"], chave)
                     self.assertEqual(a.get("href"), _link_whatsapp(numero, mensagens[chave]))
@@ -170,7 +171,8 @@ class TestExemplos(unittest.TestCase):
         for nome, chave, _, html, _ in self.exemplos():
             with self.subTest(nome):
                 sem_faixa = re.sub(r"<aside\b[^>]*class=\"faixa-exemplo\".*?</aside>", "", html, flags=re.S)
-                self.assertIn(f'data-wa="{chave}"', sem_faixa,
+                botao = "data-so-exemplo" if nome == "servicos" else f'data-wa="{chave}"'
+                self.assertIn(botao, sem_faixa,
                               "o exemplo precisa de um botão de contato além da faixa")
 
 
@@ -299,15 +301,18 @@ class TestServicos(unittest.TestCase):
         h1 = re.search(r"<h1\b[^>]*>(.*?)</h1>", self.html, re.S).group(1)
         self.assertEqual(" ".join(re.sub(r"<[^>]+>", "", h1).split()), "Seu corpo em prumo.")
         topo = self.secao("inicio")
-        self.assertRegex(topo, r'data-wa="exemploServicos"[^>]*>\s*Agendar avaliação\s*</a>')
+        self.assertRegex(topo, r'<button\b[^>]*data-so-exemplo[^>]*>\s*Agendar avaliação\s*</button>')
         # ao lado do primeiro botão que abre o WhatsApp, o aviso
-        self.assertIn("Neste exemplo, o botão fala com a Upgrade Lab.", " ".join(topo.split()))
+        self.assertIn("Página de exemplo: os botões não enviam mensagem.", " ".join(topo.split()))
 
-    def test_botoes_agendar_levam_ao_whatsapp_ou_a_ancora(self):
-        abertos = re.findall(r"(<a\b[^>]*>)\s*Agendar avaliação\s*</a>", self.html)
-        self.assertGreaterEqual(len(abertos), 3)
-        for tag in abertos:
-            self.assertTrue('data-wa="exemploServicos"' in tag or 'href="#agendar"' in tag, tag)
+    def test_botoes_da_clinica_nao_abrem_whatsapp(self):
+        """É um exemplo: só a faixa da Upgrade Lab abre o WhatsApp."""
+        sem_faixa = re.sub(r"<aside\b.*?</aside>", "", self.html, flags=re.S)
+        self.assertNotIn("data-wa", sem_faixa)
+        self.assertNotIn("wa.me", sem_faixa)
+        self.assertEqual(len(re.findall(r"<button\b[^>]*data-so-exemplo", sem_faixa)), 5)
+        self.assertRegex(sem_faixa, r'<button\b[^>]*class="flutuante"[^>]*data-so-exemplo[^>]*aria-label=')
+        self.assertIn("'Página de exemplo'", ler("exemplos/servicos/prumo.js"))
 
     def test_tratamentos(self):
         itens = re.findall(r"<h3\b[^>]*>(.*?)</h3>", self.secao("tratamentos"), re.S)
@@ -328,7 +333,7 @@ class TestServicos(unittest.TestCase):
         pf = Pagina()
         pf.feed(sec)
         self.assertIn("exemplo", pf.texto_limpo.lower())
-        self.assertIn('data-wa="exemploServicos"', sec)
+        self.assertIn('data-so-exemplo', sec)
 
     def test_horario_igual_no_texto_e_no_script(self):
         """A tabela e o "aberto agora" do prumo.js precisam dizer a mesma coisa."""
@@ -366,7 +371,7 @@ class TestServicos(unittest.TestCase):
 
     def test_chamada_final(self):
         sec = self.secao("agendar")
-        self.assertRegex(sec, r'data-wa="exemploServicos"[^>]*>\s*Agendar avaliação\s*</a>')
+        self.assertRegex(sec, r'<button\b[^>]*data-so-exemplo[^>]*>\s*Agendar avaliação\s*</button>')
 
     def test_nada_inventado(self):
         pf = Pagina()

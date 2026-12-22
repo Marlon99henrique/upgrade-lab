@@ -12,6 +12,8 @@
                  mostra a seção atual e fecha ao tocar num item.
    - horarios:   marca a linha de hoje e diz se está aberto agora.
    - montar:     o painel "Monte o seu pedido" da chamada final.
+   - aviso:      os botões de WhatsApp não abrem nada (é um exemplo):
+                 mostram "Página de exemplo".
    - perguntas:  abrem e fecham deslizando.
    - vitrine:    em Tratamentos (computador), a foto parada troca para
                  o tratamento que está no meio da tela.
@@ -177,6 +179,53 @@
     });
     montar.hidden = false;
     atualizarPedido(); // o navegador pode lembrar as escolhas ao voltar
+  }
+
+  /* ---------- Botões de exemplo ----------
+     Ao tocar, passar o mouse ou chegar pelo teclado, o aviso aparece
+     em cima do botão (ou embaixo, se faltar espaço). */
+  var avisoExemplo = document.querySelector('.aviso-exemplo');
+  if (avisoExemplo) {
+    var relogio = 0;
+    var sumirAviso = function () {
+      window.clearTimeout(relogio);
+      avisoExemplo.textContent = '';
+    };
+    var mostrarAviso = function (botao) {
+      window.clearTimeout(relogio);
+      avisoExemplo.textContent = 'Página de exemplo';
+      var r = botao.getBoundingClientRect();
+      var l = avisoExemplo.offsetWidth;
+      var a = avisoExemplo.offsetHeight;
+      var x = Math.max(12, Math.min(r.left + r.width / 2 - l / 2, html.clientWidth - l - 12));
+      var y = r.top - a - 10;
+      if (y < 130) y = r.bottom + 10; // não fica por baixo do cabeçalho
+      avisoExemplo.style.transform = 'translate(' + Math.round(x) + 'px,' + Math.round(y) + 'px)';
+      relogio = window.setTimeout(sumirAviso, 2500);
+    };
+    document.querySelectorAll('[data-so-exemplo]').forEach(function (botao) {
+      botao.addEventListener('click', function () { mostrarAviso(botao); });
+      botao.addEventListener('mouseenter', function () { mostrarAviso(botao); });
+      botao.addEventListener('mouseleave', sumirAviso);
+      botao.addEventListener('focus', function () {
+        if (botao.matches(':focus-visible')) mostrarAviso(botao);
+      });
+      botao.addEventListener('blur', sumirAviso);
+    });
+    window.addEventListener('scroll', function () {
+      if (avisoExemplo.textContent) sumirAviso();
+    }, { passive: true });
+  }
+
+  /* ---------- Botão do canto: sai enquanto o painel do pedido está na tela ---------- */
+  var flutuante = document.querySelector('.flutuante');
+  var lado = document.querySelector('.agendar__lado');
+  if (flutuante && lado && temIO) {
+    new IntersectionObserver(function (entradas) {
+      var sair = entradas[entradas.length - 1].isIntersecting;
+      flutuante.toggleAttribute('data-escondido', sair);
+      flutuante.inert = sair;
+    }).observe(lado);
   }
 
   /* ---------- Perguntas: abrem e fecham deslizando ---------- */

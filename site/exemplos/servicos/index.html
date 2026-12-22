@@ -111,10 +111,10 @@
           <h1 class="topo__titulo" id="titulo-topo">Seu corpo em <em>prumo</em>.</h1>
           <p class="topo__abertura" data-revelar style="--atraso: 120ms">Fisioterapia e pilates com atenção a cada movimento. Tudo começa por uma avaliação sem pressa, para entender o seu corpo e a sua rotina.</p>
           <div class="topo__acoes" data-revelar style="--atraso: 220ms">
-            <a class="botao" data-wa="exemploServicos" href="https://wa.me/5561981788041?text=Ol%C3%A1!%20Vi%20o%20site%20da%20Upgrade%20Lab%20e%20quero%20um%20site%20como%20o%20exemplo%20de%20cl%C3%ADnica%20de%20fisioterapia%20e%20pilates." target="_blank" rel="noopener">Agendar avaliação</a>
+            <button type="button" class="botao" data-so-exemplo>Agendar avaliação</button>
             <a class="link-seta" href="#tratamentos">Ver tratamentos</a>
           </div>
-          <p class="nota" data-revelar style="--atraso: 300ms">Neste exemplo, o botão fala com a Upgrade Lab.</p>
+          <p class="nota" data-revelar style="--atraso: 300ms">Página de exemplo: os botões não enviam mensagem.</p>
           <ul class="topo__pilares" data-revelar style="--atraso: 380ms">
             <li>Avaliação sem pressa</li>
             <li>Sessões individuais</li>
@@ -223,7 +223,7 @@
           <p data-revelar style="--atraso: 100ms">Uma conversa sem pressa, para entender o seu corpo antes de começar qualquer exercício.</p>
           <div class="avaliacao__rodape" data-revelar style="--atraso: 180ms">
             <p class="avaliacao__dica">Venha com roupa confortável e, se tiver, traga exames recentes.</p>
-            <a class="botao botao--claro" data-wa="exemploServicos" href="https://wa.me/5561981788041?text=Ol%C3%A1!%20Vi%20o%20site%20da%20Upgrade%20Lab%20e%20quero%20um%20site%20como%20o%20exemplo%20de%20cl%C3%ADnica%20de%20fisioterapia%20e%20pilates." target="_blank" rel="noopener">Agendar avaliação</a>
+            <button type="button" class="botao botao--claro" data-so-exemplo>Agendar avaliação</button>
           </div>
         </div>
 
@@ -275,7 +275,7 @@
           <p class="rotulo" data-revelar><span>04</span> Quando e onde</p>
           <h2 id="titulo-horarios" data-revelar>Horários</h2>
           <p data-revelar style="--atraso: 100ms">Atendimento com hora marcada. Escolha o melhor horário pelo WhatsApp.</p>
-          <a class="botao" data-wa="exemploServicos" href="https://wa.me/5561981788041?text=Ol%C3%A1!%20Vi%20o%20site%20da%20Upgrade%20Lab%20e%20quero%20um%20site%20como%20o%20exemplo%20de%20cl%C3%ADnica%20de%20fisioterapia%20e%20pilates." target="_blank" rel="noopener" data-revelar style="--atraso: 160ms">Agendar avaliação</a>
+          <button type="button" class="botao" data-so-exemplo data-revelar style="--atraso: 160ms">Agendar avaliação</button>
         </div>
         <div class="quadro-horarios" data-revelar>
           <p class="quadro-horarios__aviso">Horário e endereço de exemplo.</p>
@@ -386,8 +386,8 @@
             <p class="montar__balao" aria-live="polite">Olá! Vi o site da Prumo e quero agendar uma avaliação.</p>
           </div>
         </form>
-          <a class="botao botao--claro" data-wa="exemploServicos" href="https://wa.me/5561981788041?text=Ol%C3%A1!%20Vi%20o%20site%20da%20Upgrade%20Lab%20e%20quero%20um%20site%20como%20o%20exemplo%20de%20cl%C3%ADnica%20de%20fisioterapia%20e%20pilates." target="_blank" rel="noopener">Agendar avaliação</a>
-          <p class="nota">Neste exemplo, o botão fala com a Upgrade Lab. No site de verdade, ele envia esse pedido para o WhatsApp da clínica.</p>
+          <button type="button" class="botao botao--claro" data-so-exemplo>Agendar avaliação</button>
+          <p class="nota">Página de exemplo: o botão não envia mensagem. No site de verdade, ele abre o WhatsApp da clínica com esse pedido escrito.</p>
         </div>
       </div>
     </section>
@@ -416,5 +416,12 @@
     <p class="rodape__gigante" aria-hidden="true">Prumo</p>
   </footer>
   <!-- ===== FIM: RODAPÉ ===== -->
+
+  <!-- Botão do WhatsApp no canto. Todo botão com data-so-exemplo não abre
+       nada: o prumo.js mostra o aviso "Página de exemplo" ao lado dele. -->
+  <button type="button" class="flutuante" data-so-exemplo aria-label="Falar com a clínica pelo WhatsApp">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>
+  </button>
+  <p class="aviso-exemplo" role="status"></p>
 </body>
 </html>

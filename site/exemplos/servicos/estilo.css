@@ -112,6 +112,21 @@ h1, h2, h3, p, ol, ul, dl, dd, figure { margin: 0; }
 ol, ul { padding: 0; list-style: none; }
 a { color: inherit; }
 
+/* Barra de rolagem: um fio de latão sobre o fundo claro da Prumo */
+@supports selector(::-webkit-scrollbar) {
+  ::-webkit-scrollbar { width: 12px; height: 12px; }
+  ::-webkit-scrollbar-track { background: var(--p-suave); }
+  ::-webkit-scrollbar-thumb {
+    border: 3px solid var(--p-suave);
+    border-radius: 999px;
+    background: linear-gradient(to bottom, var(--p-verde), var(--p-latao)) padding-box;
+  }
+  ::-webkit-scrollbar-thumb:hover { background: var(--p-petroleo) padding-box; }
+}
+@supports not selector(::-webkit-scrollbar) { /* Firefox */
+  html { scrollbar-color: var(--p-verde) var(--p-suave); scrollbar-width: thin; }
+}
+
 ::selection { background: var(--p-suave); color: var(--p-petroleo); }
 :focus-visible { outline: 2px solid var(--p-verde); outline-offset: 3px; }
 .secao--escura :focus-visible,
@@ -175,6 +190,7 @@ h3 { font-size: var(--p-fs-h3); line-height: 1.05; }
 
 /* ---------- Botões (pílula com seta) ---------- */
 .botao {
+  cursor: pointer;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -1105,6 +1121,47 @@ h3 { font-size: var(--p-fs-h3); line-height: 1.05; }
   .rodape__grade { grid-template-columns: 1fr auto; align-items: end; }
 }
 
+/* ---------- Botão do WhatsApp no canto e aviso "Página de exemplo" ---------- */
+.flutuante {
+  position: fixed;
+  right: max(18px, env(safe-area-inset-right));
+  bottom: max(18px, env(safe-area-inset-bottom));
+  z-index: 40;
+  display: grid;
+  place-items: center;
+  width: 58px;
+  height: 58px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: #25D366;
+  color: var(--p-noite-funda);
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.85), 0 16px 30px -10px rgba(7, 34, 32, 0.55);
+  cursor: pointer;
+  transition: transform 0.35s var(--p-curva);
+}
+.flutuante svg { width: 29px; height: 29px; }
+.flutuante:hover { transform: translateY(-3px); }
+/* sai de lado quando o painel do pedido, que tem o seu botão, está na tela */
+.flutuante[data-escondido] { transform: translateX(120px); }
+.aviso-exemplo {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 65;
+  padding: 10px 16px;
+  border-radius: 12px;
+  background: var(--p-petroleo);
+  color: var(--p-branco);
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.25), 0 16px 30px -14px rgba(7, 34, 32, 0.7);
+  font-size: var(--p-fs-pequeno);
+  font-weight: 500;
+  line-height: 1.3;
+  white-space: nowrap;
+  pointer-events: none;
+}
+.aviso-exemplo:empty { padding: 0; box-shadow: none; }
+
 /* =====================================================================
    MOVIMENTO (só sem "reduzir movimento")
    ===================================================================== */
@@ -1128,5 +1185,5 @@ h3 { font-size: var(--p-fs-h3); line-height: 1.05; }
 }
 @media (prefers-reduced-motion: reduce) {
   .vitrine__quadro img { transition: none; }
-  .botao, .botao::after { transition: none; }
+  .botao, .botao::after, .flutuante { transition: none; }
 }
