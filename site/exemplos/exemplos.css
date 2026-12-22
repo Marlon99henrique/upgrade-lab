@@ -8,11 +8,11 @@
    ===================================================================== */
 
 @font-face {
-  font-family: "Manrope";
+  font-family: "Inter Faixa";
   font-style: normal;
-  font-weight: 200 800;
+  font-weight: 100 900;
   font-display: swap;
-  src: url(../fonts/manrope-variavel.woff2) format("woff2");
+  src: url(../fonts/inter-variavel.woff2) format("woff2");
 }
 
 /* Altura da faixa quando ela gruda no alto. O cabeçalho de cada exemplo
@@ -22,9 +22,9 @@
 .faixa-exemplo {
   position: relative;
   z-index: 60;
-  background: #101828;
-  color: #F7F8FA;
-  font-family: "Manrope", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+  background: #0E1113;
+  color: #F3F4F6;
+  font-family: "Inter Faixa", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
   font-size: 0.875rem;
   font-weight: 400;
   line-height: 1.4;
@@ -64,12 +64,12 @@
   display: inline-flex;
   align-items: center;
   min-height: 44px;
-  color: #8FA8FF;
+  color: #E5A93C;
   text-decoration: underline;
   text-decoration-thickness: 1px;
   text-underline-offset: 3px;
 }
-.faixa-exemplo__voltar:hover { color: #F7F8FA; }
+.faixa-exemplo__voltar:hover { color: #F3F4F6; }
 
 .faixa-exemplo__botao {
   display: inline-flex;
@@ -77,17 +77,24 @@
   min-height: 44px;
   padding: 0 16px;
   border-radius: 6px;
-  background: #315EF7;
-  color: #FFFFFF;
-  font-weight: 500;
+  background: #E5A93C;
+  color: #0E1113;
+  font-weight: 600;
   text-decoration: none;
   white-space: nowrap;
 }
-.faixa-exemplo__botao:hover { background: #2447C7; }
+.faixa-exemplo__botao:hover { background: #F0BC5E; }
 
 .faixa-exemplo a:focus-visible {
-  outline: 2px solid #8FA8FF;
+  outline: 2px solid #E5A93C;
   outline-offset: 3px;
+}
+
+/* Celular: letra um pouco menor, para o link caber numa linha */
+@media (max-width: 719px) {
+  .faixa-exemplo { font-size: 0.8125rem; }
+  .faixa-exemplo__acoes { gap: 12px; }
+  .faixa-exemplo__botao { padding: 0 14px; }
 }
 
 /* Computador e tablet largo: uma linha só, presa no alto. */

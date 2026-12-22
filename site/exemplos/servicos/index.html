@@ -9,6 +9,15 @@
   <meta name="robots" content="noindex, nofollow">
   <link rel="canonical" href="https://marlon99henrique.github.io/upgrade-lab/exemplos/servicos/">
   <meta name="theme-color" content="#F4F7F6">
+  <!-- Prévia que aparece quando o link é enviado no WhatsApp -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:title" content="Prumo Fisioterapia e Pilates · Site de exemplo">
+  <meta property="og:description" content="Site de exemplo de página única, criado pela Upgrade Lab.">
+  <meta property="og:url" content="https://marlon99henrique.github.io/upgrade-lab/exemplos/servicos/">
+  <meta property="og:image" content="https://marlon99henrique.github.io/upgrade-lab/img/capturas/prumo-og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
 
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230F3D3A'/%3E%3Cpath d='M16 5v14' stroke='%23DCEAE4' stroke-width='2'/%3E%3Cpath d='M16 19l-4 3 4 6 4-6z' fill='%23DCEAE4'/%3E%3C/svg%3E" type="image/svg+xml">
   <link rel="preload" href="fonts/lexend-variavel.woff2" as="font" type="font/woff2" crossorigin>
@@ -26,7 +35,7 @@
   <aside class="faixa-exemplo" aria-label="Aviso: site de exemplo">
     <div class="faixa-exemplo__linha">
       <p class="faixa-exemplo__texto">
-        <svg class="faixa-exemplo__simbolo" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><rect x="0" y="18" width="11" height="22" fill="#315EF7"/><rect x="14" y="29" width="11" height="11" fill="#315EF7"/><polygon points="28,6 39,0 39,40 28,40" fill="#315EF7"/></svg>
+        <svg class="faixa-exemplo__simbolo" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><rect x="0" y="18" width="11" height="22" fill="#F3F4F6"/><rect x="14" y="29" width="11" height="11" fill="#F3F4F6"/><polygon points="28,6 39,0 39,40 28,40" fill="#E5A93C"/></svg>
         Site de exemplo criado pela Upgrade Lab
       </p>
       <div class="faixa-exemplo__acoes">
@@ -142,7 +151,7 @@
           <div class="vitrine" aria-hidden="true" data-ativo="0">
             <div class="vitrine__quadro">
               <img src="../../img/exemplos/prumo-fisioterapia-1000.webp" width="1000" height="710" alt="" loading="lazy" decoding="async">
-              <img src="../../img/exemplos/prumo-topo-1200.webp" width="1200" height="1194" alt="" loading="lazy" decoding="async">
+              <img src="../../img/exemplos/prumo-aparelhos-1000.webp" width="1000" height="1010" alt="" loading="lazy" decoding="async">
               <img src="../../img/exemplos/prumo-espaco-solo-1000.webp" width="1000" height="1200" alt="" loading="lazy" decoding="async">
             </div>
             <p class="vitrine__legenda"><span class="vitrine__contador">01</span> / 03 <b class="vitrine__nome">Fisioterapia</b></p>
@@ -162,13 +171,14 @@
                   <li>Recuperação depois de lesão ou cirurgia</li>
                   <li>Postura no dia a dia</li>
                 </ul>
+                <a class="link-seta tratamento__link" href="#agendar" data-escolher="fisioterapia">Agendar fisioterapia</a>
               </div>
             </li>
             <li class="tratamento" data-nome="Pilates em aparelhos">
               <span class="tratamento__numero" aria-hidden="true">02</span>
               <div class="tratamento__corpo">
                 <figure class="tratamento__foto">
-                  <img src="../../img/exemplos/prumo-topo-720.webp" srcset="../../img/exemplos/prumo-topo-720.webp 720w, ../../img/exemplos/prumo-topo-1200.webp 1200w" sizes="92vw" width="720" height="716" alt="Aparelhos de pilates de madeira enfileirados num estúdio claro." loading="lazy" decoding="async">
+                  <img src="../../img/exemplos/prumo-aparelhos-640.webp" srcset="../../img/exemplos/prumo-aparelhos-640.webp 640w, ../../img/exemplos/prumo-aparelhos-1000.webp 1000w" sizes="92vw" width="640" height="646" alt="Aluna sentada num aparelho de pilates de madeira, com os braços abertos, num estúdio claro." loading="lazy" decoding="async">
                 </figure>
                 <h3>Pilates em aparelhos</h3>
                 <p>Exercícios nos aparelhos do estúdio, com molas que ajudam ou desafiam cada movimento. Bom para ganhar força, mobilidade e consciência do corpo.</p>
@@ -177,6 +187,7 @@
                   <li>Turmas pequenas, com acompanhamento</li>
                   <li>Do primeiro dia ao nível avançado</li>
                 </ul>
+                <a class="link-seta tratamento__link" href="#agendar" data-escolher="aparelhos">Agendar pilates em aparelhos</a>
               </div>
             </li>
             <li class="tratamento" data-nome="Pilates no solo">
@@ -192,6 +203,7 @@
                   <li>Abdômen e costas mais fortes</li>
                   <li>Exercícios no seu ritmo</li>
                 </ul>
+                <a class="link-seta tratamento__link" href="#agendar" data-escolher="solo">Agendar pilates no solo</a>
               </div>
             </li>
           </ol>
@@ -245,12 +257,12 @@
           <p data-revelar style="--atraso: 100ms">Um estúdio claro e calmo, com luz natural, aparelhos de pilates e uma sala reservada para a fisioterapia.</p>
         </div>
         <figure class="foto espaco__foto espaco__foto--grande" data-paralaxe="-0.06">
-          <img src="../../img/exemplos/prumo-espaco-acessorios-640.webp" srcset="../../img/exemplos/prumo-espaco-acessorios-640.webp 640w, ../../img/exemplos/prumo-espaco-acessorios-1000.webp 1000w" sizes="(min-width: 1320px) 640px, (min-width: 900px) 50vw, 100vw" width="640" height="779" alt="Parede de madeira com arcos de pilates, alças e halteres pendurados em ordem." loading="lazy" decoding="async">
-          <figcaption>Os acessórios do pilates, sempre à mão.</figcaption>
+          <img src="../../img/exemplos/prumo-espaco-sala-640.webp" srcset="../../img/exemplos/prumo-espaco-sala-640.webp 640w, ../../img/exemplos/prumo-espaco-sala-1280.webp 1280w" sizes="(min-width: 1320px) 640px, (min-width: 900px) 50vw, 100vw" width="640" height="749" alt="Sala ampla e clara, com aparelhos de pilates de madeira, espelhos em arco e plantas." loading="lazy" decoding="async">
+          <figcaption>A sala dos aparelhos.</figcaption>
         </figure>
         <figure class="foto espaco__foto espaco__foto--pequena" data-paralaxe="0.08">
-          <img src="../../img/exemplos/prumo-espaco-solo-640.webp" srcset="../../img/exemplos/prumo-espaco-solo-640.webp 640w, ../../img/exemplos/prumo-espaco-solo-1000.webp 1000w" sizes="(min-width: 1320px) 380px, (min-width: 900px) 30vw, 100vw" width="640" height="768" alt="Três alunas em colchonetes fazem a ponte de ombros, com o quadril elevado e uma perna estendida para cima, numa sala com janela e plantas." loading="lazy" decoding="async">
-          <figcaption>As aulas de pilates no solo.</figcaption>
+          <img src="../../img/exemplos/prumo-espaco-acessorios-640.webp" srcset="../../img/exemplos/prumo-espaco-acessorios-640.webp 640w, ../../img/exemplos/prumo-espaco-acessorios-1000.webp 1000w" sizes="(min-width: 1320px) 380px, (min-width: 900px) 30vw, 72vw" width="640" height="779" alt="Parede de madeira com arcos de pilates, alças e halteres pendurados em ordem." loading="lazy" decoding="async">
+          <figcaption>Os acessórios, sempre à mão.</figcaption>
         </figure>
       </div>
     </section>
@@ -260,27 +272,30 @@
     <section class="secao horarios" id="horarios" aria-labelledby="titulo-horarios">
       <div class="moldura horarios__grade">
         <div class="cabeca">
-          <p class="rotulo" data-revelar><span>04</span> Quando</p>
+          <p class="rotulo" data-revelar><span>04</span> Quando e onde</p>
           <h2 id="titulo-horarios" data-revelar>Horários</h2>
           <p data-revelar style="--atraso: 100ms">Atendimento com hora marcada. Escolha o melhor horário pelo WhatsApp.</p>
           <a class="botao" data-wa="exemploServicos" href="https://wa.me/5561981788041?text=Ol%C3%A1!%20Vi%20o%20site%20da%20Upgrade%20Lab%20e%20quero%20um%20site%20como%20o%20exemplo%20de%20cl%C3%ADnica%20de%20fisioterapia%20e%20pilates." target="_blank" rel="noopener" data-revelar style="--atraso: 160ms">Agendar avaliação</a>
         </div>
         <div class="quadro-horarios" data-revelar>
-          <p class="quadro-horarios__aviso">Horário de exemplo, só para mostrar como fica.</p>
+          <p class="quadro-horarios__aviso">Horário e endereço de exemplo.</p>
+          <!-- prumo.js preenche: "Aberto agora, até as 20h" -->
+          <p class="quadro-horarios__agora" hidden></p>
           <dl>
-            <div class="quadro-horarios__linha">
+            <div class="quadro-horarios__linha" data-dias="1 2 3 4 5">
               <dt>Segunda a sexta</dt>
-              <dd>7h às 21h</dd>
+              <dd>7h às 20h</dd>
             </div>
-            <div class="quadro-horarios__linha">
+            <div class="quadro-horarios__linha" data-dias="6">
               <dt>Sábado</dt>
               <dd>8h às 13h</dd>
             </div>
-            <div class="quadro-horarios__linha quadro-horarios__linha--fechado">
+            <div class="quadro-horarios__linha quadro-horarios__linha--fechado" data-dias="0">
               <dt>Domingo</dt>
               <dd>Fechado</dd>
             </div>
           </dl>
+          <p class="quadro-horarios__onde"><b>Rua das Palmeiras, 120, sala 3</b> Estacionamento na frente.</p>
         </div>
       </div>
     </section>
@@ -307,24 +322,72 @@
             <summary>Que roupa devo usar?</summary>
             <p>Uma roupa confortável, que deixe você se mexer à vontade. No pilates, as aulas são feitas de meia.</p>
           </details>
+          <details class="pergunta">
+            <summary>Posso fazer fisioterapia e pilates juntos?</summary>
+            <p>Pode, quando fizer sentido para o seu caso. Isso é combinado na avaliação, junto com os horários.</p>
+          </details>
+          <details class="pergunta">
+            <summary>E se eu precisar remarcar?</summary>
+            <p>Avise pelo WhatsApp assim que souber. A equipe procura outro horário com você.</p>
+          </details>
         </div>
       </div>
     </section>
     <!-- ===== FIM: PERGUNTAS ===== -->
 
     <!-- ===== SEÇÃO: CHAMADA FINAL =====
-         O fio desce do alto da seção e o peso para em cima do botão. -->
+         O fio desce do alto da seção e o peso para acima do painel. -->
     <section class="secao agendar secao--escura" id="agendar" aria-labelledby="titulo-agendar">
       <div class="fio fio--final" aria-hidden="true">
         <span class="fio__linha"></span>
         <svg class="fio__peso"><use href="#peso"/></svg>
       </div>
       <div class="moldura agendar__grade">
-        <h2 class="agendar__titulo" id="titulo-agendar" data-revelar>Vamos começar pela <em>avaliação</em>?</h2>
+        <div class="agendar__chamada">
+          <h2 class="agendar__titulo" id="titulo-agendar" data-revelar>Vamos começar pela <em>avaliação</em>?</h2>
+          <p class="agendar__texto" data-revelar style="--atraso: 100ms">Mande uma mensagem pelo WhatsApp e escolha o melhor dia e horário para você.</p>
+        </div>
         <div class="agendar__lado" data-revelar style="--atraso: 140ms">
-          <p>Mande uma mensagem pelo WhatsApp e escolha o melhor dia e horário para você.</p>
+        <!-- Montador do pedido (prumo.js): a pessoa escolhe e vê a mensagem que a
+             clínica receberia. Sem JavaScript ele não aparece e o botão abaixo basta. -->
+        <form class="montar" aria-labelledby="titulo-montar" hidden>
+          <h3 class="montar__titulo" id="titulo-montar">Monte o seu pedido</h3>
+          <fieldset>
+            <legend>O que você procura?</legend>
+            <div class="opcoes">
+              <label class="opcao"><input type="radio" name="interesse" value="fisioterapia"><span>Fisioterapia</span></label>
+              <label class="opcao"><input type="radio" name="interesse" value="aparelhos"><span>Pilates em aparelhos</span></label>
+              <label class="opcao"><input type="radio" name="interesse" value="solo"><span>Pilates no solo</span></label>
+              <label class="opcao"><input type="radio" name="interesse" value="duvida"><span>Ainda não sei</span></label>
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend>Melhor dia</legend>
+            <div class="opcoes opcoes--dias">
+              <label class="opcao"><input type="radio" name="dia" value="segunda"><span><abbr title="Segunda">Seg</abbr></span></label>
+              <label class="opcao"><input type="radio" name="dia" value="terça"><span><abbr title="Terça">Ter</abbr></span></label>
+              <label class="opcao"><input type="radio" name="dia" value="quarta"><span><abbr title="Quarta">Qua</abbr></span></label>
+              <label class="opcao"><input type="radio" name="dia" value="quinta"><span><abbr title="Quinta">Qui</abbr></span></label>
+              <label class="opcao"><input type="radio" name="dia" value="sexta"><span><abbr title="Sexta">Sex</abbr></span></label>
+              <label class="opcao"><input type="radio" name="dia" value="sábado"><span><abbr title="Sábado">Sáb</abbr></span></label>
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend>Período</legend>
+            <div class="opcoes">
+              <label class="opcao"><input type="radio" name="periodo" value="de manhã"><span>Manhã</span></label>
+              <label class="opcao"><input type="radio" name="periodo" value="à tarde"><span>Tarde</span></label>
+              <label class="opcao"><input type="radio" name="periodo" value="à noite"><span>Noite</span></label>
+            </div>
+            <p class="montar__aviso" aria-live="polite"></p>
+          </fieldset>
+          <div class="montar__previa">
+            <p class="montar__rotulo">A clínica receberia assim</p>
+            <p class="montar__balao" aria-live="polite">Olá! Vi o site da Prumo e quero agendar uma avaliação.</p>
+          </div>
+        </form>
           <a class="botao botao--claro" data-wa="exemploServicos" href="https://wa.me/5561981788041?text=Ol%C3%A1!%20Vi%20o%20site%20da%20Upgrade%20Lab%20e%20quero%20um%20site%20como%20o%20exemplo%20de%20cl%C3%ADnica%20de%20fisioterapia%20e%20pilates." target="_blank" rel="noopener">Agendar avaliação</a>
-          <p class="nota">Neste exemplo, o botão fala com a Upgrade Lab.</p>
+          <p class="nota">Neste exemplo, o botão fala com a Upgrade Lab. No site de verdade, ele envia esse pedido para o WhatsApp da clínica.</p>
         </div>
       </div>
     </section>

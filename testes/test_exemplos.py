@@ -198,10 +198,10 @@ class TestCompartilhado(unittest.TestCase):
         self.assertIn("viewTransitionName = 'none'", corpo)
         self.assertIn("getBoundingClientRect", corpo)
 
-    def test_faixa_visivel_e_com_manrope(self):
+    def test_faixa_visivel_e_na_letra_da_upgrade_lab(self):
         css = ler("exemplos/exemplos.css")
-        self.assertIn("url(../fonts/manrope-variavel.woff2)", css)
-        self.assertRegex(css, r"\.faixa-exemplo\s*{[^}]*background:\s*#101828")
+        self.assertIn("url(../fonts/inter-variavel.woff2)", css)
+        self.assertRegex(css, r"\.faixa-exemplo\s*{[^}]*background:\s*#0E1113")
         self.assertRegex(css, r"position:\s*sticky")
         sem_comentarios = re.sub(r"/\*.*?\*/", "", css, flags=re.S)
         for sel, corpo in re.findall(r"([^{}]*)\{([^{}]*)\}", sem_comentarios):
@@ -330,10 +330,39 @@ class TestServicos(unittest.TestCase):
         self.assertIn("exemplo", pf.texto_limpo.lower())
         self.assertIn('data-wa="exemploServicos"', sec)
 
-    def test_tres_perguntas(self):
+    def test_horario_igual_no_texto_e_no_script(self):
+        """A tabela e o "aberto agora" do prumo.js precisam dizer a mesma coisa."""
+        sec, js = self.secao("horarios"), ler("exemplos/servicos/prumo.js")
+        self.assertIn("7h às 20h", sec)
+        self.assertIn("8h às 13h", sec)
+        for dia in "12345":
+            self.assertRegex(js, r"\b%s: \[7, 20\]" % dia)
+        self.assertIn("6: [8, 13]", js)
+        self.assertIn("0: null", js)
+        self.assertIn("das 7h às 20h, e sábado, das 8h às 13h", ler("index.html"),
+                      "o atendimento da página principal fala da mesma clínica")
+
+    def test_montar_pedido(self):
+        """Nasce escondido (só o prumo.js mostra) e a mensagem segue o padrão."""
+        sec = self.secao("agendar")
+        self.assertRegex(sec, r'<form class="montar"[^>]*\bhidden\b')
+        self.assertEqual(len(re.findall(r"<fieldset>", sec)), 3)
+        self.assertIn("Olá! Vi o site da Prumo", sec)
+        valores = set(re.findall(r'name="interesse" value="(\w+)"', sec))
+        pedidos = re.findall(r'data-escolher="(\w+)"', self.secao("tratamentos"))
+        self.assertEqual(pedidos, ["fisioterapia", "aparelhos", "solo"])
+        self.assertLessEqual(set(pedidos), valores)
+
+    def test_sem_foto_repetida(self):
+        """Cada foto aparece num lugar só (vitrine e celular mostram a mesma)."""
+        fotos = [set(re.findall(r"prumo-[a-z-]+?(?=-\d+\.webp)", self.secao(s)))
+                 for s in ("inicio", "tratamentos", "espaco")]
+        self.assertEqual(len(set().union(*fotos)), sum(len(f) for f in fotos))
+
+    def test_cinco_perguntas(self):
         sec = self.secao("perguntas")
-        self.assertEqual(len(re.findall(r"<details\b", sec)), 3)
-        self.assertEqual(len(re.findall(r"<summary\b", sec)), 3)
+        self.assertEqual(len(re.findall(r"<details\b", sec)), 5)
+        self.assertEqual(len(re.findall(r"<summary\b", sec)), 5)
 
     def test_chamada_final(self):
         sec = self.secao("agendar")

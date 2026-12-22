@@ -290,6 +290,8 @@ class TestTodasAsPaginas(unittest.TestCase):
                 continue  # a Inter voltou com o visual obsidiana e âmbar
             texto = css.read_text(encoding="utf-8").lower()
             for proibido in ("#ff8a2b", "#2ed3a0", "sora", "inter"):
+                if proibido == "inter" and css.name == "exemplos.css":
+                    continue  # a faixa dos exemplos usa a letra atual da marca
                 if proibido == "inter":
                     achou = re.search(r"\binter\b", texto)
                 elif proibido == "sora":

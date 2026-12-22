@@ -1,6 +1,6 @@
 # Créditos das imagens
 
-As fotos dos sites de exemplo vêm do Unsplash e usam a licença do Unsplash
+As fotos dos sites de exemplo vêm do Unsplash e do Pexels e usam a licença de cada um
 (uso livre, inclusive comercial, sem precisar dar crédito). Mesmo assim,
 guardamos aqui quem tirou cada foto e onde ela está.
 
@@ -35,8 +35,12 @@ linha nesta tabela.
 | `prumo-fisioterapia-1000.webp` | Prumo (site de exemplo): Tratamentos | yury kirillov | https://unsplash.com/photos/a-man-getting-his-leg-examined-by-a-doctor-pbUWW-CBoqY |
 | `prumo-espaco-acessorios-640.webp` | Prumo (site de exemplo): O espaço | Caroline Badran | https://unsplash.com/photos/gym-equipment-neatly-organized-on-a-wooden-wall-m56-PAdMhM0 |
 | `prumo-espaco-acessorios-1000.webp` | Prumo (site de exemplo): O espaço | Caroline Badran | https://unsplash.com/photos/gym-equipment-neatly-organized-on-a-wooden-wall-m56-PAdMhM0 |
-| `prumo-espaco-solo-640.webp` | Prumo (site de exemplo): O espaço | Jan Suchánek | https://unsplash.com/photos/three-women-doing-bridge-pose-yoga-Mlnt5avLxaY |
-| `prumo-espaco-solo-1000.webp` | Prumo (site de exemplo): O espaço | Jan Suchánek | https://unsplash.com/photos/three-women-doing-bridge-pose-yoga-Mlnt5avLxaY |
+| `prumo-espaco-solo-640.webp` | Prumo (site de exemplo): Tratamentos | Jan Suchánek | https://unsplash.com/photos/three-women-doing-bridge-pose-yoga-Mlnt5avLxaY |
+| `prumo-espaco-solo-1000.webp` | Prumo (site de exemplo): Tratamentos | Jan Suchánek | https://unsplash.com/photos/three-women-doing-bridge-pose-yoga-Mlnt5avLxaY |
+| `prumo-aparelhos-640.webp` | Prumo (site de exemplo): Tratamentos | Ahmet Kurt | https://www.pexels.com/photo/fit-woman-exercising-on-pilates-reformer-25596679/ |
+| `prumo-aparelhos-1000.webp` | Prumo (site de exemplo): Tratamentos | Ahmet Kurt | https://www.pexels.com/photo/fit-woman-exercising-on-pilates-reformer-25596679/ |
+| `prumo-espaco-sala-640.webp` | Prumo (site de exemplo): O espaço | Ahmet Kurt | https://www.pexels.com/photo/pilates-reformers-in-bright-room-25596894/ |
+| `prumo-espaco-sala-1280.webp` | Prumo (site de exemplo): O espaço | Ahmet Kurt | https://www.pexels.com/photo/pilates-reformers-in-bright-room-25596894/ |
 | `ondalta-fone-destaque-480.webp` | Ondalta (catálogo): topo | Jason Leung | https://unsplash.com/photos/black-wireless-headphones-on-black-surface-xR4JHzr69Og |
 | `ondalta-fone-estudio-200.webp` | Ondalta (catálogo): produto | Jason Leung | https://unsplash.com/photos/black-headphones-on-black-surface-LiyzkHF8M3Q |
 | `ondalta-caixa-som-200.webp` | Ondalta (catálogo): produto | Tariq Mahmud Naim | https://unsplash.com/photos/a-white-speaker-sitting-on-top-of-a-black-table-QTsrvfTHvpA |

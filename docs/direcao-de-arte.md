@@ -258,6 +258,8 @@ No HTML final, todas aparecem empilhadas e o resultado visível é o site pronto
 
 **Movimento:** `prumo.js` (sem biblioteca). Nada começa escondido: as entradas só valem depois da classe `movimento-ligado` no `<html>`, e nada disso roda com "reduzir movimento" (a troca de foto dos tratamentos continua, sem esmaecer).
 
+**Melhorias de 2026-12-22:** o menu mostra a seção atual e fecha ao tocar num item; no celular o cabeçalho sai ao descer · fotos novas, sem repetir (aula no aparelho em Tratamentos, sala inteira em O espaço) · "Agendar [tratamento]" em cada tratamento leva ao fim da página com a escolha feita · Horários com "hoje", "aberto agora" (hora de Brasília) e endereço de exemplo, iguais aos do atendimento de exemplo da página principal · 5 perguntas · chamada final com o painel "Monte o seu pedido" (procura, dia, período), que mostra a mensagem que a clínica receberia; sem JavaScript o painel não aparece e fica só o botão · o peso do prumo balança com a rolagem e com o mouse, e para.
+
 **Sem:** nomes de profissionais, registro profissional, antes e depois, preços, depoimentos.
 
 **Fotos (Unsplash/Pexels):** "pilates reformer studio bright", "physiotherapist treatment session", "pilates studio plants natural light", "stretching mat pilates".
@@ -295,8 +297,8 @@ No HTML final, todas aparecem empilhadas e o resultado visível é o site pronto
 
 ## Faixa dos exemplos (compartilhada)
 
-- `aside.faixa-exemplo`, primeira coisa do `<body>` de cada exemplo. Fundo #101828, texto #F7F8FA em `0.875rem`, altura 44 px no computador.
-- Da esquerda para a direita: símbolo da Upgrade Lab (16 px, #315EF7), "Site de exemplo criado pela Upgrade Lab", link "Voltar para a Upgrade Lab" (#8FA8FF, sublinhado) e, à direita, o botão com o rótulo visível "Quero um site assim" e `data-wa="exemplo<Nome>"` (`exemploArquitetura`, `exemploServicos` ou `exemploCatalogo`) (#315EF7, texto branco, 36 px de altura; 44 px em toque).
+- `aside.faixa-exemplo`, primeira coisa do `<body>` de cada exemplo. Fundo #0E1113, texto #F3F4F6, letra Inter (cores atuais da marca desde 2026-12-22), em `0.875rem`, altura 44 px no computador.
+- Da esquerda para a direita: símbolo da Upgrade Lab (16 px, claro com a barra âmbar), "Site de exemplo criado pela Upgrade Lab", link "Voltar para a Upgrade Lab" (#E5A93C, sublinhado) e, à direita, o botão com o rótulo visível "Quero um site assim" e `data-wa="exemplo<Nome>"` (`exemploArquitetura`, `exemploServicos` ou `exemploCatalogo`) (#E5A93C, texto #0E1113, 36 px de altura; 44 px em toque).
 - No computador (720 px ou mais; no código, `exemplos.css`, ficou 720 px porque em 600 px a faixa em uma linha não cabia), `position: sticky; top: 0` e o cabeçalho do exemplo gruda logo abaixo dela. No celular, a faixa fica no alto, sem grudar, em duas linhas (texto em cima, link e botão embaixo).
 - A faixa usa a Manrope do site principal (`../../fonts/manrope-variavel.woff2`), não a fonte do exemplo, para ficar claro que é da Upgrade Lab.
 

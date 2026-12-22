@@ -5,11 +5,12 @@ Como usar (da raiz do projeto):
     python scripts/preparar_fotos.py            (grava as que faltam)
     python scripts/preparar_fotos.py --refazer  (grava todas de novo)
 
-Cada foto vem do Unsplash (licença livre). A lista FOTOS diz:
+Cada foto vem do Unsplash ou do Pexels (licenças livres). A lista FOTOS diz:
 - o nome do arquivo (sem o tamanho),
 - o endereço da imagem original,
 - as larguras que o site usa (o arquivo sai como <nome>-<largura>.webp),
 - o recorte opcional (esquerda, cima, direita, baixo, em fração da foto),
+- "apagar" (opcional): um trecho do recorte a borrar, para sumir com logo de marca,
 - a qualidade opcional do webp (padrão 78; 70 nas fotos de 1400 px ou mais).
 
 As larguras são o dobro do maior tamanho na tela (para telas retina).
@@ -22,7 +23,7 @@ import io
 import urllib.request
 from pathlib import Path
 
-from PIL import Image
+from PIL import Image, ImageFilter
 
 RAIZ = Path(__file__).resolve().parent.parent
 PASTA = RAIZ / "site" / "img" / "exemplos"
@@ -31,6 +32,7 @@ QUALIDADE = 78
 QUALIDADE_GRANDE = 70
 
 U = "https://images.unsplash.com/photo-"
+P = "https://images.pexels.com/photos/"
 FOTOS = [
     # Talude Arquitetura (exemplo institucional)
     {"nome": "talude-casa-noite", "url": U + "1748063578185-3d68121b11ff",
@@ -68,6 +70,11 @@ FOTOS = [
      "larguras": [640, 1000], "recorte": (0.28, 0.24, 0.97, 0.80)},
     {"nome": "prumo-espaco-solo", "url": U + "1763403921315-f2ef8697199f",
      "larguras": [640, 1000], "recorte": (0.0, 0.05, 1.0, 0.95)},
+    {"nome": "prumo-aparelhos", "url": P + "25596679/pexels-photo-25596679.jpeg",
+     "larguras": [640, 1000], "recorte": (0.10, 0.0, 0.76, 1.0),
+     "apagar": (0.516, 0.795, 0.545, 0.832)},
+    {"nome": "prumo-espaco-sala", "url": P + "25596894/pexels-photo-25596894.jpeg",
+     "larguras": [640, 1280], "recorte": (0.0, 0.08, 1.0, 0.86)},
     # Ondalta (exemplo de catálogo)
     {"nome": "ondalta-fone-destaque", "url": U + "1599669454699-248893623440",
      "larguras": [480], "recorte": (0.16, 0.0, 0.84, 1.0)},
@@ -114,7 +121,9 @@ FOTOS = [
 
 
 def baixar(url, largura=2000):
-    pedido = urllib.request.Request(url + f"?w={max(2000, largura)}&q=85&fm=jpg",
+    w = max(2000, largura)
+    ajuste = f"?auto=compress&cs=tinysrgb&w={w}" if url.startswith(P) else f"?w={w}&q=85&fm=jpg"
+    pedido = urllib.request.Request(url + ajuste,
                                     headers={"User-Agent": "Mozilla/5.0"})
     with urllib.request.urlopen(pedido, timeout=60) as resposta:
         return Image.open(io.BytesIO(resposta.read())).convert("RGB")
@@ -135,6 +144,14 @@ def main():
             e, c, d, b = foto["recorte"]
             w, h = imagem.size
             imagem = imagem.crop((round(e * w), round(c * h), round(d * w), round(b * h)))
+        if foto.get("apagar"):
+            w, h = imagem.size
+            e, c, d, b = (round(f * t) for f, t in zip(foto["apagar"], (w, h, w, h)))
+            trecho = imagem.crop((e, c, d, b))
+            borrado = trecho.filter(ImageFilter.MaxFilter(21)).filter(ImageFilter.GaussianBlur(4))
+            mascara = Image.new("L", trecho.size, 0)
+            mascara.paste(255, (6, 6, trecho.width - 6, trecho.height - 6))
+            imagem.paste(borrado, (e, c), mascara.filter(ImageFilter.GaussianBlur(3)))
         for largura, destino in zip(foto["larguras"], destinos):
             altura = round(imagem.height * largura / imagem.width)
             menor = imagem.resize((largura, altura), Image.LANCZOS)

@@ -145,7 +145,7 @@ Como funcionam:
 - Os exemplos ficam **fora do Google** (`noindex` no começo de cada página e fora do `sitemap.xml`), para não parecerem empresas de verdade.
 - **Catálogo:** os produtos estão no `index.html` da Ondalta. Cada produto tem uma categoria (`data-categoria`), e os botões de filtro usam os mesmos nomes. Sem JavaScript, todos os produtos aparecem e o link de cada um leva à ficha dele, mais abaixo. O filtro e a janela de detalhe ficam em `catalogo.js`.
 - **Telas do topo:** as três telas do topo do site principal são versões pequenas desses exemplos, escritas no próprio `index.html` (seção `INICIO`), com o visual em `css/telas.css`. Se você mudar um exemplo, a telinha do topo não muda sozinha. Clicar numa tela abre o exemplo; em navegadores que suportam, a tela "vira" a página do exemplo numa transição.
-- **Prumo (versão premium):** títulos em Instrument Serif e texto em Lexend (as duas em `site/exemplos/servicos/fonts/`). O movimento fica em `site/exemplos/servicos/prumo.js`: o peso do prumo balançando, a foto de Tratamentos que troca com a rolagem, o fio da Avaliação que se enche e as entradas. Para desligar o movimento, tire a linha `<script src="prumo.js" defer></script>` do `index.html`; a página continua inteira.
+- **Prumo (versão premium):** títulos em Instrument Serif e texto em Lexend (as duas em `site/exemplos/servicos/fonts/`). O movimento fica em `site/exemplos/servicos/prumo.js`: o peso do prumo balançando, a foto de Tratamentos que troca com a rolagem, o fio da Avaliação que se enche, as entradas, o "aberto agora" dos Horários (o horário fica na linha `HORAS` e também na tabela do `index.html`: mude nos dois) e o painel "Monte o seu pedido". Para desligar o movimento, tire a linha `<script src="prumo.js" defer></script>` do `index.html`; a página continua inteira (somem só o "aberto agora" e o painel do pedido).
 - **Fotos:** vêm do Unsplash, em `site/img/exemplos/`. Para baixar de novo ou em outro tamanho, use `python scripts/preparar_fotos.py`.
 
 ## Como publicar no GitHub Pages
@@ -205,7 +205,7 @@ As fotos dos sites de exemplo são do Unsplash (uso livre). A lista de cada foto
 
 A sua foto (`site/img/foto.webp`) e as imagens dos projetos (`projeto-reforlar.webp`, `projeto-reforlar-celular.webp`) são suas.
 
-As imagens em `site/img/capturas/` (`prumo.webp`, `talude.webp`, `ondalta.webp`) são capturas de tela dos três sites de exemplo, usadas nos cartões de Serviços. Se mudar um exemplo, tire a captura de novo (960 × 577, formato webp).
+As imagens em `site/img/capturas/` (`prumo.webp`, `talude.webp`, `ondalta.webp`) são capturas de tela dos três sites de exemplo, usadas nos cartões de Serviços. Se mudar um exemplo, tire a captura de novo (960 × 577, formato webp). A `prumo-inteiro.webp` é a página toda, que rola na aba Sites, e a `prumo-og.jpg` (1200 × 630) é a imagem que aparece quando o link da Prumo é enviado no WhatsApp.
 
 ## Protótipo do fundo em vídeo: os 4 capítulos (dez/2026)
 
