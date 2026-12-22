@@ -42,7 +42,13 @@
     paineis.forEach(function (p) { p.tabIndex = 0; });
 
     abas.forEach(function (aba, i) {
-      aba.addEventListener('click', function () { mostrar(i, false); });
+      aba.addEventListener('click', function () {
+        mostrar(i, false);
+        // se o visitante já desceu, volta para o começo da solução escolhida
+        var fim = lista.getBoundingClientRect().bottom;
+        var topo = paineis[i].getBoundingClientRect().top;
+        if (topo < fim) window.scrollBy({ top: topo - fim - 16, behavior: semMovimento ? 'auto' : 'smooth' });
+      });
       aba.addEventListener('keydown', function (e) {
         var alvo = -1;
         if (e.key === 'ArrowRight') alvo = (i + 1) % abas.length;

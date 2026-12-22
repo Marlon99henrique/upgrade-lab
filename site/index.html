@@ -236,6 +236,8 @@ a:hover { color: var(--cor-azul-royal); }
   width: fit-content; max-width: 100%;
 }
 .sv-abas[hidden] { display: none; }
+/* as abas descem junto com a leitura (ficam presas logo abaixo do cabeçalho) */
+.sv-com-abas .sv-abas { position: sticky; top: calc(var(--altura-cabecalho, 72px) + 10px); z-index: 20; background: rgba(24, 28, 32, 0.97); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); box-shadow: 0 12px 30px -12px rgba(0, 0, 0, 0.7); }
 .sv-abas button {
   display: inline-flex; align-items: center; gap: 10px; min-height: 46px; padding: 10px 18px;
   border: 1px solid transparent; border-radius: 10px; background: transparent; cursor: pointer;
