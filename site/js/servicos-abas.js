@@ -144,6 +144,7 @@
   /* Projetos: os vídeos do site da Reforlar tocam um por vez e uma vez só:
      primeiro o computador, depois o celular; no fim, os dois voltam para a
      imagem do topo do site. Se o visitante sai da seção e volta, recomeça.
+     Mouse em cima ou dedo segurando pausa; ao soltar, continua de onde parou.
      Com "reduzir movimento", ficam parados na imagem do topo. */
   function rolarAoVer() {
     if (!('IntersectionObserver' in window)) return;
@@ -151,15 +152,18 @@
     Array.prototype.forEach.call(document.querySelectorAll('[data-rolar]'), function (bloco) {
       var videos = Array.prototype.slice.call(bloco.querySelectorAll('video'));
       if (!videos.length) return;
-      var rodando = false;
+      var rodando = false, atual = -1, pausado = false;
 
       function voltarAoTopo() {
         videos.forEach(function (v) { v.pause(); v.load(); }); // load() mostra de novo a imagem do topo
         rodando = false;
+        atual = -1;
       }
       function tocar(i) {
         if (i >= videos.length) { voltarAoTopo(); return; }
         var v = videos[i];
+        atual = i;
+        if (pausado) return; // o visitante está segurando: começa quando soltar
         v.onended = function () { v.onended = null; v.load(); tocar(i + 1); }; // quem terminou volta ao topo
         var promessa = v.play();
         if (promessa && promessa.catch) promessa.catch(function () { tocar(i + 1); });
@@ -173,6 +177,27 @@
         rodando = true;
         tocar(0);
       }, { threshold: 0.35 }).observe(bloco);
+
+      // mouse em cima (ou dedo segurando) pausa o vídeo que estiver tocando
+      var palco = bloco.querySelector('.projeto__palco') || bloco;
+      function pausar() {
+        pausado = true;
+        palco.classList.add('sv-segurando');
+        if (atual >= 0) videos[atual].pause();
+      }
+      function continuar() {
+        pausado = false;
+        palco.classList.remove('sv-segurando');
+        if (!rodando || atual < 0) return;
+        var promessa = videos[atual].play();
+        if (promessa && promessa.catch) promessa.catch(function () {});
+      }
+      palco.addEventListener('mouseenter', pausar);
+      palco.addEventListener('mouseleave', continuar);
+      palco.addEventListener('touchstart', pausar, { passive: true });
+      palco.addEventListener('touchend', continuar);
+      palco.addEventListener('touchcancel', continuar);
+      palco.addEventListener('contextmenu', function (e) { e.preventDefault(); });
     });
   }
 

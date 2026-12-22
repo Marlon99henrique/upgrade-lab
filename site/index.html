@@ -313,6 +313,8 @@ a:hover { color: var(--cor-azul-royal); }
 .sv-pausa--dedo { display: none; }
 @media (hover: none) { .sv-pausa--mouse { display: none; } .sv-pausa--dedo { display: inline; } }
 .sv-banner__tela:hover .sv-pausa, .sv-banner__tela.sv-segurando .sv-pausa { color: var(--cor-azul); }
+.projeto__palco:hover .sv-pausa, .projeto__palco.sv-segurando .sv-pausa { color: var(--cor-azul); }
+.projeto__palco { -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; }
 .sem-js .sv-pausa--dedo { display: none !important; }
 @media (prefers-reduced-motion: reduce) { .sv-pausa { display: none; } }
 @keyframes sv-rolar {
@@ -1015,7 +1017,7 @@ a:hover { color: var(--cor-azul-royal); }
           <article class="projeto projeto--destaque" data-entrada="subir" data-rolar>
             <div class="projeto__palco">
               <figure class="projeto__tela">
-                <div class="navegador__barra" aria-hidden="true"><span class="navegador__bolinhas"><i></i><i></i><i></i></span><span class="navegador__endereco">marlon99henrique.github.io/reforlar</span></div>
+                <div class="navegador__barra" aria-hidden="true"><span class="navegador__bolinhas"><i></i><i></i><i></i></span><span class="navegador__endereco">marlon99henrique.github.io/reforlar</span><em class="sv-pausa"><span class="sv-pausa--mouse">Passe o mouse para pausar</span><span class="sv-pausa--dedo">Segure o dedo para pausar</span></em></div>
                 <span class="projeto__janela"><video class="projeto__video" muted playsinline preload="none" width="960" height="600" poster="img/projeto-reforlar-poster.webp" aria-label="Vídeo do site da Reforlar descendo da primeira tela, com o título Casa nova, sem mudar de casa, até o formulário de orçamento"><source src="img/projeto-reforlar.mp4" type="video/mp4"></video></span>
               </figure>
               <span class="projeto__celular" aria-hidden="true"><span class="projeto__janela projeto__janela--celular"><video class="projeto__video" muted playsinline preload="none" width="360" height="780" poster="img/projeto-reforlar-celular-poster.webp"><source src="img/projeto-reforlar-celular.mp4" type="video/mp4"></video></span></span>
