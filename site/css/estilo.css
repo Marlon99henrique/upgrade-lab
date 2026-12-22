@@ -530,6 +530,10 @@ section[id] { scroll-margin-top: calc(var(--altura-cabecalho) + 16px); }
 .sobre__retrato figcaption span { color: var(--cor-cinza); font-size: var(--fs-pequeno); }
 .sobre__texto h2 { margin-bottom: var(--espaco-5); }
 .sobre__lead { font-size: var(--fs-destaque); line-height: 1.5; font-weight: 500; }
+.sobre__texto h3 { margin: var(--espaco-6) 0 var(--espaco-2); font-size: var(--fs-h3); }
+.sobre__texto p strong { color: var(--cor-off-white); }
+.sobre__fecho { margin-top: var(--espaco-6); padding-left: var(--espaco-5); border-left: 2px solid var(--cor-azul); }
+.sobre__fecho h3 { margin-top: 0; }
 
 /* ---------- Perguntas ---------- */
 .perguntas__lista { margin-top: var(--espaco-7); max-width: 820px; border-top: 1px solid var(--cor-borda); }
