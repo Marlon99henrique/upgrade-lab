@@ -1368,7 +1368,8 @@ class TestPaginaInicial(unittest.TestCase):
             self.assertIn(f'aria-controls="{i}"', self.html, i)
         self.assertNotIn('role="tabpanel" hidden', self.html)
         for exemplo in ("prumo", "talude", "ondalta"):
-            self.assertIn(f"img/capturas/{exemplo}.webp", self.html, exemplo)
+            self.assertIn(f"img/capturas/{exemplo}-inteiro.webp", self.html, exemplo)
+        self.assertIn('class="sv-escolha" role="tablist"', self.html)
         self.assertEqual(self.html.count('class="sv-auto"'), 8)
         self.assertIn('<script src="js/servicos-abas.js" defer></script>', self.html)
         js = (SITE / "js" / "servicos-abas.js").read_text(encoding="utf-8")

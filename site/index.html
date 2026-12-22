@@ -279,30 +279,46 @@ a:hover { color: var(--cor-azul-royal); }
 .sv-nota { margin: var(--espaco-5) 0 0; color: var(--cor-cinza); font-size: var(--fs-pequeno); }
 .sv-acao { margin: var(--espaco-5) 0 0; }
 
-/* sites: os 3 exemplos */
-.sv-exemplos { display: grid; gap: 20px; }
-@media (min-width: 900px) { .sv-exemplos { grid-template-columns: repeat(3, 1fr); } }
-@media (min-width: 640px) and (max-width: 899px) { .sv-exemplos { grid-template-columns: 1fr 1fr; } .sv-exemplo:last-child { grid-column: 1 / -1; } }
-.sv-exemplo { display: flex; flex-direction: column; border: 1px solid var(--cor-borda); border-radius: 16px; background: var(--cor-noite-clara); overflow: hidden; transition: border-color 200ms ease; }
-@media (hover: hover) and (pointer: fine) { .sv-exemplo:hover { border-color: rgba(229, 169, 60, 0.35); } }
-.sv-exemplo__foto { display: block; border-bottom: 1px solid var(--cor-borda); background: #0B0D0F; text-decoration: none; }
-/* o cartão corta o que passa da borda: o contorno do foco fica por dentro da foto */
-.sv-exemplo__foto:focus-visible { outline-offset: -3px; }
-.sv-exemplo__foto img { display: block; width: 100%; height: auto; aspect-ratio: 960 / 577; object-fit: cover; object-position: top; }
+/* sites: vitrine com um exemplo por vez (o site rola dentro da tela) */
+.sv-escolha { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 20px; }
+.sv-escolha[hidden] { display: none; }
+.sv-escolha button { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; min-height: 52px; min-width: 150px; padding: 9px 16px; border: 1px solid var(--cor-borda); border-radius: 12px; background: var(--cor-noite-clara); color: var(--cor-off-white); font-family: inherit; text-align: left; cursor: pointer; transition: border-color 180ms ease, background-color 180ms ease; }
+.sv-escolha button b { font-size: 1rem; }
+.sv-escolha button span { font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--cor-cinza); }
+.sv-escolha button:hover { border-color: rgba(229, 169, 60, 0.5); }
+.sv-escolha button[aria-selected="true"] { border-color: var(--cor-azul); background: rgba(229, 169, 60, 0.1); box-shadow: inset 0 0 0 1px var(--cor-azul); }
+.sv-escolha button[aria-selected="true"] span { color: var(--cor-azul); }
+.sv-escolha button:focus-visible { outline: 2px solid var(--cor-azul); outline-offset: 2px; }
+@media (max-width: 639px) { .sv-escolha { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; } .sv-escolha button { min-width: 0; padding: 8px 10px; } .sv-escolha button span { font-size: 0.625rem; } }
+.sv-banner { display: grid; gap: 28px; align-items: center; padding: 20px; border: 1px solid var(--cor-borda); border-radius: 20px; background: linear-gradient(135deg, rgba(229, 169, 60, 0.06), transparent 50%), var(--cor-noite-clara); }
+.sv-banner + .sv-banner { margin-top: 20px; }
+.sv-com-vitrine .sv-banner + .sv-banner { margin-top: 0; }
+.sv-com-vitrine .sv-banner[hidden] { display: none; }
+@media (min-width: 900px) { .sv-banner { grid-template-columns: 1.35fr 1fr; gap: 44px; padding: 24px 40px 24px 24px; } }
+.sv-banner__tela { display: block; border: 1px solid var(--cor-borda); border-radius: 12px; overflow: hidden; background: #0B0D0F; text-decoration: none; box-shadow: 0 30px 60px -30px rgba(0, 0, 0, 0.8); }
+.sv-banner__tela:focus-visible { outline: 2px solid var(--cor-azul); outline-offset: 3px; }
+.sv-banner__janela { display: block; position: relative; aspect-ratio: 16 / 10; overflow: hidden; container-type: size; }
+.sv-banner__site { display: block; width: 100%; height: auto; animation: sv-rolar var(--dur, 26s) ease-in-out infinite; }
+.sv-banner__tela:hover .sv-banner__site { animation-play-state: paused; }
+@keyframes sv-rolar {
+  0%, 8% { transform: translateY(0); }
+  88%, 94% { transform: translateY(calc(-100% + 100cqh)); }
+  100% { transform: translateY(0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sv-banner__site { animation: none; }
+  .sv-banner__janela { overflow-y: auto; }
+  .sv-escolha button { transition: none; }
+}
+.sv-banner__texto h4 { margin: 0 0 16px; color: var(--cor-off-white); font-size: clamp(1.5rem, 1.2rem + 0.8vw, 2rem); }
+.sv-banner__texto h4 small { display: block; margin-top: 2px; font-size: 0.9375rem; font-weight: 400; color: var(--cor-cinza); }
+.sv-banner__texto dl { display: grid; gap: 14px; margin: 0 0 24px; }
+.sv-banner__texto dt { font-size: 0.8125rem; font-weight: 600; color: var(--cor-off-white); }
+.sv-banner__texto dd { margin: 2px 0 0; font-size: 0.9375rem; line-height: 1.5; color: var(--cor-cinza); }
+.sv-exemplo__fmt { margin: 0 0 4px; font-size: 0.6875rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--cor-azul); }
 .sv-barra { display: flex; align-items: center; gap: 5px; padding: 8px 12px; background: #14181B; }
 .sv-barra i { width: 7px; height: 7px; border-radius: 50%; background: #3A4048; }
 #servicos .sv-barra b { text-decoration: none; margin-left: 8px; font-size: 0.6875rem; font-weight: 500; color: var(--cor-cinza); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.sv-exemplo__corpo { display: flex; flex-direction: column; flex: 1; padding: 20px 22px 22px; }
-.sv-exemplo__fmt { margin: 0 0 4px; font-size: 0.6875rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--cor-azul); }
-.sv-exemplo h4 { margin: 0 0 14px; color: var(--cor-off-white); font-size: 1.25rem; }
-.sv-exemplo h4 small { display: block; margin-top: 2px; font-size: 0.875rem; font-weight: 400; color: var(--cor-cinza); }
-.sv-exemplo dl { display: grid; gap: 12px; margin: 0 0 18px; }
-.sv-exemplo dt { font-size: 0.8125rem; font-weight: 600; color: var(--cor-off-white); }
-.sv-exemplo dd { margin: 2px 0 0; font-size: 0.9375rem; line-height: 1.45; color: var(--cor-cinza); }
-.sv-link { display: inline-flex; align-items: center; align-self: flex-start; gap: 6px; min-height: 44px; margin: auto 0 -10px; font-weight: 600; text-decoration: none; }
-.sv-link svg { width: 16px; height: 16px; transition: transform 200ms ease; }
-.sv-link:hover svg { transform: translateX(3px); }
-@media (prefers-reduced-motion: reduce) { .sv-link svg, .sv-exemplo { transition: none; } }
 
 /* atendimento: chatbot x agente de IA */
 .sv-tipos { display: grid; gap: 20px; margin-top: var(--espaco-7, 56px); }
@@ -697,46 +713,58 @@ a:hover { color: var(--cor-azul-royal); }
             </div>
           </div>
           <p class="sv-subtitulo">Três formatos, três sites de exemplo. Veja qual combina com o seu negócio:</p>
-          <div class="sv-exemplos">
-              <article class="sv-exemplo">
-                <a class="sv-exemplo__foto" href="exemplos/servicos/" aria-label="Ver o site de exemplo Prumo (página única)"><span class="sv-barra" aria-hidden="true"><i></i><i></i><i></i><b>Prumo · página única</b></span><img src="img/capturas/prumo.webp" width="960" height="577" alt="" loading="lazy" decoding="async"></a>
-                <div class="sv-exemplo__corpo">
-                  <p class="sv-exemplo__fmt">Página única</p>
-                  <h4>Prumo <small>Clínica de fisioterapia e pilates</small></h4>
-                  <dl>
-                    <div><dt>Para quem</dt><dd>Para quem presta serviço e quer ser chamado: clínicas, salões, consultórios, oficinas, professores.</dd></div>
-                    <div><dt>A dor que resolve</dt><dd>O cliente não entende o que você faz nem sabe como marcar, e desiste antes de chamar.</dd></div>
-                    <div><dt>Como ajuda</dt><dd>Tudo em uma página: os serviços, como funciona, os horários e um botão que abre o WhatsApp para agendar.</dd></div>
-                  </dl>
-                  <a class="sv-link" href="exemplos/servicos/">Ver o site de exemplo <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
-                </div>
-              </article>
-              <article class="sv-exemplo">
-                <a class="sv-exemplo__foto" href="exemplos/arquitetura/" aria-label="Ver o site de exemplo Talude (institucional)"><span class="sv-barra" aria-hidden="true"><i></i><i></i><i></i><b>Talude · institucional</b></span><img src="img/capturas/talude.webp" width="960" height="577" alt="" loading="lazy" decoding="async"></a>
-                <div class="sv-exemplo__corpo">
-                  <p class="sv-exemplo__fmt">Institucional</p>
-                  <h4>Talude <small>Escritório de arquitetura</small></h4>
-                  <dl>
-                    <div><dt>Para quem</dt><dd>Para empresas que vendem confiança: arquitetura, construtoras, escritórios, consultorias.</dd></div>
-                    <div><dt>A dor que resolve</dt><dd>Quem ainda não te conhece não confia de primeira, e um perfil de rede social não mostra o seu trabalho direito.</dd></div>
-                    <div><dt>Como ajuda</dt><dd>Várias seções com quem somos, os trabalhos em galeria e o jeito de trabalhar. O cliente chega à conversa já confiando.</dd></div>
-                  </dl>
-                  <a class="sv-link" href="exemplos/arquitetura/">Ver o site de exemplo <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
-                </div>
-              </article>
-              <article class="sv-exemplo">
-                <a class="sv-exemplo__foto" href="exemplos/catalogo/" aria-label="Ver o site de exemplo Ondalta (catálogo)"><span class="sv-barra" aria-hidden="true"><i></i><i></i><i></i><b>Ondalta · catálogo</b></span><img src="img/capturas/ondalta.webp" width="960" height="577" alt="" loading="lazy" decoding="async"></a>
-                <div class="sv-exemplo__corpo">
-                  <p class="sv-exemplo__fmt">Catálogo</p>
-                  <h4>Ondalta <small>Loja de fones e acessórios</small></h4>
-                  <dl>
-                    <div><dt>Para quem</dt><dd>Para quem vende produtos: lojas, distribuidores, artesãos, quem vende pelo Instagram.</dd></div>
-                    <div><dt>A dor que resolve</dt><dd>O cliente pergunta foto, detalhe e disponibilidade de cada produto, um por um, no WhatsApp.</dd></div>
-                    <div><dt>Como ajuda</dt><dd>Os produtos por categoria, cada um com a sua página. O pedido chega no WhatsApp já com o nome do produto.</dd></div>
-                  </dl>
-                  <a class="sv-link" href="exemplos/catalogo/">Ver o site de exemplo <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
-                </div>
-              </article>
+          <!-- Vitrine: um site de exemplo por vez, rolando dentro da tela, com a explicação ao lado.
+               Os botões trocam o site (js/servicos-abas.js). Sem JS, os 3 aparecem um embaixo do outro. -->
+          <div class="sv-vitrine">
+            <div class="sv-escolha" role="tablist" aria-label="Escolha o site de exemplo" hidden><button type="button" role="tab" id="esc-prumo" aria-controls="ex-prumo" aria-selected="true"><b>Prumo</b><span>Página única</span></button><button type="button" role="tab" id="esc-talude" aria-controls="ex-talude" aria-selected="false" tabindex="-1"><b>Talude</b><span>Institucional</span></button><button type="button" role="tab" id="esc-ondalta" aria-controls="ex-ondalta" aria-selected="false" tabindex="-1"><b>Ondalta</b><span>Catálogo</span></button></div>
+            <article class="sv-banner" id="ex-prumo" role="tabpanel" aria-labelledby="esc-prumo">
+              <a class="sv-banner__tela" href="exemplos/servicos/" aria-label="Abrir o site de exemplo Prumo (página única)">
+                <span class="sv-barra" aria-hidden="true"><i></i><i></i><i></i><b>Prumo · página única</b></span>
+                <span class="sv-banner__janela"><img class="sv-banner__site" style="--dur:26s" src="img/capturas/prumo-inteiro.webp" width="720" height="3926" alt="" loading="lazy" decoding="async"></span>
+              </a>
+              <div class="sv-banner__texto">
+                <p class="sv-exemplo__fmt">Página única</p>
+                <h4>Prumo <small>Clínica de fisioterapia e pilates</small></h4>
+                <dl>
+                  <div><dt>Para quem</dt><dd>Para quem presta serviço e quer ser chamado: clínicas, salões, consultórios, oficinas, professores.</dd></div>
+                  <div><dt>A dor que resolve</dt><dd>O cliente não entende o que você faz nem sabe como marcar, e desiste antes de chamar.</dd></div>
+                  <div><dt>Como ajuda</dt><dd>Tudo em uma página: os serviços, como funciona, os horários e um botão que abre o WhatsApp para agendar.</dd></div>
+                </dl>
+                <a class="botao sv-banner__visitar" href="exemplos/servicos/">Visitar o site <svg class="botao__seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+              </div>
+            </article>
+            <article class="sv-banner" id="ex-talude" role="tabpanel" aria-labelledby="esc-talude">
+              <a class="sv-banner__tela" href="exemplos/arquitetura/" aria-label="Abrir o site de exemplo Talude (institucional)">
+                <span class="sv-barra" aria-hidden="true"><i></i><i></i><i></i><b>Talude · institucional</b></span>
+                <span class="sv-banner__janela"><img class="sv-banner__site" style="--dur:30s" src="img/capturas/talude-inteiro.webp" width="720" height="4679" alt="" loading="lazy" decoding="async"></span>
+              </a>
+              <div class="sv-banner__texto">
+                <p class="sv-exemplo__fmt">Institucional</p>
+                <h4>Talude <small>Escritório de arquitetura</small></h4>
+                <dl>
+                  <div><dt>Para quem</dt><dd>Para empresas que vendem confiança: arquitetura, construtoras, escritórios, consultorias.</dd></div>
+                  <div><dt>A dor que resolve</dt><dd>Quem ainda não te conhece não confia de primeira, e um perfil de rede social não mostra o seu trabalho direito.</dd></div>
+                  <div><dt>Como ajuda</dt><dd>Várias seções com quem somos, os trabalhos em galeria e o jeito de trabalhar. O cliente chega à conversa já confiando.</dd></div>
+                </dl>
+                <a class="botao sv-banner__visitar" href="exemplos/arquitetura/">Visitar o site <svg class="botao__seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+              </div>
+            </article>
+            <article class="sv-banner" id="ex-ondalta" role="tabpanel" aria-labelledby="esc-ondalta">
+              <a class="sv-banner__tela" href="exemplos/catalogo/" aria-label="Abrir o site de exemplo Ondalta (catálogo)">
+                <span class="sv-barra" aria-hidden="true"><i></i><i></i><i></i><b>Ondalta · catálogo</b></span>
+                <span class="sv-banner__janela"><img class="sv-banner__site" style="--dur:22s" src="img/capturas/ondalta-inteiro.webp" width="720" height="2916" alt="" loading="lazy" decoding="async"></span>
+              </a>
+              <div class="sv-banner__texto">
+                <p class="sv-exemplo__fmt">Catálogo</p>
+                <h4>Ondalta <small>Loja de fones e acessórios</small></h4>
+                <dl>
+                  <div><dt>Para quem</dt><dd>Para quem vende produtos: lojas, distribuidores, artesãos, quem vende pelo Instagram.</dd></div>
+                  <div><dt>A dor que resolve</dt><dd>O cliente pergunta foto, detalhe e disponibilidade de cada produto, um por um, no WhatsApp.</dd></div>
+                  <div><dt>Como ajuda</dt><dd>Os produtos por categoria, cada um com a sua página. O pedido chega no WhatsApp já com o nome do produto.</dd></div>
+                </dl>
+                <a class="botao sv-banner__visitar" href="exemplos/catalogo/">Visitar o site <svg class="botao__seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+              </div>
+            </article>
           </div>
           <p class="sv-nota">Os sites de exemplo foram criados pela Upgrade Lab para mostrar cada formato. Não são clientes.</p>
           <p class="sv-acao"><a class="botao" data-wa="servicos" href="https://wa.me/5561981788041?text=Ol%C3%A1!%20Vi%20o%20site%20da%20Upgrade%20Lab%20e%20quero%20um%20site%20para%20o%20meu%20neg%C3%B3cio." target="_blank" rel="noopener">Quero um site <svg class="botao__seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a></p>

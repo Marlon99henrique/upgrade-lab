@@ -75,6 +75,44 @@
     else paineis[inicial].scrollIntoView();
   }
 
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', iniciar);
-  else iniciar();
+  /* Vitrine da aba Sites: um site de exemplo por vez (Prumo, Talude, Ondalta). */
+  function vitrine() {
+    var caixa = document.querySelector('.sv-vitrine');
+    if (!caixa) return;
+    var lista = caixa.querySelector('.sv-escolha');
+    var botoes = Array.prototype.slice.call(lista.querySelectorAll('[role="tab"]'));
+    var paineis = botoes.map(function (b) { return document.getElementById(b.getAttribute('aria-controls')); });
+    if (!botoes.length || paineis.some(function (p) { return !p; })) return;
+    var semMovimento = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    function mostrar(indice, focar) {
+      botoes.forEach(function (b, i) {
+        var ativo = i === indice;
+        b.setAttribute('aria-selected', ativo ? 'true' : 'false');
+        b.tabIndex = ativo ? 0 : -1;
+        paineis[i].hidden = !ativo;
+        paineis[i].classList.remove('sv-entra');
+      });
+      if (!semMovimento) { void paineis[indice].offsetWidth; paineis[indice].classList.add('sv-entra'); }
+      if (focar) botoes[indice].focus();
+    }
+    lista.hidden = false;
+    caixa.classList.add('sv-com-vitrine');
+    botoes.forEach(function (b, i) {
+      b.addEventListener('click', function () { mostrar(i, false); });
+      b.addEventListener('keydown', function (e) {
+        var alvo = e.key === 'ArrowRight' ? (i + 1) % botoes.length
+          : e.key === 'ArrowLeft' ? (i - 1 + botoes.length) % botoes.length
+          : e.key === 'Home' ? 0 : e.key === 'End' ? botoes.length - 1 : -1;
+        if (alvo < 0) return;
+        e.preventDefault();
+        mostrar(alvo, true);
+      });
+    });
+    botoes.forEach(function (b, i) { if (i) paineis[i].hidden = true; });
+  }
+
+  function tudo() { iniciar(); vitrine(); }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', tudo);
+  else tudo();
 })();
