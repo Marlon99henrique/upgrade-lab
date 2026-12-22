@@ -141,7 +141,23 @@
     }
   }
 
-  function tudo() { iniciar(); grupo('.sv-vitrine', 'sv-com-vitrine'); grupo('.sv-esteira', 'sv-com-esteira'); }
+  /* Projetos: os sites rolando recomeçam do topo quando aparecem na tela. */
+  function rolarAoVer() {
+    if (!('IntersectionObserver' in window)) return;
+    Array.prototype.forEach.call(document.querySelectorAll('[data-rolar]'), function (bloco) {
+      var imgs = bloco.querySelectorAll('.projeto__rola');
+      new IntersectionObserver(function (entradas) {
+        if (!entradas[0].isIntersecting) return;
+        Array.prototype.forEach.call(imgs, function (img) {
+          img.style.animation = 'none';
+          void img.offsetWidth;
+          img.style.animation = '';
+        });
+      }, { threshold: 0.35 }).observe(bloco);
+    });
+  }
+
+  function tudo() { rolarAoVer(); iniciar(); grupo('.sv-vitrine', 'sv-com-vitrine'); grupo('.sv-esteira', 'sv-com-esteira'); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', tudo);
   else tudo();
 })();

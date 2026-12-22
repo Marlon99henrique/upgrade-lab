@@ -464,6 +464,17 @@ a:hover { color: var(--cor-azul-royal); }
 .mini-chat .cli { justify-self: end; background: #005C4B; border-top-right-radius: 3px; }
 .mini-chat .bot { justify-self: start; background: #202C33; border-top-left-radius: 3px; }
 
+/* projetos: o site da Reforlar descendo no computador e no celular (mesmo movimento da vitrine dos Sites) */
+.projeto__janela { display: block; position: relative; aspect-ratio: 16 / 10; overflow: hidden; container-type: size; background: #15110F; }
+.projeto__janela--celular { aspect-ratio: 300 / 612; border-radius: 17px; }
+.projeto__celular { display: block; overflow: hidden; }
+.projeto__rola { display: block; width: 100%; height: auto; animation: sv-rolar var(--dur, 30s) linear infinite; }
+.projeto__palco:hover .projeto__rola { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) {
+  .projeto__rola { animation: none; }
+  .projeto__janela { overflow-y: auto; }
+}
+
 /* projetos: o cartão "o próximo pode ser o seu" */
 .projeto-proximo { display: grid; gap: 20px; align-items: center; margin-top: 24px; padding: 28px; border: 1px solid rgba(229, 169, 60, 0.35); border-radius: 20px; background: linear-gradient(120deg, rgba(229, 169, 60, 0.1), transparent 55%), var(--cor-noite-clara); }
 @media (min-width: 900px) { .projeto-proximo { grid-template-columns: 1fr auto; padding: 32px 40px; } }
@@ -997,13 +1008,13 @@ a:hover { color: var(--cor-azul-royal); }
         <h2 data-entrada="mascara">Projetos reais, no ar</h2>
         <p class="texto-destaque">Abra, navegue e confira. É o mesmo cuidado que o seu projeto vai ter.</p>
         <div class="vitrine">
-          <article class="projeto projeto--destaque" data-entrada="subir">
+          <article class="projeto projeto--destaque" data-entrada="subir" data-rolar>
             <div class="projeto__palco">
               <figure class="projeto__tela">
                 <div class="navegador__barra" aria-hidden="true"><span class="navegador__bolinhas"><i></i><i></i><i></i></span><span class="navegador__endereco">marlon99henrique.github.io/reforlar</span></div>
-                <img src="img/projeto-reforlar.webp" width="1280" height="800" style="--projeto-fundo: #15110F" alt="Página inicial do site da Reforlar, com o título Casa nova, sem mudar de casa sobre a foto de uma sala com sanca iluminada" loading="lazy">
+                <span class="projeto__janela"><img class="projeto__rola" style="--dur:32s" src="img/projeto-reforlar-inteiro.webp" width="720" height="4164" alt="O site da Reforlar descendo da primeira tela, com o título Casa nova, sem mudar de casa, até o formulário de orçamento" loading="lazy" decoding="async"></span>
               </figure>
-              <img class="projeto__celular" src="img/projeto-reforlar-celular.webp" width="300" height="612" alt="" loading="lazy">
+              <span class="projeto__celular" aria-hidden="true"><span class="projeto__janela projeto__janela--celular"><img class="projeto__rola" style="--dur:40s" src="img/projeto-reforlar-celular-inteiro.webp" width="320" height="6857" alt="" loading="lazy" decoding="async"></span></span>
             </div>
             <div class="projeto__corpo">
               <h3>Site da Reforlar</h3>
