@@ -179,6 +179,13 @@ a:hover { color: var(--cor-azul-royal); }
 .talude__contato { display: flex; align-items: center; justify-content: space-between; gap: 3cqw; padding: 7cqw 5cqw; }
 .talude__contato strong { font-size: 2.6cqw; font-weight: 700; text-transform: uppercase; letter-spacing: 0.03em; }
 .talude__contato em { flex: none; padding: 1.1cqw 2cqw; border: 1px solid #C4CBA6; color: #C4CBA6; font-size: 1.05cqw; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; }
+/* Ondalta: foto do site de verdade (o mini-site antigo era a versão clara, que mudou) */
+.inicio .ms--ondalta { --ms-fundo: #0E0E10; }
+.inicio .ms--ondalta [data-camada="rascunho"] .ms__caixa { border-color: #3A3F46; }
+.inicio .ms--ondalta [data-camada="blocos"] .ms__caixa { background: #2A2E33; }
+.inicio .ms--ondalta .ms__caixa--cabecalho { background: #2B2C2E; }
+.inicio .ms--ondalta .ms__caixa--faixa { background: #141416; }
+.ms__foto { display: block; width: 100%; height: auto; }
 /* legenda mais longa: no computador fica à esquerda, embaixo das telas, para não passar da borda da tela */
 @media (min-width: 1024px) { .inicio .telas__legenda { justify-content: flex-start; } }
 .inicio__vitrine::before { background: radial-gradient(closest-side, rgba(229, 169, 60, 0.22), transparent); }
@@ -422,26 +429,8 @@ a:hover { color: var(--cor-azul-royal); }
                       <i class="ms__caixa ms__caixa--faixa" style="--x:0;--y:8;--l:100;--a:26"></i>
                       <i class="ms__caixa ms__caixa--botao" style="--x:5.2;--y:26.8;--l:11.5;--a:3.5"></i>
                     </div>
-                    <div class="ms__conteudo ondalta" data-camada="conteudo">
-                      <div class="ondalta__menu"><b>Ondalta</b><span>Fones</span><span>Caixas</span><span>Relógios</span><span>Acessórios</span></div>
-                      <div class="ondalta__topo">
-                        <div class="ondalta__chamada">
-                          <small>No ar</small>
-                          <strong>Som sem fio, do jeito certo.</strong>
-                          <span>Fones, caixas e acessórios escolhidos a dedo.</span>
-                          <em>Ver catálogo</em>
-                        </div>
-                        <img src="img/exemplos/ondalta-fone-destaque-480.webp" width="480" height="471" alt="" fetchpriority="low" loading="lazy" decoding="async">
-                      </div>
-                      <div class="ondalta__catalogo">
-                        <div class="ondalta__filtros"><i>Todas</i><i>Fones</i><i>Caixas</i><i>Relógios</i></div>
-                        <ul class="ondalta__grade">
-                          <li><img src="img/exemplos/ondalta-fone-estudio-200.webp" width="200" height="135" alt="" fetchpriority="low" loading="lazy" decoding="async"><b>Fone Estúdio</b><span>Fones</span></li>
-                          <li><img src="img/exemplos/ondalta-caixa-som-200.webp" width="200" height="208" alt="" fetchpriority="low" loading="lazy" decoding="async"><b>Caixa Mini</b><span>Caixas de som</span></li>
-                          <li><img src="img/exemplos/ondalta-fones-intra-200.webp" width="200" height="128" alt="" fetchpriority="low" loading="lazy" decoding="async"><b>Fone Leve</b><span>Fones</span></li>
-                          <li><img src="img/exemplos/ondalta-relogio-200.webp" width="200" height="245" alt="" fetchpriority="low" loading="lazy" decoding="async"><b>Relógio Pulso</b><span>Relógios</span></li>
-                        </ul>
-                      </div>
+                    <div class="ms__conteudo" data-camada="conteudo">
+                      <img class="ms__foto" src="img/capturas/ondalta-topo.webp" width="960" height="634" alt="" fetchpriority="low" decoding="async">
                     </div>
                   </div>
                 </div>
