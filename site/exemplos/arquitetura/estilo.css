@@ -21,6 +21,12 @@
 }
 
 :root {
+  /* Barra de rolagem (o desenho fica em ../exemplos.css) */
+  --barra-trilho: #1F221E;
+  --barra-alto: #C4CBA6;
+  --barra-baixo: #7D8468;
+  --barra-toque: #ECEDE8;
+
   /* ---------- Cores ---------- */
   --t-noite: #141613;        /* fundo */
   --t-superficie: #1F221E;   /* rodapé, quadros */

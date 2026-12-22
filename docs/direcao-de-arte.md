@@ -306,6 +306,8 @@ No HTML final, todas aparecem empilhadas e o resultado visível é o site pronto
 
 ## Demonstrações e a mensagem do WhatsApp
 
+**Barra de rolagem (2026-12-22):** todo site tem a sua, nas cores dele. Upgrade Lab em âmbar, Prumo em verde e latão, Talude em líquen, Ondalta em vermelho.
+
 **Desde 2026-12-22**, nos três sites de exemplo só o "Quero um site assim" da faixa abre o WhatsApp. Os botões do negócio inventado ("Agendar avaliação", "Consultar disponibilidade", "Falar com o escritório") têm `data-so-exemplo`, não abrem nada e mostram o aviso "Página de exemplo".
 
 Cada demonstração termina numa conversa. `exemploArquitetura`, `exemploServicos` e `exemploCatalogo` são **chaves** de `CONFIG.mensagens` (Task 3), usadas no atributo `data-wa`. "Quero um site assim", "Agendar avaliação" e "Consultar disponibilidade" são só **rótulos visíveis** dos botões: o rótulo muda, a chave não. O texto sugerido de cada chave:

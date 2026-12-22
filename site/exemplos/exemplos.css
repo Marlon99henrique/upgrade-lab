@@ -122,6 +122,26 @@
 }
 
 /* =====================================================================
+   BARRA DE ROLAGEM
+   O mesmo desenho nos três; as cores --barra-* vêm do estilo.css de cada
+   exemplo. Só aparece no computador: no celular quem manda é o aparelho.
+   ===================================================================== */
+@supports selector(::-webkit-scrollbar) {
+  ::-webkit-scrollbar { width: 14px; height: 14px; }
+  ::-webkit-scrollbar-track { background: var(--barra-trilho); }
+  ::-webkit-scrollbar-thumb {
+    min-height: 56px;
+    border: 3px solid var(--barra-trilho);
+    border-radius: 999px;
+    background: linear-gradient(to bottom, var(--barra-alto), var(--barra-baixo)) padding-box;
+  }
+  ::-webkit-scrollbar-thumb:hover { background: var(--barra-toque) padding-box; }
+}
+@supports not selector(::-webkit-scrollbar) { /* Firefox */
+  html { scrollbar-color: var(--barra-alto) var(--barra-trilho); scrollbar-width: thin; }
+}
+
+/* =====================================================================
    BOTÕES DE EXEMPLO E O AVISO (aviso.js)
    Os botões de contato do negócio inventado não abrem nada.
    ===================================================================== */

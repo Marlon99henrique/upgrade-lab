@@ -191,6 +191,18 @@ class TestCompartilhado(unittest.TestCase):
         self.assertNotRegex(sem_guarda, r"\bfunction\s*\w*\s*\(|=>|addEventListener",
                             "fora da guarda da transição, exemplos.js só chama aplicarLinksWhatsApp")
 
+    def test_barra_de_rolagem_em_todos(self):
+        """Todo site tem a barra de rolagem nas suas cores (pedido do Marlon)."""
+        self.assertIn("::-webkit-scrollbar-thumb", ler("exemplos/exemplos.css"))
+        cores = set()
+        for nome in EXEMPLOS:
+            css = ler(f"exemplos/{nome}/estilo.css")
+            for parte in ("trilho", "alto", "baixo", "toque"):
+                self.assertRegex(css, r"--barra-%s: #" % parte, nome)
+            cores.add(re.search(r"--barra-alto: (#\w+)", css).group(1))
+        self.assertEqual(len(cores), len(EXEMPLOS), "cada exemplo com a sua cor")
+        self.assertIn("scrollbar-color", ler("css/cores-atuais.css"))
+
     def test_exemplos_js_guarda_da_transicao(self):
         js = ler("exemplos/exemplos.js")
         guarda = re.search(r"if \('onpageswap' in window\) \{.*?\n\}\n", js, re.S)

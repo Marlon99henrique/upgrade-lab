@@ -41,6 +41,12 @@
 }
 
 :root {
+  /* Barra de rolagem (o desenho fica em ../exemplos.css) */
+  --barra-trilho: #DCEAE4;
+  --barra-alto: #1E7A68;
+  --barra-baixo: #B08D57;
+  --barra-toque: #0F3D3A;
+
   /* ---------- Cores ---------- */
   --p-nevoa: #F4F7F6;        /* fundo claro */
   --p-branco: #FFFFFF;       /* superfície */
@@ -111,21 +117,6 @@ img { display: block; max-width: 100%; height: auto; }
 h1, h2, h3, p, ol, ul, dl, dd, figure { margin: 0; }
 ol, ul { padding: 0; list-style: none; }
 a { color: inherit; }
-
-/* Barra de rolagem: um fio de latão sobre o fundo claro da Prumo */
-@supports selector(::-webkit-scrollbar) {
-  ::-webkit-scrollbar { width: 12px; height: 12px; }
-  ::-webkit-scrollbar-track { background: var(--p-suave); }
-  ::-webkit-scrollbar-thumb {
-    border: 3px solid var(--p-suave);
-    border-radius: 999px;
-    background: linear-gradient(to bottom, var(--p-verde), var(--p-latao)) padding-box;
-  }
-  ::-webkit-scrollbar-thumb:hover { background: var(--p-petroleo) padding-box; }
-}
-@supports not selector(::-webkit-scrollbar) { /* Firefox */
-  html { scrollbar-color: var(--p-verde) var(--p-suave); scrollbar-width: thin; }
-}
 
 ::selection { background: var(--p-suave); color: var(--p-petroleo); }
 :focus-visible { outline: 2px solid var(--p-verde); outline-offset: 3px; }

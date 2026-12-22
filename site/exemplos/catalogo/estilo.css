@@ -41,6 +41,12 @@
 }
 
 :root {
+  /* Barra de rolagem (o desenho fica em ../exemplos.css) */
+  --barra-trilho: #0B0C0E;
+  --barra-alto: #FF6B61;
+  --barra-baixo: #C8322B;
+  --barra-toque: #F2F2F0;
+
   /* ---------- Cores ---------- */
   --o-claro: #F2F2F0;          /* fundo do catálogo */
   --o-branco: #FFFFFF;         /* cartões de produto */
