@@ -1,7 +1,7 @@
 /* =====================================================================
    TOPO: a conversa do WhatsApp se escreve no celular e, quando ela
    termina, o site da Talude rola na tela do computador. Depois tudo
-   recomeça.
+   recomeça. A onda sonora da Ondalta mexe o tempo todo.
 
    - Só roda com o GSAP e quando o movimento.js ligou o movimento
      (html.movimento-ligado). Quem pediu "reduzir movimento" ou está sem
@@ -127,7 +127,38 @@
     }).observe(raiz, { attributes: true, attributeFilter: ['class'] });
   }
 
+  /* A onda sonora da Ondalta (por cima da foto do site): as barras sobem e
+     descem como um medidor de som, com a mesma conta do site da Ondalta.
+     Só com o movimento ligado; para quando o topo sai da tela. */
+  function ondaDaOndalta() {
+    var raiz = document.documentElement;
+    if (!raiz.classList.contains('movimento-ligado')) return;
+    var onda = document.querySelector('.inicio .ondalta-onda');
+    if (!onda) return;
+    var barras = Array.prototype.slice.call(onda.querySelectorAll('rect'));
+    var naTela = true;
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (e) { naTela = e[0].isIntersecting; }).observe(onda);
+    }
+    function quadro(agora) {
+      if (!raiz.classList.contains('movimento-ligado')) {
+        barras.forEach(function (b) { b.style.transform = ''; });
+        return;
+      }
+      if (naTela && !document.hidden) {
+        var t = agora / 1000;
+        barras.forEach(function (barra, i) {
+          var a = Math.sin(t * 2.1 + i * 0.42) * 0.5 + Math.sin(t * 3.3 + i * 0.17) * 0.35 + Math.sin(t * 0.9 + i * 0.9) * 0.15;
+          barra.style.transform = 'scaleY(' + (0.35 + Math.abs(a) * 0.75).toFixed(3) + ')';
+        });
+      }
+      requestAnimationFrame(quadro);
+    }
+    requestAnimationFrame(quadro);
+  }
+
   function comecar() {
+    try { ondaDaOndalta(); } catch (erro) { /* a onda fica parada, como no HTML */ }
     try { iniciar(); } catch (erro) {
       var zap = document.querySelector('.zap');
       if (zap) zap.classList.remove('zap--conversa');
