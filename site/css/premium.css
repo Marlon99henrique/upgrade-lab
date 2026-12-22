@@ -54,14 +54,14 @@ h2 { text-wrap: balance; }
 .topo__nav ul a { color: rgba(247, 248, 250, 0.72); transition: color 180ms cubic-bezier(0.22, 1, 0.36, 1); }
 .topo__nav ul a:hover { color: var(--cor-branco); }
 .topo :focus-visible { outline-color: var(--cor-azul-claro); }
-@media (max-width: 899px) {
+@media (max-width: 1023px) {
   .topo__menu-botao { color: var(--cor-off-white); border-color: rgba(255, 255, 255, 0.18); }
   .topo__nav { background: var(--cor-noite); border-bottom-color: rgba(255, 255, 255, 0.08); }
   .topo__nav ul li { border-bottom-color: rgba(255, 255, 255, 0.08); }
   .topo__nav ul a { color: var(--cor-off-white); font-size: 1.125rem; }
 }
 @supports selector(:popover-open) {
-  @media (max-width: 899px) {
+  @media (max-width: 1023px) {
     .topo__menu-botao { color: var(--cor-off-white); border-color: rgba(255, 255, 255, 0.18); border-radius: var(--raio-pilula); }
   }
 }
@@ -412,7 +412,7 @@ h2 { text-wrap: balance; }
 
 /* O topo começa por trás do cabeçalho de vidro: o brilho continua
    embaixo dele. Só onde o cabeçalho fica preso no alto (sticky). */
-@media (min-width: 900px) {
+@media (min-width: 1024px) {
   .inicio {
     margin-top: calc(-1 * var(--altura-cabecalho));
     padding-top: calc(var(--altura-cabecalho) + clamp(2rem, 1rem + 4vh, 4.5rem));
@@ -420,7 +420,7 @@ h2 { text-wrap: balance; }
   }
 }
 @supports selector(:popover-open) {
-  @media (max-width: 899px) {
+  @media (max-width: 1023px) {
     .inicio {
       margin-top: calc(-1 * var(--altura-cabecalho));
       padding-top: calc(var(--altura-cabecalho) + var(--espaco-6));

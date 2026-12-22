@@ -276,6 +276,21 @@ class TestNavegador(unittest.TestCase):
                         self.assertAlmostEqual(traco[1], traco[3], delta=1, msg=secao)
             self.assertEqual(pag.erros, [])
 
+    def test_menu_nunca_quebra_em_duas_linhas(self):
+        pag = self.abrir("", **PC)
+        pag.wait_for_timeout(700)
+        for largura in (320, 340, 359, 360, 390, 600, 768, 899, 900, 920, 960, 1000, 1023, 1024, 1100, 1366):
+            pag.set_viewport_size({"width": largura, "height": 700})
+            pag.wait_for_timeout(150)
+            quebrados = pag.evaluate("""() => [...document.querySelectorAll('.topo .marca__nome, .topo__menu-botao, #menu-principal a')]
+                .filter((e) => { if (!e.getClientRects().length) return false;
+                    const f = document.createRange(); f.selectNodeContents(e);
+                    const meios = [...f.getClientRects()].filter(r => r.width > 2).map(r => r.top + r.height / 2);
+                    return Math.max(...meios) - Math.min(...meios) > 10; })
+                .map((e) => e.textContent.trim())""")
+            self.assertEqual(quebrados, [], largura)
+            self.assertLessEqual(pag.evaluate("document.documentElement.scrollWidth"), largura)
+
 
 def contraste(a, b):
     def brilho(cor):
