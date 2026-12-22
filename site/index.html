@@ -125,6 +125,10 @@ a:hover { color: var(--cor-azul-royal); }
 .inicio .selo { color: var(--cor-cinza); background: rgba(24, 28, 32, 0.6); border-color: var(--cor-borda); }
 .inicio .selo::before { background: var(--cor-azul); box-shadow: 0 0 0 4px rgba(229, 169, 60, 0.16), 0 0 12px rgba(229, 169, 60, 0.6); }
 .inicio .destaque { color: var(--cor-azul); }
+/* o título do topo é uma frase longa: letra menor para os botões caberem na primeira tela */
+.inicio h1 { font-size: clamp(2rem, 0.9rem + 2.4vw, 3.25rem); line-height: 1.08; max-width: 22ch; }
+/* legenda mais longa: no computador fica à esquerda, embaixo das telas, para não passar da borda da tela */
+@media (min-width: 1024px) { .inicio .telas__legenda { justify-content: flex-start; } }
 .inicio__vitrine::before { background: radial-gradient(closest-side, rgba(229, 169, 60, 0.22), transparent); }
 .inicio .tela__corpo { box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.09), 0 44px 90px -34px rgba(0, 0, 0, 0.85), 0 24px 60px -30px rgba(229, 169, 60, 0.18); }
 @media (hover: hover) and (pointer: fine) {
@@ -268,8 +272,8 @@ a:hover { color: var(--cor-azul-royal); }
       <div class="container inicio__grade">
         <div class="inicio__texto">
           <p class="selo">Laboratório de tecnologia</p>
-          <h1>Upgrade Lab, seu laboratório <span class="destaque">de tecnologia.</span></h1>
-          <p class="inicio__apoio">Sites profissionais, atendimento 24h no WhatsApp e automações sob encomenda. Tecnologia sob medida para a sua empresa vender mais e perder menos tempo.</p>
+          <h1>Sites profissionais e atendimento 24h no WhatsApp para sua empresa <span class="destaque">vender mais.</span></h1>
+          <p class="inicio__apoio">Desenvolvemos a estrutura digital e as automações sob encomenda que o seu negócio precisa para aparecer no Google, atender clientes na hora e eliminar tarefas manuais.</p>
           <div class="inicio__acoes">
             <a class="botao" href="#contato">Iniciar um projeto <svg class="botao__seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
             <a class="link-secundario" href="#projetos" data-depende="projetos">Ver projetos no ar</a>
@@ -413,7 +417,7 @@ a:hover { color: var(--cor-azul-royal); }
               </div>
             </a>
           </div>
-          <p class="telas__legenda">Exemplos criados pela Upgrade Lab</p>
+          <p class="telas__legenda">Modelos funcionais desenvolvidos no laboratório</p>
         </div>
 
         <ul class="diferenciais">
