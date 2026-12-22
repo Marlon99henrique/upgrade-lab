@@ -16,6 +16,7 @@ from comum import SITE, analisar, ler, paginas_html, tamanho_png
 # O site de antes (sites só) foi guardado como reserva na área de protótipos.
 # A página inicial agora é o jogo 3D (ver TestJogo3D).
 ANTERIOR = "prototipos/site-anterior/index.html"
+VIDEO = "prototipos/fundo-video/index.html"
 
 
 def ler_anterior():
@@ -1069,12 +1070,12 @@ def _script_do_laboratorio(html):
 
 
 class TestPagina(unittest.TestCase):
-    """A página inicial (dez/2026): 11 seções em 4 capítulos, na paleta obsidiana e âmbar."""
+    """A página do fundo em vídeo (foi a inicial em dez/2026), guardada em protótipos: 11 seções em 4 capítulos."""
 
     @classmethod
     def setUpClass(cls):
-        cls.html = ler("index.html")
-        cls.p = analisar("index.html")
+        cls.html = ler(VIDEO)
+        cls.p = analisar(VIDEO)
 
     def test_fontes_locais(self):
         for nome in ("space-grotesk-variavel.woff2", "inter-variavel.woff2"):
@@ -1112,7 +1113,7 @@ class TestPagina(unittest.TestCase):
 
     def test_sem_js_tudo_visivel(self):
         estilo = "\n".join(re.findall(r"<style>(.*?)</style>", self.html, re.S))
-        self.assertIn('href="css/secoes.css"', self.html)
+        self.assertIn('href="../../css/secoes.css"', self.html)
         problemas = []
         for nome, texto in (("index.html", estilo), ("secoes.css", ler("css/secoes.css")), ("fundo.css", ler("css/fundo.css"))):
             for seletor, corpo in _regras_css(texto):
@@ -1130,7 +1131,7 @@ class TestPagina(unittest.TestCase):
         escondidos = sorted(a.get("id") or a.get("role") for t, a in self.p.tags if "hidden" in a)
         self.assertEqual(escondidos, ["antesdepois-grupo", "form-contato", "tablist"])
         for nome in ("prumo", "talude", "ondalta"):
-            self.assertIn(f'src="img/capturas/{nome}.webp"', self.html, nome)
+            self.assertIn(f'src="../../img/capturas/{nome}.webp"', self.html, nome)
         doc = (SITE.parent / "docs" / "textos-laboratorio.md").read_text(encoding="utf-8")
         mensagens = re.findall(r"^\d\. (?:Cliente|Robô), \d\d:\d\d: (.+)$", doc, re.M)
         lados = re.findall(r"^\s+- (?:Antes|Depois): (.+)$", doc, re.M)
@@ -1201,7 +1202,7 @@ class TestPagina(unittest.TestCase):
         for termo in ('id="menubtn"', "Falar no WhatsApp", 'href="#presenca"', 'href="#automacao"',
                       'href="#contratar"', 'href="#duvidas"', "Iniciar projeto no WhatsApp",
                       "Ver projetos no ar", 'href="#projetos"', "61981788041",
-                      'href="privacidade.html"', 'href="termos.html"'):
+                      'href="../../privacidade.html"', 'href="../../termos.html"'):
             self.assertIn(termo, self.html, termo)
         self.assertLess(self.html.index('<footer'), self.html.index('id="fx"'))
 
@@ -1226,16 +1227,17 @@ class TestPagina(unittest.TestCase):
 
     def test_compartilhamento(self):
         self.assertIn('property="og:image"', self.html)
-        self.assertIn('<link rel="canonical" href="' + BASE + '">', self.html)
+        self.assertIn('<link rel="canonical" href="' + BASE + 'prototipos/fundo-video/">', self.html)
+        self.assertIn('name="robots" content="noindex"', self.html)
 
 
 class TestFundoVideo(unittest.TestCase):
-    """Fundo em vídeo ligado à rolagem (plano de 2026-12-21): 4 capítulos sobre um canvas."""
+    """Fundo em vídeo ligado à rolagem (plano de 2026-12-21), guardado em protótipos: 4 capítulos sobre um canvas."""
 
     @classmethod
     def setUpClass(cls):
-        cls.html = ler("index.html")
-        cls.p = analisar("index.html")
+        cls.html = ler(VIDEO)
+        cls.p = analisar(VIDEO)
 
     def _capitulos(self):
         return [a for t, a in self.p.tags if t == "div" and "capitulo" in a.get("class", "").split()]
@@ -1256,11 +1258,11 @@ class TestFundoVideo(unittest.TestCase):
 
     def test_scripts_do_fundo_em_ordem(self):
         srcs = [a["src"] for t, a in self.p.tags if t == "script" and a.get("src")]
-        self.assertEqual(srcs, ["js/config.js", "js/whatsapp.js", "js/fundo.js", "js/cenas-dados.js", "js/fundo-cena.js"])
+        self.assertEqual(srcs, ["../../js/config.js", "../../js/whatsapp.js", "../../js/fundo.js", "../../js/cenas-dados.js", "../../js/fundo-cena.js"])
         for t, a in self.p.tags:
             if t == "script" and a.get("src"):
                 self.assertIn("defer", a, a["src"])
-        self.assertLess(self.html.index('src="js/fundo-cena.js"'), self.html.index(_script_do_laboratorio(self.html)))
+        self.assertLess(self.html.index('src="../../js/fundo-cena.js"'), self.html.index(_script_do_laboratorio(self.html)))
 
     def test_poster_de_cada_capitulo_existe(self):
         # declarado no próprio css/fundo.css: url() relativa à folha de estilo
@@ -1322,6 +1324,52 @@ class TestFundoVideo(unittest.TestCase):
         self.assertIn("Mixkit", rodape)
 
 
+class TestPaginaInicial(unittest.TestCase):
+    """A página inicial (desde 2026-12-21): o layout do site anterior com as cores
+    atuais (obsidiana e âmbar) e os 3 serviços: sites, atendimento 24h e automação."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.html = ler("index.html")
+        cls.p = analisar("index.html")
+
+    def test_um_h1_e_slogan(self):
+        self.assertEqual(len(self.p.todas("h1")), 1)
+        self.assertIn("Upgrade Lab, seu laboratório de tecnologia.", self.p.texto_limpo)
+
+    def test_compartilhamento(self):
+        self.assertIn('<link rel="canonical" href="' + BASE + '">', self.html)
+        self.assertNotIn('content="noindex"', self.html)
+        self.assertTrue(_meta(self.p, "property", "og:image").startswith(BASE))
+
+    def test_tres_servicos(self):
+        texto = self.p.texto_limpo
+        for termo in ("Sites", "Atendimento 24h no WhatsApp", "Chatbot:", "Agente de IA:", "Automação",
+                      "adesão + mensalidade", "orçamento por problema"):
+            self.assertIn(termo, texto, termo)
+        for chave in ("servicos", "atendimento", "automacao", "valores", "contato"):
+            self.assertIn(f'data-wa="{chave}"', self.html, chave)
+
+    def test_cores_atuais(self):
+        baixo = self.html.lower()
+        for cor in ("#0e1113", "#181c20", "#e5a93c", "#f3f4f6"):
+            self.assertIn(cor, baixo, cor)
+        self.assertIn("fonts/space-grotesk-variavel.woff2", self.html)
+        self.assertNotIn("#315ef7", baixo)
+
+    def test_sem_preco_e_regras_de_texto(self):
+        self.assertNotIn("R$", self.html)
+        baixo = self.p.texto_limpo.lower()
+        for palavra in ("formado", "semestre", "bike", "brasília"):
+            self.assertNotIn(palavra, baixo, palavra)
+        for i in [m.start() for m in re.finditer("até 10 dias corridos", baixo)]:
+            self.assertIn("pode variar", baixo[i:i + 200])
+
+    def test_caminhos_da_raiz(self):
+        self.assertNotIn("../", self.html)
+        self.assertIn('href="prototipos/"', self.html)
+
+
 class TestCidade3D(unittest.TestCase):
     """A cidade 3D com o carro (foi a página inicial em dez/2026) fica em protótipos."""
 
@@ -1345,7 +1393,7 @@ class TestCidade3D(unittest.TestCase):
 class TestPrototipos(unittest.TestCase):
     """Toda versão feita fica guardada em site/prototipos/, fora do Google."""
 
-    VERSOES = ["laboratorio-ambar", "laboratorio-azul", "laboratorio-grafite", "cidade", "laboratorio-3d", "fliperama", "rpg", "site-anterior"]
+    VERSOES = ["fundo-video", "laboratorio-ambar", "laboratorio-azul", "laboratorio-grafite", "cidade", "laboratorio-3d", "fliperama", "rpg", "site-anterior"]
 
     def test_cada_versao_guardada(self):
         indice = ler("prototipos/index.html")

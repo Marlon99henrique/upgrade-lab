@@ -16,6 +16,10 @@
   if (!F || !D) return;
 
   var raiz = document.documentElement;
+  /* pasta das cenas, a partir de onde este arquivo está (js/../img/cenas/):
+     assim a mesma conta serve a uma página em qualquer pasta */
+  var eu = document.currentScript;
+  var CENAS_DIR = eu && eu.src ? new URL('../img/cenas/', eu.src).href : 'img/cenas/';
   var ORDEM = D.ordem, TROCAS = D.trocas;
   var modo = 'full', celular = false, parado = false;
   var fino = matchMedia('(pointer: fine)').matches;
@@ -71,7 +75,7 @@
         im.decoding = 'async';
         im.onload = function () { imagens[nome][t][i] = im; prontos[nome][t][i] = true; fim(); pedir(); };
         im.onerror = fim;
-        im.src = 'img/cenas/' + nome + '/' + t + '/' + pad(i + 1) + '.webp';
+        im.src = CENAS_DIR + nome + '/' + t + '/' + pad(i + 1) + '.webp';
       })(i);
       function fim() { if (--falta === 0) ok(); }
     });
@@ -85,7 +89,7 @@
     if (posteres.length) return;
     ORDEM.forEach(function (nome) {
       var im = new Image();
-      im.src = 'img/cenas/' + nome + '/poster.webp';
+      im.src = CENAS_DIR + nome + '/poster.webp';
       posteres.push(im);
     });
   }
@@ -177,7 +181,7 @@
     // pôster por baixo: aparece enquanto os quadros não chegam
     if (posterAtual !== nome) {
       posterAtual = nome;
-      poster.style.backgroundImage = 'url(img/cenas/' + nome + '/poster.webp)';
+      poster.style.backgroundImage = 'url(' + CENAS_DIR + nome + '/poster.webp)';
     }
 
     var zoom = 1.06, pk = 0, efeito = troca ? TROCAS[troca.k] : '';

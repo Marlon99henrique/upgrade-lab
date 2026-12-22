@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Upgrade Lab | Seu laboratório de tecnologia</title>
+<meta name="description" content="Sites profissionais, atendimento 24h no WhatsApp e automações sob encomenda para pequenas e médias empresas. Você contrata sem pagar tudo de uma vez.">
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://marlon99henrique.github.io/upgrade-lab/prototipos/fundo-video/">
+<meta name="theme-color" content="#0E1113">
+<link rel="icon" href="../../img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../img/apple-touch-icon.png">
+<link rel="preload" href="../../fonts/space-grotesk-variavel.woff2" as="font" type="font/woff2" crossorigin>
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="Upgrade Lab">
+<meta property="og:title" content="Upgrade Lab | Seu laboratório de tecnologia">
+<meta property="og:description" content="Sites profissionais, atendimento 24h no WhatsApp e automações sob encomenda para pequenas e médias empresas. Você contrata sem pagar tudo de uma vez.">
+<meta property="og:url" content="https://marlon99henrique.github.io/upgrade-lab/">
+<meta property="og:image" content="https://marlon99henrique.github.io/upgrade-lab/img/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ProfessionalService",
+  "name": "Upgrade Lab",
+  "slogan": "Upgrade Lab, seu laboratório de tecnologia.",
+  "description": "Sites profissionais, atendimento 24h no WhatsApp e automações sob encomenda para pequenas e médias empresas.",
+  "url": "https://marlon99henrique.github.io/upgrade-lab/",
+  "image": "https://marlon99henrique.github.io/upgrade-lab/img/og-image.png",
+  "telephone": "+5561981788041"
+}
+</script>
+<script>/* esconder os painéis só vale se o script principal rodar: ele marca window.__paginaOk no fim;
+   se não marcou (erro, navegador antigo), a página volta ao jeito sem JS, com tudo à vista */
+(function(r){r.classList.add('js');addEventListener('DOMContentLoaded',function(){setTimeout(function(){if(!window.__paginaOk)r.classList.remove('js')},0)})})(document.documentElement)</script>
+<style>
+@font-face{font-family:"Space Grotesk";src:url("../../fonts/space-grotesk-variavel.woff2") format("woff2");font-weight:300 700;font-display:swap}
+@font-face{font-family:"Inter";src:url("../../fonts/inter-variavel.woff2") format("woff2");font-weight:100 900;font-display:swap}
+:root{color-scheme:dark;--bg:#0E1113;--bg2:#181C20;--surf:#22272D;--lime:#E5A93C;--data:#38BDF8;--blue:#E5A93C;--cyan:#E5A93C;--ice:#F3F4F6;--mute:#9CA3AF;--line:#2E343B;--head:"Space Grotesk",system-ui,sans-serif;--body:Inter,system-ui,sans-serif}
+:root[data-theme=dark],:root[data-theme=light]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ice);font:16px/1.6 var(--body);overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--head);font-weight:600;line-height:1.06;letter-spacing:-.02em;margin:0}
+p{margin:0}a{color:inherit}img{max-width:100%;display:block}
+
+/* header */
+header{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;align-items:center;gap:20px;padding:16px clamp(16px,4vw,40px);background:linear-gradient(180deg,rgba(14,17,19,.85),rgba(14,17,19,0))}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:var(--head);font-weight:700;font-size:19px;letter-spacing:.02em;margin-right:auto;white-space:nowrap}
+.logo svg{width:26px;height:26px}
+.logo span b{font-weight:700}.logo span i{font-style:normal;font-weight:400}
+nav{display:flex;gap:22px;font-size:15px;color:var(--mute)}
+nav a{text-decoration:none}nav a:hover{color:var(--ice)}
+.fxbtn{font:500 14px var(--body);color:var(--mute);background:rgba(24,28,32,.7);border:1px solid var(--line);border-radius:999px;min-height:40px;padding:0 14px;cursor:pointer;white-space:nowrap}
+.fxbtn:hover{color:var(--ice);border-color:#4B5563}
+.fxbtn b{color:var(--cyan);font-weight:600}
+@media(max-width:900px){nav{display:none}}
+@media(max-width:420px){.logo span{display:none}}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 24px;border-radius:12px;font:600 16px var(--body);text-decoration:none;border:1px solid transparent;transition:box-shadow .25s,transform .25s,border-color .25s,background .25s;cursor:pointer}
+.btn.pri{background:var(--lime);color:#0E1113}
+.btn.pri:hover{background:#EDBB5E;box-shadow:0 8px 24px rgba(229,169,60,.18);transform:translateY(-1px)}
+.btn.sec{background:var(--bg2);color:var(--ice);border-color:#2E343B}
+.btn.sec:hover{border-color:var(--lime);color:var(--ice)}
+.btn svg{width:18px;height:18px}
+:focus-visible{outline:2px solid var(--data);outline-offset:3px}
+
+/* barra de progresso da rolagem */
+.bar{position:fixed;left:0;top:0;height:2px;z-index:25;background:var(--lime);width:0}
+
+main{position:relative;z-index:2}
+.scrollcue{display:flex;align-items:center;gap:12px;color:var(--mute);font-size:14px}
+.scrollcue i{width:22px;height:34px;border:1px solid var(--mute);border-radius:12px;position:relative}
+.scrollcue i:after{content:"";position:absolute;left:50%;top:7px;width:3px;height:7px;margin-left:-1.5px;border-radius:2px;background:var(--cyan);animation:cue 1.6s ease-in-out infinite}
+@keyframes cue{60%{transform:translateY(10px);opacity:0}}
+@media(max-width:820px){.scrollcue{display:none}}
+footer{position:relative;z-index:2;padding:28px clamp(16px,6vw,96px);display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px;justify-content:space-between;color:var(--mute);font-size:14px;border-top:1px solid var(--line);background:rgba(14,17,19,.9)}
+footer a{color:var(--ice)}
+footer .fxbtn{min-height:36px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.scrollcue i:after{animation:none}}
+.note{font-size:12.5px;color:var(--mute)}
+
+.logo span i{color:var(--lime)}
+.diag{font:500 14px var(--body);color:var(--ice);text-decoration:none;background:var(--bg2);border:1px solid var(--lime);border-radius:999px;min-height:40px;padding:0 16px;display:inline-flex;align-items:center;white-space:nowrap;transition:background .25s,color .25s}
+.diag:hover{background:var(--lime);color:var(--bg)}
+.menubtn{display:none;width:44px;height:40px;border-radius:12px;border:1px solid var(--line);background:var(--bg2);cursor:pointer;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:0}
+.menubtn i{display:block;width:18px;height:1.5px;background:var(--ice);transition:transform .25s,opacity .25s}
+.menubtn[aria-expanded=true] i:nth-child(1){transform:translateY(5.5px) rotate(45deg)}.menubtn[aria-expanded=true] i:nth-child(2){opacity:0}.menubtn[aria-expanded=true] i:nth-child(3){transform:translateY(-5.5px) rotate(-45deg)}
+@media(max-width:900px){html.js .menubtn{display:inline-flex}
+ nav#menu{display:none;position:absolute;top:calc(100% - 4px);right:clamp(16px,4vw,40px);flex-direction:column;gap:0;min-width:220px;background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:6px;box-shadow:0 20px 50px rgba(0,0,0,.5)}
+ nav#menu.open{display:flex}nav#menu a{padding:12px 14px;border-radius:10px;color:var(--ice)}nav#menu a:hover{background:var(--surf)}}
+@media(max-width:420px){.diag{padding:0 12px;font-size:13px}header{gap:8px}}
+.badge{display:inline-flex;align-items:center;gap:10px;align-self:start;justify-self:start;font:600 12px var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--mute);padding:7px 12px;border:1px solid var(--line);border-radius:999px;background:rgba(24,28,32,.6)}
+.badge i{width:7px;height:7px;border-radius:50%;background:var(--lime);box-shadow:0 0 0 0 rgba(229,169,60,.6);animation:pulse 2s ease-out infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(229,169,60,.55)}70%{box-shadow:0 0 0 9px rgba(229,169,60,0)}100%{box-shadow:0 0 0 0 rgba(229,169,60,0)}}
+.proof{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--mute)}
+.proof li{display:flex;align-items:center;gap:7px}
+.proof li:before{content:"";width:9px;height:5px;border-left:1.6px solid var(--lime);border-bottom:1.6px solid var(--lime);transform:translateY(-2px) rotate(-45deg)}
+@media(prefers-reduced-motion:reduce){.badge i{animation:none}}
+</style>
+<link rel="stylesheet" href="../../css/secoes.css">
+<link rel="stylesheet" href="../../css/fundo.css">
+<link rel="preload" href="../../img/cenas/entrada/poster.webp" as="image">
+</head>
+<body>
+<div class="bar" id="bar"></div>
+<p class="previa so-prototipo">Prévia: fotos, textos e depoimentos de exemplo</p>
+
+<header>
+  <a class="logo" href="#inicio" aria-label="Upgrade Lab, início"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="0" y="18" width="11" height="22" fill="#F3F4F6"/><rect x="14" y="29" width="11" height="11" fill="#F3F4F6"/><polygon points="28,6 39,0 39,40 28,40" fill="#E5A93C"/></svg><span><b>UPGRADE</b> <i>LAB</i></span></a>
+  <nav id="menu" aria-label="Seções"><a href="#presenca">Sites</a><a href="#atendimento">Atendimento 24h</a><a href="#automacao">Automação</a><a href="#contratar">Como contratar</a><a href="#duvidas">Dúvidas</a></nav>
+  <a class="diag" data-wa="quero conversar sobre um projeto." href="https://wa.me/5561981788041?text=Ol%C3%A1!%20Vi%20o%20site%20da%20Upgrade%20Lab%20e%20quero%20conversar%20sobre%20um%20projeto." target="_blank" rel="noopener">Falar no WhatsApp</a>
+  <button class="menubtn" id="menubtn" type="button" aria-expanded="false" aria-controls="menu" aria-label="Abrir menu"><i></i><i></i><i></i></button>
+</header>
+
+
+<main>
+<!-- ===== CAPÍTULO 1: ENTRADA (cena: telas de código) ===== -->
+<div class="capitulo" data-cena="entrada">
+  <!-- ===== SEÇÃO: ENTRADA (k 0) ===== -->
+  <section class="stage hero" id="inicio" data-veu="claro">
+    <div class="panel">
+      <span class="badge"><i></i>Laboratório de tecnologia</span>
+      <h1>Upgrade Lab, seu laboratório de tecnologia.</h1>
+      <p class="lead">Sites profissionais, atendimento 24h no WhatsApp e automações sob encomenda. Tecnologia sob medida para a sua empresa vender mais e perder menos tempo.</p>
+      <div class="portas">
+        <a class="porta" href="#presenca"><b>01</b><strong>Sites</strong><small>Seu negócio aparece no Google e recebe pedidos.</small><i aria-hidden="true">→</i></a>
+        <a class="porta" href="#atendimento"><b>02</b><strong>Atendimento 24h</strong><small>Seu WhatsApp responde na hora, até de madrugada.</small><i aria-hidden="true">→</i></a>
+        <a class="porta" href="#automacao"><b>02</b><strong>Automação</strong><small>A tarefa repetida passa a se fazer sozinha.</small><i aria-hidden="true">→</i></a>
+      </div>
+      <div class="row">
+        <a class="btn pri" data-wa="quero iniciar um projeto." href="https://wa.me/5561981788041?text=Ol%C3%A1!%20Vi%20o%20site%20da%20Upgrade%20Lab%20e%20quero%20iniciar%20um%20projeto." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.6a2.8 2.8 0 0 0 1.8-1.3 2.3 2.3 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3Z"/></svg>Iniciar projeto no WhatsApp</a>
+        <a class="btn sec" href="#projetos">Ver projetos no ar</a>
+      </div>
+      <ul class="proof"><li>Feito sob medida</li><li>Sem pagar tudo de uma vez</li><li>Atendimento online, em qualquer cidade</li></ul>
+      <div class="scrollcue"><i></i>Role a página</div>
+    </div>
+  </section>
+  <!-- ===== FIM: ENTRADA ===== -->
+</div>
+
+<!-- ===== CAPÍTULO 2: SITES (cena: o notebook com a Reforlar) ===== -->
+<div class="capitulo" data-cena="sites">
+  <section class="abertura" data-veu="claro">
+    <div class="abertura-texto"><span class="step">01 · Sites</span><h2>Seu negócio, no ar.</h2></div>
+  </section>
+
+  <!-- ===== SEÇÃO: PRESENÇA (k 1) ===== -->
+  <section class="stage" id="presenca" data-veu="escuro" data-passos="3">
+    <div class="panel">
+      <span class="step">Sites · Presença</span>
+      <h2>Quem procura o seu negócio precisa te achar.</h2>
+      <p>Hoje, muita gente começa a busca no Google. Se o cliente procura a sua empresa e não encontra nada, ele segue para quem aparece. Só ter Instagram ajuda, mas sozinho não passa confiança.</p>
+      <ol class="passos">
+        <li data-passo="0"><strong>Aparecer na busca.</strong><p>Um site bem feito dá ao Google o que ele precisa para mostrar o seu negócio.</p></li>
+        <li data-passo="1"><strong>Passar confiança.</strong><p>Quem pesquisa quer ver quem você é, o que faz e se vale chamar.</p></li>
+        <li data-passo="2"><strong>Receber pedidos.</strong><p>Cada página leva a um botão de WhatsApp com a mensagem já escrita.</p></li>
+      </ol>
+      <p class="fecho">Um lugar que é seu, no ar a qualquer hora, com tudo organizado.</p>
+    </div>
+  </section>
+  <!-- ===== FIM: PRESENÇA ===== -->
+
+  <!-- ===== SEÇÃO: FORMATOS (k 2) ===== -->
+  <section class="stage" id="formatos" data-veu="escuro">
+    <div class="panel largo">
+      <span class="step">Sites · Formatos</span>
+      <h2>Qual site combina com o seu negócio?</h2>
+      <p>São três formatos. Se ficar na dúvida, eu converso com você e escolhemos junto.</p>
+      <div class="abas" role="tablist" aria-label="Formatos de site" hidden>
+        <button type="button" role="tab" id="aba-prumo" aria-controls="formato-prumo" aria-selected="true" data-captura="prumo">Prumo</button>
+        <button type="button" role="tab" id="aba-talude" aria-controls="formato-talude" aria-selected="false" tabindex="-1" data-captura="talude">Talude</button>
+        <button type="button" role="tab" id="aba-ondalta" aria-controls="formato-ondalta" aria-selected="false" tabindex="-1" data-captura="ondalta">Ondalta</button>
+      </div>
+      <div class="abas-conteudo">
+        <article class="aba ativo" id="formato-prumo" role="tabpanel" aria-labelledby="aba-prumo">
+          <h3>Prumo · Página única</h3>
+          <div class="navegador"><div class="barra" aria-hidden="true"><i></i><i></i><i></i>Página única</div><img src="../../img/capturas/prumo.webp" width="960" height="577" alt="Captura do site de exemplo Prumo, de fisioterapia e pilates, em página única" loading="lazy"></div>
+          <div class="aba-texto">
+            <p class="para-quem">Para quem presta serviços e quer ser chamado.</p>
+            <p>Tudo em uma página só: o que você faz, como funciona e um botão para chamar no WhatsApp. Simples e direto.</p>
+            <ul class="checks"><li>Serviços, como funciona e depoimentos</li><li>Rápido de abrir no celular</li><li>Botão do WhatsApp com mensagem pronta</li></ul>
+            <a class="link" href="../../exemplos/servicos/" target="_blank" rel="noopener">Ver o site de exemplo →</a>
+          </div>
+        </article>
+        <article class="aba" id="formato-talude" role="tabpanel" aria-labelledby="aba-talude">
+          <h3>Talude · Institucional</h3>
+          <div class="navegador"><div class="barra" aria-hidden="true"><i></i><i></i><i></i>Institucional</div><img src="../../img/capturas/talude.webp" width="960" height="577" alt="Captura do site de exemplo Talude, de arquitetura, no formato institucional" loading="lazy"></div>
+          <div class="aba-texto">
+            <p class="para-quem">Para quem precisa mostrar a empresa com mais profundidade.</p>
+            <p>Várias seções: quem somos, trabalhos, diferenciais e contato. Passa a seriedade de um negócio estabelecido.</p>
+            <ul class="checks"><li>Quem somos, trabalhos e diferenciais</li><li>Galeria para mostrar o que você já fez</li><li>Contato no fim de cada parte</li></ul>
+            <a class="link" href="../../exemplos/arquitetura/" target="_blank" rel="noopener">Ver o site de exemplo →</a>
+          </div>
+        </article>
+        <article class="aba" id="formato-ondalta" role="tabpanel" aria-labelledby="aba-ondalta">
+          <h3>Ondalta · Catálogo</h3>
+          <div class="navegador"><div class="barra" aria-hidden="true"><i></i><i></i><i></i>Catálogo</div><img src="../../img/capturas/ondalta.webp" width="960" height="577" alt="Captura do site de exemplo Ondalta, de fones e caixas de som, no formato catálogo" loading="lazy"></div>
+          <div class="aba-texto">
+            <p class="para-quem">Para quem tem produtos para mostrar.</p>
+            <p>Os produtos organizados por categoria, cada um com a sua página de detalhes. O cliente escolhe e fecha pelo WhatsApp.</p>
+            <ul class="checks"><li>Produtos separados por categoria</li><li>Uma página para cada produto</li><li>Pedido pelo WhatsApp com o nome do produto</li></ul>
+            <a class="link" href="../../exemplos/catalogo/" target="_blank" rel="noopener">Ver o site de exemplo →</a>
+          </div>
+        </article>
+      </div>
+      <p class="note">Os sites de exemplo foram criados pela Upgrade Lab para mostrar o estilo de cada formato. Não são clientes.</p>
+      <div class="row"><a class="btn pri" data-wa="quero um site para o meu negócio." href="https://wa.me/5561981788041?text=Ol%C3%A1!%20Vi%20o%20site%20da%20Upgrade%20Lab%20e%20quero%20um%20site%20para%20o%20meu%20neg%C3%B3cio." target="_blank" rel="noopener">Quero um site para o meu negócio</a></div>
+    </div>
+  </section>
+  <!-- ===== FIM: FORMATOS ===== -->
+
+  <!-- ===== SEÇÃO: MÉTODO (k 3) ===== -->
+  <section class="stage" id="metodo" data-veu="escuro" data-passos="6">
+    <div class="panel">
+      <span class="step">Sites · Método</span>
+      <h2>Como o seu site sai do papel.</h2>
+      <p>Seis etapas, e você acompanha todas. Nada vai para o ar sem o seu “pode publicar”.</p>
+      <ol class="etapas">
+        <li data-passo="0"><strong>Diagnóstico.</strong><p>Eu converso com você sobre o seu negócio, o seu público e o que o site precisa fazer. Você envia logotipo, textos, fotos e o que mais tiver.</p></li>
+        <li data-passo="1"><strong>Versão beta.</strong><p>Eu monto uma primeira versão para você abrir no celular e no computador e ver como está ficando.</p></li>
+        <li data-passo="2"><strong>Testes.</strong><p>Eu confiro em várias telas a velocidade, os links e o botão do WhatsApp, antes de você precisar pedir.</p></li>
+        <li data-passo="3"><strong>Aprovação.</strong><p>Você olha, pede os ajustes, e eu só sigo quando você disser que está bom.</p></li>
+        <li data-passo="4"><strong>No ar.</strong><p>O site é publicado e já pode receber clientes.</p></li>
+        <li data-passo="5"><strong>Cuidado todo mês.</strong><p>O site continua comigo: ajustes de texto e foto, pequenas melhorias e suporte técnico.</p></li>
+      </ol>
+      <p class="prazo">Prazo: até 10 dias corridos depois que eu recebo todos os materiais. Pode variar conforme o projeto.</p>
+      <div class="row"><a class="btn pri" data-wa="quero começar o meu site." href="https://wa.me/5561981788041?text=Ol%C3%A1!%20Vi%20o%20site%20da%20Upgrade%20Lab%20e%20quero%20come%C3%A7ar%20o%20meu%20site." target="_blank" rel="noopener">Quero começar o meu site</a></div>
+    </div>
+  </section>
+  <!-- ===== FIM: MÉTODO ===== -->
+</div>
+
+<!-- ===== CAPÍTULO 3: WHATSAPP (cena: o celular com a conversa) ===== -->
+<div class="capitulo" data-cena="whatsapp">
+  <section class="abertura" data-veu="claro">
+    <div class="abertura-texto"><span class="step">02 · WhatsApp e automação</span><h2>Seu WhatsApp trabalhando por você.</h2></div>
+  </section>
+
+  <!-- ===== SEÇÃO: ATENDIMENTO 24H (k 4) ===== -->
+  <section class="stage r" id="atendimento" data-veu="escuro" data-passos="6">
+    <div class="panel largo atend">
+      <div class="atend-texto">
+        <span class="step">WhatsApp · Atendimento 24h</span>
+        <h2>Seu WhatsApp responde na hora, até de madrugada.</h2>
+        <p>Um atendente automático no seu WhatsApp. Ele responde o cliente em segundos, marca horário e tira as dúvidas de sempre. Quando a conversa pede uma pessoa, ele passa para você.</p>
+        <ul class="svc"><li>Responde na hora, 24h</li><li>Marca horários</li><li>Tira dúvidas de preço, endereço e horário</li><li>Passa para uma pessoa quando precisa</li></ul>
+        <dl class="tipos">
+          <div><dt>Chatbot:</dt><dd>respostas prontas para as perguntas de sempre. O jeito mais simples de começar.</dd></div>
+          <div><dt>Agente de IA:</dt><dd>entende o que o cliente escreve, do jeito que ele escreve, e conversa de verdade.</dd></div>
+        </dl>
+        <p class="ganho">Menos tempo no celular respondendo a mesma pergunta. Menos cliente perdido porque ninguém respondeu a tempo.</p>
+        <p class="cobra">Assinatura: <b>adesão + mensalidade</b>.</p>
+        <div class="row"><a class="btn pri" data-wa="quero o atendimento 24h no WhatsApp da minha empresa." href="https://wa.me/5561981788041?text=Ol%C3%A1!%20Vi%20o%20site%20da%20Upgrade%20Lab%20e%20quero%20o%20atendimento%2024h%20no%20WhatsApp%20da%20minha%20empresa." target="_blank" rel="noopener">Quero atendimento 24h no meu WhatsApp</a></div>
+      </div>
+      <figure class="celular-wrap">
+        <figcaption class="selo">Exemplo de conversa</figcaption>
+        <div class="celular">
+          <div class="celular-topo"><i></i>Clínica Prumo · online</div>
+          <ol class="chat">
+            <li class="msg cliente" data-passo="0"><span class="txt">Oi, vocês atendem sábado?<time>23:12</time></span></li>
+            <li class="msg robo" data-passo="1"><span class="txt">Oi! Atendemos sim, das 8h às 13h. Quer marcar uma avaliação de fisioterapia ou de pilates?<time>23:12</time></span></li>
+            <li class="msg cliente" data-passo="2"><span class="txt">Fisioterapia. Estou com dor nas costas.<time>23:13</time></span></li>
+            <li class="msg robo" data-passo="3"><span class="txt">Tenho sábado às 9h ou às 10h30. Qual fica melhor para você?<time>23:13</time></span></li>
+            <li class="msg cliente" data-passo="4"><span class="txt">9h<time>23:14</time></span></li>
+            <li class="msg robo" data-passo="5"><span class="txt">Pronto, marcado: sábado às 9h, avaliação de fisioterapia. Se quiser falar com uma pessoa, é só escrever “atendente”.<time>23:14</time></span></li>
+          </ol>
+        </div>
+      </figure>
+    </div>
+  </section>
+  <!-- ===== FIM: ATENDIMENTO 24H ===== -->
+
+  <!-- ===== SEÇÃO: AUTOMAÇÃO (k 5) ===== -->
+  <section class="stage r" id="automacao" data-veu="escuro">
+    <div class="panel largo">
+      <span class="step">Automação</span>
+      <h2>Você conta a dor. Eu entrego a cura.</h2>
+      <p>Toda empresa tem uma tarefa que se repete e toma o dia de alguém. Eu estudo o seu caso e faço essa tarefa andar sozinha. O preço é por problema: cada um tem o seu orçamento.</p>
+      <div class="seletor" id="antesdepois-grupo" hidden><button type="button" id="antesdepois" aria-pressed="false"><span>Antes</span><span>Depois</span></button></div>
+      <ul class="casos">
+        <li class="caso"><h3>Relatório do mês</h3>
+          <p class="lado lado-antes"><b>Antes:</b> Todo fim de mês, alguém passa horas copiando vendas para uma planilha e montando o relatório.</p>
+          <p class="lado lado-depois"><b>Depois:</b> O relatório se monta sozinho e chega pronto no seu WhatsApp.</p></li>
+        <li class="caso"><h3>Pedidos no WhatsApp</h3>
+          <p class="lado lado-antes"><b>Antes:</b> O pedido chega no WhatsApp, alguém anota à mão e, às vezes, ele se perde.</p>
+          <p class="lado lado-depois"><b>Depois:</b> O pedido vai direto para a planilha e a equipe recebe um aviso na hora.</p></li>
+        <li class="caso"><h3>Lembrete de horário</h3>
+          <p class="lado lado-antes"><b>Antes:</b> Alguém liga ou manda mensagem, cliente por cliente, para lembrar do horário marcado.</p>
+          <p class="lado lado-depois"><b>Depois:</b> Cada cliente recebe o lembrete no WhatsApp um dia antes, sem ninguém fazer nada.</p></li>
+      </ul>
+      <p class="note">Casos de exemplo, para mostrar o que dá para automatizar.</p>
+      <p class="cobra">Solução sob encomenda: <b>orçamento por problema</b>. Sem assinatura.</p>
+      <div class="row"><a class="btn pri" data-wa="quero automatizar uma tarefa da minha empresa." href="https://wa.me/5561981788041?text=Ol%C3%A1!%20Vi%20o%20site%20da%20Upgrade%20Lab%20e%20quero%20automatizar%20uma%20tarefa%20da%20minha%20empresa." target="_blank" rel="noopener">Contar a minha dor</a></div>
+    </div>
+  </section>
+  <!-- ===== FIM: AUTOMAÇÃO ===== -->
+</div>
+
+<!-- ===== CAPÍTULO 4: NÚCLEO (cena: a cidade à noite) ===== -->
+<div class="capitulo" data-cena="nucleo">
+  <section class="abertura" data-veu="claro">
+    <div class="abertura-texto"><span class="step">03 · Como eu trabalho</span><h2>De qualquer cidade, direto comigo.</h2></div>
+  </section>
+
+  <!-- ===== SEÇÃO: COMO CONTRATAR (k 6) ===== -->
+  <section class="stage" id="contratar" data-veu="escuro">
+    <div class="panel">
+      <span class="step">Como contratar</span>
+      <h2>Dois jeitos de contratar, sem surpresa.</h2>
+      <p>Site e atendimento 24h são assinatura. Automação é sob encomenda. Os valores são passados na conversa, sem compromisso.</p>
+      <div class="planos">
+        <article class="plano assinatura">
+          <span class="selo cheio">Sites e atendimento 24h</span>
+          <h3>Assinatura</h3>
+          <p class="cobranca">adesão + mensalidade</p>
+          <ul class="checks"><li>Você começa com a adesão, sem pagar um valor alto de uma vez.</li><li>Depois, só a mensalidade fixa. Custo previsível todo mês.</li><li>O primeiro contrato é de 12 meses. Depois, segue mês a mês, sem nova fidelidade.</li></ul>
+          <p class="cobre-titulo">O que a mensalidade do site cobre:</p>
+          <ul class="svc"><li>O site no ar</li><li>Domínio (o endereço do site)</li><li>Ajustes de texto e foto</li><li>Pequenas melhorias</li><li>Suporte técnico</li></ul>
+        </article>
+        <article class="plano">
+          <span class="selo">Automação</span>
+          <h3>Solução sob encomenda</h3>
+          <p class="cobranca">orçamento por problema</p>
+          <ul class="checks"><li>Você conta o problema. Eu estudo e digo quanto custa resolver.</li><li>Um valor para cada problema, sem mensalidade.</li><li>Você só fecha depois de ver o orçamento.</li></ul>
+        </article>
+      </div>
+      <p class="note">Se precisar cancelar a assinatura antes dos 12 meses, valem as condições de rescisão do contrato.</p>
+      <div class="row"><a class="btn pri" data-wa="quero saber os valores." href="https://wa.me/5561981788041?text=Ol%C3%A1!%20Vi%20o%20site%20da%20Upgrade%20Lab%20e%20quero%20saber%20os%20valores." target="_blank" rel="noopener">Quero saber os valores</a></div>
+      <p class="note">Os valores são passados na conversa, sem compromisso.</p>
+    </div>
+  </section>
+  <!-- ===== FIM: COMO CONTRATAR ===== -->
+
+  <!-- ===== SEÇÃO: PROJETOS (k 7) ===== -->
+  <section class="stage" id="projetos" data-veu="escuro">
+    <div class="panel">
+      <span class="step">Projetos</span>
+      <h2>Projetos reais, no ar.</h2>
+      <p>Abra, navegue e confira. É o mesmo cuidado que o seu site vai ter.</p>
+      <div class="proj">
+        <article class="card" data-screen="1"><img src="../../img/projetos/reforlar.webp" width="1280" height="800" alt="Captura do site da Reforlar, empresa de reformas" loading="lazy"><div><h3>Reforlar <span class="selo cheio">No ar</span></h3><p>Site de uma página para uma empresa de reformas, com pedido de orçamento direto no WhatsApp.</p><a href="https://marlon99henrique.github.io/reforlar/" target="_blank" rel="noopener">Ver o site no ar →</a></div></article>
+        <article class="card" data-screen="0"><img src="../../img/projetos/upgrade-lab.webp" width="1280" height="800" alt="Captura do site da Upgrade Lab" loading="lazy"><div><h3>Upgrade Lab</h3><p>O site da própria Upgrade Lab. Este laboratório que você está vendo, e cada versão anterior guardada como protótipo.</p><a href="../" target="_blank" rel="noopener">Ver as versões →</a></div></article>
+        <div class="card next" data-screen="2"><h3>O próximo pode ser o seu</h3><p>Novos projetos entram aqui assim que estiverem no ar.</p><a data-wa="quero que o meu negócio seja o próximo projeto." href="https://wa.me/5561981788041?text=Ol%C3%A1!%20Vi%20o%20site%20da%20Upgrade%20Lab%20e%20quero%20que%20o%20meu%20neg%C3%B3cio%20seja%20o%20pr%C3%B3ximo%20projeto." target="_blank" rel="noopener">Quero ser o próximo</a></div>
+      </div>
+    </div>
+  </section>
+  <!-- ===== FIM: PROJETOS ===== -->
+
+  <!-- ===== SEÇÃO: QUEM ESTÁ POR TRÁS (k 8) ===== -->
+  <section class="stage" id="quem" data-veu="escuro">
+    <div class="panel">
+      <span class="step">Quem está por trás</span>
+      <h2>Quem está por trás</h2>
+      <figure class="foto"><img src="../../img/foto.webp" width="640" height="760" alt="Foto de Marlon, fundador da Upgrade Lab" loading="lazy"><figcaption><strong>Marlon Henrique</strong> · Fundador da Upgrade Lab</figcaption></figure>
+      <div class="bio">
+        <p>Sou Marlon Henrique. Antes de trabalhar com tecnologia, passei anos no varejo de celulares.</p>
+        <p>Comecei como funcionário, me tornei sócio e cheguei a montar minha própria loja. Conheço de perto a rotina de quem atende clientes, prepara orçamentos, controla estoque, negocia com fornecedores e fecha o caixa. Já estive do outro lado do balcão e sei como o excesso de tarefas pode consumir o tempo de quem empreende.</p>
+        <p>Minha relação com a tecnologia e a ciência começou antes mesmo da faculdade. Sempre tive afinidade com exatas e participei de um programa de <strong>iniciação científica júnior</strong> em um laboratório da <strong>Universidade Católica (UCB)</strong>. Foi ali que desenvolvi uma maneira de pensar que continua presente no meu trabalho: observar, investigar, experimentar e buscar soluções baseadas em resultados.</p>
+        <p>Em <strong>2016</strong>, entrei na faculdade de Análise e Desenvolvimento de Sistemas e, desde então, continuo estudando e explorando novas tecnologias. Atualmente, estudo Ciência de Dados, aprofundando meus conhecimentos em Python, automação, análise de dados e inteligência artificial.</p>
+        <p>Além disso, meu trabalho no iFood me proporciona contato frequente com diferentes estabelecimentos e empreendedores. Essa vivência reforça uma percepção: muitos negócios têm potencial para crescer, mas ainda perdem tempo com processos manuais, tarefas repetitivas e atendimentos que poderiam ser automatizados.</p>
+        <p>Foi dessa combinação de experiências que nasceu a Upgrade Lab: a união entre conhecimento tecnológico e compreensão das necessidades reais de uma empresa.</p>
+        <p>Meu objetivo é desenvolver soluções que simplifiquem processos, economizem tempo e ajudem negócios a evoluir. Sempre seguindo o mesmo princípio: entender, testar, validar e evoluir sempre.</p>
+      </div>
+    </div>
+  </section>
+  <!-- ===== FIM: QUEM ESTÁ POR TRÁS ===== -->
+
+  <!-- ===== SEÇÃO: DÚVIDAS (k 9) ===== -->
+  <section class="stage" id="duvidas" data-veu="escuro">
+    <div class="panel">
+      <span class="step">Dúvidas</span>
+      <h2>Perguntas frequentes</h2>
+      <div class="faq">
+        <details><summary>Quanto custa?</summary><p>Site e atendimento 24h são por assinatura: adesão + mensalidade. Automação tem orçamento por problema. Os valores são passados na conversa, sem compromisso, depois que eu entendo o que o seu negócio precisa. É só chamar no WhatsApp.</p></details>
+        <details><summary>Quanto tempo leva para o site ficar pronto?</summary><p>Até 10 dias corridos, contados a partir do momento em que eu recebo todos os materiais: informações, imagens, textos e logotipo. O prazo pode variar conforme a complexidade do projeto ou se algum material atrasar.</p></details>
+        <details><summary>Preciso entender de tecnologia?</summary><p>Não. Você conta como o seu negócio funciona; a parte técnica fica comigo, e eu explico tudo em linguagem simples.</p></details>
+        <details><summary>Vocês atendem fora da minha cidade?</summary><p>Sim. O trabalho é todo online e a conversa é pelo WhatsApp, então eu atendo empresas de qualquer cidade.</p></details>
+        <details><summary>O que a mensalidade do site cobre?</summary><p>Não é só hospedagem. A mensalidade inclui o desenvolvimento do site, o site no ar, o domínio, ajustes de texto e foto, pequenas melhorias e suporte técnico. Eu cuido de tudo.</p></details>
+        <details><summary>E a automação, como cobra?</summary><p>A automação não é assinatura. Você conta o problema, eu estudo o caso e passo um orçamento por problema: um valor para resolver aquela tarefa. Você só fecha se o orçamento fizer sentido.</p></details>
+        <details><summary>Tem fidelidade?</summary><p>Na assinatura, o primeiro contrato é de 12 meses. Depois, segue mês a mês, sem fidelidade. Se precisar cancelar antes, valem as condições de rescisão do contrato.</p></details>
+        <details><summary>Meus dados e os dos meus clientes ficam seguros?</summary><p>Sim. Eu uso os dados só para fazer o serviço combinado, não repasso para ninguém e sigo a LGPD. Os detalhes estão na <a href="../../privacidade.html" target="_blank" rel="noopener">Política de Privacidade</a>.</p></details>
+      </div>
+    </div>
+  </section>
+  <!-- ===== FIM: DÚVIDAS ===== -->
+
+  <!-- ===== SEÇÃO: CONTATO (k 10) ===== -->
+  <section class="stage r contact" id="contato" data-veu="escuro">
+    <div class="panel">
+      <span class="step">Contato</span>
+      <h2>Vamos fazer o próximo upgrade do seu negócio?</h2>
+      <p>Conte rapidinho sobre a sua empresa. O formulário abre o WhatsApp com a mensagem já escrita, e você só aperta enviar. A conversa é sem compromisso.</p>
+      <form id="form-contato" class="form" novalidate hidden>
+        <div class="campo"><label for="f-nome">Seu nome</label><input id="f-nome" name="nome" type="text" autocomplete="name" aria-describedby="erro-nome"><p class="erro" id="erro-nome" aria-live="polite"></p></div>
+        <div class="campo"><label for="f-empresa">Nome da empresa</label><input id="f-empresa" name="empresa" type="text" autocomplete="organization" aria-describedby="erro-empresa"><p class="erro" id="erro-empresa" aria-live="polite"></p></div>
+        <fieldset class="campo"><legend>Qual serviço?</legend>
+          <div class="pilulas">
+            <label class="pilula"><input type="radio" name="servico" value="Site">Site</label>
+            <label class="pilula"><input type="radio" name="servico" value="Atendimento 24h">Atendimento 24h</label>
+            <label class="pilula"><input type="radio" name="servico" value="Automação">Automação</label>
+            <label class="pilula"><input type="radio" name="servico" value="Ainda não sei">Ainda não sei</label>
+          </div>
+        </fieldset>
+        <div class="campo"><label for="f-precisa">O que você precisa? (opcional)</label><textarea id="f-precisa" name="precisa" rows="3" placeholder="Ex.: quero que meus clientes marquem horário pelo WhatsApp"></textarea></div>
+        <button class="btn pri" type="submit">Enviar pelo WhatsApp</button>
+        <p class="note">Nada fica guardado no site: o formulário só abre o WhatsApp.</p>
+      </form>
+      <noscript><div class="row"><a class="btn pri" data-wa="quero conversar sobre um projeto." href="https://wa.me/5561981788041?text=Ol%C3%A1!%20Vi%20o%20site%20da%20Upgrade%20Lab%20e%20quero%20conversar%20sobre%20um%20projeto." target="_blank" rel="noopener">Falar no WhatsApp</a></div></noscript>
+      <p class="direto">Se preferir, <a data-wa="quero conversar sobre um projeto." href="https://wa.me/5561981788041?text=Ol%C3%A1!%20Vi%20o%20site%20da%20Upgrade%20Lab%20e%20quero%20conversar%20sobre%20um%20projeto." target="_blank" rel="noopener">chame direto no WhatsApp</a>.</p>
+      <p class="phone">(61) 98178-8041</p>
+    </div>
+  </section>
+  <!-- ===== FIM: CONTATO ===== -->
+</div>
+</main>
+<footer><span>Upgrade Lab · Seu laboratório de tecnologia.</span><span class="creditos">Vídeos do fundo: Mixkit (licença livre).</span><button class="fxbtn" id="fx" type="button" aria-live="polite">Efeitos: <b id="fxName">completos</b></button><span><a href="../../privacidade.html" target="_blank" rel="noopener">Política de privacidade</a> · <a href="../../termos.html" target="_blank" rel="noopener">Termos de uso</a></span><span class="previa so-prototipo">Prévia: fotos, textos e depoimentos de exemplo</span></footer>
+
+<script src="../../js/config.js" defer></script>
+<script src="../../js/whatsapp.js" defer></script>
+<script src="../../js/fundo.js" defer></script>
+<script src="../../js/cenas-dados.js" defer></script>
+<script src="../../js/fundo-cena.js" defer></script>
+<script>
+addEventListener('DOMContentLoaded',()=>{
+const $=id=>document.getElementById(id);
+const raiz=document.documentElement;
+{const mb=$('menubtn'),mn=$('menu');mb.onclick=()=>{const o=mn.classList.toggle('open');mb.setAttribute('aria-expanded',o);mb.setAttribute('aria-label',o?'Fechar menu':'Abrir menu')};mn.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{mn.classList.remove('open');mb.setAttribute('aria-expanded','false');mb.setAttribute('aria-label','Abrir menu')}))}
+/* Sem a configuração ou o WhatsApp, a página fica como sem JS: tudo aberto. */
+if(typeof CONFIG==='undefined'||typeof montarLinkWhatsApp!=='function'){raiz.classList.remove('js');return}
+raiz.dataset.modo=CONFIG.modo==='real'?'real':'prototipo';
+
+/* ---------- WhatsApp: todo a[data-wa] vira link com a mensagem pronta ---------- */
+const NUMERO=CONFIG.geral.whatsapp;
+const INICIO='Olá! Vi o site da Upgrade Lab e ';
+document.querySelectorAll('a[data-wa]').forEach(a=>a.href=montarLinkWhatsApp(NUMERO,INICIO+a.dataset.wa));
+
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const mobile=matchMedia('(pointer:coarse)').matches||innerWidth<820;
+/* modo real: a conversa de exemplo vira ilustração parada (todas as mensagens, sem passo a passo) */
+const chatParado=raiz.dataset.modo==='real';
+
+/* ---------- modo dos efeitos (o fundo em vídeo) ---------- */
+const MODES={full:'completos',lite:'leves',off:'desligados'};
+let saved=null;try{saved=localStorage.getItem('ul-fundo')}catch(e){}
+let mode=saved&&MODES[saved]?saved:(reduce?'off':'full');
+const estatico=()=>reduce||mode==='off';
+
+/* ---------- painéis e aberturas surgem quando entram na tela ---------- */
+const surgem=[...document.querySelectorAll('.panel,.abertura-texto')];
+/* passos que acendem um a um: Presença, Método e a conversa do Atendimento */
+const grupos=[...document.querySelectorAll('.passos,.etapas,.chat')].map(el=>({el,itens:[...el.querySelectorAll('[data-passo]')],intervalo:el.classList.contains('chat')?900:480,feito:false}));
+const tudoAceso=()=>{surgem.forEach(e=>e.classList.add('ativo'));grupos.forEach(g=>{g.feito=true;g.itens.forEach(e=>e.classList.add('ativo'))})};
+const acender=g=>{if(g.feito)return;g.feito=true;g.itens.forEach((e,i)=>setTimeout(()=>{if(i>0){g.itens[i-1].classList.remove('ativo');g.itens[i-1].classList.add('feito')}e.classList.add('ativo');if(g.el.classList.contains('chat'))rolarChat(e)},i*g.intervalo))};
+/* a conversa rola dentro do celular para a mensagem nova ficar à vista */
+const rolarChat=m=>{const c=m.parentElement;c.scrollTop=Math.max(0,m.offsetTop+m.offsetHeight-c.clientHeight+10)};
+if(chatParado)grupos.filter(g=>g.el.classList.contains('chat')).forEach(g=>{g.feito=true;g.itens.forEach(e=>e.classList.add('ativo'))});
+if('IntersectionObserver' in window){
+ const ver=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;e.target.classList.add('ativo');ver.unobserve(e.target)}),{threshold:.12});
+ surgem.forEach(e=>ver.observe(e));
+ const verPassos=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const g=grupos.find(x=>x.el===e.target);if(g&&!estatico())acender(g);verPassos.unobserve(e.target)}),{threshold:.35});
+ grupos.forEach(g=>verPassos.observe(g.el));
+}else tudoAceso();
+
+/* ---------- barra de progresso da rolagem ---------- */
+const barra=()=>{const max=raiz.scrollHeight-innerHeight;$('bar').style.width=(max>0?Math.min(100,scrollY/max*100):0)+'%'};
+addEventListener('scroll',barra,{passive:true});barra();
+
+/* ---------- Formatos: abas (setas trocam o foco, Enter e Espaço escolhem) ---------- */
+const abas=[...document.querySelectorAll('[role=tab]')];
+const conteudo=document.querySelector('.abas-conteudo');
+const escolherAba=(i)=>{
+ abas.forEach((t,j)=>{const on=i===j;t.setAttribute('aria-selected',on);t.tabIndex=on?0:-1;$(t.getAttribute('aria-controls')).classList.toggle('ativo',on)});
+ conteudo.classList.add('trocando');requestAnimationFrame(()=>requestAnimationFrame(()=>conteudo.classList.remove('trocando')));
+};
+abas.forEach((t,i)=>t.addEventListener('click',()=>escolherAba(i)));
+document.querySelector('[role=tablist]').addEventListener('keydown',e=>{
+ const i=abas.indexOf(document.activeElement);if(i<0)return;
+ const n={ArrowRight:i+1,ArrowLeft:i-1,Home:0,End:abas.length-1}[e.key];if(n===undefined)return;
+ e.preventDefault();abas[(n+abas.length)%abas.length].focus();
+});
+escolherAba(0);
+document.querySelector('[role=tablist]').hidden=false;
+
+/* ---------- Automação: Antes | Depois ---------- */
+const ad=$('antesdepois'),auto=$('automacao'),casos=auto.querySelector('.casos');
+auto.dataset.lado='antes';
+ad.addEventListener('click',()=>{
+ const depois=ad.getAttribute('aria-pressed')!=='true';
+ ad.setAttribute('aria-pressed',depois);auto.dataset.lado=depois?'depois':'antes';
+ casos.classList.add('trocando');requestAnimationFrame(()=>requestAnimationFrame(()=>casos.classList.remove('trocando')));
+});
+$('antesdepois-grupo').hidden=false;
+
+/* ---------- Atendimento: os três pontinhos antes de cada resposta do robô ---------- */
+if(!chatParado)document.querySelectorAll('.msg.robo').forEach(m=>{const d=document.createElement('span');d.className='digitando';d.setAttribute('aria-hidden','true');d.append(...[0,1,2].map(()=>document.createElement('i')));m.prepend(d)});
+
+/* ---------- Contato: o formulário monta a mensagem e abre o WhatsApp ---------- */
+const SERVICOS={'Site':'um site','Atendimento 24h':'o atendimento 24h no WhatsApp','Automação':'uma automação','Ainda não sei':'um projeto para a minha empresa'};
+const ERROS={nome:'Escreva o seu nome para eu saber com quem falo.',empresa:'Escreva o nome da empresa.'};
+const form=$('form-contato');
+const marcarErro=(campo,msg)=>{const ent=form.elements[campo];$('erro-'+campo).textContent=msg;msg?ent.setAttribute('aria-invalid','true'):ent.removeAttribute('aria-invalid')};
+['nome','empresa'].forEach(c=>form.elements[c].addEventListener('input',()=>{if(form.elements[c].value.trim())marcarErro(c,'')}));
+form.addEventListener('submit',e=>{
+ e.preventDefault();
+ const d=new FormData(form);const nome=String(d.get('nome')||'').trim(),empresa=String(d.get('empresa')||'').trim();
+ marcarErro('nome',nome?'':ERROS.nome);marcarErro('empresa',empresa?'':ERROS.empresa);
+ if(!nome){form.elements.nome.focus();return}
+ if(!empresa){form.elements.empresa.focus();return}
+ const mensagem=montarMensagemFormulario({nome,negocio:empresa,servico:SERVICOS[d.get('servico')]||'',precisa:String(d.get('precisa')||'')});
+ window.open(montarLinkWhatsApp(NUMERO,mensagem),'_blank','noopener');
+});
+form.hidden=false;
+
+/* ---------- fundo em vídeo: js/fundo-cena.js desenha; aqui só o liga e troca o modo ---------- */
+const cena=window.Fundo&&window.Fundo.cena;
+const applyMode=()=>{raiz.classList.toggle('fx-off',mode==='off');$('fxName').textContent=MODES[mode];if(cena)cena.setModo(mode);if(estatico())tudoAceso()};
+$('fx').onclick=()=>{mode=mode==='full'?'lite':mode==='lite'?'off':'full';try{localStorage.setItem('ul-fundo',mode)}catch(e){}applyMode()};
+if(cena)cena.iniciar({modo:mode,celular:mobile,parado:reduce});
+
+applyMode();
+/* tudo montado: o vigia do <head> deixa a classe js ficar */
+window.__paginaOk=true;
+});
+</script>
+</body>
+</html>

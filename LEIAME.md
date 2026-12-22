@@ -2,7 +2,7 @@
 
 Este guia explica como o site novo funciona e como mexer nele sozinho. Leia com calma: cada parte diz qual arquivo abrir e o que trocar.
 
-A página inicial é o **laboratório interativo** (desde 2026-12-19): uma cena 3D em que a câmera estaciona em 11 estações, em 3 zonas. A Upgrade Lab vende 3 serviços: **site** e **atendimento 24h no WhatsApp** por assinatura (adesão + mensalidade) e **automação** sob encomenda (orçamento por problema). Nenhum preço aparece no site. O jeito de mexer nas estações está em "Página inicial: as 11 estações", mais abaixo.
+A página inicial (desde 2026-12-21) é o **site premium com as cores atuais**: o layout do site anterior (topo com as três telas, seções em sequência) em obsidiana e âmbar, com títulos em Space Grotesk. A Upgrade Lab vende 3 serviços: **site** e **atendimento 24h no WhatsApp** (chatbot ou agente de IA) por assinatura (adesão + mensalidade) e **automação** sob encomenda (orçamento por problema). Nenhum preço aparece no site. As cores ficam num bloco `<style>` no fim do `<head>` do `index.html` ("Cores atuais"): para trocar uma cor, troque ali. A página do fundo em vídeo foi guardada em `prototipos/fundo-video/`.
 
 ## Como o projeto está organizado
 
@@ -204,7 +204,9 @@ A sua foto (`site/img/foto.webp`) e as imagens dos projetos (`projeto-reforlar.w
 
 As imagens em `site/img/capturas/` (`prumo.webp`, `talude.webp`, `ondalta.webp`) são capturas de tela dos três sites de exemplo, usadas nos cartões de Serviços. Se mudar um exemplo, tire a captura de novo (960 × 577, formato webp).
 
-## Página inicial: os 4 capítulos e o fundo em vídeo (dez/2026)
+## Protótipo do fundo em vídeo: os 4 capítulos (dez/2026)
+
+Foi a página inicial até 2026-12-21. Hoje fica em `site/prototipos/fundo-video/`. O texto abaixo continua valendo para ela.
 
 A página rola normal, de cima para baixo. Atrás do texto passa um fundo em vídeo que **anda junto com a rolagem**: rolou para baixo, o vídeo anda para a frente; rolou para cima, ele volta. A página é dividida em 4 capítulos, e cada capítulo tem a sua cena:
 
@@ -268,5 +270,5 @@ Troque para `'real'` só quando for publicar de verdade, com domínio próprio e
 ## Protótipos
 
 - `site/prototipos/` guarda toda versão já feita, com `noindex`, e tem uma página índice em `/prototipos/`: `laboratorio-ambar/` (âmbar com a abertura antiga), `laboratorio-azul/` (laboratório na paleta azul, foi a inicial antes do âmbar), `laboratorio-grafite/` (laboratório na paleta grafite e verde-lima), `cidade/` (cidade 3D com carro), `laboratorio-3d/` (jogo 3D do laboratório), `fliperama/`, `rpg/` e `site-anterior/` (site premium só de sites).
-- Ramos de reserva: `backup-site-premium-2026-12-18` (antes do laboratório) `backup-laboratorio-3d-2026-12-19` (antes da cidade) `backup-cidade-3d-2026-12-19` (antes do laboratório de tecnologia) `backup-laboratorio-azul-2026-12-19` (antes do âmbar) `backup-laboratorio-ambar-2026-12-19` (antes do novo topo) e `backup-laboratorio-estacoes-2026-12-20` (o laboratório 3D das 11 estações, antes do fundo em vídeo).
-- Os testes do site premium leem a cópia em protótipos (`ANTERIOR` em `testes/test_site.py`); a página inicial fica em `TestPagina` e `TestFundoVideo`, a cidade em `TestCidade3D` e os protótipos em `TestPrototipos`.
+- Ramos de reserva: `backup-site-premium-2026-12-18` (antes do laboratório) `backup-laboratorio-3d-2026-12-19` (antes da cidade) `backup-cidade-3d-2026-12-19` (antes do laboratório de tecnologia) `backup-laboratorio-azul-2026-12-19` (antes do âmbar) `backup-laboratorio-ambar-2026-12-19` (antes do novo topo) `backup-laboratorio-estacoes-2026-12-20` (o laboratório 3D das 11 estações, antes do fundo em vídeo) e `backup-fundo-video-2026-12-21` (o fundo em vídeo, antes do site premium em âmbar).
+- Os testes do site premium leem a cópia em protótipos (`ANTERIOR` em `testes/test_site.py`); a página inicial fica em `TestPaginaInicial`; o fundo em vídeo (em protótipos) em `TestPagina` e `TestFundoVideo`, a cidade em `TestCidade3D` e os protótipos em `TestPrototipos`.
