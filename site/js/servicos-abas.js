@@ -46,6 +46,9 @@
         mostrar(i, false);
         // se o visitante já desceu, volta para o começo da solução escolhida
         var fim = lista.getBoundingClientRect().bottom;
+        // no celular, ao subir, o cabeçalho recolhido volta e empurra as abas para baixo
+        var cabecalho = document.getElementById('topo');
+        if (cabecalho && document.documentElement.classList.contains('topo-escondido')) fim += cabecalho.offsetHeight;
         var topo = paineis[i].getBoundingClientRect().top;
         if (topo < fim) window.scrollBy({ top: topo - fim - 16, behavior: semMovimento ? 'auto' : 'smooth' });
       });

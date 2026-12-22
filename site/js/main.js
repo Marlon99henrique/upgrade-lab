@@ -12,7 +12,7 @@ document.addEventListener('DOMContentLoaded', iniciar);
 
 function iniciar() {
   // Cada parte roda protegida: se uma der erro, as outras continuam.
-  const partes = [aplicarLinksWhatsApp, iniciarMenu, iniciarBotaoFlutuante,
+  const partes = [aplicarLinksWhatsApp, iniciarMenu, iniciarTopoQueSome, iniciarBotaoFlutuante, iniciarDuvidas,
                   iniciarPortfolio, iniciarFormulario,
                   preencherAno, iniciarAncora];
   let tudoCerto = true;
@@ -57,6 +57,70 @@ function iniciarMenu() {
   });
   menu.addEventListener('click', (evento) => {
     if (evento.target.closest('a')) menu.hidePopover();
+  });
+}
+
+/* No celular, o cabeçalho sai ao descer a página e volta ao subir um pouco
+   (o CSS está em cores-atuais.css). No computador ele fica sempre à vista.
+   Com o menu aberto, ou com o foco do teclado nele, não se esconde. */
+function iniciarTopoQueSome() {
+  const topo = document.getElementById('topo');
+  if (!topo || !window.matchMedia) return;
+  const celular = window.matchMedia('(max-width: 767px), (max-height: 500px) and (hover: none)');
+  const botaoMenu = topo.querySelector('.topo__menu-botao');
+  const FOLGA = 12; // px na mesma direção antes de reagir: tremidas do dedo não contam
+  let ancora = window.scrollY;
+
+  const esconder = (sim) => document.documentElement.classList.toggle('topo-escondido', sim);
+  const emUso = () => (botaoMenu && botaoMenu.getAttribute('aria-expanded') === 'true') ||
+    !!topo.querySelector(':focus-visible');
+
+  window.addEventListener('scroll', () => {
+    const fim = document.documentElement.scrollHeight - window.innerHeight;
+    const y = Math.min(Math.max(window.scrollY, 0), fim); // sem o "elástico" do iPhone
+    const escondido = document.documentElement.classList.contains('topo-escondido');
+    if (!celular.matches || y < topo.offsetHeight * 2) { esconder(false); ancora = y; return; }
+    // a âncora acompanha o ponto mais longe na direção atual
+    ancora = escondido ? Math.max(ancora, y) : Math.min(ancora, y);
+    if (!escondido && y - ancora > FOLGA && !emUso()) {
+      esconder(true); ancora = y;
+    } else if (escondido && ancora - y > FOLGA) {
+      esconder(false); ancora = y;
+    }
+  }, { passive: true });
+  topo.addEventListener('focusin', () => esconder(false));
+  celular.addEventListener('change', () => esconder(false));
+}
+
+/* Dúvidas: a resposta abre e fecha deslizando. Sem JavaScript, ou com
+   "reduzir movimento", abre na hora, como o navegador já faz. */
+function iniciarDuvidas() {
+  const calmo = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)');
+  document.querySelectorAll('.perguntas__lista details').forEach((item) => {
+    const pergunta = item.querySelector('summary');
+    if (!pergunta || typeof item.animate !== 'function') return;
+    let animacao = null;
+
+    pergunta.addEventListener('click', (evento) => {
+      if (calmo && calmo.matches) return;
+      evento.preventDefault();
+      const de = item.offsetHeight;
+      const abrir = !item.open || item.classList.contains('fechando');
+      if (animacao) animacao.cancel();
+      item.open = true;
+      item.classList.toggle('fechando', !abrir);
+      const borda = item.offsetHeight - item.clientHeight;
+      const para = abrir ? item.offsetHeight : pergunta.offsetHeight + borda;
+      item.style.overflow = 'hidden';
+      animacao = item.animate({ height: [`${de}px`, `${para}px`] },
+        { duration: 320, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' });
+      animacao.onfinish = () => {
+        if (!abrir) item.open = false;
+        item.classList.remove('fechando');
+        item.style.overflow = '';
+        animacao = null;
+      };
+    });
   });
 }
 

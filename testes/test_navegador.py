@@ -182,6 +182,77 @@ class TestNavegador(unittest.TestCase):
         pag.wait_for_timeout(500)
         self.assertEqual(self.em_foco(pag), [])
 
+    def topo_do_cabecalho(self, pag):
+        return round(pag.evaluate("document.getElementById('topo').getBoundingClientRect().bottom"))
+
+    def rolar(self, pag, y):
+        pag.evaluate("(y) => window.scrollTo({ top: y, behavior: 'instant' })", y)
+        pag.wait_for_timeout(500)
+
+    def test_cabecalho_some_so_no_celular(self):
+        pag = self.abrir("", **CELULAR)
+        pag.wait_for_timeout(ESPERA)
+        self.assertGreater(self.topo_do_cabecalho(pag), 50)
+        self.rolar(pag, 1500)
+        self.assertLessEqual(self.topo_do_cabecalho(pag), 0)
+        self.rolar(pag, 1400)
+        self.assertGreater(self.topo_do_cabecalho(pag), 50)
+        # com o menu aberto, não se esconde
+        pag.tap(".topo__menu-botao")
+        self.rolar(pag, 1700)
+        self.assertGreater(self.topo_do_cabecalho(pag), 50)
+        # escolher um item fecha o menu, e o cabeçalho volta a se esconder
+        pag.tap("#menu-principal a[href='#contato']")
+        pag.wait_for_timeout(1500)
+        self.assertLessEqual(self.topo_do_cabecalho(pag), 0)
+        self.assertEqual(pag.erros, [])
+
+        pc = self.abrir("", **PC)
+        pc.wait_for_timeout(ESPERA)
+        self.rolar(pc, 1500)
+        self.assertGreater(self.topo_do_cabecalho(pc), 50)
+
+    def test_troca_de_aba_nao_cobre_o_comeco_no_celular(self):
+        pag = self.abrir("", **CELULAR)
+        pag.wait_for_timeout(ESPERA)
+        y = pag.evaluate("document.getElementById('sites').getBoundingClientRect().top + scrollY")
+        self.rolar(pag, y + 900)
+        self.assertLessEqual(self.topo_do_cabecalho(pag), 0)
+        pag.tap("#aba-automacao")
+        pag.wait_for_timeout(1500)
+        sobra = pag.evaluate("document.getElementById('automacao').getBoundingClientRect().top"
+                             " - document.querySelector('.sv-abas').getBoundingClientRect().bottom")
+        self.assertGreaterEqual(sobra, 0)
+        self.assertLessEqual(sobra, 60)
+
+    def test_duvidas_abrem_deslizando(self):
+        altura = "document.querySelector('.perguntas__lista details').offsetHeight"
+        aberta = "document.querySelector('.perguntas__lista details').open"
+        for rotulo, opcoes in (("normal", PC), ("parado", dict(PC, reduced_motion="reduce"))):
+            pag = self.abrir("#perguntas", **opcoes)
+            pag.wait_for_timeout(ESPERA)
+            fechada = pag.evaluate(altura)
+            pag.click(".perguntas__lista summary >> nth=0")
+            meio = pag.evaluate(altura)
+            pag.wait_for_timeout(600)
+            cheia = pag.evaluate(altura)
+            self.assertGreater(cheia, fechada + 40, rotulo)
+            if rotulo == "normal":
+                self.assertLess(meio, cheia)
+            else:
+                self.assertEqual(meio, cheia)
+            pag.keyboard.press("Enter")  # o teclado também fecha
+            pag.wait_for_timeout(600)
+            self.assertFalse(pag.evaluate(aberta), rotulo)
+            self.assertEqual(pag.evaluate(altura), fechada, rotulo)
+            # clicar de novo no meio do caminho volta atrás, sem travar
+            for _ in range(3):
+                pag.click(".perguntas__lista summary >> nth=0")
+            pag.wait_for_timeout(600)
+            self.assertTrue(pag.evaluate(aberta), rotulo)
+            self.assertEqual(pag.evaluate(altura), cheia, rotulo)
+            self.assertEqual(pag.erros, [])
+
 
 def contraste(a, b):
     def brilho(cor):

@@ -176,6 +176,10 @@
 .sv-abas[hidden] { display: none; }
 /* as abas descem junto com a leitura (ficam presas logo abaixo do cabeçalho) */
 .sv-com-abas .sv-abas { position: sticky; top: calc(var(--altura-cabecalho, 72px) + 10px); z-index: 20; background: rgba(24, 28, 32, 0.97); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); box-shadow: 0 12px 30px -12px rgba(0, 0, 0, 0.7); }
+/* no celular, com o cabeçalho recolhido, as abas sobem junto */
+.sv-com-abas .sv-abas { transition: top 280ms cubic-bezier(0.22, 1, 0.36, 1); }
+.topo-escondido .sv-com-abas .sv-abas { top: 10px; }
+@media (prefers-reduced-motion: reduce) { .sv-com-abas .sv-abas { transition: none; } }
 @media (min-width: 900px) {
   /* no computador: faixa fina de ponta a ponta, colada no cabeçalho (parece a segunda linha do menu) */
   .sv-com-abas .sv-abas { top: var(--altura-cabecalho, 72px); width: auto; max-width: none; padding: 6px 0; border: 0; border-bottom: 1px solid var(--cor-borda); border-radius: 0; background: rgba(14, 17, 19, 0.97); box-shadow: 0 0 0 100vmax rgba(14, 17, 19, 0.97); clip-path: inset(0 -100vmax); }
