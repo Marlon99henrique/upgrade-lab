@@ -373,18 +373,63 @@ a:hover { color: var(--cor-azul-royal); }
 .sv-passos li { position: relative; padding-left: 38px; color: var(--cor-cinza); line-height: 1.45; counter-increment: passo; }
 .sv-passos li::before { content: counter(passo); position: absolute; left: 0; top: 0; width: 26px; height: 26px; display: grid; place-items: center; border-radius: 50%; background: rgba(229, 169, 60, 0.14); color: var(--cor-azul); font-size: 0.8125rem; font-weight: 700; }
 .sv-passos b { color: var(--cor-off-white); }
-.sv-autos { list-style: none; margin: 0; padding: 0; display: grid; gap: 16px; }
-@media (min-width: 640px) { .sv-autos { grid-template-columns: 1fr 1fr; } }
-@media (min-width: 1100px) { .sv-autos { grid-template-columns: repeat(4, 1fr); } }
-/* sem caixa dentro de caixa: o "antes" é texto solto e o "depois" ganha só um fio âmbar à esquerda */
-.sv-auto { display: flex; flex-direction: column; gap: 12px; padding: 20px 18px; border: 1px solid var(--cor-borda); border-radius: 14px; background: var(--cor-noite-clara); }
-.sv-auto h4 { margin: 0; color: var(--cor-off-white); font-size: 1.0625rem; }
-.sv-auto p { margin: 0; font-size: 0.875rem; line-height: 1.5; }
-.sv-auto b { display: block; margin-bottom: 3px; font-size: 0.6875rem; letter-spacing: 0.12em; text-transform: uppercase; }
-.sv-auto__antes { padding: 0 0 12px; border-bottom: 1px solid var(--cor-borda); color: var(--cor-cinza); }
+/* automação: esteira (uma tarefa por vez, os 3 passos acendem em sequência) */
+.sv-tarefas { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+.sv-tarefas[hidden] { display: none; }
+.sv-tarefas button { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 8px 14px; border: 1px solid var(--cor-borda); border-radius: 999px; background: var(--cor-noite-clara); color: var(--cor-cinza); font-family: inherit; font-size: 0.9375rem; font-weight: 500; cursor: pointer; transition: border-color 180ms ease, color 180ms ease, background-color 180ms ease; }
+.sv-tarefas button svg { width: 18px; height: 18px; flex: none; }
+.sv-tarefas button:hover { color: var(--cor-off-white); border-color: rgba(229, 169, 60, 0.5); }
+.sv-tarefas button[aria-selected="true"] { color: #0E1113; background: var(--cor-azul); border-color: var(--cor-azul); }
+.sv-tarefas button:focus-visible { outline: 2px solid var(--cor-azul); outline-offset: 2px; }
+@media (min-width: 640px) { .sv-tarefas { display: grid; grid-template-columns: repeat(4, 1fr); } }
+@media (max-width: 639px) { .sv-tarefas { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; } .sv-tarefas button { font-size: 0.875rem; padding: 8px 10px; text-align: left; } }
+.sv-auto-painel { padding: 28px; border: 1px solid var(--cor-borda); border-radius: 20px; background: linear-gradient(135deg, rgba(229, 169, 60, 0.06), transparent 50%), var(--cor-noite-clara); }
+.sv-auto-painel + .sv-auto-painel { margin-top: 16px; }
+.sv-com-esteira .sv-auto-painel + .sv-auto-painel { margin-top: 0; }
+.sv-com-esteira .sv-auto-painel[hidden] { display: none; }
+@media (min-width: 900px) { .sv-auto-painel { padding: 32px 36px; } }
+.sv-auto-painel h4 { margin: 0 0 14px; color: var(--cor-off-white); font-size: 1.375rem; }
+.sv-auto-painel p { margin: 0; font-size: 0.9375rem; line-height: 1.5; }
+.sv-auto-painel b { display: block; margin-bottom: 3px; font-size: 0.6875rem; letter-spacing: 0.12em; text-transform: uppercase; }
+.sv-auto__antes { color: var(--cor-cinza); max-width: 70ch; }
 .sv-auto__antes b { color: var(--cor-cinza); }
-.sv-auto__depois { flex: 1; padding: 10px 12px; border-left: 2px solid var(--cor-azul); border-radius: 0 10px 10px 0; background: rgba(229, 169, 60, 0.06); color: var(--cor-off-white); }
+.sv-auto__depois { padding: 12px 16px; border-left: 3px solid var(--cor-azul); border-radius: 0 12px 12px 0; background: rgba(229, 169, 60, 0.08); color: var(--cor-off-white); }
 .sv-auto__depois b { color: var(--cor-azul); }
+.sv-fluxo { list-style: none; margin: 24px 0; padding: 0; display: grid; gap: 14px; }
+@media (min-width: 760px) { .sv-fluxo { grid-template-columns: repeat(3, 1fr); gap: 44px; } }
+.sv-fluxo li { position: relative; display: flex; align-items: center; gap: 14px; padding: 16px; border: 1px solid rgba(229, 169, 60, 0.45); border-radius: 14px; background: #181C20; }
+.sv-fluxo__icone { flex: none; width: 46px; height: 46px; display: grid; place-items: center; border-radius: 12px; background: rgba(229, 169, 60, 0.14); color: var(--cor-azul); }
+.sv-fluxo__icone svg { width: 24px; height: 24px; }
+.sv-fluxo__texto { color: var(--cor-off-white); font-size: 0.9375rem; line-height: 1.4; }
+.sv-fluxo__texto small { display: block; margin-bottom: 2px; font-size: 0.6875rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--cor-cinza); }
+/* a seta entre os passos */
+.sv-fluxo li + li::before { content: ""; position: absolute; background: var(--cor-azul); transform-origin: left center; }
+@media (min-width: 760px) { .sv-fluxo li + li::before { left: -36px; top: 50%; width: 28px; height: 2px; } }
+@media (max-width: 759px) { .sv-fluxo li + li::before { left: 38px; top: -12px; width: 2px; height: 10px; transform-origin: center top; } }
+/* com JS: os passos começam apagados e acendem um por vez */
+.sv-com-esteira .sv-fluxo li { opacity: 0.35; border-color: var(--cor-borda); }
+.sv-com-esteira .sv-fluxo li + li::before { transform: scaleX(0); }
+@media (max-width: 759px) { .sv-com-esteira .sv-fluxo li + li::before { transform: scaleY(0); } }
+.sv-com-esteira .sv-auto__depois { opacity: 0.35; }
+.sv-tocar .sv-fluxo li { animation: sv-acende 500ms ease-out both; }
+.sv-tocar .sv-fluxo li + li::before { animation: sv-liga 450ms ease-out both; }
+@media (max-width: 759px) { .sv-tocar .sv-fluxo li + li::before { animation-name: sv-liga-v; } }
+.sv-tocar .sv-fluxo li:nth-child(1) { animation-delay: 300ms; }
+.sv-tocar .sv-fluxo li:nth-child(2)::before { animation-delay: 900ms; }
+.sv-tocar .sv-fluxo li:nth-child(2) { animation-delay: 1300ms; }
+.sv-tocar .sv-fluxo li:nth-child(3)::before { animation-delay: 1900ms; }
+.sv-tocar .sv-fluxo li:nth-child(3) { animation-delay: 2300ms; }
+.sv-tocar .sv-auto__depois { animation: sv-acende-depois 600ms ease-out 3000ms both; }
+@keyframes sv-acende { from { opacity: 0.35; border-color: var(--cor-borda); transform: translateY(4px); } to { opacity: 1; border-color: rgba(229, 169, 60, 0.45); transform: none; } }
+@keyframes sv-liga { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes sv-liga-v { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+@keyframes sv-acende-depois { from { opacity: 0.35; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) {
+  .sv-com-esteira .sv-fluxo li, .sv-com-esteira .sv-auto__depois { opacity: 1; border-color: rgba(229, 169, 60, 0.45); }
+  .sv-com-esteira .sv-fluxo li + li::before { transform: none; }
+  .sv-tocar .sv-fluxo li, .sv-tocar .sv-fluxo li + li::before, .sv-tocar .sv-auto__depois { animation: none; }
+  .sv-tarefas button { transition: none; }
+}
 
 /* prévia do atendimento: uma conversinha de WhatsApp */
 .mini-chat {
@@ -838,8 +883,60 @@ a:hover { color: var(--cor-azul-royal); }
               <ol class="sv-passos"><li><b>Você conta a tarefa</b> que toma o tempo da sua equipe.</li><li><b>Estudamos o caso</b> e passamos o orçamento.</li><li><b>Montamos e testamos</b> com você.</li><li><b>Entregamos funcionando</b>, com valor único, sem mensalidade.</li></ol>
             </div>
           </div>
-          <p class="sv-subtitulo">Alguns exemplos do que dá para automatizar:</p>
-          <ul class="sv-autos"><li class="sv-auto"><h4>Relatório do mês</h4><p class="sv-auto__antes"><b>Antes</b>Todo fim de mês, alguém passa horas copiando vendas para montar o relatório.</p><p class="sv-auto__depois"><b>Depois</b>O relatório se monta sozinho e chega pronto no seu WhatsApp.</p></li><li class="sv-auto"><h4>Pedidos do WhatsApp</h4><p class="sv-auto__antes"><b>Antes</b>O pedido chega no WhatsApp, alguém anota à mão e às vezes ele se perde.</p><p class="sv-auto__depois"><b>Depois</b>O pedido vai direto para a planilha e a equipe recebe um aviso na hora.</p></li><li class="sv-auto"><h4>Lembrete de horário</h4><p class="sv-auto__antes"><b>Antes</b>Alguém manda mensagem, cliente por cliente, para lembrar do horário marcado.</p><p class="sv-auto__depois"><b>Depois</b>Cada cliente recebe o lembrete um dia antes, sem ninguém fazer nada.</p></li><li class="sv-auto"><h4>Orçamento</h4><p class="sv-auto__antes"><b>Antes</b>Cada orçamento é montado à mão, copiando preço de uma tabela.</p><p class="sv-auto__depois"><b>Depois</b>O cliente responde algumas perguntas e o orçamento sai pronto, em PDF.</p></li><li class="sv-auto"><h4>Cobrança</h4><p class="sv-auto__antes"><b>Antes</b>Alguém confere quem está com conta para vencer e manda mensagem um por um.</p><p class="sv-auto__depois"><b>Depois</b>O aviso de vencimento sai sozinho, na data certa, para cada cliente.</p></li><li class="sv-auto"><h4>Estoque</h4><p class="sv-auto__antes"><b>Antes</b>Você só descobre que o produto acabou quando o cliente pede.</p><p class="sv-auto__depois"><b>Depois</b>Chega um aviso quando o produto está acabando, a tempo de repor.</p></li><li class="sv-auto"><h4>Pós-venda</h4><p class="sv-auto__antes"><b>Antes</b>Depois do atendimento, ninguém lembra de agradecer nem de pedir avaliação.</p><p class="sv-auto__depois"><b>Depois</b>O cliente recebe um agradecimento e o link para avaliar no Google.</p></li><li class="sv-auto"><h4>Cadastro de clientes</h4><p class="sv-auto__antes"><b>Antes</b>Os dados chegam por mensagem e alguém digita tudo de novo na planilha.</p><p class="sv-auto__depois"><b>Depois</b>O cadastro entra sozinho na planilha ou no sistema que você já usa.</p></li></ul>
+          <p class="sv-subtitulo">Escolha uma tarefa e veja a automação funcionando:</p>
+          <!-- Esteira: uma tarefa por vez; os 3 passos acendem em sequência (js/servicos-abas.js).
+               Sem JS, as 8 tarefas aparecem uma embaixo da outra, já acesas. -->
+          <div class="sv-esteira">
+            <div class="sv-tarefas" role="tablist" aria-label="Escolha uma tarefa" hidden><button type="button" role="tab" id="tar-pedidos" aria-controls="au-pedidos" aria-selected="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12Z"/></svg><span>Pedidos do WhatsApp</span></button><button type="button" role="tab" id="tar-lembrete" aria-controls="au-lembrete" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg><span>Lembrete de horário</span></button><button type="button" role="tab" id="tar-relatorio" aria-controls="au-relatorio" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M3 15h18M9 4v16"/></svg><span>Relatório do mês</span></button><button type="button" role="tab" id="tar-orcamento" aria-controls="au-orcamento" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12Z"/></svg><span>Orçamento</span></button><button type="button" role="tab" id="tar-cobranca" aria-controls="au-cobranca" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg><span>Cobrança</span></button><button type="button" role="tab" id="tar-estoque" aria-controls="au-estoque" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 8 12 3 3 8v8l9 5 9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg><span>Estoque</span></button><button type="button" role="tab" id="tar-posvenda" aria-controls="au-posvenda" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg><span>Pós-venda</span></button><button type="button" role="tab" id="tar-cadastro" aria-controls="au-cadastro" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12Z"/></svg><span>Cadastro de clientes</span></button></div>
+            <article class="sv-auto-painel" id="au-pedidos" role="tabpanel" aria-labelledby="tar-pedidos">
+              <h4>Pedidos do WhatsApp</h4>
+              <p class="sv-auto__antes"><b>Antes</b>O pedido chega no WhatsApp, alguém anota à mão e às vezes ele se perde.</p>
+              <ol class="sv-fluxo"><li><span class="sv-fluxo__icone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12Z"/></svg></span><span class="sv-fluxo__texto"><small>Começa assim</small>Chega um pedido no WhatsApp</span></li><li><span class="sv-fluxo__icone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M3 15h18M9 4v16"/></svg></span><span class="sv-fluxo__texto"><small>O sistema faz</small>O pedido entra sozinho na planilha</span></li><li><span class="sv-fluxo__icone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"/></svg></span><span class="sv-fluxo__texto"><small>Resultado</small>A equipe recebe um aviso na hora</span></li></ol>
+              <p class="sv-auto__depois"><b>Depois</b>O pedido vai direto para a planilha e a equipe recebe um aviso na hora.</p>
+            </article>
+            <article class="sv-auto-painel" id="au-lembrete" role="tabpanel" aria-labelledby="tar-lembrete">
+              <h4>Lembrete de horário</h4>
+              <p class="sv-auto__antes"><b>Antes</b>Alguém manda mensagem, cliente por cliente, para lembrar do horário marcado.</p>
+              <ol class="sv-fluxo"><li><span class="sv-fluxo__icone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg></span><span class="sv-fluxo__texto"><small>Começa assim</small>O horário fica marcado na agenda</span></li><li><span class="sv-fluxo__icone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><span class="sv-fluxo__texto"><small>O sistema faz</small>Um dia antes, o sistema confere a agenda</span></li><li><span class="sv-fluxo__icone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12Z"/></svg></span><span class="sv-fluxo__texto"><small>Resultado</small>O cliente recebe o lembrete no WhatsApp</span></li></ol>
+              <p class="sv-auto__depois"><b>Depois</b>Cada cliente recebe o lembrete um dia antes, sem ninguém fazer nada.</p>
+            </article>
+            <article class="sv-auto-painel" id="au-relatorio" role="tabpanel" aria-labelledby="tar-relatorio">
+              <h4>Relatório do mês</h4>
+              <p class="sv-auto__antes"><b>Antes</b>Todo fim de mês, alguém passa horas copiando vendas para montar o relatório.</p>
+              <ol class="sv-fluxo"><li><span class="sv-fluxo__icone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M3 15h18M9 4v16"/></svg></span><span class="sv-fluxo__texto"><small>Começa assim</small>As vendas ficam registradas no mês</span></li><li><span class="sv-fluxo__icone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg></span><span class="sv-fluxo__texto"><small>O sistema faz</small>No último dia, o relatório se monta</span></li><li><span class="sv-fluxo__icone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12Z"/></svg></span><span class="sv-fluxo__texto"><small>Resultado</small>Chega pronto no seu WhatsApp</span></li></ol>
+              <p class="sv-auto__depois"><b>Depois</b>O relatório se monta sozinho e chega pronto no seu WhatsApp.</p>
+            </article>
+            <article class="sv-auto-painel" id="au-orcamento" role="tabpanel" aria-labelledby="tar-orcamento">
+              <h4>Orçamento</h4>
+              <p class="sv-auto__antes"><b>Antes</b>Cada orçamento é montado à mão, copiando preço de uma tabela.</p>
+              <ol class="sv-fluxo"><li><span class="sv-fluxo__icone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12Z"/></svg></span><span class="sv-fluxo__texto"><small>Começa assim</small>O cliente responde algumas perguntas</span></li><li><span class="sv-fluxo__icone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 12h.01M12 12h.01M16 12h.01M8 16h.01M12 16h.01M16 16h.01"/></svg></span><span class="sv-fluxo__texto"><small>O sistema faz</small>O sistema calcula com a sua tabela</span></li><li><span class="sv-fluxo__icone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M9 14h6M9 17h4"/></svg></span><span class="sv-fluxo__texto"><small>Resultado</small>O orçamento sai pronto, em PDF</span></li></ol>
+              <p class="sv-auto__depois"><b>Depois</b>O cliente responde algumas perguntas e o orçamento sai pronto, em PDF.</p>
+            </article>
+            <article class="sv-auto-painel" id="au-cobranca" role="tabpanel" aria-labelledby="tar-cobranca">
+              <h4>Cobrança</h4>
+              <p class="sv-auto__antes"><b>Antes</b>Alguém confere quem está com conta para vencer e manda mensagem um por um.</p>
+              <ol class="sv-fluxo"><li><span class="sv-fluxo__icone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg></span><span class="sv-fluxo__texto"><small>Começa assim</small>A conta chega perto do vencimento</span></li><li><span class="sv-fluxo__icone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><span class="sv-fluxo__texto"><small>O sistema faz</small>O sistema confere a data de cada cliente</span></li><li><span class="sv-fluxo__icone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12Z"/></svg></span><span class="sv-fluxo__texto"><small>Resultado</small>O aviso sai sozinho, na data certa</span></li></ol>
+              <p class="sv-auto__depois"><b>Depois</b>O aviso de vencimento sai sozinho, na data certa, para cada cliente.</p>
+            </article>
+            <article class="sv-auto-painel" id="au-estoque" role="tabpanel" aria-labelledby="tar-estoque">
+              <h4>Estoque</h4>
+              <p class="sv-auto__antes"><b>Antes</b>Você só descobre que o produto acabou quando o cliente pede.</p>
+              <ol class="sv-fluxo"><li><span class="sv-fluxo__icone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 8 12 3 3 8v8l9 5 9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg></span><span class="sv-fluxo__texto"><small>Começa assim</small>Um produto é vendido</span></li><li><span class="sv-fluxo__icone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M3 15h18M9 4v16"/></svg></span><span class="sv-fluxo__texto"><small>O sistema faz</small>O estoque é atualizado na hora</span></li><li><span class="sv-fluxo__icone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"/></svg></span><span class="sv-fluxo__texto"><small>Resultado</small>Chega um aviso quando está acabando</span></li></ol>
+              <p class="sv-auto__depois"><b>Depois</b>Chega um aviso quando o produto está acabando, a tempo de repor.</p>
+            </article>
+            <article class="sv-auto-painel" id="au-posvenda" role="tabpanel" aria-labelledby="tar-posvenda">
+              <h4>Pós-venda</h4>
+              <p class="sv-auto__antes"><b>Antes</b>Depois do atendimento, ninguém lembra de agradecer nem de pedir avaliação.</p>
+              <ol class="sv-fluxo"><li><span class="sv-fluxo__icone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg></span><span class="sv-fluxo__texto"><small>Começa assim</small>O atendimento termina</span></li><li><span class="sv-fluxo__icone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><span class="sv-fluxo__texto"><small>O sistema faz</small>No dia seguinte, o sistema entra em ação</span></li><li><span class="sv-fluxo__icone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2L12 17.3 6.4 20.2l1.1-6.2L3 9.6l6.2-.9z"/></svg></span><span class="sv-fluxo__texto"><small>Resultado</small>O cliente recebe um obrigado e o link para avaliar</span></li></ol>
+              <p class="sv-auto__depois"><b>Depois</b>O cliente recebe um agradecimento e o link para avaliar no Google.</p>
+            </article>
+            <article class="sv-auto-painel" id="au-cadastro" role="tabpanel" aria-labelledby="tar-cadastro">
+              <h4>Cadastro de clientes</h4>
+              <p class="sv-auto__antes"><b>Antes</b>Os dados chegam por mensagem e alguém digita tudo de novo na planilha.</p>
+              <ol class="sv-fluxo"><li><span class="sv-fluxo__icone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12Z"/></svg></span><span class="sv-fluxo__texto"><small>Começa assim</small>Os dados chegam por mensagem</span></li><li><span class="sv-fluxo__icone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span><span class="sv-fluxo__texto"><small>O sistema faz</small>O sistema separa nome, telefone e pedido</span></li><li><span class="sv-fluxo__icone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M3 15h18M9 4v16"/></svg></span><span class="sv-fluxo__texto"><small>Resultado</small>O cadastro entra sozinho na planilha</span></li></ol>
+              <p class="sv-auto__depois"><b>Depois</b>O cadastro entra sozinho na planilha ou no sistema que você já usa.</p>
+            </article>
+          </div>
           <p class="sv-nota">Casos de exemplo, para mostrar o que dá para automatizar. A sua tarefa pode ser outra: é só contar.</p>
           <p class="sv-acao"><a class="botao" data-wa="automacao" href="https://wa.me/5561981788041?text=Ol%C3%A1!%20Vi%20o%20site%20da%20Upgrade%20Lab%20e%20quero%20uma%20automa%C3%A7%C3%A3o%20para%20a%20minha%20empresa." target="_blank" rel="noopener">Quero automatizar uma tarefa <svg class="botao__seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a></p>
         </div>

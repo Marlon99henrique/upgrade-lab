@@ -75,17 +75,31 @@
     else paineis[inicial].scrollIntoView();
   }
 
-  /* Vitrine da aba Sites: um site de exemplo por vez (Prumo, Talude, Ondalta). */
-  function vitrine() {
-    var caixa = document.querySelector('.sv-vitrine');
+  /* Grupos de escolha dentro das abas: a vitrine dos Sites (Prumo, Talude, Ondalta)
+     e a esteira da Automação (8 tarefas). Um item por vez; ao aparecer na tela ou ao trocar,
+     a animação do item recomeça do início. */
+  function grupo(seletorCaixa, classeLigado) {
+    var caixa = document.querySelector(seletorCaixa);
     if (!caixa) return;
-    var lista = caixa.querySelector('.sv-escolha');
+    var lista = caixa.querySelector('[role="tablist"]');
+    if (!lista) return;
     var botoes = Array.prototype.slice.call(lista.querySelectorAll('[role="tab"]'));
     var paineis = botoes.map(function (b) { return document.getElementById(b.getAttribute('aria-controls')); });
     if (!botoes.length || paineis.some(function (p) { return !p; })) return;
     var semMovimento = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var atual = 0;
 
+    function tocar(painel) {
+      // recomeça a animação: o site rolando (vitrine) ou os passos acendendo (esteira)
+      painel.classList.remove('sv-tocar');
+      var img = painel.querySelector('.sv-banner__site');
+      if (img) img.style.animation = 'none';
+      void painel.offsetWidth;
+      if (img) img.style.animation = '';
+      painel.classList.add('sv-tocar');
+    }
     function mostrar(indice, focar) {
+      atual = indice;
       botoes.forEach(function (b, i) {
         var ativo = i === indice;
         b.setAttribute('aria-selected', ativo ? 'true' : 'false');
@@ -94,10 +108,11 @@
         paineis[i].classList.remove('sv-entra');
       });
       if (!semMovimento) { void paineis[indice].offsetWidth; paineis[indice].classList.add('sv-entra'); }
+      tocar(paineis[indice]);
       if (focar) botoes[indice].focus();
     }
     lista.hidden = false;
-    caixa.classList.add('sv-com-vitrine');
+    caixa.classList.add(classeLigado);
     botoes.forEach(function (b, i) {
       b.addEventListener('click', function () { mostrar(i, false); });
       b.addEventListener('keydown', function (e) {
@@ -109,25 +124,18 @@
         mostrar(alvo, true);
       });
     });
-    botoes.forEach(function (b, i) { if (i) paineis[i].hidden = true; });
+    paineis.forEach(function (p, i) { if (i) p.hidden = true; });
 
-    // o site começa a rolar do topo quando a vitrine aparece na tela
     if ('IntersectionObserver' in window) {
       new IntersectionObserver(function (entradas) {
-        if (!entradas[0].isIntersecting) return;
-        paineis.forEach(function (p) {
-          if (p.hidden) return;
-          var img = p.querySelector('.sv-banner__site');
-          if (!img) return;
-          img.style.animation = 'none';
-          void img.offsetWidth;
-          img.style.animation = '';
-        });
+        if (entradas[0].isIntersecting) tocar(paineis[atual]);
       }, { threshold: 0.35 }).observe(caixa);
+    } else {
+      tocar(paineis[0]);
     }
   }
 
-  function tudo() { iniciar(); vitrine(); }
+  function tudo() { iniciar(); grupo('.sv-vitrine', 'sv-com-vitrine'); grupo('.sv-esteira', 'sv-com-esteira'); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', tudo);
   else tudo();
 })();
