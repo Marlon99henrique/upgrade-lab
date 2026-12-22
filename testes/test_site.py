@@ -1342,6 +1342,23 @@ class TestPaginaInicial(unittest.TestCase):
         self.assertNotIn('content="noindex"', self.html)
         self.assertTrue(_meta(self.p, "property", "og:image").startswith(BASE))
 
+    def test_demo_atendimento(self):
+        # chatbot clicável x agente de IA com a conversa pronta (aba Atendimento 24h)
+        self.assertIn('class="sv-demo"', self.html)
+        self.assertEqual(self.html.count('data-opcao='), 4)
+        for resposta in ("Atendemos de segunda a sexta, das 7h às 20h, e sábado, das 8h às 13h.",
+                         "Rua das Palmeiras, 120, sala 3. Tem estacionamento na frente.",
+                         "Para agendar, envie o seu nome e o melhor dia. A equipe confirma em breve.",
+                         "Certo! Um atendente vai continuar a conversa com você.",
+                         "Tô com dor nas costas faz uma semana",
+                         "Você escolhe no menu, uma coisa por vez",
+                         "Entende a mensagem inteira e resolve de uma vez"):
+            self.assertIn(resposta, self.p.texto_limpo + self.html, resposta)
+        self.assertIn('<script src="js/sv-demo.js" defer></script>', self.html)
+        js = (SITE / "js" / "sv-demo.js").read_text(encoding="utf-8")
+        self.assertIn("prefers-reduced-motion", js)
+        self.assertNotIn("innerHTML", js)
+
     def test_servicos_em_abas(self):
         # as 3 soluções, uma por vez; sem JS as abas ficam escondidas e os painéis empilhados
         self.assertIn('class="sv-abas" role="tablist"', self.html)
