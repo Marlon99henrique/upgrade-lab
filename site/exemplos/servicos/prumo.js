@@ -221,30 +221,20 @@
      Só entra depois que a pessoa passa pelo "Agendar avaliação" do topo,
      e sai enquanto o painel do pedido está na tela: um convite de cada vez. */
   var flutuante = document.querySelector('.flutuante');
-  var alvos = document.querySelectorAll('.topo [data-so-exemplo], .agendar__lado');
-  if (flutuante && alvos.length && temIO) {
-    var aVista = [];
-    // o botão do topo também conta quando ainda está abaixo da tela (celular pequeno)
-    var ocupa = function (i, r, naTela) { return naTela || (i === 0 && r.top > 0); };
-    var mostrarFlutuante = function () {
-      var sair = aVista.indexOf(true) >= 0;
+  var botaoTopo = document.querySelector('.topo [data-so-exemplo]');
+  var lado = document.querySelector('.agendar__lado');
+  if (flutuante && botaoTopo && lado) {
+    var moverFlutuante = function () {
+      var painel = lado.getBoundingClientRect();
+      var sair = botaoTopo.getBoundingClientRect().bottom > 0 ||
+        (painel.top < window.innerHeight && painel.bottom > 0);
+      if (flutuante.inert === sair && flutuante.hasAttribute('data-escondido') === sair) return;
       flutuante.toggleAttribute('data-escondido', sair);
       flutuante.inert = sair;
     };
-    var ioFlutuante = new IntersectionObserver(function (entradas) {
-      entradas.forEach(function (e) {
-        var i = Array.prototype.indexOf.call(alvos, e.target);
-        aVista[i] = ocupa(i, e.boundingClientRect, e.isIntersecting);
-      });
-      mostrarFlutuante();
-    });
-    alvos.forEach(function (alvo, i) {
-      // já na abertura, para ele não aparecer e sumir em seguida
-      var r = alvo.getBoundingClientRect();
-      aVista[i] = ocupa(i, r, r.top < window.innerHeight && r.bottom > 0);
-      ioFlutuante.observe(alvo);
-    });
-    mostrarFlutuante();
+    moverFlutuante(); // já na abertura, para ele não aparecer e sumir em seguida
+    window.addEventListener('scroll', moverFlutuante, { passive: true });
+    window.addEventListener('resize', moverFlutuante);
   }
 
   /* ---------- Perguntas: abrem e fecham deslizando ---------- */
