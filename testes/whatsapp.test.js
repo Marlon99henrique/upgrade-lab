@@ -56,10 +56,10 @@ test('montarMensagemFormulario: sem "precisa", termina na empresa', () => {
   );
 });
 
-test('montarMensagemFormulario: com "precisa", conta o que precisa no site', () => {
+test('montarMensagemFormulario: com "precisa", conta o que precisa', () => {
   assert.equal(
     montarMensagemFormulario({ nome: 'Ana', negocio: 'clínica odontológica', precisa: ' demoro para confirmar consultas no WhatsApp ' }),
-    'Olá! Vi o site da Upgrade Lab. Meu nome é Ana. Minha empresa: clínica odontológica. O que preciso no site: demoro para confirmar consultas no WhatsApp'
+    'Olá! Vi o site da Upgrade Lab. Meu nome é Ana. Minha empresa: clínica odontológica. O que preciso: demoro para confirmar consultas no WhatsApp'
   );
 });
 

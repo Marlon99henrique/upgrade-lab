@@ -2,7 +2,7 @@
 
 Este guia explica como o site novo funciona e como mexer nele sozinho. Leia com calma: cada parte diz qual arquivo abrir e o que trocar.
 
-A página inicial (desde 2026-12-21) é o **site premium com as cores atuais**: o layout do site anterior (topo com as três telas, seções em sequência) em obsidiana e âmbar, com títulos em Space Grotesk. A Upgrade Lab vende 3 serviços: **site** e **atendimento 24h no WhatsApp** (chatbot ou agente de IA) por assinatura (adesão + mensalidade) e **automação** sob encomenda (orçamento por problema). Nenhum preço aparece no site. As cores ficam num bloco `<style>` no fim do `<head>` do `index.html` ("Cores atuais"): para trocar uma cor, troque ali. A página do fundo em vídeo foi guardada em `prototipos/fundo-video/`.
+A página inicial (desde 2026-12-21) é o **site premium com as cores atuais**: o layout do site anterior (topo com as três telas, seções em sequência) em obsidiana e âmbar, com títulos em Space Grotesk. A Upgrade Lab vende 3 serviços: **site** e **atendimento 24h no WhatsApp** (chatbot ou agente de IA) por assinatura (adesão + mensalidade) e **automação** sob encomenda (orçamento por problema). Nenhum preço aparece no site. As cores e as letras ficam em `css/cores-atuais.css`, usado pela página inicial, pela Privacidade e pelos Termos: para trocar uma cor, troque ali. A página do fundo em vídeo foi guardada em `prototipos/fundo-video/`.
 
 ## Como o projeto está organizado
 
@@ -11,7 +11,8 @@ site/                        ← o site. SÓ ESTA PASTA vai para a internet.
   index.html                 ← a página principal (todas as seções)
   privacidade.html           ← Política de Privacidade
   termos.html                ← Termos de uso
-  css/cores-e-fontes.css     ← cores, letra e espaços (a "cara" do site)
+  css/cores-atuais.css       ← as cores e as letras de hoje (a "cara" do site)
+  css/cores-e-fontes.css     ← tamanhos e espaços (e as cores antigas, usadas só no site anterior)
   css/estilo.css             ← o visual das seções
   css/telas.css              ← as telas de exemplo do topo
   css/premium.css            ← o acabamento premium: topo escuro em tela cheia, vidro, brilhos, cartões
@@ -22,7 +23,7 @@ site/                        ← o site. SÓ ESTA PASTA vai para a internet.
   js/movimento.js            ← as animações (montagem do topo, rolagem, vitrine 3D)
   js/vendor/                 ← bibliotecas de animação (GSAP e Lenis), guardadas aqui
   exemplos/                  ← os três sites de exemplo (cada um na sua pasta)
-  img/  fonts/               ← imagens e a letra Manrope
+  img/  fonts/               ← imagens e as letras (Space Grotesk e Inter)
   robots.txt, sitemap.xml    ← ajudam o Google a encontrar as páginas
 testes/                      ← testes automáticos (conferem as regras do site)
 scripts/                     ← ferramentas: conferir no navegador, gerar imagens, mostrar links
@@ -116,13 +117,14 @@ Em `site/js/config.js`, `mostrarPortfolio: true` mostra a seção **Projetos** (
 
 ## Como trocar cores e letra
 
-Tudo fica em `site/css/cores-e-fontes.css`. O resto do site só usa esses nomes, então trocar ali muda o site inteiro.
+As cores e as letras ficam em `site/css/cores-atuais.css`. Trocar ali muda a página inicial, a Privacidade e os Termos.
 
-- **Cores:** cada linha `--cor-...: #código;` é uma cor. Por exemplo, `--cor-azul: #315EF7;` é o azul dos botões. Troque só o código. Antes, teste se o texto continua fácil de ler (pesquise "contrast checker": o mínimo é 4.5).
-- **Letra:** o site usa a Manrope, guardada em `site/fonts/manrope-variavel.woff2` (não depende do Google Fonts). Para trocar, coloque o arquivo novo `.woff2` em `site/fonts/`, mude o `src` e o nome no `@font-face` e na linha `--fonte`. (Os testes conferem a Manrope; se trocar, ajuste o teste também.)
-- **Tamanhos:** as linhas `--fs-...` são os tamanhos de letra e as `--espaco-...` são os espaços.
+- **Cores:** cada linha `--cor-...: #código;` é uma cor. Alguns nomes são antigos: `--cor-azul: #E5A93C;` hoje é o **âmbar** dos botões. Troque só o código, não o nome. Antes, teste se o texto continua fácil de ler (pesquise "contrast checker": o mínimo é 4.5). Algumas partes da página inicial têm a cor escrita no bloco `<style>` do `index.html`: use "Localizar" do VS Code para achar o código antigo.
+- **Letras:** títulos em Space Grotesk e texto em Inter, guardadas em `site/fonts/` (não dependem do Google Fonts). Para trocar, coloque o arquivo novo `.woff2` em `site/fonts/` e mude o `@font-face` e as linhas `--titulo` e `--fonte`.
+- **Tamanhos e espaços:** as linhas `--fs-...` e `--espaco-...` ficam em `site/css/cores-e-fontes.css`.
+- **Imagem que aparece ao mandar o link no WhatsApp:** `python scripts/gerar_imagens.py` refaz a `og-image.png` (os textos e as cores ficam no começo do arquivo). O WhatsApp guarda a imagem antiga por um tempo: ao trocar, aumente o número em `og-image.png?v=2` no começo do `index.html`.
 
-O visual oficial (navy, off-white e azul elétrico, Manrope, sem laranja) foi decidido em 2026-12-12. A explicação de cada escolha está em `docs/direcao-de-arte.md`.
+O visual oficial é **obsidiana e âmbar** (desde dezembro de 2026).
 
 ## Os sites de exemplo
 
@@ -147,7 +149,7 @@ Como funcionam:
 
 ## Como publicar no GitHub Pages
 
-**Hoje o site novo está no ramo `site-novo`. O site no ar continua o antigo até você decidir publicar.** Enviar para o ramo `main` publica.
+**Enviar para o ramo `main` publica.** Mudanças em outro ramo não aparecem no site no ar.
 
 O repositório precisa ser **público** (só a pasta `site` vira o site).
 
@@ -247,28 +249,25 @@ Na troca de um capítulo para o outro o fundo passa por uma névoa (entrada → 
 
 Em `site/js/config.js`, a linha `modo: 'prototipo'` diz em que modo o site está:
 
-- `'prototipo'` (hoje): aparece a faixa "Prévia: fotos, textos e depoimentos de exemplo" e a conversa de exemplo toca mensagem por mensagem.
-- `'real'`: a faixa some e a conversa vira uma ilustração parada, com todas as mensagens e o selo "Exemplo de conversa".
-
-Troque para `'real'` só quando for publicar de verdade, com domínio próprio e sem nada de exemplo na tela.
+- Hoje essa linha **não muda nada na página inicial**: a faixa "Prévia" e a conversa que ela controlava eram da página do fundo em vídeo, que foi para os protótipos.
+- Antes de comprar o domínio, confira à mão os itens de exemplo da lista abaixo.
 
 ### Itens de exemplo para trocar antes do modo real
 
-- **Os vídeos do fundo** são de banco (Mixkit). Podem ficar no modo real, porque a licença permite, mas o ideal é trocar por imagens próprias com o tempo.
-- **A conversa do Atendimento 24h:** "Clínica Prumo", inventada para mostrar como o robô atende. Ela também aparece dentro do celular na cena do WhatsApp (`arquivos/telas/conversa.png`). Quando tiver um cliente de verdade (e a autorização dele), troque nos dois lugares.
-- **Os 3 casos da Automação:** "Relatório do mês", "Pedidos no WhatsApp" e "Lembrete de horário", marcados como "Casos de exemplo".
+- **Os vídeos do fundo** (só na página guardada em protótipos) são de banco (Mixkit). Podem ficar no modo real, porque a licença permite, mas o ideal é trocar por imagens próprias com o tempo.
+- **A conversa do Atendimento 24h:** "Clínica Prumo", inventada para mostrar como o robô atende. Ela aparece no celular do topo e na aba Atendimento 24h do `index.html`. Quando tiver um cliente de verdade (e a autorização dele), troque nos dois lugares.
+- **As 8 tarefas da Automação:** Pedidos do WhatsApp, Lembrete de horário, Relatório do mês e as outras, marcadas como "Casos de exemplo".
 - **Os 3 formatos:** Prumo, Talude e Ondalta são sites de exemplo feitos pela Upgrade Lab (o painel avisa que não são clientes).
-- **A faixa de prévia:** some sozinha no modo real. Para ela sumir também sem JavaScript, troque no `site/index.html` a primeira linha `<html lang="pt-BR">` por `<html lang="pt-BR" data-modo="real">`.
 - **Projetos:** só trabalho real (Reforlar e o próprio site). Não entra exemplo aqui.
 
 ### Como desligar os efeitos
 
-- **Para o visitante:** o botão "Efeitos" no rodapé troca entre completos, leves e desligados (fica salvo no navegador). Leves: o fundo troca de cena sem névoa nem clarão. Desligados: fica só a foto parada de cada capítulo.
-- Quem pediu "reduzir movimento" no aparelho já começa com os efeitos desligados.
-- Sem JavaScript, cada capítulo mostra a foto parada da sua cena, e todo o texto aparece.
+- Quem pediu "reduzir movimento" no aparelho vê tudo pronto e parado.
+- Sem JavaScript, todo o texto aparece, com as três soluções uma embaixo da outra.
+- Para desligar uma animação para todos, tire o nome dela das listas em `iniciarMovimento`, no fim do `site/js/movimento.js`.
 
 ## Protótipos
 
-- `site/prototipos/` guarda toda versão já feita, com `noindex`, e tem uma página índice em `/prototipos/`: `laboratorio-ambar/` (âmbar com a abertura antiga), `laboratorio-azul/` (laboratório na paleta azul, foi a inicial antes do âmbar), `laboratorio-grafite/` (laboratório na paleta grafite e verde-lima), `cidade/` (cidade 3D com carro), `laboratorio-3d/` (jogo 3D do laboratório), `fliperama/`, `rpg/` e `site-anterior/` (site premium só de sites).
+- `site/prototipos/` guarda toda versão já feita, com `noindex`, e tem uma página índice em `/prototipos/` (sem link no site, abra pelo endereço): `laboratorio-ambar/` (âmbar com a abertura antiga), `laboratorio-azul/` (laboratório na paleta azul, foi a inicial antes do âmbar), `laboratorio-grafite/` (laboratório na paleta grafite e verde-lima), `cidade/` (cidade 3D com carro), `laboratorio-3d/` (jogo 3D do laboratório), `fliperama/`, `rpg/` e `site-anterior/` (site premium só de sites).
 - Ramos de reserva: `backup-site-premium-2026-12-18` (antes do laboratório) `backup-laboratorio-3d-2026-12-19` (antes da cidade) `backup-cidade-3d-2026-12-19` (antes do laboratório de tecnologia) `backup-laboratorio-azul-2026-12-19` (antes do âmbar) `backup-laboratorio-ambar-2026-12-19` (antes do novo topo) `backup-laboratorio-estacoes-2026-12-20` (o laboratório 3D das 11 estações, antes do fundo em vídeo) e `backup-fundo-video-2026-12-21` (o fundo em vídeo, antes do site premium em âmbar).
 - Os testes do site premium leem a cópia em protótipos (`ANTERIOR` em `testes/test_site.py`); a página inicial fica em `TestPaginaInicial`; o fundo em vídeo (em protótipos) em `TestPagina` e `TestFundoVideo`, a cidade em `TestCidade3D` e os protótipos em `TestPrototipos`.

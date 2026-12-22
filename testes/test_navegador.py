@@ -1,0 +1,133 @@
+"""Testes que abrem o site num navegador de verdade (Playwright).
+Sem o Playwright instalado (como no GitHub), eles são pulados."""
+import threading
+import unittest
+from functools import partial
+from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+
+from comum import SITE
+
+try:
+    from playwright.sync_api import sync_playwright
+except ImportError:
+    sync_playwright = None
+
+PC = dict(viewport={"width": 1366, "height": 680})
+CELULAR = dict(viewport={"width": 390, "height": 780}, is_mobile=True, has_touch=True)
+ESPERA = 2600  # ms: carga + a última arrumada das animações (1,5 s)
+
+
+class Servidor(SimpleHTTPRequestHandler):
+    def log_message(self, *args):
+        pass
+
+
+@unittest.skipUnless(sync_playwright, "Playwright não instalado")
+class TestNavegador(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.srv = ThreadingHTTPServer(("127.0.0.1", 0), partial(Servidor, directory=str(SITE)))
+        threading.Thread(target=cls.srv.serve_forever, daemon=True).start()
+        cls.base = f"http://127.0.0.1:{cls.srv.server_port}/"
+        cls.pw = sync_playwright().start()
+        cls.nav = cls.pw.chromium.launch()
+
+    @classmethod
+    def tearDownClass(cls):
+        cls.nav.close()
+        cls.pw.stop()
+        cls.srv.shutdown()
+        cls.srv.server_close()
+
+    def abrir(self, caminho, **opcoes):
+        ctx = self.nav.new_context(**opcoes)
+        self.addCleanup(ctx.close)
+        pag = ctx.new_page()
+        pag.erros = []
+        pag.on("pageerror", lambda e: pag.erros.append(str(e)))
+        pag.goto(self.base + caminho)
+        return pag
+
+    def conferir_chegada(self, pag, alvo):
+        topo = pag.evaluate(f"document.getElementById('{alvo}').getBoundingClientRect().top")
+        self.assertTrue(60 <= topo <= 200, f"#{alvo} ficou a {topo:.0f} px do topo")
+        self.assertEqual(pag.erros, [])
+
+    def test_link_direto_chega_ao_alvo(self):
+        for nome, opcoes in (("pc", PC), ("celular", CELULAR), ("parado", dict(PC, reduced_motion="reduce"))):
+            for alvo in ("projetos", "contato", "automacao"):
+                with self.subTest(nome=nome, alvo=alvo):
+                    pag = self.abrir("#" + alvo, **opcoes)
+                    pag.wait_for_timeout(ESPERA)
+                    self.conferir_chegada(pag, alvo)
+                    if alvo == "automacao":
+                        self.assertEqual(pag.get_attribute("#aba-automacao", "aria-selected"), "true")
+
+    def test_link_direto_sem_ajuste_automatico(self):
+        # O Safari não segura a posição sozinho quando a altura da página muda.
+        ctx = self.nav.new_context(**CELULAR)
+        self.addCleanup(ctx.close)
+        pag = ctx.new_page()
+        pag.erros = []
+        css = (SITE / "css" / "estilo.css").read_text(encoding="utf-8") + "\n* { overflow-anchor: none !important; }"
+        pag.route("**/css/estilo.css", lambda r: r.fulfill(body=css, content_type="text/css"))
+        pag.goto(self.base + "#contato")
+        pag.wait_for_timeout(ESPERA)
+        self.conferir_chegada(pag, "contato")
+
+    def test_vindo_da_privacidade(self):
+        pag = self.abrir("privacidade.html", **PC)
+        pag.click('#menu-principal ul a[href="index.html#contato"]')
+        pag.wait_for_timeout(ESPERA)
+        self.conferir_chegada(pag, "contato")
+
+    def test_quem_ja_rolou_nao_e_puxado(self):
+        pag = self.abrir("#contato", **PC)
+        pag.mouse.move(600, 300)
+        pag.mouse.wheel(0, -1500)
+        pag.wait_for_timeout(ESPERA)
+        topo = pag.evaluate("document.getElementById('contato').getBoundingClientRect().top")
+        self.assertGreater(topo, 500)
+
+    def test_ancora_que_nao_existe(self):
+        pag = self.abrir("#nada-aqui%", **PC)
+        pag.wait_for_timeout(ESPERA)
+        self.assertEqual(pag.erros, [])
+        self.assertEqual(pag.evaluate("scrollY"), 0)
+
+    def test_letra_dos_baloes_da_para_ler(self):
+        pag = self.abrir("", **dict(PC, reduced_motion="reduce"))
+        cores = pag.evaluate("""() => [...document.querySelectorAll('.sv-msg')].map((m) => {
+            const s = getComputedStyle(m); return [s.color, s.backgroundColor]; })""")
+        self.assertTrue(cores)
+        for letra, fundo in cores:
+            self.assertGreaterEqual(contraste(letra, fundo), 4.5, (letra, fundo))
+
+    def test_paginas_legais_dao_para_ler(self):
+        for pagina in ("privacidade.html", "termos.html"):
+            pag = self.abrir(pagina, **PC)
+            cores = pag.evaluate("""() => [...document.querySelectorAll('main h1, main h2, main p, main a')].map((e) => {
+                let f = e; while (/, 0\\)$/.test(getComputedStyle(f).backgroundColor)) f = f.parentElement;
+                return [getComputedStyle(e).color, getComputedStyle(f).backgroundColor]; })""")
+            self.assertGreater(len(cores), 10)
+            for letra, fundo in set(map(tuple, cores)):
+                self.assertGreaterEqual(contraste(letra, fundo), 4.5, (pagina, letra, fundo))
+
+    def test_nada_passa_da_borda_em_320(self):
+        for pagina in ("", "privacidade.html", "termos.html"):
+            pag = self.abrir(pagina, viewport={"width": 320, "height": 640}, is_mobile=True, has_touch=True)
+            pag.wait_for_timeout(700)
+            self.assertLessEqual(pag.evaluate("document.documentElement.scrollWidth"), 320, pagina)
+
+
+def contraste(a, b):
+    def brilho(cor):
+        canais = [float(n) / 255 for n in cor[cor.index("(") + 1:-1].split(",")[:3]]
+        r, g, b = [c / 12.92 if c <= 0.03928 else ((c + 0.055) / 1.055) ** 2.4 for c in canais]
+        return 0.2126 * r + 0.7152 * g + 0.0722 * b
+    claro, escuro = sorted((brilho(a), brilho(b)), reverse=True)
+    return (claro + 0.05) / (escuro + 0.05)
+
+
+if __name__ == "__main__":
+    unittest.main()

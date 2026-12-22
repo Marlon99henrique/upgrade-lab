@@ -15,7 +15,7 @@
   <meta property="og:title" content="Upgrade Lab | Seu laboratório de tecnologia">
   <meta property="og:description" content="Sites profissionais, atendimento 24h no WhatsApp e automações sob encomenda para pequenas e médias empresas. Você contrata sem pagar tudo de uma vez.">
   <meta property="og:url" content="https://marlon99henrique.github.io/upgrade-lab/">
-  <meta property="og:image" content="https://marlon99henrique.github.io/upgrade-lab/img/og-image.png">
+  <meta property="og:image" content="https://marlon99henrique.github.io/upgrade-lab/img/og-image.png?v=2">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
@@ -42,70 +42,9 @@
   <link rel="stylesheet" href="css/telas.css">
   <link rel="stylesheet" href="css/premium.css">
   <link rel="stylesheet" href="css/movimento.css">
-  <!-- Cores atuais: obsidiana e âmbar, títulos em Space Grotesk. Vem depois de todo o CSS e só troca cores e fontes. -->
+  <!-- Cores e letras atuais (obsidiana e âmbar): vem depois de todo o CSS. O bloco abaixo é só desta página. -->
+  <link rel="stylesheet" href="css/cores-atuais.css">
   <style>
-@font-face { font-family: "Space Grotesk"; src: url(fonts/space-grotesk-variavel.woff2) format("woff2"); font-weight: 300 700; font-display: swap; }
-@font-face { font-family: "Inter"; src: url(fonts/inter-variavel.woff2) format("woff2"); font-weight: 100 900; font-display: swap; }
-
-:root {
-  color-scheme: dark;
-  /* fundos */
-  --cor-noite: #0E1113;        /* obsidiana (fundo principal) */
-  --cor-navy: #181C20;         /* obsidiana clara (seções alternadas) */
-  --cor-noite-clara: #22272D;  /* cartões */
-  --cor-azul-gelo: #22272D;    /* fundos suaves */
-  /* textos */
-  --cor-off-white: #F3F4F6;
-  --cor-grafite: #F3F4F6;
-  --cor-cinza: #9CA3AF;
-  --cor-apoio-escuro: #9CA3AF;
-  /* âmbar no lugar do azul */
-  --cor-azul: #E5A93C;
-  --cor-azul-royal: #EDBB5E;
-  --cor-azul-claro: #E5A93C;
-  --cor-azul-brilho: #EDBB5E;
-  /* linhas */
-  --cor-borda: #2E343B;
-  --cor-linha-escura: #2E343B;
-  --cor-linha-planta: #3A4048;
-  --brilho: 0 0 0 1px rgba(255, 255, 255, 0.06) inset, 0 18px 40px -18px rgba(229, 169, 60, 0.45);
-  /* fontes */
-  --fonte: Inter, system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
-  --titulo: "Space Grotesk", system-ui, sans-serif;
-}
-
-body { background: var(--cor-noite); color: var(--cor-off-white); }
-h1, h2, h3, .marca__nome, .rodape__marca { font-family: var(--titulo); }
-h1, h2 { font-weight: 600; letter-spacing: -0.025em; }
-::selection { background: rgba(229, 169, 60, 0.3); }
-:focus-visible { outline-color: #38BDF8 !important; }
-
-/* links */
-a, a:visited { color: var(--cor-azul); }
-a:hover { color: var(--cor-azul-royal); }
-
-/* topo */
-.topo { background: rgba(14, 17, 19, 0.92); }
-.topo__nav ul a { color: rgba(243, 244, 246, 0.72); }
-.topo__nav ul a:hover { color: var(--cor-off-white); }
-.marca__simbolo rect { fill: #F3F4F6; }
-.marca__simbolo polygon { fill: #E5A93C; }
-
-/* botões: âmbar com texto escuro (igual ao site atual) */
-.botao, .botao:visited,
-.secao--escura .botao, .secao--escura .botao:visited, .rodape .botao {
-  background: var(--cor-azul); color: #0E1113;
-  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.06) inset;
-}
-.botao:hover, .secao--escura .botao:hover {
-  background: #EDBB5E; color: #0E1113;
-  box-shadow: 0 8px 24px rgba(229, 169, 60, 0.18);
-}
-.botao:active { background: #D99A2B; }
-.link-secundario, .link-secundario:visited,
-.secao--escura .link-secundario, .secao--escura .link-secundario:visited { color: var(--cor-off-white); }
-.link-secundario:hover, .secao--escura .link-secundario:hover { color: var(--cor-azul); }
-
 /* seções: só escuras, alternando obsidiana e obsidiana clara */
 .secao--noite::before {
   background:
@@ -229,17 +168,7 @@ a:hover { color: var(--cor-azul-royal); }
 #por-que .porque__solucao:hover span { transform: translateX(3px); }
 @media (prefers-reduced-motion: reduce) { #por-que .porque__solucao span { transition: none; } }
 
-/* barra de rolagem do site: fina, trilho obsidiana e alça âmbar */
-html { scrollbar-color: rgba(229, 169, 60, 0.75) #0E1113; scrollbar-width: thin; }
 .sv-zap__conversa, .sv-banner__janela, .projeto__janela { scrollbar-color: rgba(229, 169, 60, 0.6) transparent; scrollbar-width: thin; }
-/* Safari (não conhece scrollbar-color) */
-@supports not (scrollbar-color: auto) {
-  ::-webkit-scrollbar { width: 10px; height: 10px; }
-  ::-webkit-scrollbar-track { background: #0E1113; }
-  ::-webkit-scrollbar-thumb { background: rgba(229, 169, 60, 0.75); border: 2px solid #0E1113; border-radius: 999px; }
-  ::-webkit-scrollbar-thumb:hover { background: #E5A93C; }
-}
-
 /* serviços: as 3 soluções em abas (uma por vez). Sem JS, as abas somem e os 3 painéis ficam empilhados */
 .sv-abas {
   display: flex; flex-wrap: wrap; gap: 8px; margin: var(--espaco-6) 0 var(--espaco-5);
@@ -372,6 +301,7 @@ html { scrollbar-color: rgba(229, 169, 60, 0.75) #0E1113; scrollbar-width: thin;
 .sv-zap__conversa { display: flex; flex-direction: column; gap: 8px; flex: 1; height: 340px; overflow-y: auto; padding: 16px; scroll-behavior: smooth; }
 @media (max-width: 639px) { .sv-zap__conversa { height: 300px; } }
 .sv-msg { max-width: 85%; margin: 0; padding: 8px 11px; border-radius: 10px; font-size: 0.875rem; line-height: 1.45; color: #E9EDEF; }
+p.sv-msg { color: #E9EDEF; } /* mais forte que .secao--escura p, que deixava a letra cinza */
 .sv-msg--cli { align-self: flex-end; background: #005C4B; border-top-right-radius: 3px; }
 .sv-msg--bot { align-self: flex-start; background: #202C33; border-top-left-radius: 3px; }
 .sv-msg--digitando { display: flex; gap: 4px; padding: 12px 14px; }
@@ -552,14 +482,6 @@ html { scrollbar-color: rgba(229, 169, 60, 0.75) #0E1113; scrollbar-width: thin;
 .contato__link, .contato__link:visited { color: var(--cor-azul); }
 .contato__link:hover { color: var(--cor-off-white); }
 
-/* rodapé */
-.rodape { background: var(--cor-noite); }
-.rodape a, .rodape a:visited { color: var(--cor-azul); }
-.rodape__marca { color: rgba(229, 169, 60, 0.06); }
-@supports ((-webkit-background-clip: text) or (background-clip: text)) {
-  .rodape__marca { background: linear-gradient(to bottom, rgba(229, 169, 60, 0.2), rgba(229, 169, 60, 0)); -webkit-background-clip: text; background-clip: text; color: transparent; }
-}
-
 /* linhas de planta e ícones de visto */
 .linha-planta rect { fill: var(--cor-azul); }
 .icone-visto { color: var(--cor-azul); }
@@ -589,7 +511,7 @@ html { scrollbar-color: rgba(229, 169, 60, 0.75) #0E1113; scrollbar-width: thin;
           <li><a href="#como-funciona">Como funciona</a></li>
           <li><a href="#contato">Contato</a></li>
         </ul>
-        <a class="botao botao--pequeno" href="#contato">Falar no WhatsApp</a>
+        <a class="botao botao--pequeno" data-wa="padrao" href="https://wa.me/5561981788041?text=Ol%C3%A1!%20Vi%20o%20site%20da%20Upgrade%20Lab%20e%20quero%20saber%20mais." target="_blank" rel="noopener">Falar no WhatsApp</a>
       </nav>
     </div>
   </header>
@@ -1195,7 +1117,7 @@ html { scrollbar-color: rgba(229, 169, 60, 0.75) #0E1113; scrollbar-width: thin;
           <details><summary>O que a mensalidade do site cobre?</summary><p>Não é só hospedagem. A mensalidade inclui o desenvolvimento do site, o site no ar, o domínio, ajustes de conteúdo, pequenas melhorias e suporte técnico. Nós cuidamos de tudo.</p></details>
           <details><summary>E a automação, como cobra?</summary><p>A automação não é assinatura. Você conta o problema, nós estudamos o caso e passamos um orçamento por problema: um valor para resolver aquela tarefa. Você só fecha se o orçamento fizer sentido.</p></details>
           <details><summary>Tem fidelidade?</summary><p>Na assinatura, o primeiro contrato é de <strong>12 meses</strong>. Depois, segue <strong>mês a mês</strong>, sem fidelidade. Se precisar cancelar antes, valem as condições de rescisão do contrato.</p></details>
-          <details><summary>Meus dados e os dos meus clientes ficam seguros?</summary><p>Sim. Usamos os dados só para fazer o serviço combinado, não repassamos para ninguém e seguimos a LGPD. Os detalhes estão na <a href="privacidade.html">Política de Privacidade</a>.</p></details>
+          <details><summary>Meus dados e os dos meus clientes ficam seguros?</summary><p>Sim. Usamos os dados só para fazer o serviço combinado e seguimos a LGPD. Eles passam apenas pelas ferramentas necessárias para isso, como o WhatsApp, e nunca são vendidos. Os detalhes estão na <a href="privacidade.html">Política de Privacidade</a>.</p></details>
         </div>
       </div>
     </section>
@@ -1262,7 +1184,6 @@ html { scrollbar-color: rgba(229, 169, 60, 0.75) #0E1113; scrollbar-width: thin;
       <ul class="rodape__links">
         <li><a href="privacidade.html">Política de Privacidade</a></li>
         <li><a href="termos.html">Termos de uso</a></li>
-        <li><a href="prototipos/">Versões anteriores do site</a></li>
       </ul>
     </div>
     <div class="container">

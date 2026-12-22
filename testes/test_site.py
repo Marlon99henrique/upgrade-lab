@@ -247,12 +247,26 @@ class TestTodasAsPaginas(unittest.TestCase):
         locs = re.findall(r"<loc>([^<]+)</loc>", ler("sitemap.xml"))
         self.assertEqual(locs, [BASE, BASE + "privacidade.html", BASE + "termos.html"])
 
-    def test_termos_so_sites(self):
-        texto = analisar("termos.html").texto_limpo.lower()
-        for proibido in ("automação", "automações", "inteligência artificial", "r$"):
-            self.assertNotIn(proibido, texto, proibido)
-        for exigido in ("site", "assinatura", "12 meses", "mensalidade"):
+    def test_termos_dos_3_servicos(self):
+        texto = analisar("termos.html").texto_limpo
+        self.assertNotIn("R$", texto)
+        for exigido in ("sites profissionais, atendimento 24h no WhatsApp e automação sob encomenda",
+                        "adesão + mensalidade", "um orçamento para cada problema e sem mensalidade",
+                        "Na assinatura, o primeiro contrato é de 12 meses"):
             self.assertIn(exigido, texto, exigido)
+
+    def test_mesmas_cores_nas_3_paginas(self):
+        for nome in ("index.html", "privacidade.html", "termos.html"):
+            folhas = [a["href"] for a in analisar(nome).todas("link") if a.get("rel") == "stylesheet"]
+            self.assertEqual(folhas[-1], "css/cores-atuais.css", nome)
+            self.assertNotIn("#315ef7", ler(nome).lower(), nome)
+
+    def test_menu_abre_o_whatsapp(self):
+        for nome in ("index.html", "privacidade.html", "termos.html"):
+            botao = [a for a in analisar(nome).todas("a") if "botao--pequeno" in a.get("class", "")]
+            self.assertEqual(len(botao), 1, nome)
+            self.assertEqual(botao[0].get("data-wa"), "padrao", nome)
+            self.assertTrue(botao[0]["href"].startswith("https://wa.me/5561981788041?text="), nome)
 
     def test_privacidade_lgpd_sem_ia(self):
         texto = analisar("privacidade.html").texto_limpo
@@ -271,6 +285,8 @@ class TestTodasAsPaginas(unittest.TestCase):
 
     def test_sem_cores_antigas(self):
         for css in SITE.rglob("*.css"):
+            if css.name == "cores-atuais.css":
+                continue  # a Inter voltou com o visual obsidiana e âmbar
             texto = css.read_text(encoding="utf-8").lower()
             for proibido in ("#ff8a2b", "#2ed3a0", "sora", "inter"):
                 if proibido == "inter":
@@ -1396,11 +1412,11 @@ class TestPaginaInicial(unittest.TestCase):
             self.assertIn(f'data-wa="{chave}"', self.html, chave)
 
     def test_cores_atuais(self):
-        baixo = self.html.lower()
+        css = ler("css/cores-atuais.css").lower()
         for cor in ("#0e1113", "#181c20", "#e5a93c", "#f3f4f6"):
-            self.assertIn(cor, baixo, cor)
-        self.assertIn("fonts/space-grotesk-variavel.woff2", self.html)
-        self.assertNotIn("#315ef7", baixo)
+            self.assertIn(cor, css, cor)
+        self.assertIn("../fonts/space-grotesk-variavel.woff2", css)
+        self.assertNotIn("#315ef7", self.html.lower() + css)
 
     def test_sem_preco_e_regras_de_texto(self):
         self.assertNotIn("R$", self.html)
@@ -1426,7 +1442,13 @@ class TestPaginaInicial(unittest.TestCase):
 
     def test_caminhos_da_raiz(self):
         self.assertNotIn("../", self.html)
-        self.assertIn('href="prototipos/"', self.html)
+        # os rascunhos continuam guardados, mas sem link para o cliente
+        self.assertNotIn('href="prototipos/"', self.html)
+
+    def test_resposta_sobre_os_dados(self):
+        self.assertNotIn("não repassamos para ninguém", self.p.texto_limpo)
+        self.assertIn("Eles passam apenas pelas ferramentas necessárias para isso, como o WhatsApp, "
+                      "e nunca são vendidos.", self.p.texto_limpo)
 
 
 class TestCidade3D(unittest.TestCase):

@@ -1,0 +1,89 @@
+/* =====================================================================
+   CORES ATUAIS: obsidiana e âmbar, títulos em Space Grotesk, texto em Inter.
+   Usado pela página inicial, pela Privacidade e pelos Termos. Vem depois
+   dos outros CSS e troca as cores e as letras deles.
+   Para mudar uma cor do site, mude aqui.
+   ===================================================================== */
+@font-face { font-family: "Space Grotesk"; src: url(../fonts/space-grotesk-variavel.woff2) format("woff2"); font-weight: 300 700; font-display: swap; }
+@font-face { font-family: "Inter"; src: url(../fonts/inter-variavel.woff2) format("woff2"); font-weight: 100 900; font-display: swap; }
+
+:root {
+  color-scheme: dark;
+  /* fundos */
+  --cor-noite: #0E1113;        /* obsidiana (fundo principal) */
+  --cor-navy: #181C20;         /* obsidiana clara (seções alternadas) */
+  --cor-noite-clara: #22272D;  /* cartões */
+  --cor-azul-gelo: #22272D;    /* fundos suaves */
+  /* textos */
+  --cor-off-white: #F3F4F6;
+  --cor-grafite: #F3F4F6;
+  --cor-cinza: #9CA3AF;
+  --cor-apoio-escuro: #9CA3AF;
+  /* âmbar no lugar do azul */
+  --cor-azul: #E5A93C;
+  --cor-azul-royal: #EDBB5E;
+  --cor-azul-claro: #E5A93C;
+  --cor-azul-brilho: #EDBB5E;
+  /* linhas */
+  --cor-borda: #2E343B;
+  --cor-linha-escura: #2E343B;
+  --cor-linha-planta: #3A4048;
+  --brilho: 0 0 0 1px rgba(255, 255, 255, 0.06) inset, 0 18px 40px -18px rgba(229, 169, 60, 0.45);
+  /* fontes */
+  --fonte: Inter, system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+  --titulo: "Space Grotesk", system-ui, sans-serif;
+}
+
+body { background: var(--cor-noite); color: var(--cor-off-white); }
+h1, h2, h3, .marca__nome, .rodape__marca { font-family: var(--titulo); }
+h1, h2 { font-weight: 600; letter-spacing: -0.025em; }
+::selection { background: rgba(229, 169, 60, 0.3); }
+:focus-visible { outline-color: #38BDF8 !important; }
+
+/* links */
+a, a:visited { color: var(--cor-azul); }
+a:hover { color: var(--cor-azul-royal); }
+
+/* topo */
+.topo { background: rgba(14, 17, 19, 0.92); }
+.topo__nav ul a { color: rgba(243, 244, 246, 0.72); }
+.topo__nav ul a:hover { color: var(--cor-off-white); }
+.marca__simbolo rect { fill: #F3F4F6; }
+.marca__simbolo polygon { fill: #E5A93C; }
+
+/* botões: âmbar com texto escuro (igual ao site atual) */
+.botao, .botao:visited,
+.secao--escura .botao, .secao--escura .botao:visited, .rodape .botao {
+  background: var(--cor-azul); color: #0E1113;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.06) inset;
+}
+.botao:hover, .secao--escura .botao:hover {
+  background: #EDBB5E; color: #0E1113;
+  box-shadow: 0 8px 24px rgba(229, 169, 60, 0.18);
+}
+.botao:active { background: #D99A2B; }
+.link-secundario, .link-secundario:visited,
+.secao--escura .link-secundario, .secao--escura .link-secundario:visited { color: var(--cor-off-white); }
+.link-secundario:hover, .secao--escura .link-secundario:hover { color: var(--cor-azul); }
+
+/* barra de rolagem do site: fina, trilho obsidiana e alça âmbar */
+html { scrollbar-color: rgba(229, 169, 60, 0.75) #0E1113; scrollbar-width: thin; }
+
+/* Safari (não conhece scrollbar-color) */
+@supports not (scrollbar-color: auto) {
+  ::-webkit-scrollbar { width: 10px; height: 10px; }
+  ::-webkit-scrollbar-track { background: #0E1113; }
+  ::-webkit-scrollbar-thumb { background: rgba(229, 169, 60, 0.75); border: 2px solid #0E1113; border-radius: 999px; }
+  ::-webkit-scrollbar-thumb:hover { background: #E5A93C; }
+}
+
+/* rodapé */
+.rodape { background: var(--cor-noite); }
+.rodape a, .rodape a:visited { color: var(--cor-azul); }
+.rodape__marca { color: rgba(229, 169, 60, 0.06); }
+@supports ((-webkit-background-clip: text) or (background-clip: text)) {
+  .rodape__marca { background: linear-gradient(to bottom, rgba(229, 169, 60, 0.2), rgba(229, 169, 60, 0)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+}
+
+/* Privacidade e Termos: fundo escuro, como o resto do site */
+.secao.texto-legal { background: var(--cor-noite); }

@@ -14,7 +14,7 @@ function iniciar() {
   // Cada parte roda protegida: se uma der erro, as outras continuam.
   const partes = [aplicarLinksWhatsApp, iniciarMenu, iniciarBotaoFlutuante,
                   iniciarPortfolio, iniciarFormulario,
-                  preencherAno];
+                  preencherAno, iniciarAncora];
   let tudoCerto = true;
   for (const parte of partes) {
     try {
@@ -166,4 +166,34 @@ function preencherAno() {
   document.querySelectorAll('[data-ano]').forEach((el) => {
     el.textContent = new Date().getFullYear();
   });
+}
+
+/* Link direto para uma parte da página (ex.: index.html#contato).
+   Enquanto a página carrega, as abas e as animações mudam a altura dela.
+   No fim da carga, coloca a pessoa de novo na parte certa, a menos que ela
+   já tenha mexido na página. Só depois disso liga a rolagem suave. */
+function iniciarAncora() {
+  let mexeu = false;
+  const sinais = ['wheel', 'touchstart', 'keydown', 'pointerdown'];
+  const marcar = () => { mexeu = true; };
+  sinais.forEach((sinal) => window.addEventListener(sinal, marcar, { passive: true }));
+
+  function arrumar() {
+    if (mexeu || window.location.hash.length < 2) return;
+    let id = window.location.hash.slice(1);
+    try { id = decodeURIComponent(id); } catch (erro) { /* endereço estranho: usa como veio */ }
+    const alvo = document.getElementById(id);
+    if (alvo) alvo.scrollIntoView({ behavior: 'instant' });
+  }
+  function depoisDaCarga() {
+    arrumar();
+    // 1,8 s: depois da última medida das animações (movimento.js, 1,5 s).
+    window.setTimeout(() => {
+      arrumar();
+      sinais.forEach((sinal) => window.removeEventListener(sinal, marcar));
+      document.documentElement.classList.add('rolagem-suave');
+    }, 1800);
+  }
+  if (document.readyState === 'complete') depoisDaCarga();
+  else window.addEventListener('load', depoisDaCarga);
 }

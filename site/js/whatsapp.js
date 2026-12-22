@@ -48,7 +48,7 @@ function montarMensagemFormulario({ nome = '', negocio = '', servico, precisa = 
   if (servico === undefined) {
     if (!nome || !negocio) return null;
     let mensagem = `Olá! Vi o site da Upgrade Lab. Meu nome é ${nome}. Minha empresa: ${negocio}${ponto(negocio)}`;
-    if (precisa) mensagem += ` O que preciso no site: ${precisa}`;
+    if (precisa) mensagem += ` O que preciso: ${precisa}`;
     return mensagem;
   }
 
