@@ -1365,6 +1365,20 @@ class TestPaginaInicial(unittest.TestCase):
         for i in [m.start() for m in re.finditer("até 10 dias corridos", baixo)]:
             self.assertIn("pode variar", baixo[i:i + 200])
 
+    def test_celular_com_a_conversa(self):
+        # o celular do topo mostra o atendimento: conversa inteira no HTML (sem JS ela aparece toda)
+        self.assertIn('class="ms ms--zap"', self.html)
+        self.assertEqual(self.html.count('class="zap__msg'), 4)
+        self.assertIn('src="js/topo-conversa.js"', self.html)
+        self.assertLess(self.html.index('src="js/movimento.js"'), self.html.index('src="js/topo-conversa.js"'))
+        js = ler("js/topo-conversa.js")
+        self.assertIn("movimento-ligado", js)  # só anima quando o movimento está ligado (respeita "reduzir movimento")
+        self.assertNotIn("innerHTML", js)
+        self.assertIn("visibilitychange", js)
+        # a Talude tem conteúdo abaixo do topo, para rolar na tela do computador
+        for parte in ("talude__projetos", "talude__sobre", "talude__contato"):
+            self.assertIn(parte, self.html, parte)
+
     def test_caminhos_da_raiz(self):
         self.assertNotIn("../", self.html)
         self.assertIn('href="prototipos/"', self.html)

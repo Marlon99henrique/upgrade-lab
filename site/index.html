@@ -136,7 +136,7 @@ a:hover { color: var(--cor-azul-royal); }
 .zap__topo { display: flex; align-items: center; gap: 3.5cqw; padding: 13cqw 6cqw 4cqw; background: #1F2C34; }
 .zap__foto { flex: none; width: 10cqw; height: 10cqw; border-radius: 50%; background: #1E7A68; }
 .zap__nome { display: grid; gap: 0.8cqw; line-height: 1.1; }
-.zap__nome b { font-size: 5.6cqw; font-weight: 600; }
+.zap__nome b { font-size: 6.2cqw; font-weight: 600; }
 .zap__nome small { font-size: 4.2cqw; color: #8696A0; }
 .ms .zap__conversa { display: flex; flex-direction: column; gap: 3cqw; flex: 1; padding: 4cqw 5cqw; overflow: hidden; }
 .zap__dia { align-self: center; }
@@ -144,13 +144,41 @@ a:hover { color: var(--cor-azul-royal); }
 .zap__msg {
   display: grid; gap: 0.8cqw; align-self: flex-start; max-width: 76%;
   padding: 2.4cqw 3.4cqw 1.6cqw; border-radius: 0.6cqw 3cqw 3cqw 3cqw; background: #202C33;
-  font-size: 4.9cqw; line-height: 1.3;
+  font-size: 5.6cqw; line-height: 1.28;
 }
 .zap__msg--cliente { align-self: flex-end; border-radius: 3cqw 0.6cqw 3cqw 3cqw; background: #005C4B; }
-.zap__msg small { justify-self: end; font-size: 3.4cqw; color: rgba(233, 237, 239, 0.6); }
+.zap__msg small { justify-self: end; font-size: 3.8cqw; color: rgba(233, 237, 239, 0.6); }
 .zap__escrever { display: flex; align-items: center; gap: 3cqw; padding: 3cqw 4cqw 6cqw; }
 .zap__escrever em { flex: 1; padding: 2.6cqw 4cqw; border-radius: 6cqw; font-size: 4.6cqw; color: #8696A0; background: #202C33; }
 .zap__escrever i { flex: none; width: 10cqw; height: 10cqw; border-radius: 50%; background: #00A884; }
+/* celular do topo sem giro 3D: o texto da conversa fica nítido */
+.inicio .tela--celular { transform: none; }
+/* conversa sendo escrita (js/topo-conversa.js); sem JS ou com "reduzir movimento", aparece inteira */
+.zap--conversa .zap__msg { display: none; }
+.zap--conversa .zap__msg.zap__msg--vista { display: grid; animation: zap-entra 320ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+.zap__digitando { display: none; align-self: flex-start; gap: 1.4cqw; padding: 3.4cqw 4cqw; border-radius: 0.6cqw 3cqw 3cqw 3cqw; background: #202C33; }
+.zap__digitando.zap__digitando--vista { display: flex; animation: zap-entra 240ms ease-out both; }
+.zap__digitando i { width: 2cqw; height: 2cqw; border-radius: 50%; background: #8696A0; animation: zap-ponto 1s ease-in-out infinite; }
+.zap__digitando i:nth-child(2) { animation-delay: 0.15s; }
+.zap__digitando i:nth-child(3) { animation-delay: 0.3s; }
+@keyframes zap-entra { from { opacity: 0; transform: translateY(3cqw) scale(0.96); } to { opacity: 1; transform: none; } }
+@keyframes zap-ponto { 0%, 60%, 100% { opacity: 0.35; transform: none; } 30% { opacity: 1; transform: translateY(-1cqw); } }
+/* Talude: o site continua abaixo do topo, para rolar na tela do computador */
+.inicio .ms--talude, .inicio .talude { height: auto; }
+.inicio .talude__topo { flex: none; height: 55cqw; }
+.talude__projetos { padding: 6cqw 5cqw 5cqw; }
+.talude__projetos small, .talude__sobre small { display: block; font-size: 1.1cqw; letter-spacing: 0.24em; text-transform: uppercase; color: #9EA39A; }
+.ms .talude__projetos ul { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2cqw; margin-top: 2.5cqw; }
+.talude__projetos img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
+.talude__projetos b { display: block; margin-top: 1.2cqw; font-size: 1.5cqw; font-weight: 600; color: #ECEDE8; }
+.talude__sobre { display: grid; grid-template-columns: 1fr 1fr; gap: 4cqw; align-items: center; padding: 4cqw 5cqw 6cqw; background: #1F221E; }
+.talude__sobre img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
+.talude__sobre div { display: grid; gap: 1.6cqw; }
+.talude__sobre strong { font-size: 3cqw; font-weight: 700; line-height: 1.1; letter-spacing: 0.03em; text-transform: uppercase; }
+.talude__sobre span { font-size: 1.4cqw; line-height: 1.5; color: #9EA39A; }
+.talude__contato { display: flex; align-items: center; justify-content: space-between; gap: 3cqw; padding: 7cqw 5cqw; }
+.talude__contato strong { font-size: 2.6cqw; font-weight: 700; text-transform: uppercase; letter-spacing: 0.03em; }
+.talude__contato em { flex: none; padding: 1.1cqw 2cqw; border: 1px solid #C4CBA6; color: #C4CBA6; font-size: 1.05cqw; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; }
 /* legenda mais longa: no computador fica à esquerda, embaixo das telas, para não passar da borda da tela */
 @media (min-width: 1024px) { .inicio .telas__legenda { justify-content: flex-start; } }
 .inicio__vitrine::before { background: radial-gradient(closest-side, rgba(229, 169, 60, 0.22), transparent); }
@@ -350,6 +378,20 @@ a:hover { color: var(--cor-azul-royal); }
                           <em>Ver projetos</em>
                         </div>
                       </div>
+                      <!-- O resto do site da Talude: aparece quando a tela rola (js/topo-conversa.js) -->
+                      <div class="talude__projetos">
+                        <small>Projetos</small>
+                        <ul>
+                          <li><img src="img/exemplos/talude-projeto-encosta-640.webp" width="640" height="801" alt="" fetchpriority="low" loading="lazy" decoding="async"><b>Casa Encosta</b></li>
+                          <li><img src="img/exemplos/talude-projeto-mirante-640.webp" width="640" height="480" alt="" fetchpriority="low" loading="lazy" decoding="async"><b>Casa Mirante</b></li>
+                          <li><img src="img/exemplos/talude-projeto-patio-640.webp" width="640" height="800" alt="" fetchpriority="low" loading="lazy" decoding="async"><b>Casa Pátio</b></li>
+                        </ul>
+                      </div>
+                      <div class="talude__sobre">
+                        <img src="img/exemplos/talude-sobre-prancheta-640.webp" width="640" height="799" alt="" fetchpriority="low" loading="lazy" decoding="async">
+                        <div><small>Como trabalhamos</small><strong>Do terreno ao desenho.</strong><span>Escuta, projeto e acompanhamento da obra, do primeiro croqui à entrega das chaves.</span></div>
+                      </div>
+                      <div class="talude__contato"><strong>Vamos conversar sobre o seu terreno?</strong><em>Falar com a Talude</em></div>
                     </div>
                   </div>
                 </div>
@@ -784,5 +826,7 @@ a:hover { color: var(--cor-azul-royal); }
   <script src="js/vendor/ScrollTrigger.min.js" defer></script>
   <script src="js/vendor/lenis.min.js" defer></script>
   <script src="js/movimento.js" defer></script>
+  <!-- Topo: a conversa do WhatsApp se escreve no celular e depois a Talude rola no computador -->
+  <script src="js/topo-conversa.js" defer></script>
 </body>
 </html>
