@@ -253,6 +253,29 @@ class TestNavegador(unittest.TestCase):
             self.assertEqual(pag.evaluate(altura), cheia, rotulo)
             self.assertEqual(pag.erros, [])
 
+    def test_menu_mostra_a_parte_atual(self):
+        esperado = {"inicio": "Início", "por-que": "Início", "servicos": "Serviços", "projetos": "Projetos",
+                    "como-funciona": "Como funciona", "assinatura": "Como funciona",
+                    "sobre": None, "perguntas": None, "contato": "Contato"}
+        for rotulo, opcoes in (("pc", PC), ("celular", CELULAR)):
+            pag = self.abrir("", **opcoes)
+            pag.wait_for_timeout(ESPERA)
+            for secao, item in esperado.items():
+                pag.evaluate("(id) => document.getElementById(id).scrollIntoView({ behavior: 'instant' })", secao)
+                pag.wait_for_timeout(500)
+                marcados = pag.evaluate("[...document.querySelectorAll('#menu-principal [aria-current]')]"
+                                        ".map(a => a.textContent)")
+                self.assertEqual(marcados, [item] if item else [], (rotulo, secao))
+                if rotulo == "pc":
+                    traco = pag.evaluate("""() => { const u = document.querySelector('#menu-principal ul');
+                        const s = getComputedStyle(u, '::after'), a = u.querySelector('[aria-current]');
+                        return [parseFloat(s.width), new DOMMatrix(s.transform).m41,
+                                a ? a.offsetWidth : 0, a ? a.offsetLeft : null]; }""")
+                    self.assertAlmostEqual(traco[0], traco[2], delta=1, msg=secao)
+                    if item:
+                        self.assertAlmostEqual(traco[1], traco[3], delta=1, msg=secao)
+            self.assertEqual(pag.erros, [])
+
 
 def contraste(a, b):
     def brilho(cor):

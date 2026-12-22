@@ -12,7 +12,7 @@ document.addEventListener('DOMContentLoaded', iniciar);
 
 function iniciar() {
   // Cada parte roda protegida: se uma der erro, as outras continuam.
-  const partes = [aplicarLinksWhatsApp, iniciarMenu, iniciarTopoQueSome, iniciarBotaoFlutuante, iniciarDuvidas,
+  const partes = [aplicarLinksWhatsApp, iniciarMenu, iniciarSecaoAtual, iniciarTopoQueSome, iniciarBotaoFlutuante, iniciarDuvidas,
                   iniciarPortfolio, iniciarFormulario,
                   preencherAno, iniciarAncora];
   let tudoCerto = true;
@@ -58,6 +58,55 @@ function iniciarMenu() {
   menu.addEventListener('click', (evento) => {
     if (evento.target.closest('a')) menu.hidePopover();
   });
+}
+
+/* O menu mostra em que parte da página a pessoa está: o link ganha
+   aria-current e, no computador, um traço âmbar desliza até ele
+   (cores-atuais.css). A página tem mais partes do que o menu: SEM_ITEM diz
+   a que item cada uma pertence; null = nenhum item fica marcado. */
+function iniciarSecaoAtual() {
+  const SEM_ITEM = { 'por-que': 'inicio', assinatura: 'como-funciona', sobre: null, perguntas: null };
+  const lista = document.querySelector('#menu-principal ul');
+  const secoes = [...document.querySelectorAll('main > section[id]')];
+  if (!lista || !secoes.length) return;
+  const links = new Map([...lista.querySelectorAll('a[href^="#"]')]
+    .map((link) => [link.getAttribute('href').slice(1), link]));
+  if (!links.size) return;
+  let marcado; // undefined: ainda não marcou nada
+  let pedido = 0;
+
+  function marcar(link) {
+    if (marcado) marcado.removeAttribute('aria-current');
+    if (link) link.setAttribute('aria-current', 'true');
+    marcado = link;
+    posicionar();
+  }
+  function posicionar() {
+    // Sem item marcado, o traço encolhe no lugar em que estava.
+    if (marcado && marcado.offsetWidth) {
+      lista.style.setProperty('--traco-x', `${marcado.offsetLeft}px`);
+      lista.style.setProperty('--traco-l', `${marcado.offsetWidth}px`);
+    } else {
+      lista.style.setProperty('--traco-l', '0px');
+    }
+  }
+  function conferir() {
+    pedido = 0;
+    // Vale a parte que passa pela linha a 40% da altura da janela.
+    const linha = window.innerHeight * 0.4;
+    let atual = secoes[0];
+    secoes.forEach((secao) => {
+      if (!secao.hidden && secao.getBoundingClientRect().top <= linha) atual = secao;
+    });
+    const item = atual.id in SEM_ITEM ? SEM_ITEM[atual.id] : atual.id;
+    const link = links.get(item) || null;
+    if (link !== marcado) marcar(link);
+  }
+  const agendar = () => { if (!pedido) pedido = window.requestAnimationFrame(conferir); };
+  window.addEventListener('scroll', agendar, { passive: true });
+  window.addEventListener('resize', () => { posicionar(); agendar(); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(posicionar);
+  conferir();
 }
 
 /* No celular, o cabeçalho sai ao descer a página e volta ao subir um pouco
