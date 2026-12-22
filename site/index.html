@@ -361,7 +361,7 @@ a:hover { color: var(--cor-azul-royal); }
 .sv-zap__menu button:focus-visible { outline: 2px solid var(--cor-azul); outline-offset: 2px; }
 .sem-js .sv-zap__menu button { cursor: default; }
 
-.sv-tipo .sv-zap { margin: 20px 0 22px; height: 430px; }
+.sv-tipo .sv-zap { margin: 20px 0 22px; height: 460px; }
 .sv-tipo .sv-zap__conversa { flex: 1; height: auto; min-height: 0; }
 @media (max-width: 639px) { .sv-tipo .sv-zap { height: 420px; } }
 .sv-tipo__frase { margin: -6px 0 0; color: var(--cor-off-white); font-weight: 500; }
@@ -373,6 +373,15 @@ a:hover { color: var(--cor-azul-royal); }
 .sv-passos li { position: relative; padding-left: 38px; color: var(--cor-cinza); line-height: 1.45; counter-increment: passo; }
 .sv-passos li::before { content: counter(passo); position: absolute; left: 0; top: 0; width: 26px; height: 26px; display: grid; place-items: center; border-radius: 50%; background: rgba(229, 169, 60, 0.14); color: var(--cor-azul); font-size: 0.8125rem; font-weight: 700; }
 .sv-passos b { color: var(--cor-off-white); }
+#servicos .sv-zap__dica { display: flex; align-items: center; gap: 8px; margin: 0; padding: 8px 14px 0; background: #111B21; color: var(--cor-azul); font-size: 0.8125rem; font-weight: 600; }
+.sv-zap__dica span { width: 8px; height: 8px; border-radius: 50%; background: var(--cor-azul); animation: sv-pulso 1.6s ease-in-out infinite; }
+@keyframes sv-pulso { 0%, 100% { box-shadow: 0 0 0 0 rgba(229, 169, 60, 0.6); } 50% { box-shadow: 0 0 0 6px rgba(229, 169, 60, 0); } }
+.sem-js .sv-zap__dica, .sv-zap__dica[hidden], .sv-zap__menu button[hidden] { display: none; }
+.sv-zap__menu button:disabled { opacity: 0.4; cursor: default; border-color: #2A3942; }
+.sv-zap__menu button:disabled b { color: #8696A0; }
+.sv-zap__menu .sv-zap__recomecar { grid-column: 1 / -1; justify-content: center; color: var(--cor-azul); border-style: dashed; }
+@media (prefers-reduced-motion: reduce) { .sv-zap__dica span { animation: none; } }
+
 /* automação: esteira (uma tarefa por vez, os 3 passos acendem em sequência) */
 .sv-tarefas { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
 .sv-tarefas[hidden] { display: none; }
@@ -840,6 +849,7 @@ a:hover { color: var(--cor-azul-royal); }
                   <p class="sv-msg sv-msg--cli" data-inicial>1 Horários</p>
                   <p class="sv-msg sv-msg--bot" data-inicial>Atendemos de segunda a sexta, das 7h às 20h, e sábado, das 8h às 13h.</p>
                 </div>
+                <p class="sv-zap__dica"><span aria-hidden="true"></span>Toque numa opção e teste o chatbot</p>
                 <div class="sv-zap__menu" role="group" aria-label="Opções do chatbot"><button type="button" data-opcao="1" data-resposta="Atendemos de segunda a sexta, das 7h às 20h, e sábado, das 8h às 13h."><b>1</b> Horários</button><button type="button" data-opcao="2" data-resposta="Rua das Palmeiras, 120, sala 3. Tem estacionamento na frente."><b>2</b> Endereço</button><button type="button" data-opcao="3" data-resposta="Para agendar, envie o seu nome e o melhor dia. A equipe confirma em breve."><b>3</b> Agendar avaliação</button><button type="button" data-opcao="4" data-resposta="Certo! Um atendente vai continuar a conversa com você."><b>4</b> Falar com atendente</button></div>
               </figure>
               <p class="sv-tipo__indicado"><b>Indicado para</b> negócios em que as perguntas se repetem e as respostas são sempre as mesmas: horário, endereço, preço, cardápio, formas de pagamento.</p>

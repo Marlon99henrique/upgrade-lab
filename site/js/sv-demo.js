@@ -24,12 +24,38 @@
       conversa.scrollTop = conversa.scrollHeight;
     }
 
+    var menu = bot.querySelector('.sv-zap__menu');
+    var dica = bot.querySelector('.sv-zap__dica');
+    var saudacao = conversa.querySelector('.sv-msg');
+    var recomecar = document.createElement('button');
+    recomecar.type = 'button';
+    recomecar.className = 'sv-zap__recomecar';
+    recomecar.textContent = 'Recomeçar a conversa';
+    recomecar.hidden = true;
+    menu.appendChild(recomecar);
+
+    // cada opção pode ser escolhida uma vez só: a conversa segue sem repetir
     Array.prototype.forEach.call(botoes, function (botao) {
       botao.addEventListener('click', function () {
+        if (botao.disabled) return;
         var pergunta = botao.textContent.replace(/\s+/g, ' ').trim();
         balao(pergunta, 'cli');
         balao(botao.getAttribute('data-resposta'), 'bot');
+        botao.disabled = true;
+        if (dica) dica.hidden = true;
+        var restantes = Array.prototype.filter.call(botoes, function (b) { return !b.disabled; });
+        if (restantes.length) restantes[0].focus({ preventScroll: true });
+        else { recomecar.hidden = false; conversa.scrollTop = conversa.scrollHeight; recomecar.focus({ preventScroll: true }); }
       });
+    });
+    recomecar.addEventListener('click', function () {
+      Array.prototype.slice.call(conversa.querySelectorAll('.sv-msg')).forEach(function (m) {
+        if (m !== saudacao) m.remove();
+      });
+      Array.prototype.forEach.call(botoes, function (b) { b.disabled = false; });
+      recomecar.hidden = true;
+      if (dica) dica.hidden = false;
+      botoes[0].focus({ preventScroll: true });
     });
   }
 
