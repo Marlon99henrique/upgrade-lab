@@ -141,29 +141,37 @@
     }
   }
 
-  /* Projetos: o site do computador recomeça do topo e o vídeo do celular toca
-     quando aparecem na tela. Com "reduzir movimento", o vídeo fica parado. */
+  /* Projetos: os vídeos do site da Reforlar tocam um por vez e uma vez só:
+     primeiro o computador, depois o celular; no fim, os dois voltam para a
+     imagem do topo do site. Se o visitante sai da seção e volta, recomeça.
+     Com "reduzir movimento", ficam parados na imagem do topo. */
   function rolarAoVer() {
     if (!('IntersectionObserver' in window)) return;
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     Array.prototype.forEach.call(document.querySelectorAll('[data-rolar]'), function (bloco) {
-      var imgs = bloco.querySelectorAll('.projeto__rola');
-      var videos = bloco.querySelectorAll('video');
-      var semMovimento = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var videos = Array.prototype.slice.call(bloco.querySelectorAll('video'));
+      if (!videos.length) return;
+      var rodando = false;
+
+      function voltarAoTopo() {
+        videos.forEach(function (v) { v.pause(); v.load(); }); // load() mostra de novo a imagem do topo
+        rodando = false;
+      }
+      function tocar(i) {
+        if (i >= videos.length) { voltarAoTopo(); return; }
+        var v = videos[i];
+        v.onended = function () { v.onended = null; v.load(); tocar(i + 1); }; // quem terminou volta ao topo
+        var promessa = v.play();
+        if (promessa && promessa.catch) promessa.catch(function () { tocar(i + 1); });
+      }
       new IntersectionObserver(function (entradas) {
-        // o vídeo do celular toca do começo ao aparecer e pausa ao sair da tela
-        Array.prototype.forEach.call(videos, function (v) {
-          if (!entradas[0].isIntersecting) { v.pause(); return; }
-          if (semMovimento) return;
-          try { v.currentTime = 0; } catch (e) { /* ainda sem dados */ }
-          var tocando = v.play();
-          if (tocando && tocando.catch) tocando.catch(function () {});
-        });
-        if (!entradas[0].isIntersecting) return;
-        Array.prototype.forEach.call(imgs, function (img) {
-          img.style.animation = 'none';
-          void img.offsetWidth;
-          img.style.animation = '';
-        });
+        if (!entradas[0].isIntersecting) {
+          if (rodando) voltarAoTopo();
+          return;
+        }
+        if (rodando) return;
+        rodando = true;
+        tocar(0);
       }, { threshold: 0.35 }).observe(bloco);
     });
   }
