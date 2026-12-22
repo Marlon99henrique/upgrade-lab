@@ -217,6 +217,17 @@ a:hover { color: var(--cor-azul-royal); }
 #por-que .porque__pontos li { background: var(--cor-noite-clara); border-color: var(--cor-borda); }
 #por-que .porque__pontos h3 { color: var(--cor-off-white); }
 #por-que .porque__pontos li::before { box-shadow: 0 0 0 5px rgba(229, 169, 60, 0.12); }
+/* cada dor aponta para o serviço que resolve */
+.tipo[id] { scroll-margin-top: calc(var(--altura-cabecalho) + 16px); }
+#por-que .porque__pontos li { display: flex; flex-direction: column; }
+#por-que .porque__solucao, #por-que .porque__solucao:visited {
+  margin-top: auto; padding-top: var(--espaco-4); align-self: flex-start;
+  color: var(--cor-azul); font-weight: 600; text-decoration: none;
+}
+#por-que .porque__solucao span { display: inline-block; transition: transform 200ms ease; }
+#por-que .porque__solucao:hover { color: var(--cor-azul-royal); }
+#por-que .porque__solucao:hover span { transform: translateX(3px); }
+@media (prefers-reduced-motion: reduce) { #por-que .porque__solucao span { transition: none; } }
 
 /* serviços (cartões) */
 #servicos .tipo::before { background: radial-gradient(120% 100% at 50% 0%, rgba(229, 169, 60, 0.16), transparent 70%); }
@@ -520,18 +531,18 @@ a:hover { color: var(--cor-azul-royal); }
         <svg class="linha-planta linha-planta--esquerda" viewBox="0 0 200 120" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path data-linha d="M0 20 H60 V100" fill="none" stroke="currentColor" stroke-width="1" vector-effect="non-scaling-stroke"/><rect x="57.5" y="97.5" width="5" height="5" fill="#E5A93C"/></svg>
         <div class="porque__grade">
           <div>
-            <div class="rotulo" data-entrada="subir"><span>01</span>Presença</div>
-            <h2 data-entrada="mascara">Quem procura o seu negócio precisa te achar</h2>
+            <div class="rotulo" data-entrada="subir"><span>01</span>O problema</div>
+            <h2 data-entrada="mascara">Seu negócio perde cliente onde você não vê.</h2>
           </div>
           <div class="porque__texto" data-entrada="subir">
-            <p class="texto-destaque">Hoje, muita gente começa a busca no Google. Se o cliente procura a sua empresa e não encontra nada, ele segue para quem aparece.</p>
-            <p>Só ter Instagram ajuda, mas sozinho não passa confiança. Falta um lugar que seja seu: com o que você faz, como te chamar e tudo no ar, organizado, a qualquer hora.</p>
+            <p class="texto-destaque">Muita gente começa a busca no Google e chama no WhatsApp. Se não encontra a sua empresa, ou se ninguém responde, ela segue para o concorrente.</p>
+            <p>E, enquanto isso, a sua equipe gasta horas com tarefas que poderiam se fazer sozinhas. São três problemas diferentes, e cada um tem a sua solução.</p>
           </div>
         </div>
         <ul class="porque__pontos">
-          <li data-entrada="subir"><h3>Aparecer na busca</h3><p>Um site bem feito dá ao Google o que ele precisa para mostrar o seu negócio.</p></li>
-          <li data-entrada="subir"><h3>Passar confiança</h3><p>Quem pesquisa quer ver quem você é, o que faz e se vale chamar.</p></li>
-          <li data-entrada="subir"><h3>Receber pedidos</h3><p>Cada página leva a um botão de WhatsApp com a mensagem já escrita.</p></li>
+          <li data-entrada="subir"><h3>Ninguém te encontra</h3><p>Sem site, quem pesquisa no Google encontra o concorrente primeiro. Só o Instagram não passa a mesma confiança.</p><a class="porque__solucao" href="#sites">A solução: Sites <span aria-hidden="true">→</span></a></li>
+          <li data-entrada="subir"><h3>O cliente espera e desiste</h3><p>A mensagem chega de noite ou no meio de um atendimento. Quando alguém responde, o cliente já fechou com outro.</p><a class="porque__solucao" href="#atendimento">A solução: Atendimento 24h <span aria-hidden="true">→</span></a></li>
+          <li data-entrada="subir"><h3>O dia vai embora em tarefa repetida</h3><p>Copiar pedido para a planilha, mandar lembrete, montar relatório. São horas que poderiam ir para vender.</p><a class="porque__solucao" href="#automacao">A solução: Automação <span aria-hidden="true">→</span></a></li>
         </ul>
       </div>
     </section>
