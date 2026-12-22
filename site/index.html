@@ -282,6 +282,7 @@
 .sv-tipo--ia { border-color: rgba(229, 169, 60, 0.4); background: linear-gradient(180deg, rgba(229, 169, 60, 0.07), transparent 60%), var(--cor-noite-clara); }
 .sv-tipo__rotulo { margin: 0 0 4px; font-size: 0.75rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--cor-azul); }
 .sv-tipo h4 { margin: 0 0 12px; color: var(--cor-off-white); font-size: 1.5rem; }
+.sv-tipo--ia h4 { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; }
 .sv-tipo__indicado { margin: 0 0 20px; color: var(--cor-cinza); line-height: 1.5; }
 .sv-tipo__indicado b { color: var(--cor-off-white); }
 .sv-dica { margin: var(--espaco-5) 0 0; padding: 16px 20px; border-left: 3px solid var(--cor-azul); border-radius: 0 12px 12px 0; background: rgba(229, 169, 60, 0.06); color: var(--cor-cinza); }
@@ -479,6 +480,8 @@ p.sv-msg { color: #E9EDEF; } /* mais forte que .secao--escura p, que deixava a l
 .projeto__tela { background: #14181B; box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.09), 0 60px 110px -40px rgba(0, 0, 0, 0.9), 0 30px 80px -40px rgba(229, 169, 60, 0.2); }
 #projetos .navegador__barra { background: #181C20; }
 #projetos .navegador__endereco { color: var(--cor-cinza); }
+/* no celular e no tablet deitado o texto da barra não cabe ao lado do aviso de pausar */
+@media (max-width: 599px), (min-width: 900px) and (max-width: 1023px) { #projetos .navegador__endereco { display: none; } }
 
 /* perguntas */
 .perguntas__lista details { border-color: var(--cor-borda); }
@@ -766,7 +769,7 @@ p.sv-msg { color: #E9EDEF; } /* mais forte que .secao--escura p, que deixava a l
             </div>
             <div class="sv-topo__lista">
               <p class="sv-lista-titulo">Todo site vem com</p>
-              <ul class="sv-lista"><li><svg class="sv-visto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg><span>Configurado para indexação no Google</span></li><li><svg class="sv-visto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg><span>Rápido no celular e no computador</span></li><li><svg class="sv-visto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg><span>Botão do WhatsApp com a mensagem pronta</span></li><li><svg class="sv-visto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg><span>Ajustes de conteúdo e suporte mensal</span></li></ul>
+              <ul class="sv-lista"><li><svg class="sv-visto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg><span>Preparado para aparecer no Google</span></li><li><svg class="sv-visto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg><span>Rápido no celular e no computador</span></li><li><svg class="sv-visto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg><span>Botão do WhatsApp com a mensagem pronta</span></li><li><svg class="sv-visto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg><span>Ajustes de conteúdo e suporte mensal</span></li></ul>
             </div>
           </div>
           <p class="sv-subtitulo">Três formatos, três sites de exemplo. Veja qual combina com o seu negócio:</p>
@@ -860,7 +863,7 @@ p.sv-msg { color: #E9EDEF; } /* mais forte que .secao--escura p, que deixava a l
             </article>
             <article class="sv-tipo sv-tipo--ia">
               <p class="sv-tipo__rotulo">Conversa de verdade</p>
-              <h4>Agente de IA</h4>
+              <h4>Agente de IA <span class="sv-selo">Mais completo</span></h4>
               <p class="sv-tipo__frase">Entende a mensagem inteira e resolve de uma vez.</p>
               <figure class="sv-zap sv-zap--ia">
                 <div class="sv-zap__topo"><span class="sv-zap__foto" aria-hidden="true">P</span><span><b>Clínica Prumo</b><small>Agente de IA · online</small></span></div>
