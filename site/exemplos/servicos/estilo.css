@@ -1121,7 +1121,7 @@ h3 { font-size: var(--p-fs-h3); line-height: 1.05; }
   .rodape__grade { grid-template-columns: 1fr auto; align-items: end; }
 }
 
-/* ---------- Botão do WhatsApp no canto e aviso "Página de exemplo" ---------- */
+/* ---------- Botão do WhatsApp no canto ---------- */
 .flutuante {
   position: fixed;
   right: max(18px, env(safe-area-inset-right));
@@ -1144,23 +1144,6 @@ h3 { font-size: var(--p-fs-h3); line-height: 1.05; }
 .flutuante:hover { transform: translateY(-3px); }
 /* sai de lado enquanto o botão do topo ou o painel do pedido estão na tela */
 .flutuante[data-escondido] { transform: translateX(120px); }
-.aviso-exemplo {
-  position: fixed;
-  left: 0;
-  top: 0;
-  z-index: 65;
-  padding: 10px 16px;
-  border-radius: 12px;
-  background: var(--p-petroleo);
-  color: var(--p-branco);
-  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.25), 0 16px 30px -14px rgba(7, 34, 32, 0.7);
-  font-size: var(--p-fs-pequeno);
-  font-weight: 500;
-  line-height: 1.3;
-  white-space: nowrap;
-  pointer-events: none;
-}
-.aviso-exemplo:empty { padding: 0; box-shadow: none; }
 
 /* =====================================================================
    MOVIMENTO (só sem "reduzir movimento")

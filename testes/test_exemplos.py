@@ -97,8 +97,8 @@ class TestExemplos(unittest.TestCase):
         for nome, chave, _, html, p in self.exemplos():
             with self.subTest(nome):
                 links = [a for a in p.todas("a") if "data-wa" in a]
-                # na Prumo, só a faixa abre o WhatsApp (os botões da clínica avisam que é exemplo)
-                self.assertGreaterEqual(len(links), 1 if nome == "servicos" else 2)
+                # só a faixa abre o WhatsApp; os botões do negócio avisam que é exemplo
+                self.assertEqual(len(links), 1)
                 for a in links:
                     self.assertEqual(a["data-wa"], chave)
                     self.assertEqual(a.get("href"), _link_whatsapp(numero, mensagens[chave]))
@@ -171,8 +171,9 @@ class TestExemplos(unittest.TestCase):
         for nome, chave, _, html, _ in self.exemplos():
             with self.subTest(nome):
                 sem_faixa = re.sub(r"<aside\b[^>]*class=\"faixa-exemplo\".*?</aside>", "", html, flags=re.S)
-                botao = "data-so-exemplo" if nome == "servicos" else f'data-wa="{chave}"'
-                self.assertIn(botao, sem_faixa,
+                self.assertNotIn("wa.me", sem_faixa)
+                self.assertIn('<script src="../aviso.js" defer></script>', html)
+                self.assertIn("data-so-exemplo", sem_faixa,
                               "o exemplo precisa de um botão de contato além da faixa")
 
 
@@ -255,8 +256,8 @@ class TestArquitetura(unittest.TestCase):
 
     def test_contato_sem_endereco(self):
         sec = re.search(r'<section\b[^>]*id="contato".*?</section>', self.html, re.S).group(0)
-        self.assertRegex(sec, r'data-wa="exemploArquitetura"[^>]*>\s*Quero um site assim')
-        self.assertIn("Neste exemplo, o botão fala com a Upgrade Lab.", " ".join(sec.split()))
+        self.assertRegex(sec, r'<button\b[^>]*data-so-exemplo[^>]*>\s*Falar com o escritório\s*</button>')
+        self.assertIn("Página de exemplo: o botão não envia mensagem.", " ".join(sec.split()))
         self.assertNotRegex(sec, r"@|\(\d{2}\)|\d{4,5}-\d{4}")
 
 
@@ -312,7 +313,7 @@ class TestServicos(unittest.TestCase):
         self.assertNotIn("wa.me", sem_faixa)
         self.assertEqual(len(re.findall(r"<button\b[^>]*data-so-exemplo", sem_faixa)), 5)
         self.assertRegex(sem_faixa, r'<button\b[^>]*class="flutuante"[^>]*data-so-exemplo[^>]*aria-label=')
-        self.assertIn("'Página de exemplo'", ler("exemplos/servicos/prumo.js"))
+        self.assertIn("'Página de exemplo'", ler("exemplos/aviso.js"))
 
     def test_tratamentos(self):
         itens = re.findall(r"<h3\b[^>]*>(.*?)</h3>", self.secao("tratamentos"), re.S)
@@ -483,7 +484,7 @@ class TestCatalogo(unittest.TestCase):
     def test_detalhe_sem_js(self):
         """Cada produto tem o detalhe escrito na página, na âncora #produto-<id>."""
         sec = self.secao("detalhes")
-        self.assertIn("Neste exemplo, os botões falam com a Upgrade Lab.", " ".join(sec.split()))
+        self.assertIn("Página de exemplo: os botões não enviam mensagem.", " ".join(sec.split()))
         for ident, _, corpo in self.produtos():
             with self.subTest(ident):
                 art = re.search(r'<article\b[^>]*id="produto-%s".*?</article>' % ident, sec, re.S)
@@ -493,7 +494,7 @@ class TestCatalogo(unittest.TestCase):
                 nome = nome.replace("Ver detalhes de ", "")
                 self.assertIn(nome, " ".join(re.sub(r"<[^>]+>", " ", art).split()))
                 self.assertEqual(len(re.findall(r"<li\b", art)), 3, "três características")
-                self.assertRegex(art, r'data-wa="exemploCatalogo"[^>]*>\s*Consultar disponibilidade\s*</a>')
+                self.assertRegex(art, r'<button\b[^>]*data-so-exemplo[^>]*>\s*Consultar disponibilidade\s*</button>')
                 self.assertRegex(art, r'<a\b[^>]*href="#catalogo"')
 
     def test_dialogo(self):
@@ -503,15 +504,15 @@ class TestCatalogo(unittest.TestCase):
         self.assertRegex(dlg, r'<dialog\b[^>]*aria-labelledby="detalhe-titulo"')
         self.assertRegex(dlg, r'<h2\b[^>]*id="detalhe-titulo"[^>]*tabindex="-1"')
         self.assertRegex(dlg, r'<button\b[^>]*aria-label="Fechar"')
-        self.assertRegex(dlg, r'data-wa="exemploCatalogo"[^>]*>\s*Consultar disponibilidade\s*</a>')
-        self.assertIn("Neste exemplo, o botão fala com a Upgrade Lab.", " ".join(dlg.split()))
+        self.assertRegex(dlg, r'<button\b[^>]*data-so-exemplo[^>]*>\s*Consultar disponibilidade\s*</button>')
+        self.assertIn("Página de exemplo: o botão não envia mensagem.", " ".join(dlg.split()))
         self.assertNotRegex(dlg, r"<dialog\b[^>]*\bopen\b", "o diálogo nasce fechado")
 
     def test_destaque(self):
         sec = self.secao("destaque")
         self.assertRegex(sec, r'<a\b[^>]*href="#produto-[\w-]+"[^>]*data-produto=')
-        self.assertRegex(sec, r'data-wa="exemploCatalogo"[^>]*>\s*Consultar disponibilidade\s*</a>')
-        self.assertIn("Neste exemplo, o botão fala com a Upgrade Lab.", " ".join(sec.split()))
+        self.assertRegex(sec, r'<button\b[^>]*data-so-exemplo[^>]*>\s*Consultar disponibilidade\s*</button>')
+        self.assertIn("Página de exemplo: o botão não envia mensagem.", " ".join(sec.split()))
 
     def test_como_pedir(self):
         sec = self.secao("como-pedir")
@@ -520,7 +521,7 @@ class TestCatalogo(unittest.TestCase):
         passos = [" ".join(re.sub(r"<[^>]+>", "", x).split())
                   for x in re.findall(r"<h3\b[^>]*>(.*?)</h3>", lista.group(0), re.S)]
         self.assertEqual(passos, ["Escolha o produto", "Chame no WhatsApp", "Combine a entrega"])
-        self.assertIn('data-wa="exemploCatalogo"', sec)
+        self.assertIn('data-so-exemplo', sec)
 
     def test_sem_carrinho(self):
         pf = Pagina()
@@ -541,7 +542,7 @@ class TestCatalogo(unittest.TestCase):
         tags = re.findall(r"<script\b[^>]*\bsrc=[^>]*>", self.html)
         fontes = [re.search(r'src="([^"]+)"', t).group(1) for t in tags]
         self.assertEqual(fontes, ["../../js/config.js", "../../js/whatsapp.js", "../exemplos.js",
-                                  "catalogo.js"])
+                                  "catalogo.js", "../aviso.js"])
         self.assertNotIn("innerHTML", self.js)
         self.assertNotRegex(self.js, r"(?m)^\s*(import|export)\s")
         self.assertIn("typeof module !== 'undefined'", self.js)

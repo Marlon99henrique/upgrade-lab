@@ -122,6 +122,34 @@
 }
 
 /* =====================================================================
+   BOTÕES DE EXEMPLO E O AVISO (aviso.js)
+   Os botões de contato do negócio inventado não abrem nada.
+   ===================================================================== */
+[data-so-exemplo] { border: 0; font-family: inherit; cursor: pointer; }
+
+.aviso-exemplo {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 65;
+  margin: 0;
+  padding: 10px 16px;
+  border-radius: 10px;
+  background: #0E1113;
+  color: #F3F4F6;
+  box-shadow: 0 0 0 1px rgba(229, 169, 60, 0.7), 0 16px 30px -14px rgba(0, 0, 0, 0.7);
+  font-family: "Inter Faixa", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.3;
+  letter-spacing: 0;
+  text-transform: none;
+  white-space: nowrap;
+  pointer-events: none;
+}
+.aviso-exemplo:empty { padding: 0; box-shadow: none; }
+
+/* =====================================================================
    TRANSIÇÃO DE PÁGINA (Task 11)
    Ao abrir um exemplo pela tela do topo da Upgrade Lab (e ao voltar), a
    tela "vira" o topo do exemplo. O topo de cada exemplo leva
