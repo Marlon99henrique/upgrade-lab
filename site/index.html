@@ -297,11 +297,11 @@ a:hover { color: var(--cor-azul-royal); }
 @media (min-width: 900px) { .sv-banner { grid-template-columns: 1.35fr 1fr; gap: 44px; padding: 24px 40px 24px 24px; } }
 .sv-banner__tela { display: block; border: 1px solid var(--cor-borda); border-radius: 12px; overflow: hidden; background: #0B0D0F; text-decoration: none; box-shadow: 0 30px 60px -30px rgba(0, 0, 0, 0.8); }
 .sv-banner__janela { display: block; position: relative; aspect-ratio: 16 / 10; overflow: hidden; container-type: size; }
-.sv-banner__site { display: block; width: 100%; height: auto; animation: sv-rolar var(--dur, 26s) ease-in-out infinite; }
+.sv-banner__site { display: block; width: 100%; height: auto; animation: sv-rolar var(--dur, 22s) linear infinite; }
 .sv-banner__tela:hover .sv-banner__site { animation-play-state: paused; }
 @keyframes sv-rolar {
-  0%, 8% { transform: translateY(0); }
-  88%, 94% { transform: translateY(calc(-100% + 100cqh)); }
+  0%, 2% { transform: translateY(0); }
+  86%, 93% { transform: translateY(calc(-100% + 100cqh)); }
   100% { transform: translateY(0); }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -719,7 +719,7 @@ a:hover { color: var(--cor-azul-royal); }
             <article class="sv-banner" id="ex-prumo" role="tabpanel" aria-labelledby="esc-prumo">
               <div class="sv-banner__tela" aria-hidden="true">
                 <span class="sv-barra" aria-hidden="true"><i></i><i></i><i></i><b>Prumo · página única</b></span>
-                <span class="sv-banner__janela"><img class="sv-banner__site" style="--dur:26s" src="img/capturas/prumo-inteiro.webp" width="720" height="3926" alt="" loading="lazy" decoding="async"></span>
+                <span class="sv-banner__janela"><img class="sv-banner__site" style="--dur:20s" src="img/capturas/prumo-inteiro.webp" width="720" height="3926" alt="" loading="lazy" decoding="async"></span>
               </div>
               <div class="sv-banner__texto">
                 <p class="sv-exemplo__fmt">Página única</p>
@@ -735,7 +735,7 @@ a:hover { color: var(--cor-azul-royal); }
             <article class="sv-banner" id="ex-talude" role="tabpanel" aria-labelledby="esc-talude">
               <div class="sv-banner__tela" aria-hidden="true">
                 <span class="sv-barra" aria-hidden="true"><i></i><i></i><i></i><b>Talude · institucional</b></span>
-                <span class="sv-banner__janela"><img class="sv-banner__site" style="--dur:30s" src="img/capturas/talude-inteiro.webp" width="720" height="4679" alt="" loading="lazy" decoding="async"></span>
+                <span class="sv-banner__janela"><img class="sv-banner__site" style="--dur:24s" src="img/capturas/talude-inteiro.webp" width="720" height="4679" alt="" loading="lazy" decoding="async"></span>
               </div>
               <div class="sv-banner__texto">
                 <p class="sv-exemplo__fmt">Institucional</p>
@@ -751,7 +751,7 @@ a:hover { color: var(--cor-azul-royal); }
             <article class="sv-banner" id="ex-ondalta" role="tabpanel" aria-labelledby="esc-ondalta">
               <div class="sv-banner__tela" aria-hidden="true">
                 <span class="sv-barra" aria-hidden="true"><i></i><i></i><i></i><b>Ondalta · catálogo</b></span>
-                <span class="sv-banner__janela"><img class="sv-banner__site" style="--dur:22s" src="img/capturas/ondalta-inteiro.webp" width="720" height="2916" alt="" loading="lazy" decoding="async"></span>
+                <span class="sv-banner__janela"><img class="sv-banner__site" style="--dur:16s" src="img/capturas/ondalta-inteiro.webp" width="720" height="2916" alt="" loading="lazy" decoding="async"></span>
               </div>
               <div class="sv-banner__texto">
                 <p class="sv-exemplo__fmt">Catálogo</p>

@@ -110,6 +110,21 @@
       });
     });
     botoes.forEach(function (b, i) { if (i) paineis[i].hidden = true; });
+
+    // o site começa a rolar do topo quando a vitrine aparece na tela
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (entradas) {
+        if (!entradas[0].isIntersecting) return;
+        paineis.forEach(function (p) {
+          if (p.hidden) return;
+          var img = p.querySelector('.sv-banner__site');
+          if (!img) return;
+          img.style.animation = 'none';
+          void img.offsetWidth;
+          img.style.animation = '';
+        });
+      }, { threshold: 0.35 }).observe(caixa);
+    }
   }
 
   function tudo() { iniciar(); vitrine(); }
