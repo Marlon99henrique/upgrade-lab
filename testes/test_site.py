@@ -1445,6 +1445,14 @@ class TestPaginaInicial(unittest.TestCase):
         # os rascunhos continuam guardados, mas sem link para o cliente
         self.assertNotIn('href="prototipos/"', self.html)
 
+    def test_duvidas(self):
+        perguntas = re.findall(r"<summary>(.*?)</summary>", self.html)
+        self.assertEqual(len(perguntas), 10)
+        self.assertEqual(perguntas[:3], ["Quanto custa?", "Tem fidelidade?", "Se eu cancelar, o site é meu?"])
+        # decidido em 2026-12-22: domínio do cliente desde o começo; o site, depois de 12 meses
+        self.assertIn("O domínio fica no seu nome desde o começo. Depois dos 12 meses, se você quiser sair, "
+                      "leva também o site.", self.p.texto_limpo)
+
     def test_quem_faz(self):
         texto = self.p.texto_limpo
         for frase in ("Já estive do outro lado do balcão.", "Hoje estudo Ciência de Dados",
