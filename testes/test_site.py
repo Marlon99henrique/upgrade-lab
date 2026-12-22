@@ -1476,7 +1476,7 @@ class TestPaginaInicial(unittest.TestCase):
     def test_quem_faz(self):
         texto = self.p.texto_limpo
         for frase in ("Já estive do outro lado do balcão.", "estudo Ciência de Dados",
-                      "O objetivo é cuidar de toda a tecnologia da sua empresa, um upgrade de cada vez."):
+                      "primeiro entendemos o problema, depois desenvolvemos a solução. Um upgrade de cada vez."):
             self.assertIn(frase, texto, frase)
 
     def test_como_contratar_em_dois_cartoes(self):
