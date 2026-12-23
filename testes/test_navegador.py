@@ -127,6 +127,28 @@ class TestNavegador(unittest.TestCase):
         self.assertEqual(pag.locator(".ml--viva").count(), 0)
         self.assertEqual(pag.evaluate(ler_p), [1] * 5)
 
+    def test_como_contratar_meses_se_enchem(self):
+        cheios = """() => [...document.querySelectorAll('.pg__painel:not([hidden]) .pg__mes')]
+            .filter(e => getComputedStyle(e).backgroundColor === 'rgb(229, 169, 60)').length"""
+        for opcoes in (PC, CELULAR):
+            pag = self.abrir("", **opcoes)
+            pag.wait_for_timeout(ESPERA)
+            self.assertEqual(pag.evaluate(cheios), 0)
+            y = pag.evaluate("""() => { const r = document.querySelector('.pg__linha').getBoundingClientRect();
+                return r.top + scrollY + r.height / 2 - innerHeight / 2; }""")
+            self.rolar(pag, y)
+            pag.wait_for_function(f"({cheios})() === 12", timeout=9000)
+            pag.click("#pg-aba-atendimento")
+            self.assertLess(pag.evaluate(cheios), 12)  # recomeça ao trocar
+            pag.wait_for_function(f"({cheios})() === 12", timeout=9000)
+            pag.click("#pg-aba-automacao")
+            self.assertEqual(pag.evaluate(cheios), 0)
+            self.assertTrue(pag.locator("#pg-automacao").is_visible())
+            self.assertFalse(pag.locator("#pg-site").is_visible())
+            self.assertEqual(pag.erros, [])
+        pag = self.abrir("", **dict(PC, reduced_motion="reduce"))
+        self.assertEqual(pag.evaluate(cheios), 12)
+
     def test_ainda_nao_sei_desmarca_os_outros(self):
         pag = self.abrir("", **dict(PC, reduced_motion="reduce"))
         marcados = lambda: pag.evaluate(

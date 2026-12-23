@@ -174,10 +174,14 @@
       });
     });
 
+    // data-toca-em: toca uma vez só, quando essa parte do item aparece (o desenho do pagamento)
+    var parte = caixa.hasAttribute('data-toca-em') && paineis[atual].querySelector(caixa.getAttribute('data-toca-em'));
     if ('IntersectionObserver' in window) {
-      new IntersectionObserver(function (entradas) {
-        if (entradas[0].isIntersecting) tocar(paineis[atual]);
-      }, { threshold: 0.35 }).observe(caixa);
+      new IntersectionObserver(function (entradas, vigia) {
+        if (!entradas[entradas.length - 1].isIntersecting) return;
+        if (parte) vigia.disconnect();
+        tocar(paineis[atual]);
+      }, { threshold: parte ? 0.6 : 0.35 }).observe(parte || caixa);
     } else {
       tocar(paineis[atual]);
     }

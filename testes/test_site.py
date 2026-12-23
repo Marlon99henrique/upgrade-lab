@@ -1501,9 +1501,9 @@ class TestPaginaInicial(unittest.TestCase):
         for painel in (site, atendimento):
             for termo in ("adesão + mensalidade", "12 meses", "mês a mês", "rescisão", "Incluído todo mês"):
                 self.assertIn(termo, painel, termo)
-            self.assertEqual(painel.count('class="pg__mes"'), 12)
+            self.assertEqual(painel.count('class="pg__mes" '), 12)
         self.assertIn("Uso do WhatsApp e da IA até o volume combinado", atendimento)
-        self.assertNotIn('class="pg__mes"', automacao)
+        self.assertNotIn('class="pg__mes', automacao)
         for termo in ("orçamento por problema", "Paga um valor único", "Sem mensalidade", "Exemplos do que dá para automatizar"):
             self.assertIn(termo, automacao, termo)
         self.assertNotIn("R$", sec)
