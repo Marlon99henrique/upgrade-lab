@@ -333,6 +333,7 @@ class TestNavegador(unittest.TestCase):
         pag = self.abrir("", **CELULAR)
         pag.wait_for_timeout(1000)
         cdp = pag.context.new_cdp_session(pag)
+        pag.tap("#esc-talude")  # a Talude e a Ondalta são imagens que rolam; a Prumo é vídeo
         site = "getComputedStyle(document.querySelector('.sv-banner:not([hidden]) .sv-banner__site')).animationPlayState === 'paused'"
         video = "document.querySelector('.projeto__palco').classList.contains('sv-segurando')"
         for alvo, pausado in ((".sv-banner:not([hidden]) .sv-banner__janela", site), (".projeto__palco", video)):
@@ -355,10 +356,36 @@ class TestNavegador(unittest.TestCase):
         # no computador, o mouse em cima continua pausando
         pc = self.abrir("", **PC)
         pc.wait_for_timeout(1000)
+        pc.click("#esc-talude")
         pc.locator(".sv-banner:not([hidden]) .sv-banner__janela").first.hover()
         self.assertTrue(pc.evaluate(site))
         pc.mouse.move(5, 5)
         self.assertFalse(pc.evaluate(site))
+
+    def test_video_da_prumo_na_vitrine(self):
+        """Toca quando aparece, pausa com o mouse em cima e recomeça ao voltar para a Prumo."""
+        pag = self.abrir("", **PC)
+        pag.wait_for_timeout(1000)
+        v = "document.querySelector('#ex-prumo video')"
+        self.assertTrue(pag.evaluate(v + ".paused"))
+        pag.evaluate("document.querySelector('#esc-prumo').scrollIntoView({block: 'start', behavior: 'instant'})")
+        pag.click("#esc-prumo")
+        pag.mouse.move(5, 300)
+        pag.wait_for_function(v + ".currentTime > 0.5", timeout=15000)
+        pag.hover("#ex-prumo .sv-banner__janela")
+        pag.wait_for_timeout(200)
+        self.assertTrue(pag.evaluate(v + ".paused"))
+        parado = pag.evaluate(v + ".currentTime")
+        pag.mouse.move(5, 300)
+        pag.wait_for_function(f"{v}.currentTime > {parado} + 0.3", timeout=15000)
+        pag.click("#esc-talude")
+        pag.wait_for_timeout(600)
+        self.assertTrue(pag.evaluate(v + ".paused"))
+        self.assertEqual(pag.erros, [])
+        # com "reduzir movimento" fica parado na primeira tela
+        calmo = self.abrir("#sites", **dict(PC, reduced_motion="reduce"))
+        calmo.wait_for_timeout(1200)
+        self.assertTrue(calmo.evaluate(v + ".paused"))
 
     def test_ver_o_proximo_com_a_roda_em_movimento(self):
         """Um resto de rolagem logo após o clique não pode deixar a pessoa no meio do conteúdo."""

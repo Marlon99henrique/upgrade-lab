@@ -207,7 +207,7 @@ As fotos dos sites de exemplo são do Unsplash (uso livre). A lista de cada foto
 
 A sua foto (`site/img/foto.webp`) e as imagens dos projetos (`projeto-reforlar.webp`, `projeto-reforlar-celular.webp`) são suas.
 
-As imagens em `site/img/capturas/` (`prumo.webp`, `talude.webp`, `ondalta.webp`) são capturas de tela dos três sites de exemplo, usadas nos cartões de Serviços. Se mudar um exemplo, tire a captura de novo (960 × 577, formato webp). A `prumo-inteiro.webp` é a página toda, que rola na aba Sites, e a `prumo-og.jpg` (1200 × 630) é a imagem que aparece quando o link da Prumo é enviado no WhatsApp.
+As imagens em `site/img/capturas/` (`prumo.webp`, `talude.webp`, `ondalta.webp`) são capturas de tela dos três sites de exemplo, usadas nos cartões de Serviços. Se mudar um exemplo, tire a captura de novo (960 × 577, formato webp). A `talude-inteiro.webp` e a `ondalta-inteiro.webp` são a página toda, que rola na aba Sites. A Prumo usa um vídeo com os efeitos dela (`prumo.mp4`, com a imagem parada `prumo-poster.webp`): se mudar o site dela, rode `python scripts/gravar_site.py prumo` (leva uns 2 minutos). A `prumo-og.jpg` (1200 × 630) é a imagem que aparece quando o link da Prumo é enviado no WhatsApp.
 
 ## Protótipo do fundo em vídeo: os 4 capítulos (dez/2026)
 

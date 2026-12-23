@@ -1408,7 +1408,9 @@ class TestPaginaInicial(unittest.TestCase):
             self.assertIn(f'id="{i}" role="tabpanel"', self.html, i)
             self.assertIn(f'aria-controls="{i}"', self.html, i)
         self.assertNotIn('role="tabpanel" hidden', self.html)
-        for exemplo in ("prumo", "talude", "ondalta"):
+        # a Prumo aparece em vídeo, com os efeitos do site (2026-12-23)
+        self.assertIn('poster="img/capturas/prumo-poster.webp"><source src="img/capturas/prumo.mp4"', self.html)
+        for exemplo in ("talude", "ondalta"):
             self.assertIn(f"img/capturas/{exemplo}-inteiro.webp", self.html, exemplo)
         self.assertIn('class="sv-escolha" role="tablist"', self.html)
         # cada botão mostra a foto do site, para ficar claro que são três (2026-12-22)

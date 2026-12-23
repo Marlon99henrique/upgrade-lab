@@ -249,7 +249,8 @@
     }
   }
 
-  /* Projetos: os vídeos do site da Reforlar tocam um por vez e uma vez só:
+  /* Também vale para o vídeo da Prumo, na vitrine dos Sites (um vídeo só).
+     Projetos: os vídeos do site da Reforlar tocam um por vez e uma vez só:
      primeiro o computador, depois o celular; no fim, os dois voltam para a
      imagem do topo do site. Se o visitante sai da seção e volta, recomeça.
      Mouse em cima ou dedo segurando pausa; ao soltar, continua de onde parou.
@@ -287,7 +288,7 @@
       }, { threshold: 0.35 }).observe(bloco);
 
       // mouse em cima (ou dedo segurando) pausa o vídeo que estiver tocando
-      var palco = bloco.querySelector('.projeto__palco') || bloco;
+      var palco = bloco.querySelector('.projeto__palco') || bloco /* na vitrine, a própria tela */;
       function pausar() {
         pausado = true;
         palco.classList.add('sv-segurando');
