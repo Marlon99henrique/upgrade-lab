@@ -246,15 +246,20 @@
 .sv-banner__tela { display: block; border: 1px solid var(--cor-borda); border-radius: 12px; overflow: hidden; background: #0B0D0F; text-decoration: none; box-shadow: 0 30px 60px -30px rgba(0, 0, 0, 0.8); }
 .sv-banner__janela { display: block; position: relative; aspect-ratio: 16 / 10; overflow: hidden; container-type: size; }
 .sv-banner__site { display: block; width: 100%; height: auto; animation: sv-rolar var(--dur, 22s) linear infinite; }
-.sv-banner__tela:hover .sv-banner__site, .sv-banner__tela.sv-segurando .sv-banner__site { animation-play-state: paused; }
+.sv-banner__tela.sv-segurando .sv-banner__site { animation-play-state: paused; }
+/* só com mouse de verdade: no celular o :hover fica preso depois do toque e o site não voltava a rolar */
+@media (hover: hover) and (pointer: fine) {
+  .sv-banner__tela:hover .sv-banner__site { animation-play-state: paused; }
+  .sv-banner__tela:hover .sv-pausa, .projeto__palco:hover .sv-pausa { color: var(--cor-azul); }
+}
 .sv-banner__tela { -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; }
 /* aviso na barra da tela: mouse no computador, dedo no celular */
 .sv-pausa { margin-left: auto; padding-left: 10px; font-style: normal; font-size: 0.6875rem; color: var(--cor-cinza); white-space: nowrap; }
 .sv-pausa::before { content: "❚❚"; margin-right: 6px; font-size: 0.5625rem; letter-spacing: -1px; color: var(--cor-azul); }
 .sv-pausa--dedo { display: none; }
 @media (hover: none) { .sv-pausa--mouse { display: none; } .sv-pausa--dedo { display: inline; } }
-.sv-banner__tela:hover .sv-pausa, .sv-banner__tela.sv-segurando .sv-pausa { color: var(--cor-azul); }
-.projeto__palco:hover .sv-pausa, .projeto__palco.sv-segurando .sv-pausa { color: var(--cor-azul); }
+.sv-banner__tela.sv-segurando .sv-pausa { color: var(--cor-azul); }
+.projeto__palco.sv-segurando .sv-pausa { color: var(--cor-azul); }
 .projeto__palco { -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; }
 .sem-js .sv-pausa--dedo { display: none !important; }
 @media (prefers-reduced-motion: reduce) { .sv-pausa { display: none; } }

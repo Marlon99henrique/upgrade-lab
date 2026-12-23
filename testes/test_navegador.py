@@ -328,6 +328,38 @@ class TestNavegador(unittest.TestCase):
         self.assertTrue(pag.evaluate("document.querySelector('#sobre h2').getBoundingClientRect().bottom <= document.querySelector('.sobre__foto').getBoundingClientRect().top"))
         self.assertTrue(pag.evaluate("(e => e.scrollWidth <= e.clientWidth + 1)(document.querySelector('.rodape__marca'))"))
 
+    def test_segurar_o_dedo_pausa_so_enquanto_segura(self):
+        """O site da vitrine e o vídeo de Projetos voltam a andar ao soltar o dedo."""
+        pag = self.abrir("", **CELULAR)
+        pag.wait_for_timeout(1000)
+        cdp = pag.context.new_cdp_session(pag)
+        site = "getComputedStyle(document.querySelector('.sv-banner:not([hidden]) .sv-banner__site')).animationPlayState === 'paused'"
+        video = "document.querySelector('.projeto__palco').classList.contains('sv-segurando')"
+        for alvo, pausado in ((".sv-banner:not([hidden]) .sv-banner__janela", site), (".projeto__palco", video)):
+            pag.locator(alvo).first.scroll_into_view_if_needed()
+            pag.wait_for_timeout(700)
+            r = pag.locator(alvo).first.bounding_box()
+            dedo = [{"x": r["x"] + r["width"] / 2, "y": r["y"] + r["height"] / 2}]
+            self.assertFalse(pag.evaluate(pausado), alvo)
+            for segura in (60, 900):  # toque rápido e dedo segurando
+                cdp.send("Input.dispatchTouchEvent", {"type": "touchStart", "touchPoints": dedo})
+                pag.wait_for_timeout(segura)
+                self.assertTrue(pag.evaluate(pausado), (alvo, segura))
+                cdp.send("Input.dispatchTouchEvent", {"type": "touchEnd", "touchPoints": []})
+                pag.wait_for_timeout(500)
+                self.assertFalse(pag.evaluate(pausado), (alvo, segura))
+            pag.touchscreen.tap(dedo[0]["x"], dedo[0]["y"])
+            pag.wait_for_timeout(500)
+            self.assertFalse(pag.evaluate(pausado), (alvo, "toque"))
+        self.assertEqual(pag.erros, [])
+        # no computador, o mouse em cima continua pausando
+        pc = self.abrir("", **PC)
+        pc.wait_for_timeout(1000)
+        pc.locator(".sv-banner:not([hidden]) .sv-banner__janela").first.hover()
+        self.assertTrue(pc.evaluate(site))
+        pc.mouse.move(5, 5)
+        self.assertFalse(pc.evaluate(site))
+
     def test_ver_o_proximo_com_a_roda_em_movimento(self):
         """Um resto de rolagem logo após o clique não pode deixar a pessoa no meio do conteúdo."""
         for tela in (PC, dict(viewport={"width": 390, "height": 780})):

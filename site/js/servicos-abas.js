@@ -300,8 +300,9 @@
         var promessa = videos[atual].play();
         if (promessa && promessa.catch) promessa.catch(function () {});
       }
-      palco.addEventListener('mouseenter', pausar);
-      palco.addEventListener('mouseleave', continuar);
+      // depois de um toque, o celular imita um mouse que nunca sai: só vale o mouse de verdade
+      palco.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') pausar(); });
+      palco.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse') continuar(); });
       palco.addEventListener('touchstart', pausar, { passive: true });
       palco.addEventListener('touchend', continuar);
       palco.addEventListener('touchcancel', continuar);
