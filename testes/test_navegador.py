@@ -214,11 +214,11 @@ class TestNavegador(unittest.TestCase):
         self.assertEqual(pag.locator("#at-chatbot .sv-msg").count(), 3)
         pag.click("[data-opcao='2']")
         self.assertEqual(pag.locator("#at-chatbot .sv-msg").count(), 5)
-        # agendar oferece os horários livres e marca; depois do atendente, o chatbot para
+        # encomendar oferece os pães e anota; depois do atendente, o chatbot para
         pag.click("[data-opcao='3']")
         self.assertFalse(pag.locator("[data-opcao='4']").is_visible())
         pag.locator("[data-horario]").first.click()
-        self.assertIn("Marcado: avaliação no sábado, às 9h", pag.locator("#at-chatbot .sv-msg").last.inner_text())
+        self.assertIn("Encomenda anotada: pão de campanha", pag.locator("#at-chatbot .sv-msg").last.inner_text())
         pag.click("[data-opcao='4']")
         self.assertEqual(pag.locator("[data-opcao]:not([disabled])").count(), 0)
         pag.click(".sv-zap__recomecar")

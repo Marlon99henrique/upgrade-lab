@@ -1379,9 +1379,9 @@ class TestPaginaInicial(unittest.TestCase):
         # chatbot clicável x agente de IA com a conversa pronta (aba Atendimento 24h)
         self.assertIn('class="sv-demo"', self.html)
         self.assertEqual(self.html.count('data-opcao='), 4)
-        for resposta in ("Atendemos de segunda a sexta, das 7h às 20h, e sábado, das 8h às 13h.",
-                         "Rua das Palmeiras, 120, sala 3. Tem estacionamento na frente.",
-                         "Tenho estes horários livres no sábado. Qual você prefere?",
+        for resposta in ("Hoje tem pão de campanha, pão de grãos e focaccia, a partir das 7h.",
+                         "Rua dos Ipês, 45. Abrimos de terça a domingo, das 7h às 19h.",
+                         "Separo para amanhã cedo. Qual você prefere?",
                          "Certo! Um atendente vai continuar a conversa com você.",
                          "Tô com dor nas costas faz uma semana",
                          "O cliente escolhe no menu e recebe a resposta pronta",

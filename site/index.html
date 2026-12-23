@@ -285,6 +285,112 @@
   .sv-atende .sv-proximo { margin-top: 24px; }
 }
 
+/* método: uma cena por etapa, com a Miga (padaria de exemplo). As medidas da cena são em em/%,
+   e o tamanho da letra acompanha a largura dela (cqw) */
+.mt { display: grid; gap: 72px; margin: 72px 0 0; padding: 0; list-style: none; }
+.mt__etapa { display: grid; gap: 24px; align-items: center; }
+.mt__numero { display: block; margin-bottom: 14px; color: var(--cor-azul); font-family: "Space Grotesk", sans-serif; font-size: 1rem; font-weight: 600; }
+.mt__numero::after { content: ""; display: inline-block; width: 40px; height: 1px; margin-left: 12px; vertical-align: middle; background: rgba(229, 169, 60, 0.6); }
+.mt__texto h3 { margin: 0 0 10px; color: var(--cor-off-white); font-size: clamp(1.5rem, 1.2rem + 1vw, 2.125rem); }
+.mt__texto p { max-width: 40ch; margin: 0; }
+.mt__nota { margin: 40px 0 0; font-size: var(--fs-pequeno); }
+@media (min-width: 900px) { .mt { gap: 72px; margin-top: 80px; } .mt__etapa { grid-template-columns: 1fr 1.5fr; gap: 72px; } }
+.cena { container-type: inline-size; border: 1px solid var(--cor-borda); border-radius: 20px; overflow: hidden; background: radial-gradient(70% 90% at 75% 20%, rgba(229, 169, 60, 0.14), transparent), #171B20; }
+.cena__palco { position: relative; aspect-ratio: 16 / 10; font-size: 1.95cqw; line-height: 1.35; }
+.cena img { display: block; width: 100%; height: 100%; object-fit: cover; }
+#como-funciona .cena p, .cena dl, .cena dd, .cena ol, .cena ul { margin: 0; padding: 0; list-style: none; max-width: none; font-size: 1em; }
+.cena em { font-style: normal; }
+.cena__janela { position: absolute; left: 6%; right: 6%; top: 8%; bottom: 0; display: flex; flex-direction: column; border-radius: 0.9em 0.9em 0 0; overflow: hidden; background: #F6F6F1; box-shadow: 0 3em 5em -2em rgba(0, 0, 0, 0.9); }
+.cena__barra { display: flex; align-items: center; gap: 0.45em; padding: 0.7em 1em; background: #23282E; color: #C9CDD3; }
+.cena__barra i { width: 0.6em; height: 0.6em; border-radius: 50%; background: #4A515A; }
+.cena__barra span { margin-left: 0.6em; }
+.cena__barra em { margin-left: auto; padding: 0.15em 0.8em; border: 1px dashed #E5A93C; border-radius: 99px; color: #E5A93C; font-weight: 600; }
+.cena__barra .cena__noar { border-style: solid; background: #E5A93C; color: #0E1113; }
+/* o site da Miga: azul de azulejo e branco-farinha */
+.mg { flex: 1; display: flex; flex-direction: column; gap: 1.5em; padding: 1.4em 2em 0; color: #1C2B5E; }
+.mg__topo { display: flex; align-items: center; gap: 1.8em; font-weight: 500; }
+.mg__topo b, .cena__fone > b { margin-right: auto; font-family: Georgia, "Times New Roman", serif; font-size: 2em; font-weight: 700; font-style: italic; line-height: 1; letter-spacing: -0.03em; }
+.mg__hero { flex: 1; min-height: 0; display: grid; grid-template-columns: 1fr 1.15fr; border-radius: 1em; overflow: hidden; background: #1F3A8F; color: #F6F6F1; }
+.mg__hero > div { align-self: center; }
+.cena .mg__hero > img { height: 0; min-height: 100%; }
+/* cenas com cartões por cima: título menor e sem a frase, para nada ficar coberto */
+.cena--testes .mg__hero > div, .cena--aprovacao .mg__hero > div, .cena--upgrade .mg__hero > div { padding: 1.4em; }
+.cena--testes .mg__hero > div { align-self: start; }
+.cena--testes .mg__hero p, .cena--aprovacao .mg__hero p, .cena--testes .mg__hero em { display: none; }
+.cena--aprovacao .mg__hero em { margin-top: 1.2em; }
+.cena--testes .mg__hero strong, .cena--aprovacao .mg__hero strong, .cena--upgrade .mg__hero strong { font-size: 2.3em; }
+.mg__hero strong, .cena__fone strong { display: block; font-family: Georgia, "Times New Roman", serif; font-size: 2.9em; font-weight: 700; line-height: 1.02; letter-spacing: -0.03em; }
+#como-funciona .mg__hero p { margin: 0.8em 0 1.2em; color: #DCE2F5; }
+.mg__hero em, .cena__fone em { display: inline-block; padding: 0.6em 1.3em; border-radius: 99px; background: #F6F6F1; color: #1F3A8F; font-weight: 700; }
+.mg__paes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1em; height: 9.5em; }
+.mg__paes span { position: relative; overflow: hidden; border-radius: 0.8em 0.8em 0 0; }
+.mg__paes b { position: absolute; left: 0.7em; top: 0.7em; padding: 0.15em 0.7em; border-radius: 99px; background: #F6F6F1; color: #1C2B5E; font-weight: 600; }
+/* 1. diagnóstico */
+.cena__msgs { position: absolute; left: 6%; top: 15%; width: 36%; display: grid; gap: 1em; justify-items: start; }
+#como-funciona .cena__msgs p { padding: 0.8em 1.2em; border-radius: 0.3em 1.2em 1.2em 1.2em; background: #005C4B; color: #E9EDEF; font-size: 1.25em; }
+.cena__msgs p:nth-child(2) { margin-left: 1.6em; }
+.cena__msgs p:nth-child(3) { margin-left: 0.6em; }
+.cena__ficha { position: absolute; right: 7%; top: 11%; bottom: 11%; width: 48%; display: flex; flex-direction: column; padding: 2.2em 2.4em; border-radius: 0.9em; background: #F6F6F1; color: #1A1D21; transform: rotate(1.5deg); box-shadow: 0 3em 5em -2em rgba(0, 0, 0, 0.9); }
+.cena__ficha small { font-size: 1em; color: #5C636C; }
+.cena__ficha > b { font-size: 1.7em; line-height: 1.2; }
+.cena__ficha dl { flex: 1; display: grid; margin-top: 1em; }
+.cena__ficha dl div { align-content: center; border-top: 1px solid #D8D8D0; }
+.cena__ficha dt { color: #5C636C; }
+.cena__ficha dd { font-size: 1.25em; font-weight: 600; }
+.cena__ficha .cena__dor { margin-inline: -1.1em; padding-inline: 1.1em; border: 0; border-radius: 0.6em; background: #F3D9A0; }
+.cena__ficha .cena__dor dt { color: #5B4413; }
+/* 3. testes */
+.cena--testes .cena__janela { right: 26%; }
+.cena__fone { position: absolute; right: 7%; top: 17%; width: 24%; bottom: 9%; display: flex; flex-direction: column; gap: 0.9em; padding: 1.5em 1.2em 1.6em; border: 0.6em solid #05080B; border-radius: 2.6em; background: #F6F6F1; color: #1C2B5E; box-shadow: 0 0 0 1px #3A4048, 0 3em 5em -1em rgba(0, 0, 0, 0.9); }
+.cena__fone img { flex: 1; min-height: 0; border-radius: 0.8em; }
+.cena__fone strong { font-size: 1.9em; }
+.mg__hero > div { padding: 1.5em; }
+.cena--beta .mg__hero strong { font-size: 2.5em; }
+.cena__fone em { background: #1F3A8F; color: #F6F6F1; text-align: center; }
+.cena__testes { position: absolute; left: 3%; bottom: 5%; display: grid; gap: 0.5em; }
+.cena .cena__testes li { padding-block: 0.4em; font-size: 1.15em; }
+.cena__testes li, .cena__meses li { display: flex; align-items: center; gap: 0.7em; padding: 0.6em 1.2em 0.6em 0.8em; border: 1px solid rgba(229, 169, 60, 0.5); border-radius: 0.8em; background: #171B20; color: #F3F4F6; font-size: 1.25em; font-weight: 600; box-shadow: 0 1.2em 2em -1em rgba(0, 0, 0, 0.9); }
+.cena__testes li { width: fit-content; }
+.cena__palco svg { flex: none; width: 1.4em; height: 1.4em; color: #E5A93C; }
+/* 4. aprovação */
+.cena--aprovacao .cena__janela { right: 29%; }
+.cena__conversa { position: absolute; right: 3%; top: 26%; width: 33%; display: grid; gap: 0.9em; }
+#como-funciona .cena__conversa p { padding: 0.9em 1.2em; border-radius: 0.9em; background: #F6F6F1; color: #1A1D21; font-size: 1.2em; box-shadow: 0 1.4em 2.4em -1em rgba(0, 0, 0, 0.9); }
+.cena__conversa b { display: block; color: #5C636C; font-size: 0.85em; font-weight: 600; }
+#como-funciona .cena__conversa .cena__nos { margin-left: 1.6em; background: #2A3037; color: #F3F4F6; }
+.cena__conversa .cena__nos b { color: #A9B0BA; }
+#como-funciona .cena__conversa .cena__sim { display: flex; align-items: center; gap: 0.6em; background: #E5A93C; color: #0E1113; font-weight: 700; }
+.cena__conversa .cena__sim svg { color: #0E1113; }
+/* 5. upgrade contínuo */
+.cena--upgrade .cena__janela { right: 29%; }
+.cena__meses { position: absolute; right: 3%; top: 24%; width: 32%; display: grid; gap: 1.2em; }
+.cena__meses li { flex-direction: column; align-items: flex-start; gap: 0; padding: 0.8em 1.2em; }
+.cena__meses small { color: #E5A93C; font-size: 0.85em; }
+/* cena estreita (celular): letra maior e menos coisa dentro do site */
+@container (max-width: 480px) {
+  .cena__palco { aspect-ratio: 1 / 1; font-size: 3cqw; }
+  .mg__topo span { display: none; }
+  .mg { padding: 1.2em 1.2em 0; gap: 1em; }
+  .mg__hero > div { padding: 1.2em; }
+  .cena .mg__hero strong { font-size: 2.1em; }
+  .cena__msgs { left: 5%; top: 6%; width: auto; gap: 0.6em; }
+  #como-funciona .cena__msgs p { padding: 0.5em 1em; font-size: 1.1em; }
+  .cena__ficha { left: 12%; right: 5%; top: 39%; bottom: 5%; width: auto; padding: 1.3em 1.8em; }
+  .cena__ficha dl { margin-top: 0.4em; }
+  .cena--testes .cena__janela { left: 4%; right: 14%; bottom: 24%; border-radius: 0.9em; }
+  .cena__fone { right: 5%; width: 33%; top: 22%; bottom: 6%; }
+  .cena .cena__testes li { font-size: 1.05em; }
+  .cena__fone { padding-inline: 0.9em; }
+  .cena__fone em { padding-inline: 0.4em; }
+  .cena--upgrade .mg__hero p { display: none; }
+  .cena--upgrade .mg__hero em { margin-top: 1.2em; }
+  .cena--aprovacao .cena__janela, .cena--upgrade .cena__janela { left: 4%; right: 4%; top: 4%; bottom: 30%; border-radius: 0.9em; }
+  .cena__conversa { left: 9%; right: 5%; top: auto; bottom: 4%; width: auto; gap: 0.5em; }
+  #como-funciona .cena__conversa p { padding: 0.55em 1.1em; font-size: 1.1em; }
+  .cena__meses { left: 4%; right: 4%; top: auto; bottom: 5%; width: auto; grid-template-columns: repeat(3, 1fr); gap: 0.6em; }
+  .cena__meses li { padding: 0.7em 0.8em; font-size: 1.05em; line-height: 1.25; }
+}
+
 /* atendimento: um atendente por vez, com o celular grande como peça principal */
 .sv-escolha--dois { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .sv-mini { flex: none; display: flex; flex-direction: column; justify-content: center; gap: 6px; width: 34%; aspect-ratio: 16 / 10; padding: 10px 12px; border-radius: 8px; background: #0B141A; }
@@ -348,6 +454,7 @@
 .sv-zap__topo b { display: block; font-size: 0.9375rem; }
 .sv-zap__topo small { display: block; font-size: 0.75rem; color: #8696A0; }
 .sv-zap__foto { width: 34px; height: 34px; flex: none; display: grid; place-items: center; border-radius: 50%; background: #2F6B5E; color: #fff; font-weight: 700; }
+.sv-zap__foto--miga { background: #1F3A8F; font-family: Georgia, "Times New Roman", serif; font-style: italic; }
 .sv-zap__conversa { display: flex; flex-direction: column; gap: 8px; flex: 1; min-height: 0; overflow-y: auto; padding: 14px 12px; scroll-behavior: smooth; }
 .sv-msg { white-space: pre-line; max-width: 85%; margin: 0; padding: 8px 11px; border-radius: 10px; font-size: 0.875rem; line-height: 1.45; color: #E9EDEF; }
 p.sv-msg { color: #E9EDEF; } /* mais forte que .secao--escura p, que deixava a letra cinza */
@@ -902,15 +1009,15 @@ p.sv-msg { color: #E9EDEF; } /* mais forte que .secao--escura p, que deixava a l
             <article class="sv-atende" id="at-chatbot" role="tabpanel" aria-labelledby="esc-chatbot">
               <div class="sv-atende__palco">
               <figure class="sv-zap sv-zap--bot">
-                <div class="sv-zap__topo"><span class="sv-zap__foto" aria-hidden="true">P</span><span><b>Clínica Prumo</b><small>Chatbot · respostas prontas</small></span></div>
+                <div class="sv-zap__topo"><span class="sv-zap__foto sv-zap__foto--miga" aria-hidden="true">m</span><span><b>Miga Padaria</b><small>Chatbot · respostas prontas</small></span></div>
                 <div class="sv-zap__conversa" aria-live="polite">
-                  <p class="sv-msg sv-msg--bot">Olá! Aqui é da Clínica Prumo. Responda com o número:<br>1 - Horários<br>2 - Endereço<br>3 - Agendar avaliação<br>4 - Falar com atendente</p>
+                  <p class="sv-msg sv-msg--bot">Olá! Aqui é da Miga. Responda com o número:<br>1 - Pães de hoje<br>2 - Horário e endereço<br>3 - Encomendar<br>4 - Falar com atendente</p>
                   <p class="sv-msg sv-msg--cli" data-inicial>1</p>
-                  <p class="sv-msg sv-msg--bot" data-inicial>Atendemos de segunda a sexta, das 7h às 20h, e sábado, das 8h às 13h.</p>
+                  <p class="sv-msg sv-msg--bot" data-inicial>Hoje tem pão de campanha, pão de grãos e focaccia, a partir das 7h.</p>
                 </div>
                 <p class="sv-zap__dica"><span aria-hidden="true"></span>Escolha um número e teste</p>
-                <div class="sv-zap__menu" role="group" aria-label="Opções do chatbot"><button type="button" data-opcao="1" data-resposta="Atendemos de segunda a sexta, das 7h às 20h, e sábado, das 8h às 13h."><b>1</b> Horários</button><button type="button" data-opcao="2" data-resposta="Rua das Palmeiras, 120, sala 3. Tem estacionamento na frente."><b>2</b> Endereço</button><button type="button" data-opcao="3" data-resposta="Tenho estes horários livres no sábado. Qual você prefere?"><b>3</b> Agendar avaliação</button><button type="button" data-opcao="4" data-resposta="Certo! Um atendente vai continuar a conversa com você."><b>4</b> Falar com atendente</button></div>
-                <div class="sv-zap__menu sv-zap__horarios" role="group" aria-label="Horários livres" hidden><button type="button" data-horario="Marcado: avaliação no sábado, às 9h. Até lá!"><b>1</b> Às 9h</button><button type="button" data-horario="Marcado: avaliação no sábado, às 11h. Até lá!"><b>2</b> Às 11h</button></div>
+                <div class="sv-zap__menu" role="group" aria-label="Opções do chatbot"><button type="button" data-opcao="1" data-resposta="Hoje tem pão de campanha, pão de grãos e focaccia, a partir das 7h."><b>1</b> Pães de hoje</button><button type="button" data-opcao="2" data-resposta="Rua dos Ipês, 45. Abrimos de terça a domingo, das 7h às 19h."><b>2</b> Horário e endereço</button><button type="button" data-opcao="3" data-resposta="Separo para amanhã cedo. Qual você prefere?"><b>3</b> Encomendar</button><button type="button" data-opcao="4" data-resposta="Certo! Um atendente vai continuar a conversa com você."><b>4</b> Falar com atendente</button></div>
+                <div class="sv-zap__menu sv-zap__horarios" role="group" aria-label="Pães para encomendar" hidden><button type="button" data-horario="Encomenda anotada: pão de campanha, amanhã, a partir das 7h."><b>1</b> Pão de campanha</button><button type="button" data-horario="Encomenda anotada: pão de grãos, amanhã, a partir das 7h."><b>2</b> Pão de grãos</button></div>
               </figure>
               </div>
               <div class="sv-atende__texto">
@@ -918,7 +1025,7 @@ p.sv-msg { color: #E9EDEF; } /* mais forte que .secao--escura p, que deixava a l
                 <h4>Chatbot</h4>
                 <p class="sv-atende__frase">O cliente escolhe no menu e recebe a resposta pronta.</p>
                 <p class="sv-lista-titulo">Como ele trabalha</p>
-                <ol class="sv-bastidor"><li><b>O cliente chama no WhatsApp</b><span>O chatbot manda o menu na mesma hora.</span></li><li><b>Ele responde com um número</b><span>Por exemplo, 3 para agendar.</span></li><li><b>A resposta certa já está pronta</b><span>Escrita antes, com as informações do seu negócio.</span></li><li><b>Uma pessoa assume, se precisar</b><span>O chatbot para e a sua equipe continua a conversa.</span></li></ol>
+                <ol class="sv-bastidor"><li><b>O cliente chama no WhatsApp</b><span>O chatbot manda o menu na mesma hora.</span></li><li><b>Ele responde com um número</b><span>Por exemplo, 3 para encomendar.</span></li><li><b>A resposta certa já está pronta</b><span>Escrita antes, com as informações do seu negócio.</span></li><li><b>Uma pessoa assume, se precisar</b><span>O chatbot para e a sua equipe continua a conversa.</span></li></ol>
                 <p class="sv-atende__indicado"><b>Indicado para</b> negócios em que as perguntas se repetem e as respostas são sempre as mesmas: horário, endereço, preço, cardápio, formas de pagamento.</p>
                 <ul class="sv-lista"><li><svg class="sv-visto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg><span>Responde as perguntas que se repetem todo dia</span></li><li><svg class="sv-visto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg><span>Envia cardápio, catálogo, tabela de preços ou localização</span></li><li><svg class="sv-visto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg><span>Anota o nome do cliente e o que ele precisa</span></li></ul>
                 <button type="button" class="sv-proximo" hidden>Ver o próximo: Agente de IA <svg class="botao__seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></button>
@@ -1079,51 +1186,31 @@ p.sv-msg { color: #E9EDEF; } /* mais forte que .secao--escura p, que deixava a l
         <div class="rotulo" data-entrada="subir"><span>04</span>Método</div>
         <h2 data-entrada="mascara">Nada vai ao ar sem teste e sem o seu sim.</h2>
         <p class="texto-destaque">Trabalhamos como um laboratório: entender, testar, validar e evoluir. Vale para site, atendimento e automação.</p>
-        <div class="metodo">
-          <!-- data-sem-mini: no celular aparece só a tela grande, sem miniatura em cada etapa -->
-          <ol class="etapas" data-sem-mini>
-            <li data-etapa="1">
-              <span class="etapas__numero" aria-hidden="true">01</span>
-              <div><h3>Diagnóstico</h3><p>Entendemos o seu negócio, o seu cliente e o problema a resolver. Só depois começamos a montar.</p></div>
-            </li>
-            <li data-etapa="2">
-              <span class="etapas__numero" aria-hidden="true">02</span>
-              <div><h3>Versão beta</h3><p>Montamos uma primeira versão que já funciona, para você experimentar.</p></div>
-            </li>
-            <li data-etapa="3">
-              <span class="etapas__numero" aria-hidden="true">03</span>
-              <div><h3>Testes</h3><p>Conferimos as telas, os botões, as respostas do atendimento e cada passo da automação.</p></div>
-            </li>
-            <li data-etapa="4">
-              <span class="etapas__numero" aria-hidden="true">04</span>
-              <div><h3>Aprovação</h3><p>Você usa, pede os ajustes e decide. Só entra no ar com o seu sim.</p></div>
-            </li>
-            <li data-etapa="5">
-              <span class="etapas__numero" aria-hidden="true">05</span>
-              <div><h3>Upgrade contínuo</h3><p>Na assinatura, o trabalho continua todo mês: ajustes de conteúdo, pequenas melhorias e suporte técnico.</p></div>
-            </li>
-          </ol>
-          <div class="tela-montagem" role="img" aria-label="O site de exemplo Prumo, de fisioterapia e pilates, pronto e no ar">
-            <div class="tela-montagem__barra" aria-hidden="true"><span><i></i><i></i><i></i></span><b>prumo</b></div>
-            <div class="tela-montagem__pagina tm-prumo" aria-hidden="true">
-              <!-- O site de exemplo Prumo, montado etapa por etapa pela animação
-                   (movimento.css). Aqui fica no estado final, "pronto". O
-                   rascunho (tracejado) fica com hidden: a animação o mostra no começo. -->
-              <div class="tm-rascunho" data-camada="rascunho" hidden></div>
-              <div class="tm-topo" data-camada="blocos"><b class="tm-logo" data-camada="cores">Prumo</b><span data-camada="conteudo"><span>Tratamentos</span><span>Espaço</span><span>Contato</span></span></div>
-              <div class="tm-hero" data-camada="blocos">
-                <div class="tm-texto">
-                  <span class="tm-titulo" data-camada="conteudo">Seu corpo</span><span class="tm-titulo tm-titulo--curto" data-camada="conteudo">em prumo.</span>
-                  <span class="tm-linha" data-camada="conteudo">Fisioterapia e pilates com</span><span class="tm-linha tm-linha--curta" data-camada="conteudo">atenção a cada movimento.</span>
-                  <span class="tm-botao" data-camada="cores">Agendar avaliação</span>
-                </div>
-                <img class="tm-imagem" data-camada="cores" src="img/exemplos/prumo-estudio-pilates-360.webp" width="360" height="300" alt="" loading="lazy" decoding="async">
-              </div>
-              <div class="tm-cards" data-camada="blocos"><span data-camada="conteudo"><b>Fisioterapia</b>Dor e reabilitação</span><span data-camada="conteudo"><b>Pilates</b>Em aparelhos</span><span data-camada="conteudo"><b>Pilates</b>No solo</span></div>
-              <div class="tm-faixa"><span class="tm-selo" data-selo>No ar</span><span class="tm-cuidado" data-cuidado><i></i>Upgrade contínuo</span></div>
-            </div>
-          </div>
-        </div>
+        <!-- Cada etapa tem a sua cena: a história de um projeto, com a Miga, uma padaria de exemplo.
+             Tudo é HTML e CSS parado (enfeite: o texto ao lado já diz tudo). -->
+        <ol class="mt">
+          <li class="mt__etapa" data-etapa="1">
+            <div class="mt__texto"><span class="mt__numero" aria-hidden="true">01</span><h3>Diagnóstico</h3><p>Entendemos o seu negócio, o seu cliente e o problema a resolver. Só depois começamos a montar.</p></div>
+            <div class="cena cena--diagnostico" role="img" aria-label="Ficha de uma padaria de exemplo: encomendas se perdem no WhatsApp e falta mostrar o cardápio"><div class="cena__palco" aria-hidden="true"><div class="cena__msgs"><p>Ainda tem pão de grãos?</p><p>Separa 2 pra mim?</p><p>Oi? Tem alguém aí?</p></div><div class="cena__ficha"><small>Ficha do negócio</small><b>Miga, padaria artesanal</b><dl><div><dt>Quem compra</dt><dd>Moradores do bairro</dd></div><div class="cena__dor"><dt>O problema</dt><dd>Encomendas se perdem no WhatsApp</dd></div><div><dt>O que falta</dt><dd>Mostrar os pães e organizar os pedidos</dd></div></dl></div></div></div>
+          </li>
+          <li class="mt__etapa" data-etapa="2">
+            <div class="mt__texto"><span class="mt__numero" aria-hidden="true">02</span><h3>Versão beta</h3><p>Montamos uma primeira versão que já funciona, para você experimentar.</p></div>
+            <div class="cena cena--beta" role="img" aria-label="Primeira versão do site da padaria, com a etiqueta versão beta"><div class="cena__palco" aria-hidden="true"><div class="cena__janela"><div class="cena__barra"><i></i><i></i><i></i><span>miga</span><em>versão beta</em></div><div class="mg"><div class="mg__topo"><b>miga</b><span>Pães</span><span>Encomendas</span><span>Onde fica</span></div><div class="mg__hero"><div><strong>Pão bom leva tempo.</strong><p>Fermentação natural, forno aceso toda manhã.</p><em>Encomendar</em></div><img src="img/exemplos/miga-topo-antes-720.webp" width="720" height="480" alt="" loading="lazy" decoding="async"></div><div class="mg__paes"><span><img src="img/exemplos/miga-campanha-320.webp" width="320" height="240" alt="" loading="lazy" decoding="async"><b>Campanha</b></span><span><img src="img/exemplos/miga-graos-320.webp" width="320" height="240" alt="" loading="lazy" decoding="async"><b>Grãos</b></span><span><img src="img/exemplos/miga-fatias-320.webp" width="320" height="240" alt="" loading="lazy" decoding="async"><b>Da casa</b></span></div></div></div></div></div>
+          </li>
+          <li class="mt__etapa" data-etapa="3">
+            <div class="mt__texto"><span class="mt__numero" aria-hidden="true">03</span><h3>Testes</h3><p>Conferimos as telas, os botões, as respostas do atendimento e cada passo da automação.</p></div>
+            <div class="cena cena--testes" role="img" aria-label="O site da padaria no computador e no celular, com os testes marcados"><div class="cena__palco" aria-hidden="true"><div class="cena__janela"><div class="cena__barra"><i></i><i></i><i></i><span>miga</span></div><div class="mg"><div class="mg__topo"><b>miga</b><span>Pães</span><span>Encomendas</span><span>Onde fica</span></div><div class="mg__hero"><div><strong>Pão bom leva tempo.</strong><p>Fermentação natural, forno aceso toda manhã.</p><em>Encomendar</em></div><img src="img/exemplos/miga-topo-antes-720.webp" width="720" height="480" alt="" loading="lazy" decoding="async"></div><div class="mg__paes"><span><img src="img/exemplos/miga-campanha-320.webp" width="320" height="240" alt="" loading="lazy" decoding="async"><b>Campanha</b></span><span><img src="img/exemplos/miga-graos-320.webp" width="320" height="240" alt="" loading="lazy" decoding="async"><b>Grãos</b></span><span><img src="img/exemplos/miga-fatias-320.webp" width="320" height="240" alt="" loading="lazy" decoding="async"><b>Da casa</b></span></div></div></div><div class="cena__fone"><b>miga</b><img src="img/exemplos/miga-topo-antes-720.webp" width="720" height="480" alt="" loading="lazy" decoding="async"><strong>Pão bom leva tempo.</strong><em>Encomendar</em></div><ul class="cena__testes"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Abre rápido</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Botão do WhatsApp certo</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Cabe no celular</li></ul></div></div>
+          </li>
+          <li class="mt__etapa" data-etapa="4">
+            <div class="mt__texto"><span class="mt__numero" aria-hidden="true">04</span><h3>Aprovação</h3><p>Você usa, pede os ajustes e decide. Só entra no ar com o seu sim.</p></div>
+            <div class="cena cena--aprovacao" role="img" aria-label="O dono da padaria pede a troca de uma foto e aprova o site"><div class="cena__palco" aria-hidden="true"><div class="cena__janela"><div class="cena__barra"><i></i><i></i><i></i><span>miga</span></div><div class="mg"><div class="mg__topo"><b>miga</b><span>Pães</span><span>Encomendas</span><span>Onde fica</span></div><div class="mg__hero"><div><strong>Pão bom leva tempo.</strong><p>Fermentação natural, forno aceso toda manhã.</p><em>Encomendar</em></div><img src="img/exemplos/miga-topo-600.webp" width="600" height="720" alt="" loading="lazy" decoding="async"></div><div class="mg__paes"><span><img src="img/exemplos/miga-campanha-320.webp" width="320" height="240" alt="" loading="lazy" decoding="async"><b>Campanha</b></span><span><img src="img/exemplos/miga-graos-320.webp" width="320" height="240" alt="" loading="lazy" decoding="async"><b>Grãos</b></span><span><img src="img/exemplos/miga-fatias-320.webp" width="320" height="240" alt="" loading="lazy" decoding="async"><b>Da casa</b></span></div></div></div><div class="cena__conversa"><p><b>Dono da Miga</b>Troca essa foto por uma do pão grande?</p><p class="cena__nos"><b>Upgrade Lab</b>Trocada. Veja se ficou bom.</p><p class="cena__sim"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Aprovado, pode publicar!</p></div></div></div>
+          </li>
+          <li class="mt__etapa" data-etapa="5">
+            <div class="mt__texto"><span class="mt__numero" aria-hidden="true">05</span><h3>Upgrade contínuo</h3><p>Na assinatura, o trabalho continua todo mês: ajustes de conteúdo, pequenas melhorias e suporte técnico.</p></div>
+            <div class="cena cena--upgrade" role="img" aria-label="O site da padaria no ar, com uma melhoria por mês"><div class="cena__palco" aria-hidden="true"><div class="cena__janela"><div class="cena__barra"><i></i><i></i><i></i><span>miga</span><em class="cena__noar">no ar</em></div><div class="mg"><div class="mg__topo"><b>miga</b><span>Pães</span><span>Encomendas</span><span>Onde fica</span></div><div class="mg__hero"><div><strong>Pão bom leva tempo.</strong><p>Fermentação natural, forno aceso toda manhã.</p><em>Encomendar</em></div><img src="img/exemplos/miga-topo-600.webp" width="600" height="720" alt="" loading="lazy" decoding="async"></div><div class="mg__paes"><span><img src="img/exemplos/miga-campanha-320.webp" width="320" height="240" alt="" loading="lazy" decoding="async"><b>Campanha</b></span><span><img src="img/exemplos/miga-graos-320.webp" width="320" height="240" alt="" loading="lazy" decoding="async"><b>Grãos</b></span><span><img src="img/exemplos/miga-fatias-320.webp" width="320" height="240" alt="" loading="lazy" decoding="async"><b>Da casa</b></span></div></div></div><ol class="cena__meses"><li><small>Janeiro</small>Cardápio de verão</li><li><small>Fevereiro</small>Horário de feriado</li><li><small>Março</small>Fotos dos pães novos</li></ol></div></div>
+          </li>
+        </ol>
+        <p class="mt__nota">Miga é uma padaria inventada para mostrar o caminho de um projeto.</p>
       </div>
     </section>
     <!-- ===== FIM: COMO-FUNCIONA ===== -->

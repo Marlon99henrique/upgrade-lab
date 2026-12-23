@@ -1,6 +1,6 @@
 /* Aba Atendimento 24h: o chatbot de exemplo responde quando o visitante toca numa opção do menu.
    As respostas ficam escritas no HTML (atributo data-resposta de cada botão).
-   Sem JavaScript, a conversa já mostra a resposta de "Horários". */
+   Sem JavaScript, a conversa já mostra a resposta da opção 1. */
 (function () {
   'use strict';
 
@@ -13,7 +13,7 @@
 
     var semMovimento = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    // a conversa já começa com "Horários" respondido; o visitante segue pelas outras opções
+    // a conversa já começa com a opção 1 respondida; o visitante segue pelas outras opções
     botoes[0].disabled = true;
     // em tela pequena, ao abrir o Chatbot a última resposta já aparece inteira
     var escolher = document.getElementById('esc-chatbot');
@@ -41,6 +41,13 @@
     menu.appendChild(recomecar);
 
     function numero(botao) { return botao.querySelector('b').textContent; }
+    // a lista que vai dentro da mensagem ("1 - Pão de campanha") sai dos próprios botões
+    function escolhas() {
+      if (!horarios) return '';
+      return Array.prototype.map.call(horarios.querySelectorAll('button'), function (b) {
+        return '\n' + b.textContent.trim().replace(/^(\d+)\s+/, '$1 - ');
+      }).join('');
+    }
     function livres() { return Array.prototype.filter.call(botoes, function (b) { return !b.disabled; }); }
     function verFim() { conversa.scrollTop = conversa.scrollHeight; }
 
@@ -50,10 +57,10 @@
         if (botao.disabled) return;
         var opcao = botao.getAttribute('data-opcao');
         balao(numero(botao), 'cli');
-        balao(botao.getAttribute('data-resposta') + (opcao === '3' ? '\n1 - Às 9h\n2 - Às 11h' : ''), 'bot');
+        balao(botao.getAttribute('data-resposta') + (opcao === '3' ? escolhas() : ''), 'bot');
         botao.disabled = true; // cada opção uma vez só: a conversa segue sem repetir
         if (dica) dica.hidden = true;
-        if (opcao === '3' && horarios) { // agendar: o visitante escolhe um horário livre
+        if (opcao === '3' && horarios) { // encomendar: o visitante escolhe entre as opções
           menu.hidden = true;
           horarios.hidden = false;
           verFim();
