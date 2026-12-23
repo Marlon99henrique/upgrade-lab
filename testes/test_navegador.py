@@ -459,6 +459,32 @@ class TestNavegador(unittest.TestCase):
             self.assertEqual(quebrados, [], largura)
             self.assertLessEqual(pag.evaluate("document.documentElement.scrollWidth"), largura)
 
+    def test_talude_ficha_sol_e_contato(self):
+        for nome, opcoes in (("pc", PC), ("celular", CELULAR), ("parado", dict(PC, reduced_motion="reduce"))):
+            with self.subTest(nome=nome):
+                pag = self.abrir("exemplos/arquitetura/", **opcoes)
+                pag.wait_for_timeout(700)
+                pag.click(".projeto--encosta .projeto__abrir")
+                pag.wait_for_timeout(900)  # a janela termina de subir
+                self.assertIn("Casa Encosta", pag.text_content(".prancheta"))
+                setas = pag.evaluate("document.querySelector('.prancheta [data-passo=\"1\"]').getBoundingClientRect().bottom")
+                self.assertLessEqual(setas, pag.viewport_size["height"])
+                pag.click('.prancheta [data-passo="1"]')
+                self.assertIn("Casa Mirante", pag.text_content(".prancheta"))
+                pag.keyboard.press("Escape")
+                self.assertFalse(pag.evaluate("document.querySelector('.prancheta').open"))
+                luz = []
+                for hora in ("7", "12"):
+                    pag.evaluate("""(h) => { const b = document.querySelector('#hora-do-dia');
+                        b.value = h; b.dispatchEvent(new Event('input')); }""", hora)
+                    luz.append(pag.get_attribute(".corte__claridade", "d"))
+                self.assertTrue(luz[0])
+                self.assertFalse(luz[1])
+                pag.check("input[name=terreno][value=sobe]", force=True)
+                self.assertIn("sobe", pag.inner_text(".montar__balao"))
+                self.assertLessEqual(pag.evaluate("document.documentElement.scrollWidth"), pag.viewport_size["width"])
+                self.assertEqual(pag.erros, [])
+
 
 def contraste(a, b):
     def brilho(cor):

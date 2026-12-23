@@ -36,6 +36,7 @@
   <script src="../../js/config.js" defer></script>
   <script src="../../js/whatsapp.js" defer></script>
   <script src="../exemplos.js" defer></script>
+  <script src="talude-interacao.js" defer></script>
   <script src="talude.js" defer></script>
   <script src="../aviso.js" defer></script>
 </head>
@@ -66,9 +67,25 @@
         <ul>
           <li><a href="#projetos">Projetos</a></li>
           <li><a href="#sobre">Sobre</a></li>
+          <li><a href="#o-que-fazemos">Serviços</a></li>
+          <li><a href="#perguntas">Perguntas</a></li>
           <li><a href="#contato">Contato</a></li>
         </ul>
       </nav>
+      <!-- Celular: abre e fecha sem JavaScript -->
+      <details class="menu">
+        <summary><span class="menu__icone" aria-hidden="true"></span>Menu</summary>
+        <nav class="menu__painel" aria-label="Seções">
+          <ul>
+            <li><a href="#projetos"><span aria-hidden="true">02</span>Projetos</a></li>
+            <li><a href="#corte"><span aria-hidden="true">03</span>O corte</a></li>
+            <li><a href="#sobre"><span aria-hidden="true">04</span>Sobre</a></li>
+            <li><a href="#o-que-fazemos"><span aria-hidden="true">05</span>Serviços</a></li>
+            <li><a href="#perguntas"><span aria-hidden="true">06</span>Perguntas</a></li>
+            <li><a href="#contato"><span aria-hidden="true">07</span>Contato</a></li>
+          </ul>
+        </nav>
+      </details>
     </div>
   </header>
   <!-- ===== FIM: CABEÇALHO ===== -->
@@ -153,6 +170,18 @@
               <h3 class="projeto__nome">Casa Encosta</h3>
               <p class="projeto__tipo">Residencial</p>
               <p class="projeto__frase">Uma casa apoiada na encosta, com a sala aberta para o vale e o concreto aparente por dentro.</p>
+              <details class="ficha">
+                <summary>Ver a ficha</summary>
+                <div class="ficha__corpo">
+                  <svg class="croqui" viewBox="0 0 400 170" aria-hidden="true" focusable="false"><path class="croqui__terra" d="M0 140 L130 140 L270 80 L400 60 V170 H0 Z"/><path class="croqui__chao" pathLength="1" d="M0 140 L130 140 L270 80 L400 60"/><path class="croqui__forte" pathLength="1" d="M106 60 H304 M120 60 V100 H290 V60"/><path class="croqui__fino" pathLength="1" d="M142 100 V135 M196 100 V112 M165 60 V100 M210 60 V100"/><path class="croqui__fino" pathLength="1" d="M182 100 v-13 M179.5 84.5 a2.5 2.5 0 1 0 5 0 a2.5 2.5 0 1 0 -5 0"/></svg>
+                  <dl class="ficha__dados">
+                    <div><dt>O terreno</dt><dd>Uma encosta que desce para o vale.</dd></div>
+                    <div><dt>O desafio</dt><dd>Fazer a sala chegar até a vista sem cortar o morro.</dd></div>
+                    <div><dt>A solução</dt><dd>A casa se apoia no alto e avança sobre pilares na parte mais baixa.</dd></div>
+                    <div><dt>Materiais</dt><dd>Concreto aparente, vidro e madeira clara.</dd></div>
+                  </dl>
+                </div>
+              </details>
             </div>
           </article>
 
@@ -165,6 +194,18 @@
               <h3 class="projeto__nome">Casa Mirante</h3>
               <p class="projeto__tipo">Residencial</p>
               <p class="projeto__frase">Paredes de concreto e grandes panos de vidro que emolduram a paisagem ao redor.</p>
+              <details class="ficha">
+                <summary>Ver a ficha</summary>
+                <div class="ficha__corpo">
+                  <svg class="croqui" viewBox="0 0 400 170" aria-hidden="true" focusable="false"><path class="croqui__terra" d="M0 146 C90 146 120 72 200 72 C280 72 310 146 400 152 V170 H0 Z"/><path class="croqui__chao" pathLength="1" d="M0 146 C90 146 120 72 200 72 C280 72 310 146 400 152"/><path class="croqui__forte" pathLength="1" d="M116 30 H304 M130 30 V72 H290 V30"/><path class="croqui__fino" pathLength="1" d="M172 30 V72 M186 30 V72 M234 30 V72 M248 30 V72"/><path class="croqui__fino" pathLength="1" d="M210 72 v-13 M207.5 56.5 a2.5 2.5 0 1 0 5 0 a2.5 2.5 0 1 0 -5 0"/></svg>
+                  <dl class="ficha__dados">
+                    <div><dt>O terreno</dt><dd>O topo de um morro, aberto para todos os lados.</dd></div>
+                    <div><dt>O desafio</dt><dd>Ter a paisagem inteira sem a casa virar uma vitrine.</dd></div>
+                    <div><dt>A solução</dt><dd>Paredes de concreto nas laterais e vidro só para onde a vista interessa.</dd></div>
+                    <div><dt>Materiais</dt><dd>Concreto aparente e vidro do piso ao teto.</dd></div>
+                  </dl>
+                </div>
+              </details>
             </div>
           </article>
 
@@ -177,6 +218,18 @@
               <h3 class="projeto__nome">Casa Varanda</h3>
               <p class="projeto__tipo">Reforma</p>
               <p class="projeto__frase">A fachada ganhou varandas profundas, aberturas novas e uma luz quente para o fim do dia.</p>
+              <details class="ficha">
+                <summary>Ver a ficha</summary>
+                <div class="ficha__corpo">
+                  <svg class="croqui" viewBox="0 0 400 170" aria-hidden="true" focusable="false"><path class="croqui__terra" d="M0 132 H400 V170 H0 Z"/><path class="croqui__chao" pathLength="1" d="M0 132 H400"/><path class="croqui__forte" pathLength="1" d="M88 86 H312 M112 86 V132 M288 86 V132 M118 44 H282 M140 44 V86 M260 44 V86"/><path class="croqui__fino" pathLength="1" d="M96 86 V132 M304 86 V132 M170 44 V86 M230 44 V86 M160 86 V132 M240 86 V132"/><path class="croqui__fino" pathLength="1" d="M200 132 v-13 M197.5 116.5 a2.5 2.5 0 1 0 5 0 a2.5 2.5 0 1 0 -5 0"/></svg>
+                  <dl class="ficha__dados">
+                    <div><dt>O terreno</dt><dd>Plano, com uma casa antiga já construída.</dd></div>
+                    <div><dt>O desafio</dt><dd>Trazer luz e sombra para uma casa fechada e quente.</dd></div>
+                    <div><dt>A solução</dt><dd>Varandas profundas nos dois andares protegem os vidros novos do sol.</dd></div>
+                    <div><dt>Materiais</dt><dd>Estrutura existente, madeira e jardim de capim.</dd></div>
+                  </dl>
+                </div>
+              </details>
             </div>
           </article>
 
@@ -189,6 +242,18 @@
               <h3 class="projeto__nome">Casa Pátio</h3>
               <p class="projeto__tipo">Interiores</p>
               <p class="projeto__frase">Cozinha e jantar num só ambiente, com madeira, pedra clara e luz natural o dia todo.</p>
+              <details class="ficha">
+                <summary>Ver a ficha</summary>
+                <div class="ficha__corpo">
+                  <svg class="croqui" viewBox="0 0 400 170" aria-hidden="true" focusable="false"><path class="croqui__terra" d="M0 132 H400 V170 H0 Z"/><path class="croqui__chao" pathLength="1" d="M0 132 H400"/><path class="croqui__forte" pathLength="1" d="M78 78 H172 M88 78 V132 M164 78 V132 M228 78 H322 M236 78 V132 M312 78 V132"/><path class="croqui__fino" pathLength="1" d="M200 132 V98 M200 98 C176 98 172 66 200 62 C228 66 224 98 200 98 M152 78 V132 M248 78 V132"/><path class="croqui__fino" pathLength="1" d="M126 132 v-13 M123.5 116.5 a2.5 2.5 0 1 0 5 0 a2.5 2.5 0 1 0 -5 0"/></svg>
+                  <dl class="ficha__dados">
+                    <div><dt>O terreno</dt><dd>Plano, com vizinhos dos dois lados.</dd></div>
+                    <div><dt>O desafio</dt><dd>Ter janela e verde sem perder a privacidade.</dd></div>
+                    <div><dt>A solução</dt><dd>A casa se abre para dentro: cozinha e jantar olham para um pátio com árvore.</dd></div>
+                    <div><dt>Materiais</dt><dd>Madeira, pedra clara e concreto no teto.</dd></div>
+                  </dl>
+                </div>
+              </details>
             </div>
           </article>
 
@@ -201,6 +266,18 @@
               <h3 class="projeto__nome">Casa Ripa</h3>
               <p class="projeto__tipo">Residencial</p>
               <p class="projeto__frase">Uma casa compacta de madeira, erguida sobre uma base de concreto que vence o desnível do terreno.</p>
+              <details class="ficha">
+                <summary>Ver a ficha</summary>
+                <div class="ficha__corpo">
+                  <svg class="croqui" viewBox="0 0 400 170" aria-hidden="true" focusable="false"><path class="croqui__terra" d="M0 150 L400 50 V170 H0 Z"/><path class="croqui__chao" pathLength="1" d="M0 150 L400 50"/><path class="croqui__forte" pathLength="1" d="M122 42 H258 M130 42 V90 H250 V42 M150 112 V90 H240"/><path class="croqui__fino" pathLength="1" d="M196 42 V90 M206 42 V90 M216 42 V90 M226 42 V90 M236 42 V90 M142 52 H184 V82 H142 Z"/><path class="croqui__fino" pathLength="1" d="M100 125 v-13 M97.5 109.5 a2.5 2.5 0 1 0 5 0 a2.5 2.5 0 1 0 -5 0"/></svg>
+                  <dl class="ficha__dados">
+                    <div><dt>O terreno</dt><dd>Bem inclinado, com montanhas ao fundo.</dd></div>
+                    <div><dt>O desafio</dt><dd>Construir pequeno e mexer pouco na terra.</dd></div>
+                    <div><dt>A solução</dt><dd>Uma base de concreto vence o desnível e a casa de madeira pousa em cima.</dd></div>
+                    <div><dt>Materiais</dt><dd>Madeira em ripas, concreto e uma grande janela.</dd></div>
+                  </dl>
+                </div>
+              </details>
             </div>
           </article>
         </div>
@@ -232,6 +309,8 @@
                   <line x1="0" y1="0" x2="0" y2="14" />
                 </pattern>
               </defs>
+              <!-- a luz do sol dentro da sala: muda com a hora (talude-interacao.js) -->
+              <path class="corte__claridade" d="" />
               <!-- A: terreno -->
               <g class="corte__camada" data-camada="1">
                 <path class="corte__solo-hachura" d="M0 500 L360 500 C470 500 560 450 640 404 L1200 286 L1200 640 L0 640 Z" />
@@ -258,7 +337,7 @@
               </g>
               <!-- D: o sol, o caminho da luz e as cotas -->
               <g class="corte__camada" data-camada="4">
-                <circle class="corte__linha" pathLength="1" cx="190" cy="140" r="34" />
+                <circle class="corte__linha corte__sol" pathLength="1" cx="190" cy="140" r="34" />
                 <path class="corte__luz" pathLength="1" d="M222 152 L520 300 M214 168 L470 330" />
                 <path class="corte__linha corte__linha--fina" pathLength="1" d="M440 140 L1000 140 M440 132 L440 148 M1000 132 L1000 148" />
                 <path class="corte__linha corte__linha--fina" pathLength="1" d="M1040 180 L1040 340 M1032 180 L1048 180 M1032 340 L1048 340" />
@@ -270,6 +349,13 @@
                 <text x="160" y="84" data-camada="4">D</text>
               </g>
             </svg>
+            <!-- Só aparece com JavaScript: arrastar muda a hora, o sol e a luz -->
+            <div class="hora" hidden>
+              <label class="hora__rotulo" for="hora-do-dia">Arraste o sol</label>
+              <input class="hora__barra" id="hora-do-dia" type="range" min="7" max="17" step="0.25" value="8">
+              <output class="hora__valor" for="hora-do-dia">8h</output>
+              <p class="hora__frase" aria-live="polite"></p>
+            </div>
             <figcaption id="corte-legenda">Corte de uma casa numa encosta: a base de concreto acompanha o desnível, a sala fica em balanço para o vale e o beiral controla o sol.</figcaption>
           </figure>
         </div>
@@ -325,19 +411,19 @@
           <li class="servico" data-entrada>
             <span class="servico__numero">01</span>
             <h3>Residencial</h3>
-            <p>Casas novas, do primeiro estudo ao projeto para a obra, pensadas para o terreno e para a família.</p>
+            <p>Casas novas, do primeiro estudo ao projeto para a obra, pensadas para o terreno e para a família. <a class="servico__link" href="#contato" data-escolher="casa">Conversar sobre uma casa nova</a></p>
             <img class="servico__foto" src="../../img/exemplos/talude-projeto-ripa-640.webp" width="640" height="800" alt="" loading="lazy" decoding="async">
           </li>
           <li class="servico" data-entrada>
             <span class="servico__numero">02</span>
             <h3>Interiores</h3>
-            <p>Ambientes, marcenaria, iluminação e escolha de materiais, para a casa ficar inteira por dentro e por fora.</p>
+            <p>Ambientes, marcenaria, iluminação e escolha de materiais, para a casa ficar inteira por dentro e por fora. <a class="servico__link" href="#contato" data-escolher="interiores">Conversar sobre interiores</a></p>
             <img class="servico__foto" src="../../img/exemplos/talude-projeto-patio-640.webp" width="640" height="800" alt="" loading="lazy" decoding="async">
           </li>
           <li class="servico" data-entrada>
             <span class="servico__numero">03</span>
             <h3>Reforma</h3>
-            <p>Mudanças em casas e apartamentos que já existem: mais luz, melhor uso do espaço e acabamento novo.</p>
+            <p>Mudanças em casas e apartamentos que já existem: mais luz, melhor uso do espaço e acabamento novo. <a class="servico__link" href="#contato" data-escolher="reforma">Conversar sobre uma reforma</a></p>
             <img class="servico__foto" src="../../img/exemplos/talude-projeto-varanda-800.webp" width="800" height="450" alt="" loading="lazy" decoding="async">
           </li>
         </ul>
@@ -345,17 +431,75 @@
     </section>
     <!-- ===== FIM: O QUE FAZEMOS ===== -->
 
+    <!-- ===== SEÇÃO: PERGUNTAS ===== -->
+    <section class="secao perguntas" id="perguntas" aria-labelledby="titulo-perguntas">
+      <div class="moldura perguntas__grade">
+        <div>
+          <p class="rotulo" data-entrada><span class="rotulo__numero">06</span> Antes do projeto</p>
+          <h2 id="titulo-perguntas" data-entrada>Perguntas</h2>
+        </div>
+        <div class="perguntas__lista" data-entrada>
+          <details class="pergunta"><summary>Preciso já ter o terreno?<svg class="pergunta__sinal" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M1 8h14"/><path d="M8 1v14"/></svg></summary><p>Não. Podemos visitar os lotes com você antes da compra e mostrar o que cabe em cada um.</p></details>
+          <details class="pergunta"><summary>Vocês também constroem?<svg class="pergunta__sinal" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M1 8h14"/><path d="M8 1v14"/></svg></summary><p>Fazemos o projeto e acompanhamos a obra. Quem constrói é a construtora que você escolher, e nós tiramos as dúvidas dela.</p></details>
+          <details class="pergunta"><summary>Quanto tempo leva um projeto?<svg class="pergunta__sinal" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M1 8h14"/><path d="M8 1v14"/></svg></summary><p>Depende do tamanho e do terreno. Na primeira conversa, você recebe um prazo para cada etapa.</p></details>
+          <details class="pergunta"><summary>Atendem apartamento?<svg class="pergunta__sinal" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M1 8h14"/><path d="M8 1v14"/></svg></summary><p>Sim, em interiores e reforma. Começamos com uma visita para medir e entender a sua rotina.</p></details>
+        </div>
+      </div>
+    </section>
+    <!-- ===== FIM: PERGUNTAS ===== -->
+
     <!-- ===== SEÇÃO: CONTATO ===== -->
     <section class="secao contato" id="contato" aria-labelledby="titulo-contato">
       <img class="contato__fundo" src="../../img/exemplos/talude-projeto-varanda-1600.webp" srcset="../../img/exemplos/talude-projeto-varanda-800.webp 800w, ../../img/exemplos/talude-projeto-varanda-1600.webp 1600w" sizes="100vw" width="1600" height="900" alt="" loading="lazy" decoding="async">
       <span class="topo__cantos" aria-hidden="true"></span>
       <div class="moldura contato__quadro">
         <div>
-          <p class="rotulo" data-entrada><span class="rotulo__numero">06</span> Contato</p>
+          <p class="rotulo" data-entrada><span class="rotulo__numero">07</span> Contato</p>
           <h2 class="contato__titulo" id="titulo-contato" data-entrada>Vamos conversar sobre o seu terreno.</h2>
+          <p class="contato__frase" data-entrada>Conte onde fica o lote ou o imóvel e o que você imagina para a casa. A conversa começa pelo WhatsApp.</p>
         </div>
         <div class="contato__lado" data-entrada>
-          <p>Conte onde fica o lote ou o imóvel e o que você imagina para a casa. A conversa começa pelo WhatsApp.</p>
+          <!-- Painel: monta a mensagem e desenha o terreno (talude-interacao.js). Sem
+               JavaScript ele não aparece e fica só o botão. -->
+          <form class="montar" aria-labelledby="titulo-montar" hidden>
+            <h3 class="montar__titulo" id="titulo-montar">Conte em dois toques</h3>
+            <fieldset>
+              <legend>O que você imagina?</legend>
+              <div class="opcoes">
+                <label class="opcao"><input type="radio" name="ideia" value="casa" checked><span>Casa nova</span></label>
+                <label class="opcao"><input type="radio" name="ideia" value="interiores"><span>Interiores</span></label>
+                <label class="opcao"><input type="radio" name="ideia" value="reforma"><span>Reforma</span></label>
+              </div>
+            </fieldset>
+            <fieldset data-para="terreno">
+              <legend>Olhando da rua, o terreno</legend>
+              <div class="opcoes">
+                <label class="opcao"><input type="radio" name="terreno" value="plano"><span>É plano</span></label>
+                <label class="opcao"><input type="radio" name="terreno" value="sobe"><span>Sobe</span></label>
+                <label class="opcao"><input type="radio" name="terreno" value="desce"><span>Desce</span></label>
+                <label class="opcao"><input type="radio" name="terreno" value="nenhum"><span>Ainda não tenho</span></label>
+              </div>
+            </fieldset>
+            <fieldset data-para="imovel" hidden>
+              <legend>O imóvel é</legend>
+              <div class="opcoes">
+                <label class="opcao"><input type="radio" name="imovel" value="uma casa"><span>Casa</span></label>
+                <label class="opcao"><input type="radio" name="imovel" value="um apartamento"><span>Apartamento</span></label>
+              </div>
+            </fieldset>
+            <svg class="montar__terreno" viewBox="0 0 400 130" aria-hidden="true" focusable="false">
+              <path class="croqui__terra" data-parte="terra" d="M0 96 H400 V130 H0 Z"/>
+              <path class="croqui__chao" data-parte="chao" d="M0 96 H400"/>
+              <path class="croqui__forte" data-parte="casa" d="M150 60 H260 M160 60 V96 H250 V60"/>
+              <path class="croqui__fino" data-parte="apoio" d=""/>
+              <text x="8" y="22">Rua</text>
+              <path class="croqui__fino" d="M8 30 H40"/>
+            </svg>
+            <div class="montar__previa">
+              <p class="montar__rotulo">O escritório receberia assim</p>
+              <p class="montar__balao" aria-live="polite">Olá! Vi o site da Talude e quero conversar sobre uma casa nova.</p>
+            </div>
+          </form>
           <button type="button" class="botao" data-so-exemplo>Falar com o escritório</button>
           <p class="contato__nota">Página de exemplo: o botão não envia mensagem.</p>
         </div>
@@ -380,6 +524,7 @@
           <li><a href="#projetos">Projetos</a></li>
           <li><a href="#sobre">Sobre</a></li>
           <li><a href="#o-que-fazemos">O que fazemos</a></li>
+          <li><a href="#perguntas">Perguntas</a></li>
           <li><a href="#contato">Contato</a></li>
         </ul>
       </nav>
@@ -388,5 +533,26 @@
     <p class="rodape__gigante" aria-hidden="true"><svg viewBox="0 0 28 14" focusable="false"><path d="M0 13h9L19 1h9"/></svg>Talude</p>
   </footer>
   <!-- ===== FIM: RODAPÉ ===== -->
+
+  <!-- Janela da ficha do projeto: o talude-interacao.js preenche com a foto e a ficha -->
+  <dialog class="prancheta" aria-labelledby="prancheta-nome">
+    <div class="prancheta__foto"></div>
+    <div class="prancheta__lado">
+      <p class="prancheta__conta"></p>
+      <h2 class="prancheta__nome" id="prancheta-nome" tabindex="-1"></h2>
+      <p class="prancheta__tipo"></p>
+      <div class="prancheta__ficha"></div>
+      <div class="prancheta__setas">
+        <button type="button" data-passo="-1"><span aria-hidden="true">←</span> Anterior</button>
+        <button type="button" data-passo="1">Próximo <span aria-hidden="true">→</span></button>
+      </div>
+    </div>
+    <button type="button" class="prancheta__fechar" aria-label="Fechar a ficha"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M2 2l12 12M14 2L2 14"/></svg></button>
+  </dialog>
+
+  <!-- Botão do WhatsApp no canto: não abre nada, só mostra "Página de exemplo" (../aviso.js) -->
+  <button type="button" class="flutuante" data-escondido inert data-so-exemplo aria-label="Falar com o escritório pelo WhatsApp">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>
+  </button>
 </body>
 </html>

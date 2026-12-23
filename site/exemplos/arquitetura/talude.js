@@ -111,7 +111,7 @@
       var largo = window.innerWidth >= 1024;
       // No computador a seção é alta e o desenho fica preso: usa a altura
       // toda. No celular, desenha enquanto o desenho passa pela tela.
-      var p = largo ? progresso(secao, 0.2, 0.95) : progresso(secao.querySelector('svg'), 0.95, 0.35);
+      var p = largo ? progresso(secao, 0.2, 0.95) : progresso(secao.querySelector('svg'), 0.95, 0.5);
       p = Math.min(1, p * 1.15);
       for (var i = 0; i < n; i++) {
         var d = Math.min(1, Math.max(0, p * n - i));
@@ -137,16 +137,18 @@
     secao.appendChild(caixa);
     document.querySelectorAll('.servico').forEach(function (linha) {
       var foto = linha.querySelector('.servico__foto');
-      linha.addEventListener('mouseenter', function () {
+      function seguir(e) {
+        caixa.style.setProperty('--mx', (e.clientX + 24) + 'px');
+        caixa.style.setProperty('--my', (e.clientY - 160) + 'px');
+      }
+      linha.addEventListener('mouseenter', function (e) {
         if (window.innerWidth < 900) return; // em tela estreita a foto fica na linha
+        seguir(e); // já nasce ao lado do mouse, mesmo quando foi a página que rolou
         if (foto) img.src = foto.currentSrc || foto.src;
         caixa.classList.add('ligada');
       });
       linha.addEventListener('mouseleave', function () { caixa.classList.remove('ligada'); });
-      linha.addEventListener('mousemove', function (e) {
-        caixa.style.setProperty('--mx', (e.clientX + 24) + 'px');
-        caixa.style.setProperty('--my', (e.clientY - 160) + 'px');
-      });
+      linha.addEventListener('mousemove', seguir);
     });
   }
 

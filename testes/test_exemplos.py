@@ -236,7 +236,7 @@ class TestArquitetura(unittest.TestCase):
     def test_secoes(self):
         ids = [a.get("id") for t, a in self.p.tags if t == "section"]
         self.assertEqual(ids, ["inicio", "manifesto", "projetos", "corte", "sobre",
-                               "o-que-fazemos", "contato"])
+                               "o-que-fazemos", "perguntas", "contato"])
         nav = re.search(r"<nav\b.*?</nav>", self.html, re.S).group(0)
         for alvo, texto in (("#projetos", "Projetos"), ("#sobre", "Sobre"), ("#contato", "Contato")):
             self.assertRegex(nav, r'<a\b[^>]*href="%s"[^>]*>\s*%s\s*</a>' % (alvo, texto))
@@ -254,6 +254,19 @@ class TestArquitetura(unittest.TestCase):
         texto = pf.texto_limpo.lower()
         for proibido in ("m²", "m2", "r$", "prêmio", "premiado"):
             self.assertNotIn(proibido, texto)
+
+    def test_cada_projeto_tem_ficha(self):
+        fichas = re.findall(r'<details class="ficha".*?</details>', self.html, re.S)
+        self.assertEqual(len(fichas), 5)
+        for ficha in fichas:
+            self.assertIn("croqui", ficha)
+            for item in ("O terreno", "O desafio", "A solução", "Materiais"):
+                self.assertIn(item, ficha)
+
+    def test_whatsapp_so_na_faixa(self):
+        corpo = re.search(r"<main\b.*?</main>", self.html, re.S).group(0)
+        self.assertNotIn("wa.me", corpo)
+        self.assertRegex(self.html, r'<button\b[^>]*class="flutuante"[^>]*data-so-exemplo')
 
     def test_sobre_tres_passos(self):
         sec = re.search(r'<section\b[^>]*id="sobre".*?</section>', self.html, re.S).group(0)
