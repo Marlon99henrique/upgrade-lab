@@ -8,11 +8,21 @@
   /* Até onde vão as abas presas no alto. Usa a posição em que elas grudam, e não a do momento:
      quando o painel novo é bem mais curto, elas saem da tela por um instante. */
   function fimDasAbas(abas) {
+    // sem a transição, para ler onde as abas vão parar e não onde estão no meio do caminho
+    abas.style.transition = 'none';
     var fim = (parseFloat(getComputedStyle(abas).top) || 0) + abas.offsetHeight;
+    abas.style.transition = '';
     // ao subir, o cabeçalho recolhido volta e empurra as abas para baixo
     var cabecalho = document.getElementById('topo');
     if (cabecalho && document.documentElement.classList.contains('topo-escondido')) fim += cabecalho.offsetHeight;
     return fim;
+  }
+
+  // topo do painel sem contar o deslize de entrada (sv-entra)
+  function topoFinal(painel) {
+    var m = getComputedStyle(painel).transform;
+    var desliza = m && m !== 'none' ? parseFloat(m.replace(')', '').split(',')[5]) || 0 : 0;
+    return painel.getBoundingClientRect().top - desliza;
   }
 
   function iniciar() {
@@ -56,7 +66,7 @@
         mostrar(i, false);
         // se o visitante já desceu, volta para o começo da solução escolhida
         var fim = fimDasAbas(lista);
-        var topo = paineis[i].getBoundingClientRect().top;
+        var topo = topoFinal(paineis[i]);
         if (topo < fim) window.scrollBy({ top: topo - fim - 16, behavior: semMovimento ? 'auto' : 'smooth' });
       });
       aba.addEventListener('keydown', function (e) {
@@ -126,7 +136,7 @@
       }
       var abas = lista.hasAttribute('data-presa') ? lista : document.querySelector('#servicos .sv-abas');
       var fim = abas ? fimDasAbas(abas) : 0;
-      window.scrollBy({ top: painel.getBoundingClientRect().top - fim - 12, behavior: semMovimento ? 'auto' : 'smooth' });
+      window.scrollBy({ top: topoFinal(painel) - fim - 12, behavior: semMovimento ? 'auto' : 'smooth' });
     }
     function mostrar(indice, focar) {
       atual = indice;
@@ -147,7 +157,7 @@
       b.addEventListener('click', function () {
         mostrar(i, false);
         // data-presa: o menu acompanha a leitura; se o começo do item ficou para cima, volta até ele
-        if (lista.hasAttribute('data-presa') && paineis[i].getBoundingClientRect().top < fimDasAbas(lista)) irAoComeco(paineis[i]);
+        if (lista.hasAttribute('data-presa') && topoFinal(paineis[i]) < fimDasAbas(lista)) irAoComeco(paineis[i]);
       });
       b.addEventListener('keydown', function (e) {
         var alvo = e.key === 'ArrowRight' ? (i + 1) % botoes.length

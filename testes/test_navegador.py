@@ -168,7 +168,6 @@ class TestNavegador(unittest.TestCase):
         self.assertEqual(pag.erros, [])
         pc = self.abrir("", **PC)
         pc.wait_for_timeout(ESPERA)
-        self.assertEqual(pc.locator("#servicos .sv-proximo:visible").count(), 0)  # só em Como contratar
         for atual, painel in (("pg-site", "pg-atendimento"), ("pg-atendimento", "pg-automacao")):
             pc.locator(f"#{atual} .sv-proximo").click()
             pc.wait_for_timeout(1500)
@@ -284,22 +283,22 @@ class TestNavegador(unittest.TestCase):
         pag.click(".sv-zap__recomecar")
         self.assertEqual(pag.locator("#at-chatbot .sv-msg").count(), 1)
 
-    def test_ver_o_proximo_no_celular(self):
-        pag = self.abrir("", **CELULAR)
+    def test_ver_o_proximo(self):
         # um caminho só: os 3 sites, os 2 atendentes e as automações
         caminho = [("ex-prumo", "ex-talude"), ("ex-talude", "ex-ondalta"), ("ex-ondalta", "atendimento"),
                    ("at-chatbot", "at-agente"), ("at-agente", "automacao")]
-        pag.locator("#aba-sites").tap()
-        for atual, novo in caminho:
-            pag.locator(f"#{atual} .sv-proximo").tap()
-            pag.wait_for_timeout(1500)
-            self.assertFalse(pag.locator("#" + atual).is_visible())
-            # o começo do novo aparece logo abaixo das abas presas
-            folga = pag.evaluate("id => document.getElementById(id).getBoundingClientRect().top - document.querySelector('.sv-abas').getBoundingClientRect().bottom", novo)
-            self.assertTrue(0 <= folga <= 90, (novo, folga))
-        self.assertEqual(pag.erros, [])
+        for tela in (CELULAR, PC):
+            pag = self.abrir("", **tela)
+            pag.locator("#aba-sites").click()
+            for atual, novo in caminho:
+                pag.locator(f"#{atual} .sv-proximo").click()
+                pag.wait_for_timeout(1500)
+                self.assertFalse(pag.locator("#" + atual).is_visible())
+                # o começo do novo aparece logo abaixo das abas presas
+                folga = pag.evaluate("id => document.getElementById(id).getBoundingClientRect().top - document.querySelector('.sv-abas').getBoundingClientRect().bottom", novo)
+                self.assertTrue(0 <= folga <= 90, (novo, folga))
+            self.assertEqual(pag.erros, [])
         pag = self.abrir("", **PC)
-        self.assertFalse(pag.locator("#ex-prumo .sv-proximo").is_visible())
         # no computador o atendimento abre no Agente de IA
         pag.click("#aba-atendimento")
         self.assertTrue(pag.locator("#at-agente").is_visible())
