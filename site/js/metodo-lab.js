@@ -1,14 +1,16 @@
-/* Seção Método LAB: a régua entre as etapas se enche conforme a rolagem, e o número acende
+/* Seções Método LAB e Como contratar: a linha entre as etapas se enche conforme a rolagem, e o número acende
    quando a linha chega na etapa. O visual está no CSS da página (procure por "Método LAB").
    Sem JavaScript, com "reduzir movimento" ou se o movimento da página não ligar,
    a linha aparece cheia e as etapas acesas. */
 (function () {
   'use strict';
   function comecar() {
-    var lista = document.querySelector('.ml');
-    if (!lista || !('IntersectionObserver' in window)) return;
+    Array.prototype.forEach.call(document.querySelectorAll('.ml, .ct'), ligar);
+  }
+  function ligar(lista) {
+    if (!('IntersectionObserver' in window)) return;
     if (!document.documentElement.classList.contains('movimento-ligado')) return;
-    var etapas = Array.prototype.slice.call(lista.querySelectorAll('.ml__etapa'));
+    var etapas = Array.prototype.slice.call(lista.children);
     var pedido = 0;
 
     function medir() {

@@ -1369,7 +1369,7 @@ class TestPaginaInicial(unittest.TestCase):
         # ordem combinada em 2026-12-22: Projetos sobe para depois de Serviços
         ids = re.findall(r'<section\b[^>]*\bid="([\w-]+)"', self.html)
         self.assertEqual(ids, ["inicio", "por-que", "servicos", "projetos", "metodo",
-                               "assinatura", "sobre", "perguntas", "contato"])
+                               "contratar", "sobre", "perguntas", "contato"])
         self.assertIn('class="projeto-proximo"', self.html)
         # o formulário tem as pílulas dos serviços
         self.assertEqual(self.html.count('name="servico"'), 4)
@@ -1420,7 +1420,7 @@ class TestPaginaInicial(unittest.TestCase):
         for termo in ("Sites", "Atendimento 24h no WhatsApp", "Chatbot", "Agente de IA", "Automação",
                       "adesão + mensalidade", "orçamento por problema"):
             self.assertIn(termo, texto, termo)
-        for chave in ("servicos", "atendimento", "automacao", "valores", "contato"):
+        for chave in ("servicos", "atendimento", "automacao", "contato"):
             self.assertIn(f'data-wa="{chave}"', self.html, chave)
 
     def test_cores_atuais(self):
@@ -1490,17 +1490,19 @@ class TestPaginaInicial(unittest.TestCase):
                       "primeiro entendemos o problema, depois desenvolvemos a solução. Um upgrade de cada vez."):
             self.assertIn(frase, texto, frase)
 
-    def test_como_contratar_em_dois_cartoes(self):
-        sec = self.html.split("SEÇÃO: ASSINATURA", 1)[1].split("FIM: ASSINATURA", 1)[0]
-        self.assertEqual(sec.count('<article class="contratar__cartao'), 2)
-        self.assertIn("A mensalidade do site cobre", sec)
-        self.assertIn("A mensalidade do atendimento cobre", sec)
-        self.assertIn("Uso do WhatsApp e da IA até o volume combinado", sec)
-        self.assertNotIn('class="passos"', sec)
-        # o contrato de 12 meses vale para site e atendimento (decidido em 2026-12-22)
-        assinatura = sec.split("<article")[1]
-        for termo in ("Sites e atendimento 24h", "adesão + mensalidade", "12 meses", "mês a mês", "rescisão"):
-            self.assertIn(termo, assinatura if termo != "rescisão" else sec, termo)
+    def test_como_contratar_em_4_passos(self):
+        sec = self.html.split("SEÇÃO: CONTRATAR", 1)[1].split("FIM: CONTRATAR", 1)[0]
+        self.assertIn('id="contratar"', sec)
+        self.assertEqual(re.findall(r'<h3>(.*?)</h3><p class="ct__frase">', sec),
+                         ["Entre em contato", "Receba sua proposta", "Aprove e comece", "Acompanhe e receba"])
+        self.assertEqual(re.findall(r"<li><h3>(.*?)</h3>", sec),
+                         ["Atendimento direto", "Proposta transparente", "Acompanhamento", "Suporte contínuo"])
+        self.assertRegex(sec, r'data-wa="contato" href="https://wa\.me/5561981788041\?text=[^"]+"[^>]*>Quero começar meu projeto')
+        self.assertNotIn("#assinatura", self.html)
+        # o contrato de 12 meses (decidido em 2026-12-22) segue explicado nas Dúvidas
+        duvidas = self.html.split("SEÇÃO: PERGUNTAS", 1)[1]
+        for termo in ("adesão + mensalidade", "12 meses", "mês a mês", "rescisão"):
+            self.assertIn(termo, duvidas, termo)
 
     def test_metodo_lab_em_5_etapas(self):
         sec = self.html.split("SEÇÃO: METODO", 1)[1].split("FIM: METODO", 1)[0]

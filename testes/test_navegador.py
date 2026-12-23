@@ -104,28 +104,34 @@ class TestNavegador(unittest.TestCase):
             self.assertGreaterEqual(contraste(letra, fundo), 4.5, (letra, fundo))
 
     def test_metodo_lab_a_linha_enche_com_a_rolagem(self):
-        ler_p = "[...document.querySelectorAll('.ml__etapa')].map(e => +getComputedStyle(e).getPropertyValue('--p'))"
+        self.linha_enche(".ml", 5)
+
+    def test_como_contratar_a_linha_enche_com_a_rolagem(self):
+        self.linha_enche(".ct", 4)
+
+    def linha_enche(self, lista, total):
+        ler_p = f"[...document.querySelector('{lista}').children].map(e => +getComputedStyle(e).getPropertyValue('--p'))"
         for opcoes in (PC, CELULAR):
             pag = self.abrir("", **opcoes)
             pag.wait_for_timeout(ESPERA)
-            self.assertEqual(pag.evaluate(ler_p), [0] * 5)
-            topo = pag.evaluate("document.querySelector('.ml').getBoundingClientRect().top + scrollY")
+            self.assertEqual(pag.evaluate(ler_p), [0] * total)
+            topo = pag.evaluate(f"document.querySelector('{lista}').getBoundingClientRect().top + scrollY")
             alto = pag.evaluate("innerHeight")
             self.rolar(pag, topo - alto * 0.6)
             pag.wait_for_function(ler_p + ".some(p => p > 0)")
             meio = pag.evaluate(ler_p)
             self.assertEqual(meio, sorted(meio, reverse=True))  # na ordem das etapas
-            self.assertLess(meio[4], 1)
-            self.assertEqual(pag.locator(".ml--acesa").count(), sum(p > 0 for p in meio))
-            fim = pag.evaluate("document.querySelector('.ml').getBoundingClientRect().bottom + scrollY")
+            self.assertLess(meio[-1], 1)
+            self.assertEqual(pag.locator(lista + " .ml--acesa").count(), sum(p > 0 for p in meio))
+            fim = pag.evaluate(f"document.querySelector('{lista}').getBoundingClientRect().bottom + scrollY")
             self.rolar(pag, fim - alto * 0.4)
             pag.wait_for_function(ler_p + ".every(p => p === 1)")
             self.assertEqual(pag.evaluate("document.documentElement.scrollWidth <= innerWidth"), True)
             self.assertEqual(pag.erros, [])
         # com "reduzir movimento", tudo cheio e aceso desde o começo
         pag = self.abrir("", **dict(PC, reduced_motion="reduce"))
-        self.assertEqual(pag.locator(".ml--viva").count(), 0)
-        self.assertEqual(pag.evaluate(ler_p), [1] * 5)
+        self.assertEqual(pag.locator(lista + ".ml--viva").count(), 0)
+        self.assertEqual(pag.evaluate(ler_p), [1] * total)
 
     def test_ainda_nao_sei_desmarca_os_outros(self):
         pag = self.abrir("", **dict(PC, reduced_motion="reduce"))
@@ -332,7 +338,7 @@ class TestNavegador(unittest.TestCase):
 
     def test_menu_mostra_a_parte_atual(self):
         esperado = {"inicio": "Início", "por-que": "Início", "servicos": "Serviços", "projetos": "Projetos",
-                    "metodo": "Como funciona", "assinatura": "Como funciona",
+                    "metodo": "Como funciona", "contratar": "Como funciona",
                     "sobre": None, "perguntas": None, "contato": "Contato"}
         for rotulo, opcoes in (("pc", PC), ("celular", CELULAR)):
             pag = self.abrir("", **opcoes)
