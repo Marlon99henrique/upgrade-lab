@@ -276,12 +276,14 @@
 .sv-barra i { width: 7px; height: 7px; border-radius: 50%; background: #3A4048; }
 #servicos .sv-barra b { text-decoration: none; margin-left: 8px; font-size: 0.6875rem; font-weight: 500; color: var(--cor-cinza); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
-/* "Ver o próximo": só em tela estreita, onde os cartões de escolha já ficaram lá em cima */
-.sv-proximo { display: none; }
+/* "Ver o próximo": em Serviços só em tela estreita, onde os cartões de escolha já ficaram lá em cima; em Como contratar, sempre */
+.sv-proximo:not([hidden]) { display: flex; align-items: center; justify-content: center; gap: 10px; width: fit-content; min-height: 48px; margin-top: 14px; padding: 10px 22px; white-space: nowrap; border: 1px solid rgba(229, 169, 60, 0.55); border-radius: 999px; background: transparent; color: var(--cor-off-white); font: inherit; font-weight: 600; cursor: pointer; }
+.sv-proximo[hidden] { display: none; }
+.sv-proximo:active { background: rgba(229, 169, 60, 0.12); }
+.sv-proximo:focus-visible { outline: 2px solid var(--cor-azul); outline-offset: 2px; }
+@media (hover: hover) { .sv-proximo:hover { border-color: var(--cor-azul); background: rgba(229, 169, 60, 0.12); } }
+@media (min-width: 900px) { #servicos .sv-proximo { display: none; } }
 @media (max-width: 899px) {
-  .sv-proximo:not([hidden]) { display: flex; align-items: center; justify-content: center; gap: 10px; width: fit-content; min-height: 48px; margin-top: 14px; padding: 10px 22px; white-space: nowrap; border: 1px solid rgba(229, 169, 60, 0.55); border-radius: 999px; background: transparent; color: var(--cor-off-white); font: inherit; font-weight: 600; cursor: pointer; }
-  .sv-proximo:active { background: rgba(229, 169, 60, 0.12); }
-  .sv-proximo:focus-visible { outline: 2px solid var(--cor-azul); outline-offset: 2px; }
   .sv-atende .sv-proximo { margin-top: 24px; }
 }
 
@@ -583,6 +585,7 @@ p.sv-msg { color: #E9EDEF; } /* mais forte que .secao--escura p, que deixava a l
 .pg__doze { display: grid; grid-template-columns: repeat(6, var(--q)); }
 /* o que está incluído e o que é bom saber */
 .pg__baixo { display: grid; gap: 28px; margin-top: 30px; padding-top: 26px; border-top: 1px solid var(--cor-borda); }
+.pg__painel .sv-proximo { margin: 28px auto 0; }
 .pg__baixo h4 { margin: 0 0 14px; color: var(--cor-azul); font-family: inherit; font-size: 1rem; font-weight: 600; }
 .pg__baixo dl { display: grid; gap: 16px; margin: 0; }
 .pg__baixo dt { color: var(--cor-off-white); font-weight: 600; }
@@ -595,7 +598,6 @@ p.sv-msg { color: #E9EDEF; } /* mais forte que .secao--escura p, que deixava a l
   .pg__escolha svg { width: 22px; height: 22px; }
   .pg__escolha b { font-size: 0.875rem; }
   .pg__escolha small, .pg__escolha b span { display: none; }
-  .pg__painel .sv-proximo { margin: 28px auto 0; }
 }
 @media (max-width: 899px) {
   /* em tela estreita, o quadrado fica ao lado do texto */
@@ -612,6 +614,7 @@ p.sv-msg { color: #E9EDEF; } /* mais forte que .secao--escura p, que deixava a l
   .pg__linha:not(.pg__linha--quatro) li:last-child { width: 200px; } .pg__linha:not(.pg__linha--quatro) li:first-child { width: 150px; }
   .pg__linha { --q: 48px; }
   .pg__doze { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+  .pg__painel .sv-proximo { margin-top: 36px; }
   .pg__baixo { grid-template-columns: 1fr 1.25fr; gap: 56px; margin-top: 36px; padding-top: 32px; }
 }
 @media (min-width: 900px) and (max-width: 1099px) { .pg__linha { --q: 36px; column-gap: 22px; } }

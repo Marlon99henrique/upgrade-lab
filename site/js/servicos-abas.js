@@ -118,6 +118,12 @@
       painel.classList.add('sv-tocar');
     }
     function irAoComeco(painel) {
+      if (lista.hasAttribute('data-presa') && getComputedStyle(lista).position !== 'sticky') {
+        // tela larga: o menu não fica preso, então sobe até ele, logo abaixo do cabeçalho
+        var cabecalho = document.getElementById('topo');
+        window.scrollBy({ top: lista.getBoundingClientRect().top - (cabecalho ? cabecalho.offsetHeight : 0) - 24, behavior: semMovimento ? 'auto' : 'smooth' });
+        return;
+      }
       var abas = lista.hasAttribute('data-presa') ? lista : document.querySelector('#servicos .sv-abas');
       var fim = abas ? fimDasAbas(abas) : 0;
       window.scrollBy({ top: painel.getBoundingClientRect().top - fim - 12, behavior: semMovimento ? 'auto' : 'smooth' });
@@ -158,7 +164,7 @@
       b.tabIndex = i === atual ? 0 : -1;
     });
 
-    // "Ver o próximo" (tela estreita): troca e sobe até o começo do item que entrou
+    // "Ver o próximo": troca e sobe até o começo do item que entrou
     paineis.forEach(function (p, i) {
       var botao = p.querySelector('.sv-proximo');
       if (!botao) return;

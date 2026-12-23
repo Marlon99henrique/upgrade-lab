@@ -167,7 +167,17 @@ class TestNavegador(unittest.TestCase):
             self.rolar(pag, pag.evaluate("scrollY") + 400)
         self.assertEqual(pag.erros, [])
         pc = self.abrir("", **PC)
-        self.assertEqual(pc.locator(".pg .sv-proximo:visible").count(), 0)
+        pc.wait_for_timeout(ESPERA)
+        self.assertEqual(pc.locator("#servicos .sv-proximo:visible").count(), 0)  # só em Como contratar
+        for atual, painel in (("pg-site", "pg-atendimento"), ("pg-atendimento", "pg-automacao")):
+            pc.locator(f"#{atual} .sv-proximo").click()
+            pc.wait_for_timeout(1500)
+            self.assertTrue(pc.locator("#" + painel).is_visible())
+            folga = pc.evaluate("""document.querySelector('.pg__escolha').getBoundingClientRect().top
+                - document.getElementById('topo').getBoundingClientRect().bottom""")
+            self.assertTrue(0 <= folga <= 120, folga)  # o menu e o começo da parte aparecem juntos
+        self.assertEqual(pc.locator(".pg .sv-proximo:visible").count(), 0)  # a última não tem
+        self.assertEqual(pc.erros, [])
 
     def test_ainda_nao_sei_desmarca_os_outros(self):
         pag = self.abrir("", **dict(PC, reduced_motion="reduce"))
