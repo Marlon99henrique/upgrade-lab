@@ -309,27 +309,9 @@
 .movimento-ligado .ms--auto-viva .auto__etapa.auto--acesa::before { background-position: 0 0; transition: background-position 0.45s ease-in-out; }
 .movimento-ligado .ms--auto-viva .auto__registro li.auto--acesa { opacity: 1; transform: none; transition-delay: 0.4s; }
 
-/* No telefone, só o caminho: as quatro etapas em lista, na frente da Talude */
+/* No telefone ficam só o site e o atendimento: a automação aparece em Serviços */
 @media (max-width: 599px) {
-  .tela--navegador { left: 0; right: auto; top: auto; bottom: 0; width: 60%; }
-  .tela--navegador .tela__barra { height: 22px; padding: 0 9px; gap: 4px; }
-  .tela--navegador .tela__barra i, .auto__chamada, .ms .auto__registro, .ms--auto .ms__camada { display: none; }
-  .auto__titulo { margin: 0; }
-  .auto__ativa { gap: 6px; }
-  .auto__ativa::before { width: 5px; height: 5px; box-shadow: 0 0 0 3px rgba(229, 169, 60, 0.18); }
-  .tela--navegador .tela__tela { aspect-ratio: auto; }
-  .auto { height: auto; padding: 9px 10px 11px; }
-  .ms .auto__etapas { grid-template-columns: 1fr; gap: 7px; margin: 0; }
-  .auto__etapa { flex-direction: row; gap: 7px; text-align: left; }
-  .auto__etapa i { width: 20px; height: 20px; margin: 0; border-radius: 6px; }
-  .auto__etapa svg { width: 12px; height: 12px; }
-  .auto__etapa b { font-size: 11px; }
-  .auto__etapa small { margin-left: auto; font-size: 10px; }
-  .auto__etapa + .auto__etapa::before { top: -7px; right: auto; left: 10px; width: 1px; height: 7px; }
-  .movimento-ligado .ms--auto-viva .auto__etapa + .auto__etapa::before {
-    background: linear-gradient(180deg, #E5A93C 50%, #3A3F46 50%) 0 100% / 100% 200%;
-  }
-  .movimento-ligado .ms--auto-viva .auto__etapa.auto--acesa::before { background-position: 0 0; }
+  .tela--navegador { display: none; }
 }
 
 /* ---------- Prumo Fisioterapia e Pilates (celular) ---------- */

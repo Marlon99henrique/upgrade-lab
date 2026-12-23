@@ -238,7 +238,7 @@ class TestNavegador(unittest.TestCase):
         acesas = "document.querySelectorAll('.auto__etapa.auto--acesa').length"
         cor = "getComputedStyle(document.querySelector('.auto__etapa:last-child i')).color"
         ambar = "rgb(229, 169, 60)"
-        for opcoes in (PC, CELULAR):
+        for opcoes in (PC, dict(CELULAR, viewport={"width": 768, "height": 1024})):
             pag = self.abrir("", **opcoes)
             # nada acende antes do "Pronto, marcado"; depois, as quatro
             pag.wait_for_function("document.querySelectorAll('.zap__msg--vista').length === 3", timeout=20000)
@@ -247,6 +247,11 @@ class TestNavegador(unittest.TestCase):
             pag.wait_for_timeout(1000)
             self.assertEqual(pag.evaluate(cor), ambar)
             self.assertEqual(pag.erros, [])
+        # no telefone a automação não aparece, e a conversa segue sem ela
+        pag = self.abrir("", **CELULAR)
+        self.assertFalse(pag.locator(".tela--navegador").is_visible())
+        pag.wait_for_function("document.querySelectorAll('.zap__msg--vista').length === 4", timeout=20000)
+        self.assertEqual(pag.erros, [])
         # com "reduzir movimento", tudo aceso desde o começo
         pag = self.abrir("", **dict(PC, reduced_motion="reduce"))
         pag.wait_for_timeout(500)

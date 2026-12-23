@@ -42,6 +42,7 @@
 
     // A automação da Clínica Prumo: cada etapa acende junto com a sua linha da lista.
     var auto = caixa.querySelector('.ms--auto');
+    if (auto && !auto.getClientRects().length) auto = null; // no telefone ela não aparece
     var etapas = auto ? Array.prototype.slice.call(auto.querySelectorAll('.auto__etapa')) : [];
     var registros = auto ? Array.prototype.slice.call(auto.querySelectorAll('.auto__registro li')) : [];
 
@@ -94,7 +95,7 @@
         }
         linha.call(mostrar(m), null, t);
       });
-      t += T.antesDaAutomacao;
+      if (etapas.length) t += T.antesDaAutomacao;
       etapas.forEach(function (etapa, n) {
         if (n) t += T.entreEtapas;
         linha.call(acender(n), null, t);

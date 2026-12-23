@@ -332,9 +332,7 @@ DISPLAY_NONE_PERMITIDO = {
     ".sem-js .formulario": "sem JS o formulário sai e fica o link direto do WhatsApp",
     ".telas__linha-extra": "linha extra das telas, só em tela larga",
     ".tela--navegador .tela__barra i": "topo: bolinhas da janela (enfeite) saem no celular",
-    ".auto__chamada": "topo: no celular a automação mostra só as quatro etapas",
-    ".ms .auto__registro": "topo: a lista de horários repete as etapas; fica só em tela larga",
-    ".ms--auto .ms__camada": "topo: camadas da montagem (enfeite), desenhadas só para tela larga",
+    ".tela--navegador": "topo: no telefone ficam só o site e o celular; a automação está em Serviços",
     # Páginas de exemplo: o menu em linha e o menu <details> se revezam por largura.
     ".marca__ramo": "exemplos: subtítulo da marca some em tela estreita",
     ".cabecalho__nav": "exemplos: menu em linha some no celular (o <details> .menu assume)",
