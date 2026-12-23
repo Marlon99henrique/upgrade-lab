@@ -276,6 +276,15 @@
 .sv-barra i { width: 7px; height: 7px; border-radius: 50%; background: #3A4048; }
 #servicos .sv-barra b { text-decoration: none; margin-left: 8px; font-size: 0.6875rem; font-weight: 500; color: var(--cor-cinza); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
+/* "Ver o próximo": só em tela estreita, onde os cartões de escolha já ficaram lá em cima */
+.sv-proximo { display: none; }
+@media (max-width: 899px) {
+  .sv-proximo:not([hidden]) { display: flex; align-items: center; justify-content: center; gap: 10px; width: fit-content; min-height: 48px; margin-top: 14px; padding: 10px 24px; border: 1px solid rgba(229, 169, 60, 0.55); border-radius: 999px; background: transparent; color: var(--cor-off-white); font: inherit; font-weight: 600; cursor: pointer; }
+  .sv-proximo:active { background: rgba(229, 169, 60, 0.12); }
+  .sv-proximo:focus-visible { outline: 2px solid var(--cor-azul); outline-offset: 2px; }
+  .sv-atende .sv-proximo { margin-top: 24px; }
+}
+
 /* atendimento: um atendente por vez, com o celular grande como peça principal */
 .sv-escolha--dois { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .sv-mini { flex: none; display: flex; flex-direction: column; justify-content: center; gap: 6px; width: 34%; aspect-ratio: 16 / 10; padding: 10px 12px; border-radius: 8px; background: #0B141A; }
@@ -829,6 +838,7 @@ p.sv-msg { color: #E9EDEF; } /* mais forte que .secao--escura p, que deixava a l
                   <div><dt>Como ajuda</dt><dd>Tudo em uma página: os serviços, como funciona, os horários e um botão que abre o WhatsApp para agendar.</dd></div>
                 </dl>
                 <a class="botao sv-banner__visitar" href="exemplos/servicos/">Visitar o site <svg class="botao__seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+                <button type="button" class="sv-proximo" hidden>Ver o próximo: Talude <svg class="botao__seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></button>
               </div>
             </article>
             <article class="sv-banner" id="ex-talude" role="tabpanel" aria-labelledby="esc-talude">
@@ -845,6 +855,7 @@ p.sv-msg { color: #E9EDEF; } /* mais forte que .secao--escura p, que deixava a l
                   <div><dt>Como ajuda</dt><dd>Várias seções com quem somos, os trabalhos em galeria e o jeito de trabalhar. O cliente chega à conversa já confiando.</dd></div>
                 </dl>
                 <a class="botao sv-banner__visitar" href="exemplos/arquitetura/">Visitar o site <svg class="botao__seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+                <button type="button" class="sv-proximo" hidden>Ver o próximo: Ondalta <svg class="botao__seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></button>
               </div>
             </article>
             <article class="sv-banner" id="ex-ondalta" role="tabpanel" aria-labelledby="esc-ondalta">
@@ -861,6 +872,7 @@ p.sv-msg { color: #E9EDEF; } /* mais forte que .secao--escura p, que deixava a l
                   <div><dt>Como ajuda</dt><dd>Os produtos por categoria, cada um com a sua página. O pedido chega no WhatsApp já com o nome do produto.</dd></div>
                 </dl>
                 <a class="botao sv-banner__visitar" href="exemplos/catalogo/">Visitar o site <svg class="botao__seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+                <button type="button" class="sv-proximo" hidden>Voltar ao primeiro: Prumo <svg class="botao__seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></button>
               </div>
             </article>
           </div>
@@ -909,6 +921,7 @@ p.sv-msg { color: #E9EDEF; } /* mais forte que .secao--escura p, que deixava a l
                 <ol class="sv-bastidor"><li><b>O cliente chama no WhatsApp</b><span>O chatbot manda o menu na mesma hora.</span></li><li><b>Ele responde com um número</b><span>Por exemplo, 3 para agendar.</span></li><li><b>A resposta certa já está pronta</b><span>Escrita antes, com as informações do seu negócio.</span></li><li><b>Uma pessoa assume, se precisar</b><span>O chatbot para e a sua equipe continua a conversa.</span></li></ol>
                 <p class="sv-atende__indicado"><b>Indicado para</b> negócios em que as perguntas se repetem e as respostas são sempre as mesmas: horário, endereço, preço, cardápio, formas de pagamento.</p>
                 <ul class="sv-lista"><li><svg class="sv-visto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg><span>Responde as perguntas que se repetem todo dia</span></li><li><svg class="sv-visto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg><span>Envia cardápio, catálogo, tabela de preços ou localização</span></li><li><svg class="sv-visto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg><span>Anota o nome do cliente e o que ele precisa</span></li></ul>
+                <button type="button" class="sv-proximo" hidden>Ver também: Agente de IA <svg class="botao__seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></button>
               </div>
             </article>
             <article class="sv-atende sv-atende--ia" id="at-agente" role="tabpanel" aria-labelledby="esc-agente">
@@ -932,6 +945,7 @@ p.sv-msg { color: #E9EDEF; } /* mais forte que .secao--escura p, que deixava a l
                 <ol class="sv-bastidor"><li><b>Entendeu o pedido</b><span>Dor nas costas, e só pode no sábado.</span></li><li><b>Consultou a clínica e a agenda</b><span>Avaliação de fisioterapia, às 9h ou às 11h.</span></li><li><b>Marcou o horário</b><span>Sábado, às 9h.</span></li><li><b>Programou o lembrete</b><span>Para sexta, um dia antes.</span></li></ol>
                 <p class="sv-atende__indicado"><b>Indicado para</b> negócios em que cada cliente pergunta de um jeito, com muitas dúvidas diferentes ou conversas mais longas antes de fechar.</p>
                 <ul class="sv-lista"><li><svg class="sv-visto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg><span>Tira dúvidas sobre produtos e serviços e indica o mais adequado</span></li><li><svg class="sv-visto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg><span>Marca, remarca e confirma horários</span></li><li><svg class="sv-visto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg><span>Passa para a sua equipe um resumo de cada conversa</span></li></ul>
+                <button type="button" class="sv-proximo" hidden>Ver também: Chatbot <svg class="botao__seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></button>
               </div>
             </article>
           </div>

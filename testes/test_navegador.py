@@ -223,6 +223,22 @@ class TestNavegador(unittest.TestCase):
         pag.click(".sv-zap__recomecar")
         self.assertEqual(pag.locator("#at-chatbot .sv-msg").count(), 1)
 
+    def test_ver_o_proximo_no_celular(self):
+        pag = self.abrir("", **CELULAR)
+        for aba, ordem in (("sites", ["ex-prumo", "ex-talude", "ex-ondalta", "ex-prumo"]),
+                           ("atendimento", ["at-agente", "at-chatbot", "at-agente"])):
+            pag.locator("#aba-" + aba).tap()
+            for atual, novo in zip(ordem, ordem[1:]):
+                pag.locator(f"#{atual} .sv-proximo").tap()
+                pag.wait_for_timeout(1300)
+                self.assertFalse(pag.locator("#" + atual).is_visible())
+                # o começo do novo aparece logo abaixo das abas presas
+                folga = pag.evaluate("id => document.getElementById(id).getBoundingClientRect().top - document.querySelector('.sv-abas').getBoundingClientRect().bottom", novo)
+                self.assertTrue(0 <= folga <= 90, (novo, folga))
+        self.assertEqual(pag.erros, [])
+        pag = self.abrir("", **PC)
+        self.assertFalse(pag.locator("#ex-prumo .sv-proximo").is_visible())
+
     def test_tela_do_topo_nao_muda_no_toque(self):
         pag = self.abrir("", **CELULAR)
         pag.wait_for_timeout(ESPERA)

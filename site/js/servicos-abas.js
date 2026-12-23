@@ -136,6 +136,25 @@
     });
     paineis.forEach(function (p, i) { p.hidden = i !== atual; });
 
+    // "Ver o próximo" (tela estreita): troca e sobe até o começo do item que entrou
+    paineis.forEach(function (p, i) {
+      var botao = p.querySelector('.sv-proximo');
+      if (!botao) return;
+      botao.hidden = false;
+      botao.addEventListener('click', function () {
+        var novo = (i + 1) % paineis.length;
+        mostrar(novo, false);
+        paineis[novo].tabIndex = -1;
+        paineis[novo].focus({ preventScroll: true });
+        var abas = document.querySelector('#servicos .sv-abas');
+        var fim = abas ? abas.getBoundingClientRect().bottom : 0;
+        // ao subir, o cabeçalho recolhido volta e empurra as abas para baixo
+        var cabecalho = document.getElementById('topo');
+        if (cabecalho && document.documentElement.classList.contains('topo-escondido')) fim += cabecalho.offsetHeight;
+        window.scrollBy({ top: paineis[novo].getBoundingClientRect().top - fim - 12, behavior: semMovimento ? 'auto' : 'smooth' });
+      });
+    });
+
     if ('IntersectionObserver' in window) {
       new IntersectionObserver(function (entradas) {
         if (entradas[0].isIntersecting) tocar(paineis[atual]);
