@@ -15,6 +15,11 @@
 
     // a conversa já começa com "Horários" respondido; o visitante segue pelas outras opções
     botoes[0].disabled = true;
+    // em tela pequena, ao abrir o Chatbot a última resposta já aparece inteira
+    var escolher = document.getElementById('esc-chatbot');
+    if (escolher) escolher.addEventListener('click', function () {
+      requestAnimationFrame(function () { conversa.scrollTop = conversa.scrollHeight; });
+    });
 
     function balao(texto, quem) {
       var p = document.createElement('p');
@@ -61,7 +66,7 @@
 
 
   /* Agente de IA: a conversa acontece "ao vivo". O cliente manda a mensagem, o agente aparece
-     digitando e responde. Toca uma vez e a conversa fica completa na tela; só recomeça
+     digitando e responde, e as etapas de "O que ele fez" acendem ao lado, na hora certa. Toca uma vez e a conversa fica completa na tela; só recomeça
      quando o visitante sai da aba Atendimento e volta.
      Com "reduzir movimento" ou sem JavaScript, a conversa fica inteira e parada. */
   function conversaAoVivo() {
@@ -73,6 +78,33 @@
     var msgs = Array.prototype.slice.call(conversa.querySelectorAll('.sv-msg'));
     if (!msgs.length) return;
     var statusOriginal = status ? status.textContent : '';
+
+    /* As etapas ao lado do celular. Em tela larga acendem junto com a conversa. Em tela estreita
+       elas ficam embaixo do celular: acendem em sequência quando o visitante chega nelas. */
+    var bloco = ia.closest('.sv-atende');
+    var lista = bloco && bloco.querySelector('.sv-bastidor');
+    var etapas = lista ? Array.prototype.slice.call(lista.children) : [];
+    var embaixo = window.matchMedia('(max-width: 899px)');
+    var listaNaTela = false, sequencia = [];
+    if (lista) lista.classList.add('sv-bastidor--viva');
+
+    function acender(n) { if (etapas[n]) etapas[n].classList.add('sv-acesa'); }
+    function apagarEtapas() {
+      sequencia.forEach(clearTimeout);
+      sequencia = [];
+      etapas.forEach(function (e) { e.classList.remove('sv-acesa'); });
+    }
+    function acenderEmSequencia() {
+      if (!embaixo.matches || !listaNaTela || sequencia.length) return;
+      sequencia = etapas.map(function (e, n) { return setTimeout(function () { acender(n); }, 200 + n * 600); });
+    }
+    if (lista) {
+      new IntersectionObserver(function (entradas) {
+        listaNaTela = entradas[0].isIntersecting;
+        acenderEmSequencia();
+      }, { threshold: 0.5 }).observe(lista);
+    }
+
     var rodando = false, jaTocou = false, podeRepetir = false, timer = null;
 
     function esconderTudo() {
@@ -91,6 +123,7 @@
     function passo(i) {
       if (i >= msgs.length) {
         rodando = false;
+        if (!embaixo.matches) etapas.forEach(function (e, n) { acender(n); });
         return;
       }
       var m = msgs[i];
@@ -101,10 +134,12 @@
           conversa.appendChild(digitando);
           conversa.scrollTop = conversa.scrollHeight;
           if (status) status.textContent = 'digitando…';
+          if (!embaixo.matches) acender(i - 1); // entendeu o pedido / marcou o horário
           timer = setTimeout(function () {
             digitando.remove();
             if (status) status.textContent = statusOriginal;
             mostrar(m);
+            if (!embaixo.matches) acender(i); // consultou a agenda / programou o lembrete
             passo(i + 1);
           }, 1600 + Math.min(m.textContent.length * 12, 1600));
         }, 500);
@@ -116,6 +151,8 @@
       jaTocou = true;
       podeRepetir = false;
       esconderTudo();
+      apagarEtapas();
+      acenderEmSequencia();
       passo(0);
     }
     new IntersectionObserver(function (entradas) {

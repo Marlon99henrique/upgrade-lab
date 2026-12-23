@@ -305,6 +305,14 @@
 .sv-bastidor li:not(:last-child)::after { content: ""; position: absolute; left: 8px; top: 23px; bottom: 0; width: 1px; background: rgba(229, 169, 60, 0.45); }
 .sv-bastidor b { display: block; color: var(--cor-off-white); font-weight: 600; }
 .sv-bastidor span { display: block; margin-top: 1px; color: var(--cor-cinza); font-size: 0.9375rem; }
+/* com movimento (js/sv-demo.js): a etapa espera apagada; o ponto acende e o âmbar desce até ela */
+.sv-bastidor--viva li::before { background: #3A4048; box-shadow: 0 0 0 4px transparent; transition: background-color 0.35s ease-out, box-shadow 0.35s ease-out; }
+.sv-bastidor--viva li:not(:last-child)::after { background: linear-gradient(#E5A93C 50%, #3A4048 50%) 0 100% / 100% 200%; opacity: 0.6; transition: background-position 0.5s ease-in-out 0.25s; }
+.sv-bastidor--viva b, .sv-bastidor--viva span { color: #858D97; transition: color 0.35s ease-out; }
+.sv-bastidor--viva li.sv-acesa::before { background: var(--cor-azul); box-shadow: 0 0 0 4px rgba(229, 169, 60, 0.16); }
+.sv-bastidor--viva li.sv-acesa::after { background-position: 0 0; }
+.sv-bastidor--viva .sv-acesa b { color: var(--cor-off-white); }
+.sv-bastidor--viva .sv-acesa span { color: var(--cor-cinza); }
 #servicos .sv-atende__indicado { margin: 0 0 18px; padding-top: 20px; border-top: 1px solid var(--cor-borda); color: var(--cor-cinza); font-size: 0.9375rem; line-height: 1.5; }
 .sv-atende__indicado b { color: var(--cor-off-white); }
 .sv-atende .sv-lista { grid-template-columns: 1fr; }
@@ -312,7 +320,8 @@
 @media (max-width: 639px) {
   .sv-escolha--dois button { padding: 8px 8px 12px; }
   .sv-mini { width: 100%; }
-  .sv-atende .sv-zap { height: 670px; }
+  /* o celular inteiro cabe na tela, abaixo das abas presas; a conversa rola por dentro */
+  .sv-atende .sv-zap { height: clamp(480px, 100svh - 160px, 670px); }
 }
 @media (min-width: 640px) and (max-width: 899px) { .sv-escolha--dois button { flex-direction: row; align-items: center; gap: 12px; padding: 10px; } }
 .sv-dica { margin: var(--espaco-5) 0 0; padding: 16px 20px; border-left: 3px solid var(--cor-azul); border-radius: 0 12px 12px 0; background: rgba(229, 169, 60, 0.06); color: var(--cor-cinza); }
@@ -887,7 +896,7 @@ p.sv-msg { color: #E9EDEF; } /* mais forte que .secao--escura p, que deixava a l
                   <p class="sv-msg sv-msg--cli" data-inicial>1 Horários</p>
                   <p class="sv-msg sv-msg--bot" data-inicial>Atendemos de segunda a sexta, das 7h às 20h, e sábado, das 8h às 13h.</p>
                 </div>
-                <p class="sv-zap__dica"><span aria-hidden="true"></span>Toque numa opção e teste o chatbot</p>
+                <p class="sv-zap__dica"><span aria-hidden="true"></span>Toque numa opção e teste</p>
                 <div class="sv-zap__menu" role="group" aria-label="Opções do chatbot"><button type="button" data-opcao="1" data-resposta="Atendemos de segunda a sexta, das 7h às 20h, e sábado, das 8h às 13h."><b>1</b> Horários</button><button type="button" data-opcao="2" data-resposta="Rua das Palmeiras, 120, sala 3. Tem estacionamento na frente."><b>2</b> Endereço</button><button type="button" data-opcao="3" data-resposta="Para agendar, envie o seu nome e o melhor dia. A equipe confirma em breve."><b>3</b> Agendar avaliação</button><button type="button" data-opcao="4" data-resposta="Certo! Um atendente vai continuar a conversa com você."><b>4</b> Falar com atendente</button></div>
               </figure>
               </div>

@@ -194,6 +194,26 @@ class TestNavegador(unittest.TestCase):
         self.assertEqual(pag.evaluate(cor), ambar)
         self.assertEqual(pag.evaluate("getComputedStyle(document.querySelector('.auto__registro li:last-child')).opacity"), "1")
 
+    def test_atendimento_acende_com_a_conversa(self):
+        acesas = "document.querySelectorAll('#at-agente .sv-acesa').length"
+        for opcoes in (PC, CELULAR):
+            pag = self.abrir("#atendimento", **opcoes)
+            pag.locator("#at-agente .sv-zap").scroll_into_view_if_needed()
+            if opcoes is PC:
+                pag.wait_for_function(acesas + " === 1", timeout=8000)
+                self.assertEqual(pag.locator("#at-agente .sv-msg:not([hidden]):not(.sv-msg--digitando)").count(), 1)
+            else:
+                pag.locator("#at-agente .sv-bastidor").scroll_into_view_if_needed()
+            pag.wait_for_function(acesas + " === 4", timeout=15000)
+            self.assertEqual(pag.erros, [])
+        pag = self.abrir("#atendimento", **dict(PC, reduced_motion="reduce"))
+        self.assertEqual(pag.locator(".sv-bastidor--viva").count(), 0)
+        # o chatbot abre com a primeira resposta e continua pelas outras opções
+        pag.click("#esc-chatbot")
+        self.assertEqual(pag.locator("#at-chatbot .sv-msg").count(), 3)
+        pag.click("[data-opcao='2']")
+        self.assertEqual(pag.locator("#at-chatbot .sv-msg").count(), 5)
+
     def test_tela_do_topo_nao_muda_no_toque(self):
         pag = self.abrir("", **CELULAR)
         pag.wait_for_timeout(ESPERA)
