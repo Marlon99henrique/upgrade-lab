@@ -1381,10 +1381,10 @@ class TestPaginaInicial(unittest.TestCase):
         self.assertEqual(self.html.count('data-opcao='), 4)
         for resposta in ("Atendemos de segunda a sexta, das 7h às 20h, e sábado, das 8h às 13h.",
                          "Rua das Palmeiras, 120, sala 3. Tem estacionamento na frente.",
-                         "Para agendar, envie o seu nome e o melhor dia. A equipe confirma em breve.",
+                         "Tenho estes horários livres no sábado. Qual você prefere?",
                          "Certo! Um atendente vai continuar a conversa com você.",
                          "Tô com dor nas costas faz uma semana",
-                         "Você escolhe no menu, uma coisa por vez",
+                         "O cliente escolhe no menu e recebe a resposta pronta",
                          "Entende a mensagem inteira e resolve de uma vez"):
             self.assertIn(resposta, self.p.texto_limpo + self.html, resposta)
         self.assertIn('<script src="js/sv-demo.js" defer></script>', self.html)

@@ -340,7 +340,7 @@
 .sv-zap__topo small { display: block; font-size: 0.75rem; color: #8696A0; }
 .sv-zap__foto { width: 34px; height: 34px; flex: none; display: grid; place-items: center; border-radius: 50%; background: #2F6B5E; color: #fff; font-weight: 700; }
 .sv-zap__conversa { display: flex; flex-direction: column; gap: 8px; flex: 1; min-height: 0; overflow-y: auto; padding: 14px 12px; scroll-behavior: smooth; }
-.sv-msg { max-width: 85%; margin: 0; padding: 8px 11px; border-radius: 10px; font-size: 0.875rem; line-height: 1.45; color: #E9EDEF; }
+.sv-msg { white-space: pre-line; max-width: 85%; margin: 0; padding: 8px 11px; border-radius: 10px; font-size: 0.875rem; line-height: 1.45; color: #E9EDEF; }
 p.sv-msg { color: #E9EDEF; } /* mais forte que .secao--escura p, que deixava a letra cinza */
 .sv-msg--cli { align-self: flex-end; background: #005C4B; border-top-right-radius: 3px; }
 .sv-msg--bot { align-self: flex-start; background: #202C33; border-top-left-radius: 3px; }
@@ -377,7 +377,7 @@ p.sv-msg { color: #E9EDEF; } /* mais forte que .secao--escura p, que deixava a l
 #servicos .sv-zap__dica { display: flex; align-items: center; gap: 8px; margin: 0; padding: 8px 14px 0; background: #111B21; color: var(--cor-azul); font-size: 0.8125rem; font-weight: 600; }
 .sv-zap__dica span { width: 8px; height: 8px; border-radius: 50%; background: var(--cor-azul); animation: sv-pulso 1.6s ease-in-out infinite; }
 @keyframes sv-pulso { 0%, 100% { box-shadow: 0 0 0 0 rgba(229, 169, 60, 0.6); } 50% { box-shadow: 0 0 0 6px rgba(229, 169, 60, 0); } }
-.sem-js .sv-zap__dica, .sv-zap__dica[hidden], .sv-zap__menu button[hidden] { display: none; }
+.sem-js .sv-zap__dica, .sv-zap__dica[hidden], .sv-zap__menu[hidden], .sv-zap__menu button[hidden] { display: none; }
 .sv-zap__menu button:disabled { opacity: 0.4; cursor: default; border-color: #2A3942; }
 .sv-zap__menu button:disabled b { color: #8696A0; }
 .sv-zap__menu .sv-zap__recomecar { grid-column: 1 / -1; justify-content: center; color: var(--cor-azul); border-style: dashed; }
@@ -886,28 +886,29 @@ p.sv-msg { color: #E9EDEF; } /* mais forte que .secao--escura p, que deixava a l
           <!-- Um atendente por vez, como na vitrine dos Sites (js/servicos-abas.js liga os botões e
                js/sv-demo.js faz as conversas). Sem JS, os dois aparecem um embaixo do outro. -->
           <div class="sv-demo">
-            <div class="sv-escolha sv-escolha--dois" role="tablist" aria-label="Escolha o tipo de atendente" hidden><button type="button" role="tab" id="esc-chatbot" aria-controls="at-chatbot" aria-selected="false" tabindex="-1"><span class="sv-mini sv-mini--menu" aria-hidden="true"><i></i><i>1</i><i>2</i><i>3</i><i>4</i></span><span class="sv-escolha__texto"><b>Chatbot</b><span>Você escolhe no menu, uma coisa por vez.</span><em class="sv-escolha__ver" aria-hidden="true"></em></span></button><button type="button" role="tab" id="esc-agente" aria-controls="at-agente" aria-selected="true"><span class="sv-mini sv-mini--conversa" aria-hidden="true"><i></i><i></i><i></i></span><span class="sv-escolha__texto"><b>Agente de IA</b><span>Entende a mensagem inteira e resolve de uma vez.</span><em class="sv-escolha__ver" aria-hidden="true"></em></span></button></div>
+            <div class="sv-escolha sv-escolha--dois" role="tablist" aria-label="Escolha o tipo de atendente" hidden><button type="button" role="tab" id="esc-chatbot" aria-controls="at-chatbot" aria-selected="false" tabindex="-1"><span class="sv-mini sv-mini--menu" aria-hidden="true"><i></i><i>1</i><i>2</i><i>3</i><i>4</i></span><span class="sv-escolha__texto"><b>Chatbot</b><span>O cliente escolhe no menu e recebe a resposta pronta.</span><em class="sv-escolha__ver" aria-hidden="true"></em></span></button><button type="button" role="tab" id="esc-agente" aria-controls="at-agente" aria-selected="true"><span class="sv-mini sv-mini--conversa" aria-hidden="true"><i></i><i></i><i></i></span><span class="sv-escolha__texto"><b>Agente de IA</b><span>Entende a mensagem inteira e resolve de uma vez.</span><em class="sv-escolha__ver" aria-hidden="true"></em></span></button></div>
             <article class="sv-atende" id="at-chatbot" role="tabpanel" aria-labelledby="esc-chatbot">
               <div class="sv-atende__palco">
               <figure class="sv-zap sv-zap--bot">
                 <div class="sv-zap__topo"><span class="sv-zap__foto" aria-hidden="true">P</span><span><b>Clínica Prumo</b><small>Chatbot · respostas prontas</small></span></div>
                 <div class="sv-zap__conversa" aria-live="polite">
-                  <p class="sv-msg sv-msg--bot">Olá! Bem-vindo à Clínica Prumo. Escolha uma opção:</p>
-                  <p class="sv-msg sv-msg--cli" data-inicial>1 Horários</p>
+                  <p class="sv-msg sv-msg--bot">Olá! Aqui é da Clínica Prumo. Responda com o número:<br>1 - Horários<br>2 - Endereço<br>3 - Agendar avaliação<br>4 - Falar com atendente</p>
+                  <p class="sv-msg sv-msg--cli" data-inicial>1</p>
                   <p class="sv-msg sv-msg--bot" data-inicial>Atendemos de segunda a sexta, das 7h às 20h, e sábado, das 8h às 13h.</p>
                 </div>
-                <p class="sv-zap__dica"><span aria-hidden="true"></span>Toque numa opção e teste</p>
-                <div class="sv-zap__menu" role="group" aria-label="Opções do chatbot"><button type="button" data-opcao="1" data-resposta="Atendemos de segunda a sexta, das 7h às 20h, e sábado, das 8h às 13h."><b>1</b> Horários</button><button type="button" data-opcao="2" data-resposta="Rua das Palmeiras, 120, sala 3. Tem estacionamento na frente."><b>2</b> Endereço</button><button type="button" data-opcao="3" data-resposta="Para agendar, envie o seu nome e o melhor dia. A equipe confirma em breve."><b>3</b> Agendar avaliação</button><button type="button" data-opcao="4" data-resposta="Certo! Um atendente vai continuar a conversa com você."><b>4</b> Falar com atendente</button></div>
+                <p class="sv-zap__dica"><span aria-hidden="true"></span>Escolha um número e teste</p>
+                <div class="sv-zap__menu" role="group" aria-label="Opções do chatbot"><button type="button" data-opcao="1" data-resposta="Atendemos de segunda a sexta, das 7h às 20h, e sábado, das 8h às 13h."><b>1</b> Horários</button><button type="button" data-opcao="2" data-resposta="Rua das Palmeiras, 120, sala 3. Tem estacionamento na frente."><b>2</b> Endereço</button><button type="button" data-opcao="3" data-resposta="Tenho estes horários livres no sábado. Qual você prefere?"><b>3</b> Agendar avaliação</button><button type="button" data-opcao="4" data-resposta="Certo! Um atendente vai continuar a conversa com você."><b>4</b> Falar com atendente</button></div>
+                <div class="sv-zap__menu sv-zap__horarios" role="group" aria-label="Horários livres" hidden><button type="button" data-horario="Marcado: avaliação no sábado, às 9h. Até lá!"><b>1</b> Às 9h</button><button type="button" data-horario="Marcado: avaliação no sábado, às 11h. Até lá!"><b>2</b> Às 11h</button></div>
               </figure>
               </div>
               <div class="sv-atende__texto">
                 <p class="sv-exemplo__fmt">O mais simples para começar</p>
                 <h4>Chatbot</h4>
-                <p class="sv-atende__frase">Você escolhe no menu, uma coisa por vez.</p>
+                <p class="sv-atende__frase">O cliente escolhe no menu e recebe a resposta pronta.</p>
                 <p class="sv-lista-titulo">Como ele trabalha</p>
-                <ol class="sv-bastidor"><li><b>O cliente toca numa opção</b><span>1, 2, 3 ou 4, sem precisar escrever.</span></li><li><b>A resposta pronta chega na hora</b><span>Com as informações do seu negócio.</span></li><li><b>Alguém assume, se precisar</b><span>É só escolher "Falar com atendente".</span></li></ol>
+                <ol class="sv-bastidor"><li><b>O cliente chama no WhatsApp</b><span>O chatbot manda o menu na mesma hora.</span></li><li><b>Ele responde com um número</b><span>Por exemplo, 3 para agendar.</span></li><li><b>A resposta certa já está pronta</b><span>Escrita antes, com as informações do seu negócio.</span></li><li><b>Uma pessoa assume, se precisar</b><span>O chatbot para e a sua equipe continua a conversa.</span></li></ol>
                 <p class="sv-atende__indicado"><b>Indicado para</b> negócios em que as perguntas se repetem e as respostas são sempre as mesmas: horário, endereço, preço, cardápio, formas de pagamento.</p>
-                <ul class="sv-lista"><li><svg class="sv-visto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg><span>Mostra um menu de opções para o cliente escolher</span></li><li><svg class="sv-visto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg><span>Envia cardápio, catálogo, tabela de preços ou localização</span></li><li><svg class="sv-visto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg><span>Anota o nome do cliente e o que ele precisa</span></li></ul>
+                <ul class="sv-lista"><li><svg class="sv-visto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg><span>Responde as perguntas que se repetem todo dia</span></li><li><svg class="sv-visto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg><span>Envia cardápio, catálogo, tabela de preços ou localização</span></li><li><svg class="sv-visto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg><span>Anota o nome do cliente e o que ele precisa</span></li></ul>
               </div>
             </article>
             <article class="sv-atende sv-atende--ia" id="at-agente" role="tabpanel" aria-labelledby="esc-agente">

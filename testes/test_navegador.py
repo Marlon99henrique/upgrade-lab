@@ -213,6 +213,15 @@ class TestNavegador(unittest.TestCase):
         self.assertEqual(pag.locator("#at-chatbot .sv-msg").count(), 3)
         pag.click("[data-opcao='2']")
         self.assertEqual(pag.locator("#at-chatbot .sv-msg").count(), 5)
+        # agendar oferece os horários livres e marca; depois do atendente, o chatbot para
+        pag.click("[data-opcao='3']")
+        self.assertFalse(pag.locator("[data-opcao='4']").is_visible())
+        pag.locator("[data-horario]").first.click()
+        self.assertIn("Marcado: avaliação no sábado, às 9h", pag.locator("#at-chatbot .sv-msg").last.inner_text())
+        pag.click("[data-opcao='4']")
+        self.assertEqual(pag.locator("[data-opcao]:not([disabled])").count(), 0)
+        pag.click(".sv-zap__recomecar")
+        self.assertEqual(pag.locator("#at-chatbot .sv-msg").count(), 1)
 
     def test_tela_do_topo_nao_muda_no_toque(self):
         pag = self.abrir("", **CELULAR)

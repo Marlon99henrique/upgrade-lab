@@ -30,6 +30,7 @@
     }
 
     var menu = bot.querySelector('.sv-zap__menu');
+    var horarios = bot.querySelector('.sv-zap__horarios');
     var dica = bot.querySelector('.sv-zap__dica');
     var saudacao = conversa.querySelector('.sv-msg');
     var recomecar = document.createElement('button');
@@ -39,20 +40,48 @@
     recomecar.hidden = true;
     menu.appendChild(recomecar);
 
-    // cada opção pode ser escolhida uma vez só: a conversa segue sem repetir
+    function numero(botao) { return botao.querySelector('b').textContent; }
+    function livres() { return Array.prototype.filter.call(botoes, function (b) { return !b.disabled; }); }
+    function verFim() { conversa.scrollTop = conversa.scrollHeight; }
+
+    // o cliente responde com o número, como no WhatsApp de verdade
     Array.prototype.forEach.call(botoes, function (botao) {
       botao.addEventListener('click', function () {
         if (botao.disabled) return;
-        var pergunta = botao.textContent.replace(/\s+/g, ' ').trim();
-        balao(pergunta, 'cli');
-        balao(botao.getAttribute('data-resposta'), 'bot');
-        botao.disabled = true;
+        var opcao = botao.getAttribute('data-opcao');
+        balao(numero(botao), 'cli');
+        balao(botao.getAttribute('data-resposta') + (opcao === '3' ? '\n1 - Às 9h\n2 - Às 11h' : ''), 'bot');
+        botao.disabled = true; // cada opção uma vez só: a conversa segue sem repetir
         if (dica) dica.hidden = true;
-        var restantes = Array.prototype.filter.call(botoes, function (b) { return !b.disabled; });
-        if (restantes.length) restantes[0].focus({ preventScroll: true });
-        else { recomecar.hidden = false; conversa.scrollTop = conversa.scrollHeight; recomecar.focus({ preventScroll: true }); }
+        if (opcao === '3' && horarios) { // agendar: o visitante escolhe um horário livre
+          menu.hidden = true;
+          horarios.hidden = false;
+          verFim();
+          horarios.querySelector('button').focus({ preventScroll: true });
+          return;
+        }
+        if (opcao === '4') { // uma pessoa assumiu: o chatbot para de responder
+          Array.prototype.forEach.call(botoes, function (b) { b.disabled = true; });
+          recomecar.hidden = false;
+          verFim();
+          recomecar.focus({ preventScroll: true });
+          return;
+        }
+        livres()[0].focus({ preventScroll: true });
       });
     });
+    if (horarios) {
+      Array.prototype.forEach.call(horarios.querySelectorAll('button'), function (botao) {
+        botao.addEventListener('click', function () {
+          balao(numero(botao), 'cli');
+          balao(botao.getAttribute('data-horario'), 'bot');
+          horarios.hidden = true;
+          menu.hidden = false;
+          verFim();
+          livres()[0].focus({ preventScroll: true }); // a opção 4 encerra, então sempre sobra uma
+        });
+      });
+    }
     recomecar.addEventListener('click', function () {
       Array.prototype.slice.call(conversa.querySelectorAll('.sv-msg')).forEach(function (m) {
         if (m !== saudacao) m.remove();
