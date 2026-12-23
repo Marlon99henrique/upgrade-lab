@@ -159,7 +159,7 @@ class TestNavegador(unittest.TestCase):
         return pag.evaluate("[...document.querySelectorAll('.tela--foco')].map(t => t.dataset.exemplo + ' ' + getComputedStyle(t).scale)")
 
     def test_tela_do_topo_cresce_com_o_mouse(self):
-        nomes = {"computador": "arquitetura", "navegador": "catalogo", "celular": "atendimento"}
+        nomes = {"computador": "arquitetura", "navegador": "automacao", "celular": "atendimento"}
         for rotulo, opcoes, tamanho in (("normal", PC, "1.06"), ("parado", dict(PC, reduced_motion="reduce"), "none")):
             pag = self.abrir("", **opcoes)
             pag.wait_for_timeout(ESPERA)
@@ -174,6 +174,25 @@ class TestNavegador(unittest.TestCase):
             pag.wait_for_timeout(300)
             self.assertEqual(self.em_foco(pag), [], rotulo)
             self.assertEqual(pag.erros, [])
+
+    def test_automacao_do_topo(self):
+        acesas = "document.querySelectorAll('.auto__etapa.auto--acesa').length"
+        cor = "getComputedStyle(document.querySelector('.auto__etapa:last-child i')).color"
+        ambar = "rgb(229, 169, 60)"
+        for opcoes in (PC, CELULAR):
+            pag = self.abrir("", **opcoes)
+            # nada acende antes do "Pronto, marcado"; depois, as quatro
+            pag.wait_for_function("document.querySelectorAll('.zap__msg--vista').length === 3", timeout=20000)
+            self.assertEqual(pag.evaluate(acesas), 0)
+            pag.wait_for_function(acesas + " === 4", timeout=20000)
+            pag.wait_for_timeout(1000)
+            self.assertEqual(pag.evaluate(cor), ambar)
+            self.assertEqual(pag.erros, [])
+        # com "reduzir movimento", tudo aceso desde o começo
+        pag = self.abrir("", **dict(PC, reduced_motion="reduce"))
+        pag.wait_for_timeout(500)
+        self.assertEqual(pag.evaluate(cor), ambar)
+        self.assertEqual(pag.evaluate("getComputedStyle(document.querySelector('.auto__registro li:last-child')).opacity"), "1")
 
     def test_tela_do_topo_nao_muda_no_toque(self):
         pag = self.abrir("", **CELULAR)

@@ -289,6 +289,26 @@
 .auto__registro small { font-size: 2.3cqw; font-variant-numeric: tabular-nums; color: #A9B0BA; }
 .auto__registro svg { width: 3cqw; height: 3cqw; margin-left: auto; color: #E5A93C; }
 
+/* O movimento (js/topo-conversa.js): a etapa nasce apagada; a linha corre e ela acende.
+   Sem JavaScript ou com "reduzir movimento", tudo fica aceso, como acima. */
+.movimento-ligado .ms--auto-viva .auto__etapa i {
+  border-color: #3A3F46; color: #7F8791; background: #1B2025;
+  transition: color 0.35s ease-out, border-color 0.35s ease-out, background-color 0.35s ease-out;
+}
+.movimento-ligado .ms--auto-viva .auto__etapa b,
+.movimento-ligado .ms--auto-viva .auto__etapa small { color: #7F8791; transition: color 0.35s ease-out; }
+.movimento-ligado .ms--auto-viva .auto__etapa + .auto__etapa::before {
+  background: linear-gradient(90deg, #E5A93C 50%, #3A3F46 50%) 100% 0 / 200% 100%;
+}
+.movimento-ligado .ms--auto-viva .auto__registro li { opacity: 0; transform: translateY(1cqw); transition: opacity 0.35s ease-out, transform 0.35s ease-out; }
+.movimento-ligado .ms--auto-viva .auto__etapa.auto--acesa i {
+  border-color: #E5A93C; color: #E5A93C; background: #22231F; transition-delay: 0.4s;
+}
+.movimento-ligado .ms--auto-viva .auto__etapa.auto--acesa b { color: #F3F4F6; transition-delay: 0.4s; }
+.movimento-ligado .ms--auto-viva .auto__etapa.auto--acesa small { color: #A9B0BA; transition-delay: 0.4s; }
+.movimento-ligado .ms--auto-viva .auto__etapa.auto--acesa::before { background-position: 0 0; transition: background-position 0.45s ease-in-out; }
+.movimento-ligado .ms--auto-viva .auto__registro li.auto--acesa { opacity: 1; transform: none; transition-delay: 0.4s; }
+
 /* No telefone, só o caminho: as quatro etapas em lista, na frente da Talude */
 @media (max-width: 599px) {
   .tela--navegador { left: 0; right: auto; top: auto; bottom: 0; width: 60%; }
@@ -306,6 +326,10 @@
   .auto__etapa b { font-size: 11px; }
   .auto__etapa small { margin-left: auto; font-size: 10px; }
   .auto__etapa + .auto__etapa::before { top: -7px; right: auto; left: 10px; width: 1px; height: 7px; }
+  .movimento-ligado .ms--auto-viva .auto__etapa + .auto__etapa::before {
+    background: linear-gradient(180deg, #E5A93C 50%, #3A3F46 50%) 0 100% / 100% 200%;
+  }
+  .movimento-ligado .ms--auto-viva .auto__etapa.auto--acesa::before { background-position: 0 0; }
 }
 
 /* ---------- Prumo Fisioterapia e Pilates (celular) ---------- */

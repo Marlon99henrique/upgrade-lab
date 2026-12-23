@@ -1,11 +1,11 @@
 /* =====================================================================
-   TOPO: a conversa do WhatsApp se escreve no celular e, quando ela
-   termina, o site da Talude rola na tela do computador. Depois tudo
-   recomeça. A onda sonora da Ondalta mexe o tempo todo.
+   TOPO: a conversa do WhatsApp se escreve no celular. Quando chega em
+   "Pronto, marcado", as etapas da automação acendem uma a uma. Depois o
+   site da Talude rola na tela do computador, e tudo recomeça.
 
    - Só roda com o GSAP e quando o movimento.js ligou o movimento
      (html.movimento-ligado). Quem pediu "reduzir movimento" ou está sem
-     JavaScript vê a conversa inteira e a Talude parada, como no HTML.
+     JavaScript vê a conversa inteira, a automação acesa e a Talude parada.
    - Pausa quando o topo sai da tela ou a aba fica escondida.
    - Se algo der errado, devolve tudo ao estado do HTML.
    ===================================================================== */
@@ -16,7 +16,9 @@
   var T = {
     antesDoCliente: 0.9,  // pausa antes de cada mensagem do cliente
     digitando: 1.3,       // os três pontinhos antes de cada resposta
-    depoisDaConversa: 1.6,
+    antesDaAutomacao: 0.6, // do "Pronto, marcado" até a primeira etapa acender
+    entreEtapas: 0.9,      // de uma etapa para a outra (a linha corre nesse meio)
+    depoisDaAutomacao: 1.6,
     descerTalude: 9,
     pausaEmbaixo: 1.5,
     subirTalude: 2.5,
@@ -38,6 +40,11 @@
     var site = janela && janela.querySelector('.ms');
     var conteudoCelular = zap.closest('[data-camada="conteudo"]') || zap;
 
+    // A automação da Clínica Prumo: cada etapa acende junto com a sua linha da lista.
+    var auto = caixa.querySelector('.ms--auto');
+    var etapas = auto ? Array.prototype.slice.call(auto.querySelectorAll('.auto__etapa')) : [];
+    var registros = auto ? Array.prototype.slice.call(auto.querySelectorAll('.auto__registro li')) : [];
+
     // Os três pontinhos do robô (enfeite: o celular inteiro já é aria-hidden).
     var digitando = document.createElement('li');
     digitando.className = 'zap__digitando';
@@ -50,6 +57,15 @@
     function limparConversa() {
       msgs.forEach(function (m) { m.classList.remove('zap__msg--vista'); });
       digitando.classList.remove('zap__digitando--vista');
+    }
+    function apagarAutomacao() {
+      etapas.concat(registros).forEach(function (e) { e.classList.remove('auto--acesa'); });
+    }
+    function acender(n) {
+      return function () {
+        etapas[n].classList.add('auto--acesa');
+        if (registros[n]) registros[n].classList.add('auto--acesa');
+      };
     }
     function mostrar(m) {
       return function () {
@@ -68,6 +84,7 @@
       linha = gsap.timeline({ repeat: -1 });
       var t = 0;
       linha.call(limparConversa, null, 0);
+      linha.call(apagarAutomacao, null, 0);
       msgs.forEach(function (m) {
         if (m.classList.contains('zap__msg--cliente')) {
           t += T.antesDoCliente;
@@ -77,7 +94,12 @@
         }
         linha.call(mostrar(m), null, t);
       });
-      t += T.depoisDaConversa;
+      t += T.antesDaAutomacao;
+      etapas.forEach(function (etapa, n) {
+        if (n) t += T.entreEtapas;
+        linha.call(acender(n), null, t);
+      });
+      t += T.depoisDaAutomacao;
 
       // A Talude rola na tela do computador (só se tiver o que rolar).
       var distancia = site ? site.offsetHeight - janela.clientHeight : 0;
@@ -104,8 +126,9 @@
       else requestAnimationFrame(esperarMontagem);
     }
 
-    // Enquanto o celular se monta, a conversa já fica vazia (só o topo e o campo de mensagem).
+    // Enquanto as telas se montam, a conversa já fica vazia e a automação, apagada.
     zap.classList.add('zap--conversa');
+    if (auto) auto.classList.add('ms--auto-viva');
     requestAnimationFrame(esperarMontagem);
 
     if ('IntersectionObserver' in window) {
@@ -122,46 +145,19 @@
       if (linha) linha.kill();
       if (site) gsap.set(site, { clearProps: 'transform' });
       zap.classList.remove('zap--conversa');
+      if (auto) auto.classList.remove('ms--auto-viva');
       limparConversa();
+      apagarAutomacao();
       if (digitando.parentNode) digitando.parentNode.removeChild(digitando);
     }).observe(raiz, { attributes: true, attributeFilter: ['class'] });
   }
 
-  /* A onda sonora da Ondalta (por cima da foto do site): as barras sobem e
-     descem como um medidor de som, com a mesma conta do site da Ondalta.
-     Só com o movimento ligado; para quando o topo sai da tela. */
-  function ondaDaOndalta() {
-    var raiz = document.documentElement;
-    if (!raiz.classList.contains('movimento-ligado')) return;
-    var onda = document.querySelector('.inicio .ondalta-onda');
-    if (!onda) return;
-    var barras = Array.prototype.slice.call(onda.querySelectorAll('rect'));
-    var naTela = true;
-    if ('IntersectionObserver' in window) {
-      new IntersectionObserver(function (e) { naTela = e[0].isIntersecting; }).observe(onda);
-    }
-    function quadro(agora) {
-      if (!raiz.classList.contains('movimento-ligado')) {
-        barras.forEach(function (b) { b.style.transform = ''; });
-        return;
-      }
-      if (naTela && !document.hidden) {
-        var t = agora / 1000;
-        barras.forEach(function (barra, i) {
-          var a = Math.sin(t * 2.1 + i * 0.42) * 0.5 + Math.sin(t * 3.3 + i * 0.17) * 0.35 + Math.sin(t * 0.9 + i * 0.9) * 0.15;
-          barra.style.transform = 'scaleY(' + (0.35 + Math.abs(a) * 0.75).toFixed(3) + ')';
-        });
-      }
-      requestAnimationFrame(quadro);
-    }
-    requestAnimationFrame(quadro);
-  }
-
   function comecar() {
-    try { ondaDaOndalta(); } catch (erro) { /* a onda fica parada, como no HTML */ }
     try { iniciar(); } catch (erro) {
       var zap = document.querySelector('.zap');
       if (zap) zap.classList.remove('zap--conversa');
+      var auto = document.querySelector('.ms--auto-viva');
+      if (auto) auto.classList.remove('ms--auto-viva');
     }
   }
   // Depois do movimento.js (que liga a classe no DOMContentLoaded).

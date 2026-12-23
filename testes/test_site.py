@@ -325,7 +325,10 @@ DISPLAY_NONE_PERMITIDO = {
     ".form-erro:empty": "aviso de erro vazio",
     ".sem-js .formulario": "sem JS o formulário sai e fica o link direto do WhatsApp",
     ".telas__linha-extra": "linha extra das telas, só em tela larga",
-    ".tela--navegador": "moldura extra escondida em tela estreita (decoração)",
+    ".tela--navegador .tela__barra i": "topo: bolinhas da janela (enfeite) saem no celular",
+    ".auto__chamada": "topo: no celular a automação mostra só as quatro etapas",
+    ".ms .auto__registro": "topo: a lista de horários repete as etapas; fica só em tela larga",
+    ".ms--auto .ms__camada": "topo: camadas da montagem (enfeite), desenhadas só para tela larga",
     # Páginas de exemplo: o menu em linha e o menu <details> se revezam por largura.
     ".marca__ramo": "exemplos: subtítulo da marca some em tela estreita",
     ".cabecalho__nav": "exemplos: menu em linha some no celular (o <details> .menu assume)",
@@ -872,8 +875,9 @@ class TestMovimento(unittest.TestCase):
             self.assertRegex(texto, r"@view-transition\s*\{\s*navigation\s*:\s*auto\s*;?\s*\}")
 
     def test_view_transition_nomes(self):
-        pares = {"arquitetura": "tela--computador", "servicos": "tela--celular",
-                 "catalogo": "tela--navegador"}
+        # A Ondalta saiu do topo em 2026-12-22 (entrou a automação): sem par na página inicial.
+        self.assertNotIn("view-transition-name: tela-catalogo", self.css)
+        pares = {"arquitetura": "tela--computador", "servicos": "tela--celular"}
         for exemplo, classe in pares.items():
             nome_vt = "tela-" + exemplo
             # No índice: a tela certa leva o nome, e só ela.
