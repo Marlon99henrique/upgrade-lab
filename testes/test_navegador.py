@@ -103,21 +103,25 @@ class TestNavegador(unittest.TestCase):
         for letra, fundo in cores:
             self.assertGreaterEqual(contraste(letra, fundo), 4.5, (letra, fundo))
 
-    def test_metodo_acompanha_a_rolagem(self):
-        pag = self.abrir("", **PC)
-        pag.wait_for_timeout(ESPERA)
-        for i, estado in enumerate(("rascunho", "conteudo", "pronto", "no-ar", "cuidado")):
-            pag.evaluate(f"""scrollTo({{behavior: 'instant', top: document.querySelectorAll('[data-etapa]')[{i}]
-                .getBoundingClientRect().top + scrollY - 300}})""")
-            pag.wait_for_timeout(500)
-            self.assertEqual(pag.get_attribute(".tela-montagem", "data-estado"), estado, i + 1)
-        self.assertEqual(pag.erros, [])
-
-    def test_metodo_sem_miniaturas_no_celular(self):
-        pag = self.abrir("", **CELULAR)
-        pag.wait_for_timeout(ESPERA)
-        self.assertEqual(pag.locator(".etapa-mini").count(), 0)
-        self.assertEqual(pag.locator(".tela-montagem").count(), 1)
+    def test_metodo_cenas_tocam_ao_aparecer(self):
+        fim = """k => { const c = document.querySelectorAll('.cena')[k];
+            return [...c.querySelectorAll('.cena__msgs p, .cena__ficha, .cena__fone, .cena__testes li, .cena__conversa p, .cena__meses li, .cena__barra em, .cena__janela')]
+              .every(e => getComputedStyle(e).opacity === '1'); }"""
+        for opcoes in (PC, CELULAR):
+            pag = self.abrir("", **opcoes)
+            pag.wait_for_timeout(ESPERA)
+            self.assertEqual(pag.locator(".cena--ligada").count(), 0)
+            for k in range(5):
+                pag.locator(".cena").nth(k).scroll_into_view_if_needed()
+                pag.wait_for_function(fim, arg=k, timeout=9000)
+            self.assertEqual(pag.locator(".cena--ligada").count(), 5)
+            self.assertEqual(pag.erros, [])
+        # com "reduzir movimento", as cenas ficam prontas e a foto de antes não aparece
+        pag = self.abrir("", **dict(PC, reduced_motion="reduce"))
+        self.assertEqual(pag.locator(".mt--viva").count(), 0)
+        for k in range(5):
+            self.assertTrue(pag.evaluate(fim, k))
+        self.assertFalse(pag.locator(".mg__antes").is_visible())
 
     def test_ainda_nao_sei_desmarca_os_outros(self):
         pag = self.abrir("", **dict(PC, reduced_motion="reduce"))

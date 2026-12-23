@@ -285,7 +285,7 @@
   .sv-atende .sv-proximo { margin-top: 24px; }
 }
 
-/* método: uma cena por etapa, com a Miga (padaria de exemplo). As medidas da cena são em em/%,
+/* método: uma cena por etapa, com a Casa do Pão (padaria de exemplo). As medidas da cena são em em/%,
    e o tamanho da letra acompanha a largura dela (cqw) */
 .mt { display: grid; gap: 72px; margin: 72px 0 0; padding: 0; list-style: none; }
 .mt__etapa { display: grid; gap: 24px; align-items: center; }
@@ -306,10 +306,11 @@
 .cena__barra span { margin-left: 0.6em; }
 .cena__barra em { margin-left: auto; padding: 0.15em 0.8em; border: 1px dashed #E5A93C; border-radius: 99px; color: #E5A93C; font-weight: 600; }
 .cena__barra .cena__noar { border-style: solid; background: #E5A93C; color: #0E1113; }
-/* o site da Miga: azul de azulejo e branco-farinha */
+/* o site da Casa do Pão: azul de azulejo e branco-farinha */
 .mg { flex: 1; display: flex; flex-direction: column; gap: 1.5em; padding: 1.4em 2em 0; color: #1C2B5E; }
 .mg__topo { display: flex; align-items: center; gap: 1.8em; font-weight: 500; }
-.mg__topo b, .cena__fone > b { margin-right: auto; font-family: Georgia, "Times New Roman", serif; font-size: 2em; font-weight: 700; font-style: italic; line-height: 1; letter-spacing: -0.03em; }
+.mg__topo b, .cena__fone > b { margin-right: auto; font-family: Georgia, "Times New Roman", serif; font-size: 1.75em; font-weight: 700; font-style: italic; line-height: 1; letter-spacing: -0.03em; white-space: nowrap; }
+.cena .cena__fone > b { margin: 0; font-size: 1.4em; }
 .mg__hero { flex: 1; min-height: 0; display: grid; grid-template-columns: 1fr 1.15fr; border-radius: 1em; overflow: hidden; background: #1F3A8F; color: #F6F6F1; }
 .mg__hero > div { align-self: center; }
 .cena .mg__hero > img { height: 0; min-height: 100%; }
@@ -366,6 +367,43 @@
 .cena__meses { position: absolute; right: 3%; top: 24%; width: 32%; display: grid; gap: 1.2em; }
 .cena__meses li { flex-direction: column; align-items: flex-start; gap: 0; padding: 0.8em 1.2em; }
 .cena__meses small { color: #E5A93C; font-size: 0.85em; }
+.cena .mg__hero > img { grid-column: 2; grid-row: 1; }
+.mg__antes { display: none !important; } /* a foto de antes só existe com o movimento */
+
+/* movimento das cenas (js/metodo-cenas.js): cada uma toca uma vez, quando aparece na tela.
+   Sem JavaScript ou com "reduzir movimento", tudo fica pronto, como acima. */
+.movimento-ligado .mt--viva .cena { --suave: cubic-bezier(0.22, 1, 0.36, 1); }
+.movimento-ligado .mt--viva :is(.cena__msgs p, .cena__ficha, .cena--beta .cena__janela, .cena--beta .mg__topo, .cena--beta .mg__hero > div, .cena--beta .mg__paes span, .cena--beta .cena__barra em, .cena__fone, .cena__testes li, .cena__conversa p, .cena__noar, .cena__meses li) {
+  opacity: 0; translate: 0 1.2em; transition: opacity 0.45s ease-out, translate 0.55s var(--suave); transition-delay: var(--d, 0s);
+}
+.movimento-ligado .mt--viva .cena--ligada :is(.cena__msgs p, .cena__ficha, .cena--beta .cena__janela, .cena__janela .mg__topo, .mg__hero > div, .mg__paes span, .cena__barra em, .cena__fone, .cena__testes li, .cena__conversa p, .cena__noar, .cena__meses li),
+.movimento-ligado .mt--viva .cena--beta.cena--ligada .cena__janela { opacity: 1; translate: none; }
+/* 1. as mensagens chegam, ninguém responde, a ficha entra e o problema acende */
+.cena__msgs p:nth-child(1) { --d: 0.2s; } .cena__msgs p:nth-child(2) { --d: 0.9s; } .cena__msgs p:nth-child(3) { --d: 1.7s; }
+.cena__ficha { --d: 2.4s; }
+.movimento-ligado .mt--viva .cena__dor { background-color: transparent; transition: background-color 0.5s ease-out 3.1s; }
+.movimento-ligado .mt--viva .cena--ligada .cena__dor { background-color: #F3D9A0; }
+/* 2. o site se monta: janela, menu, título, foto, pães e a etiqueta */
+.cena--beta .cena__janela { --d: 0.1s; } .cena--beta .mg__topo { --d: 0.6s; } .cena--beta .mg__hero > div { --d: 1s; }
+.cena--beta .mg__paes span { --d: 1.9s; } .cena--beta .mg__paes span:nth-child(2) { --d: 2.05s; } .cena--beta .mg__paes span:nth-child(3) { --d: 2.2s; }
+.cena--beta .cena__barra em { --d: 2.8s; }
+.movimento-ligado .mt--viva .cena--beta .mg__hero > img { clip-path: inset(0 100% 0 0); transition: clip-path 0.7s var(--suave) 1.3s; }
+.movimento-ligado .mt--viva .cena--beta.cena--ligada .mg__hero > img { clip-path: inset(0); }
+/* 3. o celular entra e os testes são marcados um a um */
+.cena__fone { --d: 0.3s; } .cena__testes li { --d: 1s; } .cena__testes li:nth-child(2) { --d: 1.7s; } .cena__testes li:nth-child(3) { --d: 2.4s; }
+.movimento-ligado .mt--viva .cena__testes path { stroke-dasharray: 24; stroke-dashoffset: 24; transition: stroke-dashoffset 0.35s ease-out calc(var(--d) + 0.3s); }
+.movimento-ligado .mt--viva .cena--ligada .cena__testes path { stroke-dashoffset: 0; }
+/* 4. o dono pede, a foto troca, ele aprova */
+.cena__conversa p { --d: 0.5s; } .cena__conversa p:nth-child(2) { --d: 2.6s; } .cena__conversa p:nth-child(3) { --d: 3.7s; }
+.movimento-ligado .mt--viva .mg__antes { display: block !important; }
+.movimento-ligado .mt--viva .mg__antes + img { clip-path: inset(0 0 100% 0); transition: clip-path 0.8s var(--suave) 1.7s; }
+.movimento-ligado .mt--viva .cena--ligada .mg__antes + img { clip-path: inset(0); }
+/* 5. entra no ar e ganha uma melhoria por mês */
+.cena__noar { --d: 0.3s; } .cena__meses li { --d: 0.9s; } .cena__meses li:nth-child(2) { --d: 1.6s; } .cena__meses li:nth-child(3) { --d: 2.3s; }
+
+/* antes de tocar, some na hora: a espera só vale para entrar */
+.movimento-ligado .mt--viva .cena:not(.cena--ligada) * { transition: none !important; }
+
 /* cena estreita (celular): letra maior e menos coisa dentro do site */
 @container (max-width: 480px) {
   .cena__palco { aspect-ratio: 1 / 1; font-size: 3cqw; }
@@ -454,7 +492,7 @@
 .sv-zap__topo b { display: block; font-size: 0.9375rem; }
 .sv-zap__topo small { display: block; font-size: 0.75rem; color: #8696A0; }
 .sv-zap__foto { width: 34px; height: 34px; flex: none; display: grid; place-items: center; border-radius: 50%; background: #2F6B5E; color: #fff; font-weight: 700; }
-.sv-zap__foto--miga { background: #1F3A8F; font-family: Georgia, "Times New Roman", serif; font-style: italic; }
+.sv-zap__foto--padaria { background: #1F3A8F; font-family: Georgia, "Times New Roman", serif; font-style: italic; }
 .sv-zap__conversa { display: flex; flex-direction: column; gap: 8px; flex: 1; min-height: 0; overflow-y: auto; padding: 14px 12px; scroll-behavior: smooth; }
 .sv-msg { white-space: pre-line; max-width: 85%; margin: 0; padding: 8px 11px; border-radius: 10px; font-size: 0.875rem; line-height: 1.45; color: #E9EDEF; }
 p.sv-msg { color: #E9EDEF; } /* mais forte que .secao--escura p, que deixava a letra cinza */
@@ -1009,9 +1047,9 @@ p.sv-msg { color: #E9EDEF; } /* mais forte que .secao--escura p, que deixava a l
             <article class="sv-atende" id="at-chatbot" role="tabpanel" aria-labelledby="esc-chatbot">
               <div class="sv-atende__palco">
               <figure class="sv-zap sv-zap--bot">
-                <div class="sv-zap__topo"><span class="sv-zap__foto sv-zap__foto--miga" aria-hidden="true">m</span><span><b>Miga Padaria</b><small>Chatbot · respostas prontas</small></span></div>
+                <div class="sv-zap__topo"><span class="sv-zap__foto sv-zap__foto--padaria" aria-hidden="true">c</span><span><b>Casa do Pão</b><small>Chatbot · respostas prontas</small></span></div>
                 <div class="sv-zap__conversa" aria-live="polite">
-                  <p class="sv-msg sv-msg--bot">Olá! Aqui é da Miga. Responda com o número:<br>1 - Pães de hoje<br>2 - Horário e endereço<br>3 - Encomendar<br>4 - Falar com atendente</p>
+                  <p class="sv-msg sv-msg--bot">Olá! Aqui é da Casa do Pão. Responda com o número:<br>1 - Pães de hoje<br>2 - Horário e endereço<br>3 - Encomendar<br>4 - Falar com atendente</p>
                   <p class="sv-msg sv-msg--cli" data-inicial>1</p>
                   <p class="sv-msg sv-msg--bot" data-inicial>Hoje tem pão de campanha, pão de grãos e focaccia, a partir das 7h.</p>
                 </div>
@@ -1186,31 +1224,31 @@ p.sv-msg { color: #E9EDEF; } /* mais forte que .secao--escura p, que deixava a l
         <div class="rotulo" data-entrada="subir"><span>04</span>Método</div>
         <h2 data-entrada="mascara">Nada vai ao ar sem teste e sem o seu sim.</h2>
         <p class="texto-destaque">Trabalhamos como um laboratório: entender, testar, validar e evoluir. Vale para site, atendimento e automação.</p>
-        <!-- Cada etapa tem a sua cena: a história de um projeto, com a Miga, uma padaria de exemplo.
+        <!-- Cada etapa tem a sua cena: a história de um projeto, com a Casa do Pão, uma padaria de exemplo.
              Tudo é HTML e CSS parado (enfeite: o texto ao lado já diz tudo). -->
         <ol class="mt">
           <li class="mt__etapa" data-etapa="1">
             <div class="mt__texto"><span class="mt__numero" aria-hidden="true">01</span><h3>Diagnóstico</h3><p>Entendemos o seu negócio, o seu cliente e o problema a resolver. Só depois começamos a montar.</p></div>
-            <div class="cena cena--diagnostico" role="img" aria-label="Ficha de uma padaria de exemplo: encomendas se perdem no WhatsApp e falta mostrar o cardápio"><div class="cena__palco" aria-hidden="true"><div class="cena__msgs"><p>Ainda tem pão de grãos?</p><p>Separa 2 pra mim?</p><p>Oi? Tem alguém aí?</p></div><div class="cena__ficha"><small>Ficha do negócio</small><b>Miga, padaria artesanal</b><dl><div><dt>Quem compra</dt><dd>Moradores do bairro</dd></div><div class="cena__dor"><dt>O problema</dt><dd>Encomendas se perdem no WhatsApp</dd></div><div><dt>O que falta</dt><dd>Mostrar os pães e organizar os pedidos</dd></div></dl></div></div></div>
+            <div class="cena cena--diagnostico" role="img" aria-label="Ficha de uma padaria de exemplo: encomendas se perdem no WhatsApp e falta mostrar o cardápio"><div class="cena__palco" aria-hidden="true"><div class="cena__msgs"><p>Ainda tem pão de grãos?</p><p>Separa 2 pra mim?</p><p>Oi? Tem alguém aí?</p></div><div class="cena__ficha"><small>Ficha do negócio</small><b>Casa do Pão</b><dl><div><dt>Quem compra</dt><dd>Moradores do bairro</dd></div><div class="cena__dor"><dt>O problema</dt><dd>Encomendas se perdem no WhatsApp</dd></div><div><dt>O que falta</dt><dd>Mostrar os pães e organizar os pedidos</dd></div></dl></div></div></div>
           </li>
           <li class="mt__etapa" data-etapa="2">
             <div class="mt__texto"><span class="mt__numero" aria-hidden="true">02</span><h3>Versão beta</h3><p>Montamos uma primeira versão que já funciona, para você experimentar.</p></div>
-            <div class="cena cena--beta" role="img" aria-label="Primeira versão do site da padaria, com a etiqueta versão beta"><div class="cena__palco" aria-hidden="true"><div class="cena__janela"><div class="cena__barra"><i></i><i></i><i></i><span>miga</span><em>versão beta</em></div><div class="mg"><div class="mg__topo"><b>miga</b><span>Pães</span><span>Encomendas</span><span>Onde fica</span></div><div class="mg__hero"><div><strong>Pão bom leva tempo.</strong><p>Fermentação natural, forno aceso toda manhã.</p><em>Encomendar</em></div><img src="img/exemplos/miga-topo-antes-720.webp" width="720" height="480" alt="" loading="lazy" decoding="async"></div><div class="mg__paes"><span><img src="img/exemplos/miga-campanha-320.webp" width="320" height="240" alt="" loading="lazy" decoding="async"><b>Campanha</b></span><span><img src="img/exemplos/miga-graos-320.webp" width="320" height="240" alt="" loading="lazy" decoding="async"><b>Grãos</b></span><span><img src="img/exemplos/miga-fatias-320.webp" width="320" height="240" alt="" loading="lazy" decoding="async"><b>Da casa</b></span></div></div></div></div></div>
+            <div class="cena cena--beta" role="img" aria-label="Primeira versão do site da padaria, com a etiqueta versão beta"><div class="cena__palco" aria-hidden="true"><div class="cena__janela"><div class="cena__barra"><i></i><i></i><i></i><span>casa do pão</span><em>versão beta</em></div><div class="mg"><div class="mg__topo"><b>casa do pão</b><span>Pães</span><span>Encomendas</span><span>Onde fica</span></div><div class="mg__hero"><div><strong>Pão bom leva tempo.</strong><p>Fermentação natural, forno aceso toda manhã.</p><em>Encomendar</em></div><img src="img/exemplos/padaria-topo-antes-720.webp" width="720" height="480" alt="" loading="lazy" decoding="async"></div><div class="mg__paes"><span><img src="img/exemplos/padaria-campanha-320.webp" width="320" height="240" alt="" loading="lazy" decoding="async"><b>Campanha</b></span><span><img src="img/exemplos/padaria-graos-320.webp" width="320" height="240" alt="" loading="lazy" decoding="async"><b>Grãos</b></span><span><img src="img/exemplos/padaria-fatias-320.webp" width="320" height="240" alt="" loading="lazy" decoding="async"><b>Rústico</b></span></div></div></div></div></div>
           </li>
           <li class="mt__etapa" data-etapa="3">
             <div class="mt__texto"><span class="mt__numero" aria-hidden="true">03</span><h3>Testes</h3><p>Conferimos as telas, os botões, as respostas do atendimento e cada passo da automação.</p></div>
-            <div class="cena cena--testes" role="img" aria-label="O site da padaria no computador e no celular, com os testes marcados"><div class="cena__palco" aria-hidden="true"><div class="cena__janela"><div class="cena__barra"><i></i><i></i><i></i><span>miga</span></div><div class="mg"><div class="mg__topo"><b>miga</b><span>Pães</span><span>Encomendas</span><span>Onde fica</span></div><div class="mg__hero"><div><strong>Pão bom leva tempo.</strong><p>Fermentação natural, forno aceso toda manhã.</p><em>Encomendar</em></div><img src="img/exemplos/miga-topo-antes-720.webp" width="720" height="480" alt="" loading="lazy" decoding="async"></div><div class="mg__paes"><span><img src="img/exemplos/miga-campanha-320.webp" width="320" height="240" alt="" loading="lazy" decoding="async"><b>Campanha</b></span><span><img src="img/exemplos/miga-graos-320.webp" width="320" height="240" alt="" loading="lazy" decoding="async"><b>Grãos</b></span><span><img src="img/exemplos/miga-fatias-320.webp" width="320" height="240" alt="" loading="lazy" decoding="async"><b>Da casa</b></span></div></div></div><div class="cena__fone"><b>miga</b><img src="img/exemplos/miga-topo-antes-720.webp" width="720" height="480" alt="" loading="lazy" decoding="async"><strong>Pão bom leva tempo.</strong><em>Encomendar</em></div><ul class="cena__testes"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Abre rápido</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Botão do WhatsApp certo</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Cabe no celular</li></ul></div></div>
+            <div class="cena cena--testes" role="img" aria-label="O site da padaria no computador e no celular, com os testes marcados"><div class="cena__palco" aria-hidden="true"><div class="cena__janela"><div class="cena__barra"><i></i><i></i><i></i><span>casa do pão</span></div><div class="mg"><div class="mg__topo"><b>casa do pão</b><span>Pães</span><span>Encomendas</span><span>Onde fica</span></div><div class="mg__hero"><div><strong>Pão bom leva tempo.</strong><p>Fermentação natural, forno aceso toda manhã.</p><em>Encomendar</em></div><img src="img/exemplos/padaria-topo-antes-720.webp" width="720" height="480" alt="" loading="lazy" decoding="async"></div><div class="mg__paes"><span><img src="img/exemplos/padaria-campanha-320.webp" width="320" height="240" alt="" loading="lazy" decoding="async"><b>Campanha</b></span><span><img src="img/exemplos/padaria-graos-320.webp" width="320" height="240" alt="" loading="lazy" decoding="async"><b>Grãos</b></span><span><img src="img/exemplos/padaria-fatias-320.webp" width="320" height="240" alt="" loading="lazy" decoding="async"><b>Rústico</b></span></div></div></div><div class="cena__fone"><b>casa do pão</b><img src="img/exemplos/padaria-topo-antes-720.webp" width="720" height="480" alt="" loading="lazy" decoding="async"><strong>Pão bom leva tempo.</strong><em>Encomendar</em></div><ul class="cena__testes"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Abre rápido</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Botão do WhatsApp certo</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Cabe no celular</li></ul></div></div>
           </li>
           <li class="mt__etapa" data-etapa="4">
             <div class="mt__texto"><span class="mt__numero" aria-hidden="true">04</span><h3>Aprovação</h3><p>Você usa, pede os ajustes e decide. Só entra no ar com o seu sim.</p></div>
-            <div class="cena cena--aprovacao" role="img" aria-label="O dono da padaria pede a troca de uma foto e aprova o site"><div class="cena__palco" aria-hidden="true"><div class="cena__janela"><div class="cena__barra"><i></i><i></i><i></i><span>miga</span></div><div class="mg"><div class="mg__topo"><b>miga</b><span>Pães</span><span>Encomendas</span><span>Onde fica</span></div><div class="mg__hero"><div><strong>Pão bom leva tempo.</strong><p>Fermentação natural, forno aceso toda manhã.</p><em>Encomendar</em></div><img src="img/exemplos/miga-topo-600.webp" width="600" height="720" alt="" loading="lazy" decoding="async"></div><div class="mg__paes"><span><img src="img/exemplos/miga-campanha-320.webp" width="320" height="240" alt="" loading="lazy" decoding="async"><b>Campanha</b></span><span><img src="img/exemplos/miga-graos-320.webp" width="320" height="240" alt="" loading="lazy" decoding="async"><b>Grãos</b></span><span><img src="img/exemplos/miga-fatias-320.webp" width="320" height="240" alt="" loading="lazy" decoding="async"><b>Da casa</b></span></div></div></div><div class="cena__conversa"><p><b>Dono da Miga</b>Troca essa foto por uma do pão grande?</p><p class="cena__nos"><b>Upgrade Lab</b>Trocada. Veja se ficou bom.</p><p class="cena__sim"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Aprovado, pode publicar!</p></div></div></div>
+            <div class="cena cena--aprovacao" role="img" aria-label="O dono da padaria pede a troca de uma foto e aprova o site"><div class="cena__palco" aria-hidden="true"><div class="cena__janela"><div class="cena__barra"><i></i><i></i><i></i><span>casa do pão</span></div><div class="mg"><div class="mg__topo"><b>casa do pão</b><span>Pães</span><span>Encomendas</span><span>Onde fica</span></div><div class="mg__hero"><div><strong>Pão bom leva tempo.</strong><p>Fermentação natural, forno aceso toda manhã.</p><em>Encomendar</em></div><img class="mg__antes" src="img/exemplos/padaria-topo-antes-720.webp" width="720" height="480" alt="" loading="lazy" decoding="async"><img src="img/exemplos/padaria-topo-600.webp" width="600" height="720" alt="" loading="lazy" decoding="async"></div><div class="mg__paes"><span><img src="img/exemplos/padaria-campanha-320.webp" width="320" height="240" alt="" loading="lazy" decoding="async"><b>Campanha</b></span><span><img src="img/exemplos/padaria-graos-320.webp" width="320" height="240" alt="" loading="lazy" decoding="async"><b>Grãos</b></span><span><img src="img/exemplos/padaria-fatias-320.webp" width="320" height="240" alt="" loading="lazy" decoding="async"><b>Rústico</b></span></div></div></div><div class="cena__conversa"><p><b>Dono da Casa do Pão</b>Troca essa foto por uma do pão grande?</p><p class="cena__nos"><b>Upgrade Lab</b>Trocada. Veja se ficou bom.</p><p class="cena__sim"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Aprovado, pode publicar!</p></div></div></div>
           </li>
           <li class="mt__etapa" data-etapa="5">
             <div class="mt__texto"><span class="mt__numero" aria-hidden="true">05</span><h3>Upgrade contínuo</h3><p>Na assinatura, o trabalho continua todo mês: ajustes de conteúdo, pequenas melhorias e suporte técnico.</p></div>
-            <div class="cena cena--upgrade" role="img" aria-label="O site da padaria no ar, com uma melhoria por mês"><div class="cena__palco" aria-hidden="true"><div class="cena__janela"><div class="cena__barra"><i></i><i></i><i></i><span>miga</span><em class="cena__noar">no ar</em></div><div class="mg"><div class="mg__topo"><b>miga</b><span>Pães</span><span>Encomendas</span><span>Onde fica</span></div><div class="mg__hero"><div><strong>Pão bom leva tempo.</strong><p>Fermentação natural, forno aceso toda manhã.</p><em>Encomendar</em></div><img src="img/exemplos/miga-topo-600.webp" width="600" height="720" alt="" loading="lazy" decoding="async"></div><div class="mg__paes"><span><img src="img/exemplos/miga-campanha-320.webp" width="320" height="240" alt="" loading="lazy" decoding="async"><b>Campanha</b></span><span><img src="img/exemplos/miga-graos-320.webp" width="320" height="240" alt="" loading="lazy" decoding="async"><b>Grãos</b></span><span><img src="img/exemplos/miga-fatias-320.webp" width="320" height="240" alt="" loading="lazy" decoding="async"><b>Da casa</b></span></div></div></div><ol class="cena__meses"><li><small>Janeiro</small>Cardápio de verão</li><li><small>Fevereiro</small>Horário de feriado</li><li><small>Março</small>Fotos dos pães novos</li></ol></div></div>
+            <div class="cena cena--upgrade" role="img" aria-label="O site da padaria no ar, com uma melhoria por mês"><div class="cena__palco" aria-hidden="true"><div class="cena__janela"><div class="cena__barra"><i></i><i></i><i></i><span>casa do pão</span><em class="cena__noar">no ar</em></div><div class="mg"><div class="mg__topo"><b>casa do pão</b><span>Pães</span><span>Encomendas</span><span>Onde fica</span></div><div class="mg__hero"><div><strong>Pão bom leva tempo.</strong><p>Fermentação natural, forno aceso toda manhã.</p><em>Encomendar</em></div><img src="img/exemplos/padaria-topo-600.webp" width="600" height="720" alt="" loading="lazy" decoding="async"></div><div class="mg__paes"><span><img src="img/exemplos/padaria-campanha-320.webp" width="320" height="240" alt="" loading="lazy" decoding="async"><b>Campanha</b></span><span><img src="img/exemplos/padaria-graos-320.webp" width="320" height="240" alt="" loading="lazy" decoding="async"><b>Grãos</b></span><span><img src="img/exemplos/padaria-fatias-320.webp" width="320" height="240" alt="" loading="lazy" decoding="async"><b>Rústico</b></span></div></div></div><ol class="cena__meses"><li><small>Janeiro</small>Cardápio de verão</li><li><small>Fevereiro</small>Horário de feriado</li><li><small>Março</small>Fotos dos pães novos</li></ol></div></div>
           </li>
         </ol>
-        <p class="mt__nota">Miga é uma padaria inventada para mostrar o caminho de um projeto.</p>
+        <p class="mt__nota">A Casa do Pão é uma padaria inventada para mostrar o caminho de um projeto.</p>
       </div>
     </section>
     <!-- ===== FIM: COMO-FUNCIONA ===== -->
@@ -1420,5 +1458,6 @@ p.sv-msg { color: #E9EDEF; } /* mais forte que .secao--escura p, que deixava a l
   <script src="js/telas-foco.js" defer></script>
   <script src="js/servicos-abas.js" defer></script>
   <script src="js/sv-demo.js" defer></script>
+  <script src="js/metodo-cenas.js" defer></script>
 </body>
 </html>

@@ -37,11 +37,11 @@ linha nesta tabela.
 | `prumo-espaco-acessorios-1000.webp` | Prumo (site de exemplo): O espaço | Caroline Badran | https://unsplash.com/photos/gym-equipment-neatly-organized-on-a-wooden-wall-m56-PAdMhM0 |
 | `prumo-espaco-solo-640.webp` | Prumo (site de exemplo): Tratamentos | Jan Suchánek | https://unsplash.com/photos/three-women-doing-bridge-pose-yoga-Mlnt5avLxaY |
 | `prumo-espaco-solo-1000.webp` | Prumo (site de exemplo): Tratamentos | Jan Suchánek | https://unsplash.com/photos/three-women-doing-bridge-pose-yoga-Mlnt5avLxaY |
-| `miga-topo-antes-720.webp` | Miga (padaria de exemplo): Método, versão beta | Cats Coming | https://www.pexels.com/photo/close-up-photo-of-sourdough-1571075/ |
-| `miga-topo-600.webp` | Miga (padaria de exemplo): Método, depois da aprovação | Chance Agrella | https://www.pexels.com/photo/artisan-sourdough-bread-freshly-baked-33735154/ |
-| `miga-campanha-320.webp` | Miga (padaria de exemplo): Método | Natalia Olivera | https://www.pexels.com/photo/fresh-artisan-sourdough-bread-on-rustic-board-30632198/ |
-| `miga-graos-320.webp` | Miga (padaria de exemplo): Método | Geraud pfeiffer | https://www.pexels.com/photo/delicious-loaves-of-sourdough-bread-on-table-6605337/ |
-| `miga-fatias-320.webp` | Miga (padaria de exemplo): Método | Geraud pfeiffer | https://www.pexels.com/photo/brown-bread-on-white-table-6608542/ |
+| `padaria-topo-antes-720.webp` | Casa do Pão (padaria de exemplo): Método, versão beta | Cats Coming | https://www.pexels.com/photo/close-up-photo-of-sourdough-1571075/ |
+| `padaria-topo-600.webp` | Casa do Pão (padaria de exemplo): Método, depois da aprovação | Chance Agrella | https://www.pexels.com/photo/artisan-sourdough-bread-freshly-baked-33735154/ |
+| `padaria-campanha-320.webp` | Casa do Pão (padaria de exemplo): Método | Natalia Olivera | https://www.pexels.com/photo/fresh-artisan-sourdough-bread-on-rustic-board-30632198/ |
+| `padaria-graos-320.webp` | Casa do Pão (padaria de exemplo): Método | Geraud pfeiffer | https://www.pexels.com/photo/delicious-loaves-of-sourdough-bread-on-table-6605337/ |
+| `padaria-fatias-320.webp` | Casa do Pão (padaria de exemplo): Método | Geraud pfeiffer | https://www.pexels.com/photo/brown-bread-on-white-table-6608542/ |
 | `prumo-aparelhos-640.webp` | Prumo (site de exemplo): Tratamentos | Ahmet Kurt | https://www.pexels.com/photo/fit-woman-exercising-on-pilates-reformer-25596679/ |
 | `prumo-aparelhos-1000.webp` | Prumo (site de exemplo): Tratamentos | Ahmet Kurt | https://www.pexels.com/photo/fit-woman-exercising-on-pilates-reformer-25596679/ |
 | `prumo-espaco-sala-640.webp` | Prumo (site de exemplo): O espaço | Ahmet Kurt | https://www.pexels.com/photo/pilates-reformers-in-bright-room-25596894/ |

@@ -1504,9 +1504,16 @@ class TestPaginaInicial(unittest.TestCase):
 
     def test_metodo_em_5_passos(self):
         sec = self.html.split("SEÇÃO: COMO-FUNCIONA", 1)[1].split("FIM: COMO-FUNCIONA", 1)[0]
-        etapas = re.findall(r'<li data-etapa="\d">.*?<h3>(.*?)</h3>', sec, re.S)
+        etapas = re.findall(r'<li class="mt__etapa" data-etapa="\d">.*?<h3>(.*?)</h3>', sec, re.S)
         self.assertEqual(etapas, ["Diagnóstico", "Versão beta", "Testes", "Aprovação", "Upgrade contínuo"])
         self.assertIn("Nada vai ao ar sem teste e sem o seu sim.", sec)
+        # cada etapa tem a sua cena, com a padaria de exemplo (e o aviso de que ela é inventada)
+        self.assertEqual(len(re.findall(r'<div class="cena cena--\w+" role="img" aria-label="[^"]+">', sec)), 5)
+        self.assertIn("A Casa do Pão é uma padaria inventada", sec)
+        self.assertNotIn("Miga", self.html)
+        js = ler("js/metodo-cenas.js")
+        self.assertIn("movimento-ligado", js)
+        self.assertNotIn("innerHTML", js)
 
     def test_resposta_sobre_os_dados(self):
         self.assertNotIn("não repassamos para ninguém", self.p.texto_limpo)

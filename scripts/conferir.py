@@ -320,6 +320,8 @@ def checar_como_funciona(page, url):
         return []
     if not page.query_selector("#como-funciona"):
         return []  # o laboratório (desde 2026-12-19) não tem esta seção
+    if page.query_selector("#como-funciona .mt"):
+        return []  # desde 2026-12-23, uma cena por etapa (testes/test_navegador.py confere)
     if not page.query_selector("#como-funciona .tela-montagem"):
         return ["#como-funciona sem a tela-montagem"]
     falhas = []

@@ -357,7 +357,7 @@ class TestServicos(unittest.TestCase):
             self.assertRegex(js, r"\b%s: \[7, 20\]" % dia)
         self.assertIn("6: [8, 13]", js)
         self.assertIn("0: null", js)
-        self.assertIn("das 7h às 20h, e sábado, das 8h às 13h", ler("index.html"),
+        self.assertIn("Atendemos sábado, das 8h às 13h", ler("index.html"),
                       "o atendimento da página principal fala da mesma clínica")
 
     def test_montar_pedido(self):

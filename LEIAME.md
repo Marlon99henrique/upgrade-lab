@@ -48,7 +48,7 @@ Depois abra `http://localhost:8000` no navegador. Para ver como fica no celular,
 
 Uma coisa que parece erro, mas não é: **a montagem das telas do topo só acontece uma vez por aba**. Se você recarregar a página, as telas já aparecem prontas. Para ver a montagem de novo, abra o site numa aba nova. Quem ligou "reduzir movimento" no aparelho (ou está sem JavaScript) vê tudo pronto e parado, sempre.
 
-Outra: se você recarregar a página já no meio de "Como funciona", a tela dessa seção pode piscar por um instante enquanto se arruma na etapa certa. É normal e só acontece ao recarregar ali.
+Outra: em "Como funciona" (Método), **cada cena da padaria só toca uma vez**, quando aparece na tela. Para ver de novo, recarregue a página. As cenas estão no `index.html` e os tempos, no estilo da mesma página (procure por "movimento das cenas"). A Casa do Pão é inventada.
 
 ### Como rodar os testes
 
