@@ -5,6 +5,16 @@
 (function () {
   'use strict';
 
+  /* Até onde vão as abas presas no alto. Usa a posição em que elas grudam, e não a do momento:
+     quando o painel novo é bem mais curto, elas saem da tela por um instante. */
+  function fimDasAbas(abas) {
+    var fim = (parseFloat(getComputedStyle(abas).top) || 0) + abas.offsetHeight;
+    // ao subir, o cabeçalho recolhido volta e empurra as abas para baixo
+    var cabecalho = document.getElementById('topo');
+    if (cabecalho && document.documentElement.classList.contains('topo-escondido')) fim += cabecalho.offsetHeight;
+    return fim;
+  }
+
   function iniciar() {
     var secao = document.getElementById('servicos');
     if (!secao) return;
@@ -45,10 +55,7 @@
       aba.addEventListener('click', function () {
         mostrar(i, false);
         // se o visitante já desceu, volta para o começo da solução escolhida
-        var fim = lista.getBoundingClientRect().bottom;
-        // no celular, ao subir, o cabeçalho recolhido volta e empurra as abas para baixo
-        var cabecalho = document.getElementById('topo');
-        if (cabecalho && document.documentElement.classList.contains('topo-escondido')) fim += cabecalho.offsetHeight;
+        var fim = fimDasAbas(lista);
         var topo = paineis[i].getBoundingClientRect().top;
         if (topo < fim) window.scrollBy({ top: topo - fim - 16, behavior: semMovimento ? 'auto' : 'smooth' });
       });
@@ -98,6 +105,8 @@
     var semMovimento = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     // começa no item marcado no HTML (aria-selected)
     var atual = Math.max(0, botoes.map(function (b) { return b.getAttribute('aria-selected'); }).indexOf('true'));
+    // em tela estreita os itens são vistos em sequência ("Ver o próximo"): começa do primeiro
+    if (lista.hasAttribute('data-celular-do-comeco') && window.matchMedia('(max-width: 899px)').matches) atual = 0;
 
     function tocar(painel) {
       // recomeça a animação: o site rolando (vitrine) ou os passos acendendo (esteira)
@@ -135,6 +144,10 @@
       });
     });
     paineis.forEach(function (p, i) { p.hidden = i !== atual; });
+    botoes.forEach(function (b, i) {
+      b.setAttribute('aria-selected', i === atual ? 'true' : 'false');
+      b.tabIndex = i === atual ? 0 : -1;
+    });
 
     // "Ver o próximo" (tela estreita): troca e sobe até o começo do item que entrou
     paineis.forEach(function (p, i) {
@@ -142,15 +155,21 @@
       if (!botao) return;
       botao.hidden = false;
       botao.addEventListener('click', function () {
+        // o último item leva para o serviço seguinte: abre a aba dele, que já sobe até o começo
+        var aba = document.getElementById(botao.getAttribute('data-ir'));
+        if (aba) {
+          var primeiro = document.getElementById(botao.getAttribute('data-abre'));
+          if (primeiro) primeiro.click();
+          aba.click();
+          document.getElementById(aba.getAttribute('aria-controls')).focus({ preventScroll: true });
+          return;
+        }
         var novo = (i + 1) % paineis.length;
         mostrar(novo, false);
         paineis[novo].tabIndex = -1;
         paineis[novo].focus({ preventScroll: true });
         var abas = document.querySelector('#servicos .sv-abas');
-        var fim = abas ? abas.getBoundingClientRect().bottom : 0;
-        // ao subir, o cabeçalho recolhido volta e empurra as abas para baixo
-        var cabecalho = document.getElementById('topo');
-        if (cabecalho && document.documentElement.classList.contains('topo-escondido')) fim += cabecalho.offsetHeight;
+        var fim = abas ? fimDasAbas(abas) : 0;
         window.scrollBy({ top: paineis[novo].getBoundingClientRect().top - fim - 12, behavior: semMovimento ? 'auto' : 'smooth' });
       });
     });
