@@ -323,6 +323,32 @@ class TestNavegador(unittest.TestCase):
         self.assertTrue(pag.evaluate("document.querySelector('#sobre h2').getBoundingClientRect().bottom <= document.querySelector('.sobre__foto').getBoundingClientRect().top"))
         self.assertTrue(pag.evaluate("(e => e.scrollWidth <= e.clientWidth + 1)(document.querySelector('.rodape__marca'))"))
 
+    def test_ver_o_proximo_com_a_roda_em_movimento(self):
+        """Um resto de rolagem logo após o clique não pode deixar a pessoa no meio do conteúdo."""
+        for tela in (PC, dict(viewport={"width": 390, "height": 780})):
+            pag = self.abrir("", **tela)
+            pag.wait_for_timeout(1200)
+            for i, painel in enumerate(("ex-talude", "ex-ondalta", "atendimento", "at-agente", "automacao")):
+                botao = pag.locator("#servicos .sv-proximo").nth(i)
+                for _ in range(10):  # a rolagem do passo anterior pode ainda estar terminando
+                    botao.evaluate("e => scrollTo({top: e.getBoundingClientRect().top + scrollY - innerHeight / 2, behavior: 'instant'})")
+                    pag.wait_for_timeout(150)
+                    r = botao.bounding_box()
+                    if abs(r["y"] - tela["viewport"]["height"] / 2) < 5:
+                        break
+                pag.mouse.move(r["x"] + 20, r["y"] + 10)
+                pag.mouse.wheel(0, 9)
+                pag.wait_for_timeout(30)
+                pag.mouse.down()
+                pag.mouse.up()
+                pag.wait_for_timeout(30)
+                pag.mouse.wheel(0, 3)
+                pag.wait_for_timeout(2400)
+                self.assertTrue(pag.locator("#" + painel).is_visible(), painel)
+                falta = pag.evaluate("""(id) => document.getElementById(id).getBoundingClientRect().top
+                    - document.querySelector('#servicos .sv-abas').getBoundingClientRect().bottom""", painel)
+                self.assertTrue(0 <= falta <= 40, f"{painel} parou a {falta:.0f} px do menu ({tela['viewport']['width']})")
+
     def test_ver_o_proximo(self):
         # um caminho só: os 3 sites, os 2 atendentes e as automações
         caminho = [("ex-prumo", "ex-talude"), ("ex-talude", "ex-ondalta"), ("ex-ondalta", "atendimento"),

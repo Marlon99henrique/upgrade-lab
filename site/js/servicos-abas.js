@@ -25,6 +25,42 @@
     return painel.getBoundingClientRect().top - desliza;
   }
 
+  /* Botões "Ver o próximo": vai direto ao começo, sem deslizar. Enquanto a roda do mouse ainda
+     está girando (até 1 s depois do último toque), o navegador ignora a rolagem pedida pela
+     página, e o visitante ficava no meio do conteúdo novo. Por isso insiste até a página parar no
+     lugar (no máximo 2,4 s) e desiste se o visitante voltar a rolar depois de uma pausa.
+     falta() diz quantos pixels faltam até o começo. */
+  var conferindo = 0;
+  function pararNoComeco(falta) {
+    window.clearInterval(conferindo);
+    var certas = 0, vezes = 0, ultimaRoda = Date.now();
+    function parar() {
+      window.clearInterval(conferindo);
+      window.removeEventListener('wheel', girou);
+      window.removeEventListener('touchstart', parar);
+      window.removeEventListener('keydown', parar);
+    }
+    function girou() {
+      // giro seguido é o embalo de antes do clique; depois de uma pausa, é de propósito
+      if (Date.now() - ultimaRoda > 200) parar();
+      ultimaRoda = Date.now();
+    }
+    function acertar() {
+      var px = falta();
+      if (Math.abs(px) > 2) {
+        certas = 0;
+        window.scrollBy({ top: px, behavior: 'instant' });
+      } else certas += 1;
+      vezes += 1;
+      if (certas >= 5 || vezes >= 40) parar();
+    }
+    window.addEventListener('wheel', girou, { passive: true });
+    window.addEventListener('touchstart', parar, { passive: true });
+    window.addEventListener('keydown', parar);
+    acertar();
+    conferindo = window.setInterval(acertar, 60);
+  }
+
   function iniciar() {
     var secao = document.getElementById('servicos');
     if (!secao) return;
@@ -133,12 +169,11 @@
       if (lista.hasAttribute('data-presa') && getComputedStyle(lista).position !== 'sticky') {
         // tela larga: o menu não fica preso, então sobe até ele, logo abaixo do cabeçalho
         var cabecalho = document.getElementById('topo');
-        window.scrollBy({ top: lista.getBoundingClientRect().top - (cabecalho ? cabecalho.offsetHeight : 0) - 24, behavior: semMovimento ? 'auto' : 'smooth' });
+        pararNoComeco(function () { return lista.getBoundingClientRect().top - (cabecalho ? cabecalho.offsetHeight : 0) - 24; });
         return;
       }
       var abas = lista.hasAttribute('data-presa') ? lista : document.querySelector('#servicos .sv-abas');
-      var fim = abas ? fimDasAbas(abas) : 0;
-      window.scrollBy({ top: topoFinal(painel) - fim - 12, behavior: semMovimento ? 'auto' : 'smooth' });
+      pararNoComeco(function () { return topoFinal(painel) - (abas ? fimDasAbas(abas) : 0) - 12; });
     }
     function mostrar(indice, focar) {
       atual = indice;
@@ -188,7 +223,9 @@
           var primeiro = document.getElementById(botao.getAttribute('data-abre'));
           if (primeiro) primeiro.click();
           aba.click();
-          document.getElementById(aba.getAttribute('aria-controls')).focus({ preventScroll: true });
+          var servico = document.getElementById(aba.getAttribute('aria-controls'));
+          servico.focus({ preventScroll: true });
+          pararNoComeco(function () { return topoFinal(servico) - fimDasAbas(document.querySelector('#servicos .sv-abas')) - 16; });
           return;
         }
         var novo = (i + 1) % paineis.length;
