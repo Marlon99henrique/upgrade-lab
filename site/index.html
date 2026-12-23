@@ -294,11 +294,33 @@
 .mt__texto h3 { margin: 0 0 10px; color: var(--cor-off-white); font-size: clamp(1.5rem, 1.2rem + 1vw, 2.125rem); }
 .mt__texto p { max-width: 40ch; margin: 0; }
 .mt__nota { margin: 40px 0 0; font-size: var(--fs-pequeno); }
+.mt__barra, .mt__proxima { display: none; }
 @media (min-width: 900px) {
-  /* no computador cada etapa tem quase a tela inteira: uma explicação por vez */
-  .mt { gap: 0; margin-top: 8px; }
-  .mt__etapa { grid-template-columns: 1fr 1.7fr; gap: 72px; min-height: clamp(520px, 80vh, 720px); }
+  .mt { gap: 40px; margin-top: 40px; }
+  .mt__etapa { grid-template-columns: 1fr 1.53fr; gap: 48px; }
+  /* com JavaScript (js/metodo-cenas.js), o visitante escolhe a etapa e vê uma por vez */
+  .mt--escolha .mt__barra { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; margin: 40px 0 16px; }
+  .mt__barra button { display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 56px; padding: 8px 10px; border: 1px solid var(--cor-borda); border-radius: 12px; background: var(--cor-noite-clara); color: var(--cor-off-white); font: inherit; font-size: 1rem; font-weight: 600; line-height: 1.2; cursor: pointer; transition: background-color 0.2s, border-color 0.2s; }
+  .mt__barra button span { color: var(--cor-azul); font-size: 0.875em; }
+  .mt__barra button:hover { border-color: rgba(229, 169, 60, 0.6); }
+  .mt__barra button[aria-selected="true"] { border-color: var(--cor-azul); background: var(--cor-azul); color: #0E1113; }
+  .mt__barra button[aria-selected="true"] span { color: inherit; }
+  .mt__barra button:focus-visible, .mt--escolha .mt__proxima:focus-visible { outline: 2px solid var(--cor-off-white); outline-offset: 2px; }
+  .mt--escolha .mt { display: block; margin: 0; }
+  .mt--escolha .mt__etapa { grid-template-columns: 1.53fr 1fr; padding: 24px 48px 24px 24px; border: 1px solid var(--cor-borda); border-radius: 20px; background: linear-gradient(135deg, rgba(229, 169, 60, 0.06), transparent 50%), var(--cor-noite-clara); }
+  .mt--escolha .mt__etapa[hidden] { display: none; }
+  .mt--escolha .cena { order: -1; border-radius: 12px; }
+  .mt--escolha .mt__numero { display: none; }
+  .mt--escolha .mt__texto h3 { margin-bottom: 16px; font-size: clamp(1.75rem, 0.9rem + 1.6vw, 2.5rem); line-height: 1.1; }
+  .mt--escolha .mt__texto p { font-size: 1.125rem; line-height: 1.6; }
+  .mt--escolha .mt__proxima { display: inline-flex; align-items: center; min-height: 44px; margin-top: 28px; padding: 8px 22px; border: 1px solid rgba(229, 169, 60, 0.55); border-radius: 999px; background: transparent; color: var(--cor-off-white); font: inherit; font-weight: 600; text-align: left; cursor: pointer; transition: background-color 0.2s; }
+  .mt--escolha .mt__proxima:hover { background: rgba(229, 169, 60, 0.12); }
+  .mt--escolha .mt__nota { margin-top: 20px; }
+  .mt__entra { animation: mt-entra 250ms ease-out; }
 }
+@media (min-width: 900px) and (max-width: 1100px) { .mt__barra button { gap: 6px; font-size: 0.875rem; } .mt--escolha .mt__etapa { gap: 32px; padding-right: 32px; } }
+@keyframes mt-entra { from { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .mt__entra { animation: none; } .mt__barra button, .mt--escolha .mt__proxima { transition: none; } }
 .cena { container-type: inline-size; border: 1px solid var(--cor-borda); border-radius: 20px; overflow: hidden; background: radial-gradient(70% 90% at 75% 20%, rgba(229, 169, 60, 0.14), transparent), #171B20; }
 .cena__palco { position: relative; aspect-ratio: 16 / 10; font-size: 1.95cqw; line-height: 1.35; }
 .cena img { display: block; width: 100%; height: 100%; object-fit: cover; }
@@ -373,6 +395,20 @@
 .cena__meses small { color: #E5A93C; font-size: 0.85em; }
 .cena .mg__hero > img { grid-column: 2; grid-row: 1; }
 .mg__antes { display: none !important; } /* a foto de antes só existe com o movimento */
+
+/* no computador: nada coberto pelos cartões, e a janela do site igual nas cenas (a troca não dá pulo) */
+@media (min-width: 900px) {
+  .cena__msgs { top: 0; bottom: 0; align-content: center; }
+  #como-funciona .cena__msgs p { background: #202C33; }
+  .cena__barra { flex: none; box-sizing: border-box; height: 3.2em; }
+  .cena__barra em { border-style: solid; }
+  .cena--testes .cena__janela { right: 29%; }
+  .cena .mg__hero { flex: none; height: 15.5em; }
+  .cena--testes .mg__paes b, .cena--upgrade .mg__hero p { display: none; }
+  .cena--upgrade .mg__hero em { margin-top: 1.2em; }
+  .cena:is(.cena--testes, .cena--upgrade) .mg__topo span:last-child { display: none; }
+}
+@container (min-width: 481px) { .cena--upgrade .cena__meses { top: 34%; gap: 1em; } }
 
 /* movimento das cenas (js/metodo-cenas.js): cada uma toca uma vez, quando aparece na tela.
    Sem JavaScript ou com "reduzir movimento", tudo fica pronto, como acima. */
@@ -1230,25 +1266,26 @@ p.sv-msg { color: #E9EDEF; } /* mais forte que .secao--escura p, que deixava a l
         <p class="texto-destaque">Trabalhamos como um laboratório: entender, testar, validar e evoluir. Vale para site, atendimento e automação.</p>
         <!-- Cada etapa tem a sua cena: a história de um projeto, com a Casa do Pão, uma padaria de exemplo.
              Tudo é HTML e CSS parado (enfeite: o texto ao lado já diz tudo). -->
+        <div class="mt__barra" role="tablist" aria-label="Escolha a etapa"><button type="button" role="tab" id="mt-aba-1" aria-controls="mt-etapa-1" aria-selected="true"><span aria-hidden="true">01</span>Diagnóstico</button><button type="button" role="tab" id="mt-aba-2" aria-controls="mt-etapa-2" aria-selected="false"><span aria-hidden="true">02</span>Versão beta</button><button type="button" role="tab" id="mt-aba-3" aria-controls="mt-etapa-3" aria-selected="false"><span aria-hidden="true">03</span>Testes</button><button type="button" role="tab" id="mt-aba-4" aria-controls="mt-etapa-4" aria-selected="false"><span aria-hidden="true">04</span>Aprovação</button><button type="button" role="tab" id="mt-aba-5" aria-controls="mt-etapa-5" aria-selected="false"><span aria-hidden="true">05</span>Upgrade contínuo</button></div>
         <ol class="mt">
-          <li class="mt__etapa" data-etapa="1">
-            <div class="mt__texto"><span class="mt__numero" aria-hidden="true">01</span><h3>Diagnóstico</h3><p>Entendemos o seu negócio, o seu cliente e o problema a resolver. Só depois começamos a montar.</p></div>
+          <li class="mt__etapa" data-etapa="1" id="mt-etapa-1">
+            <div class="mt__texto"><span class="mt__numero" aria-hidden="true">01</span><h3>Diagnóstico</h3><p>Entendemos o seu negócio, o seu cliente e o problema a resolver. Só depois começamos a montar.</p><button type="button" class="mt__proxima">Próxima: Versão beta</button></div>
             <div class="cena cena--diagnostico" role="img" aria-label="Ficha de uma padaria de exemplo: encomendas se perdem no WhatsApp e falta mostrar o cardápio"><div class="cena__palco" aria-hidden="true"><div class="cena__msgs"><p>Ainda tem pão de grãos?</p><p>Separa 2 pra mim?</p><p>Oi? Tem alguém aí?</p></div><div class="cena__ficha"><small>Ficha do negócio</small><b>Casa do Pão</b><dl><div><dt>Quem compra</dt><dd>Moradores do bairro</dd></div><div class="cena__dor"><dt>O problema</dt><dd>Encomendas se perdem no WhatsApp</dd></div><div><dt>O que falta</dt><dd>Mostrar os pães e organizar os pedidos</dd></div></dl></div></div></div>
           </li>
-          <li class="mt__etapa" data-etapa="2">
-            <div class="mt__texto"><span class="mt__numero" aria-hidden="true">02</span><h3>Versão beta</h3><p>Montamos uma primeira versão que já funciona, para você experimentar.</p></div>
+          <li class="mt__etapa" data-etapa="2" id="mt-etapa-2">
+            <div class="mt__texto"><span class="mt__numero" aria-hidden="true">02</span><h3>Versão beta</h3><p>Montamos uma primeira versão que já funciona, para você experimentar.</p><button type="button" class="mt__proxima">Próxima: Testes</button></div>
             <div class="cena cena--beta" role="img" aria-label="Primeira versão do site da padaria, com a etiqueta versão beta"><div class="cena__palco" aria-hidden="true"><div class="cena__janela"><div class="cena__barra"><i></i><i></i><i></i><span>casa do pão</span><em>versão beta</em></div><div class="mg"><div class="mg__topo"><b>casa do pão</b><span>Pães</span><span>Encomendas</span><span>Onde fica</span></div><div class="mg__hero"><div><strong>Pão bom leva tempo.</strong><p>Fermentação natural, forno aceso toda manhã.</p><em>Encomendar</em></div><img src="img/exemplos/padaria-topo-antes-720.webp" width="720" height="480" alt="" loading="lazy" decoding="async"></div><div class="mg__paes"><span><img src="img/exemplos/padaria-campanha-320.webp" width="320" height="240" alt="" loading="lazy" decoding="async"><b>Campanha</b></span><span><img src="img/exemplos/padaria-graos-320.webp" width="320" height="240" alt="" loading="lazy" decoding="async"><b>Grãos</b></span><span><img src="img/exemplos/padaria-fatias-320.webp" width="320" height="240" alt="" loading="lazy" decoding="async"><b>Rústico</b></span></div></div></div></div></div>
           </li>
-          <li class="mt__etapa" data-etapa="3">
-            <div class="mt__texto"><span class="mt__numero" aria-hidden="true">03</span><h3>Testes</h3><p>Conferimos as telas, os botões, as respostas do atendimento e cada passo da automação.</p></div>
+          <li class="mt__etapa" data-etapa="3" id="mt-etapa-3">
+            <div class="mt__texto"><span class="mt__numero" aria-hidden="true">03</span><h3>Testes</h3><p>Conferimos as telas, os botões, as respostas do atendimento e cada passo da automação.</p><button type="button" class="mt__proxima">Próxima: Aprovação</button></div>
             <div class="cena cena--testes" role="img" aria-label="O site da padaria no computador e no celular, com os testes marcados"><div class="cena__palco" aria-hidden="true"><div class="cena__janela"><div class="cena__barra"><i></i><i></i><i></i><span>casa do pão</span></div><div class="mg"><div class="mg__topo"><b>casa do pão</b><span>Pães</span><span>Encomendas</span><span>Onde fica</span></div><div class="mg__hero"><div><strong>Pão bom leva tempo.</strong><p>Fermentação natural, forno aceso toda manhã.</p><em>Encomendar</em></div><img src="img/exemplos/padaria-topo-antes-720.webp" width="720" height="480" alt="" loading="lazy" decoding="async"></div><div class="mg__paes"><span><img src="img/exemplos/padaria-campanha-320.webp" width="320" height="240" alt="" loading="lazy" decoding="async"><b>Campanha</b></span><span><img src="img/exemplos/padaria-graos-320.webp" width="320" height="240" alt="" loading="lazy" decoding="async"><b>Grãos</b></span><span><img src="img/exemplos/padaria-fatias-320.webp" width="320" height="240" alt="" loading="lazy" decoding="async"><b>Rústico</b></span></div></div></div><div class="cena__fone"><b>casa do pão</b><img src="img/exemplos/padaria-topo-antes-720.webp" width="720" height="480" alt="" loading="lazy" decoding="async"><strong>Pão bom leva tempo.</strong><em>Encomendar</em></div><ul class="cena__testes"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Abre rápido</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Botão do WhatsApp certo</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Cabe no celular</li></ul></div></div>
           </li>
-          <li class="mt__etapa" data-etapa="4">
-            <div class="mt__texto"><span class="mt__numero" aria-hidden="true">04</span><h3>Aprovação</h3><p>Você usa, pede os ajustes e decide. Só entra no ar com o seu sim.</p></div>
+          <li class="mt__etapa" data-etapa="4" id="mt-etapa-4">
+            <div class="mt__texto"><span class="mt__numero" aria-hidden="true">04</span><h3>Aprovação</h3><p>Você usa, pede os ajustes e decide. Só entra no ar com o seu sim.</p><button type="button" class="mt__proxima">Próxima: Upgrade contínuo</button></div>
             <div class="cena cena--aprovacao" role="img" aria-label="O dono da padaria pede a troca de uma foto e aprova o site"><div class="cena__palco" aria-hidden="true"><div class="cena__janela"><div class="cena__barra"><i></i><i></i><i></i><span>casa do pão</span></div><div class="mg"><div class="mg__topo"><b>casa do pão</b><span>Pães</span><span>Encomendas</span><span>Onde fica</span></div><div class="mg__hero"><div><strong>Pão bom leva tempo.</strong><p>Fermentação natural, forno aceso toda manhã.</p><em>Encomendar</em></div><img class="mg__antes" src="img/exemplos/padaria-topo-antes-720.webp" width="720" height="480" alt="" loading="lazy" decoding="async"><img src="img/exemplos/padaria-topo-600.webp" width="600" height="720" alt="" loading="lazy" decoding="async"></div><div class="mg__paes"><span><img src="img/exemplos/padaria-campanha-320.webp" width="320" height="240" alt="" loading="lazy" decoding="async"><b>Campanha</b></span><span><img src="img/exemplos/padaria-graos-320.webp" width="320" height="240" alt="" loading="lazy" decoding="async"><b>Grãos</b></span><span><img src="img/exemplos/padaria-fatias-320.webp" width="320" height="240" alt="" loading="lazy" decoding="async"><b>Rústico</b></span></div></div></div><div class="cena__conversa"><p><b>Dono da Casa do Pão</b>Troca essa foto por uma do pão grande?</p><p class="cena__nos"><b>Upgrade Lab</b>Trocada. Veja se ficou bom.</p><p class="cena__sim"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Aprovado, pode publicar!</p></div></div></div>
           </li>
-          <li class="mt__etapa" data-etapa="5">
-            <div class="mt__texto"><span class="mt__numero" aria-hidden="true">05</span><h3>Upgrade contínuo</h3><p>Na assinatura, o trabalho continua todo mês: ajustes de conteúdo, pequenas melhorias e suporte técnico.</p></div>
+          <li class="mt__etapa" data-etapa="5" id="mt-etapa-5">
+            <div class="mt__texto"><span class="mt__numero" aria-hidden="true">05</span><h3>Upgrade contínuo</h3><p>Na assinatura, o trabalho continua todo mês: ajustes de conteúdo, pequenas melhorias e suporte técnico.</p><button type="button" class="mt__proxima">Rever do começo</button></div>
             <div class="cena cena--upgrade" role="img" aria-label="O site da padaria no ar, com uma melhoria por mês"><div class="cena__palco" aria-hidden="true"><div class="cena__janela"><div class="cena__barra"><i></i><i></i><i></i><span>casa do pão</span><em class="cena__noar">no ar</em></div><div class="mg"><div class="mg__topo"><b>casa do pão</b><span>Pães</span><span>Encomendas</span><span>Onde fica</span></div><div class="mg__hero"><div><strong>Pão bom leva tempo.</strong><p>Fermentação natural, forno aceso toda manhã.</p><em>Encomendar</em></div><img src="img/exemplos/padaria-topo-600.webp" width="600" height="720" alt="" loading="lazy" decoding="async"></div><div class="mg__paes"><span><img src="img/exemplos/padaria-campanha-320.webp" width="320" height="240" alt="" loading="lazy" decoding="async"><b>Campanha</b></span><span><img src="img/exemplos/padaria-graos-320.webp" width="320" height="240" alt="" loading="lazy" decoding="async"><b>Grãos</b></span><span><img src="img/exemplos/padaria-fatias-320.webp" width="320" height="240" alt="" loading="lazy" decoding="async"><b>Rústico</b></span></div></div></div><ol class="cena__meses"><li><small>Janeiro</small>Cardápio de verão</li><li><small>Fevereiro</small>Horário de feriado</li><li><small>Março</small>Fotos dos pães novos</li></ol></div></div>
           </li>
         </ol>

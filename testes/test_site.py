@@ -1504,7 +1504,7 @@ class TestPaginaInicial(unittest.TestCase):
 
     def test_metodo_em_5_passos(self):
         sec = self.html.split("SEÇÃO: COMO-FUNCIONA", 1)[1].split("FIM: COMO-FUNCIONA", 1)[0]
-        etapas = re.findall(r'<li class="mt__etapa" data-etapa="\d">.*?<h3>(.*?)</h3>', sec, re.S)
+        etapas = re.findall(r'<li class="mt__etapa" data-etapa="\d" id="mt-etapa-\d">.*?<h3>(.*?)</h3>', sec, re.S)
         self.assertEqual(etapas, ["Diagnóstico", "Versão beta", "Testes", "Aprovação", "Upgrade contínuo"])
         self.assertIn("Nada vai ao ar sem teste e sem o seu sim.", sec)
         # cada etapa tem a sua cena, com a padaria de exemplo (e o aviso de que ela é inventada)

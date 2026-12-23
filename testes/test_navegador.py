@@ -107,7 +107,7 @@ class TestNavegador(unittest.TestCase):
         fim = """k => { const c = document.querySelectorAll('.cena')[k];
             return [...c.querySelectorAll('.cena__msgs p, .cena__ficha, .cena__fone, .cena__testes li, .cena__conversa p, .cena__meses li, .cena__barra em, .cena__janela')]
               .every(e => getComputedStyle(e).opacity === '1'); }"""
-        for opcoes in (PC, CELULAR):
+        for opcoes in (CELULAR,):  # no computador a pessoa escolhe a etapa (teste abaixo)
             pag = self.abrir("", **opcoes)
             pag.wait_for_timeout(ESPERA)
             self.assertEqual(pag.locator(".cena--ligada").count(), 0)
@@ -126,6 +126,29 @@ class TestNavegador(unittest.TestCase):
         for k in range(5):
             self.assertTrue(pag.evaluate(fim, k))
         self.assertFalse(pag.locator(".mg__antes").is_visible())
+
+    def test_metodo_no_computador_uma_etapa_por_vez(self):
+        pag = self.abrir("", **dict(PC, reduced_motion="reduce"))
+        visiveis = lambda: pag.evaluate(
+            "[...document.querySelectorAll('.mt__etapa')].filter(e => e.offsetHeight).map(e => e.dataset.etapa).join()")
+        inteira = """() => { const b = document.querySelector('.mt__barra').getBoundingClientRect();
+            const e = document.querySelector('.mt__etapa:not([hidden])').getBoundingClientRect();
+            return b.top >= document.getElementById('topo').offsetHeight - 1 && e.bottom <= innerHeight; }"""
+        self.assertEqual(visiveis(), "1")
+        for proxima in "23451":  # "Próxima" percorre as cinco e o último botão volta ao começo
+            pag.click(".mt__etapa:not([hidden]) .mt__proxima")
+            self.assertEqual(visiveis(), proxima)
+            pag.wait_for_function(inteira, timeout=3000)
+        for tecla, etapa in (("ArrowLeft", "5"), ("Home", "1"), ("ArrowRight", "2"), ("End", "5")):
+            pag.keyboard.press(tecla)
+            self.assertEqual(visiveis(), etapa)
+        pag.click("#mt-aba-3")
+        self.assertEqual(visiveis(), "3")
+        # ao estreitar a janela, as cinco voltam a aparecer em sequência
+        pag.set_viewport_size({"width": 390, "height": 760})
+        pag.wait_for_function("[...document.querySelectorAll('.mt__etapa')].every(e => e.offsetHeight)")
+        self.assertFalse(pag.locator(".mt__barra").is_visible())
+        self.assertEqual(pag.erros, [])
 
     def test_ainda_nao_sei_desmarca_os_outros(self):
         pag = self.abrir("", **dict(PC, reduced_motion="reduce"))
