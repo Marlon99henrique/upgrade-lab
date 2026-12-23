@@ -333,12 +333,13 @@ class TestNavegador(unittest.TestCase):
         pag = self.abrir("", **CELULAR)
         pag.wait_for_timeout(1000)
         cdp = pag.context.new_cdp_session(pag)
-        pag.tap("#esc-talude")  # a Talude e a Ondalta são imagens que rolam; a Prumo é vídeo
-        site = "getComputedStyle(document.querySelector('.sv-banner:not([hidden]) .sv-banner__site')).animationPlayState === 'paused'"
+        pag.tap("#esc-talude")
+        site = "document.querySelector('.sv-banner:not([hidden]) video').paused"
         video = "document.querySelector('.projeto__palco').classList.contains('sv-segurando')"
         for alvo, pausado in ((".sv-banner:not([hidden]) .sv-banner__janela", site), (".projeto__palco", video)):
             pag.locator(alvo).first.scroll_into_view_if_needed()
             pag.wait_for_timeout(700)
+            pag.wait_for_function("!(" + pausado + ")", timeout=10000)
             r = pag.locator(alvo).first.bounding_box()
             dedo = [{"x": r["x"] + r["width"] / 2, "y": r["y"] + r["height"] / 2}]
             self.assertFalse(pag.evaluate(pausado), alvo)
@@ -358,9 +359,10 @@ class TestNavegador(unittest.TestCase):
         pc.wait_for_timeout(1000)
         pc.click("#esc-talude")
         pc.locator(".sv-banner:not([hidden]) .sv-banner__janela").first.hover()
+        pc.wait_for_timeout(300)
         self.assertTrue(pc.evaluate(site))
-        pc.mouse.move(5, 5)
-        self.assertFalse(pc.evaluate(site))
+        pc.mouse.move(5, 300)
+        pc.wait_for_function("!(" + site + ")", timeout=10000)
 
     def test_video_da_prumo_na_vitrine(self):
         """Toca quando aparece, pausa com o mouse em cima e recomeça ao voltar para a Prumo."""
@@ -381,6 +383,10 @@ class TestNavegador(unittest.TestCase):
         pag.click("#esc-talude")
         pag.wait_for_timeout(600)
         self.assertTrue(pag.evaluate(v + ".paused"))
+        for outro in ("talude", "ondalta"):
+            pag.click(f"#esc-{outro}")
+            pag.mouse.move(5, 300)
+            pag.wait_for_function(f"document.querySelector('#ex-{outro} video').currentTime > 0.5", timeout=15000)
         self.assertEqual(pag.erros, [])
         # com "reduzir movimento" fica parado na primeira tela
         calmo = self.abrir("#sites", **dict(PC, reduced_motion="reduce"))

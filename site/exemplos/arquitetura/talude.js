@@ -105,6 +105,7 @@
     var camadas = secao.querySelectorAll('.corte__camada');
     var letras = secao.querySelectorAll('.corte__letras text');
     var etapas = secao.querySelectorAll('.corte__etapas li');
+    var claridade = secao.querySelector('.corte__claridade'); // a luz na sala entra junto com o sol
     var n = camadas.length;
     aoRolar.push(function () {
       var largo = window.innerWidth >= 1024;
@@ -115,6 +116,7 @@
       for (var i = 0; i < n; i++) {
         var d = Math.min(1, Math.max(0, p * n - i));
         camadas[i].style.setProperty('--d', d.toFixed(3));
+        if (i === n - 1 && claridade) claridade.style.opacity = d.toFixed(3);
         var acesa = d > 0.05;
         if (letras[i]) letras[i].classList.toggle('acesa', acesa);
         if (etapas[i]) etapas[i].classList.toggle('acesa', acesa);

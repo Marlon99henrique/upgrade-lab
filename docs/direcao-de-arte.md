@@ -620,3 +620,4 @@ Substitui a cena 3D do "Laboratório interativo". Desenho em `docs/superpowers/s
 - 2026-12-23: no topo, em telefone, saiu a janela da automação: ficam só a Talude e a conversa no celular. No tablet e no computador nada mudou.
 - 2026-12-23: os botões de próximo dos sites dizem o tipo, e não o nome do exemplo ("Próximo: site institucional", "Próximo: site de catálogo"): quem chega não conhece a Talude nem a Ondalta.
 - 2026-12-23: na vitrine dos Sites, a Prumo aparece em vídeo, com os efeitos do site (pêndulo, fotos que trocam, pergunta que abre, pedido sendo montado), como a Reforlar em Projetos: toca uma vez quando aparece, pausa com o mouse ou o dedo e volta ao começo.
+- 2026-12-23: a Talude e a Ondalta também aparecem em vídeo na vitrine dos Sites, com os efeitos delas (ficha do projeto, sol na casa e desenho do terreno; filtros, ajuda para escolher e pedido). Na Talude, a luz do sol só aparece depois que a casa é desenhada.

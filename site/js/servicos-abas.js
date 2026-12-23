@@ -157,12 +157,9 @@
     if (lista.hasAttribute('data-celular-do-comeco') && window.matchMedia('(max-width: 899px)').matches) atual = 0;
 
     function tocar(painel) {
-      // recomeça a animação: o site rolando (vitrine) ou os passos acendendo (esteira)
+      // recomeça a animação do item (os vídeos da vitrine são do rolarAoVer)
       painel.classList.remove('sv-tocar');
-      var img = painel.querySelector('.sv-banner__site');
-      if (img) img.style.animation = 'none';
       void painel.offsetWidth;
-      if (img) img.style.animation = '';
       painel.classList.add('sv-tocar');
     }
     function irAoComeco(painel) {
@@ -249,7 +246,7 @@
     }
   }
 
-  /* Também vale para o vídeo da Prumo, na vitrine dos Sites (um vídeo só).
+  /* Também vale para os vídeos da vitrine dos Sites (um em cada item).
      Projetos: os vídeos do site da Reforlar tocam um por vez e uma vez só:
      primeiro o computador, depois o celular; no fim, os dois voltam para a
      imagem do topo do site. Se o visitante sai da seção e volta, recomeça.

@@ -1408,10 +1408,11 @@ class TestPaginaInicial(unittest.TestCase):
             self.assertIn(f'id="{i}" role="tabpanel"', self.html, i)
             self.assertIn(f'aria-controls="{i}"', self.html, i)
         self.assertNotIn('role="tabpanel" hidden', self.html)
-        # a Prumo aparece em vídeo, com os efeitos do site (2026-12-23)
-        self.assertIn('poster="img/capturas/prumo-poster.webp"><source src="img/capturas/prumo.mp4"', self.html)
-        for exemplo in ("talude", "ondalta"):
-            self.assertIn(f"img/capturas/{exemplo}-inteiro.webp", self.html, exemplo)
+        # cada site aparece em vídeo, com os efeitos dele (2026-12-23)
+        for exemplo in ("prumo", "talude", "ondalta"):
+            self.assertIn(f'poster="img/capturas/{exemplo}-poster.webp"><source src="img/capturas/{exemplo}.mp4"', self.html, exemplo)
+            for arquivo in (f"{exemplo}.mp4", f"{exemplo}-poster.webp"):
+                self.assertTrue((SITE / "img" / "capturas" / arquivo).is_file(), arquivo)
         self.assertIn('class="sv-escolha" role="tablist"', self.html)
         # cada botão mostra a foto do site, para ficar claro que são três (2026-12-22)
         escolha = re.search(r'<div class="sv-escolha".*?</div>', self.html, re.S).group(0)

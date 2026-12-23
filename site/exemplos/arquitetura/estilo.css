@@ -1284,6 +1284,7 @@ html.movimento-ligado .corte__camada .corte__vidro {
   stroke-dashoffset: calc(1 - var(--d));
 }
 html.movimento-ligado .corte__camada .corte__luz { opacity: var(--d); }
+html.movimento-ligado .corte__camada .corte__sol { fill-opacity: var(--d); }
 html.movimento-ligado .corte__solo-hachura,
 html.movimento-ligado .corte__solo-base { opacity: var(--d); }
 html.movimento-ligado .corte__letras text { opacity: 0; transition: opacity 0.4s; }
