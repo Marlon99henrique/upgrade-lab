@@ -399,7 +399,8 @@ h2 { text-wrap: balance; }
 .rodape { background: var(--cor-noite); border-top-color: rgba(255, 255, 255, 0.07); overflow: hidden; }
 .rodape__marca {
   margin: var(--espaco-8) 0 0; max-width: none;
-  font-size: clamp(3.5rem, 1rem + 13vw, 13rem); font-weight: 800; line-height: 0.8;
+  /* o segundo valor faz o nome caber inteiro no celular */
+  font-size: min(clamp(3.5rem, 1rem + 13vw, 13rem), (100vw - 40px) / 5.7); font-weight: 800; line-height: 0.8;
   letter-spacing: -0.06em; white-space: nowrap; text-align: center;
   color: rgba(143, 168, 255, 0.08); user-select: none;
 }

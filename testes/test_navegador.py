@@ -283,6 +283,15 @@ class TestNavegador(unittest.TestCase):
         pag.click(".sv-zap__recomecar")
         self.assertEqual(pag.locator("#at-chatbot .sv-msg").count(), 1)
 
+    def test_celular_muito_estreito(self):
+        pag = self.abrir("", **dict(CELULAR, viewport={"width": 320, "height": 640}))
+        pag.locator("#aba-atendimento").click()
+        pag.locator("#esc-chatbot").click()
+        self.assertLessEqual(pag.evaluate("document.documentElement.scrollWidth"), 320)
+        # em "Quem faz", o título vem antes da foto; no rodapé, o nome cabe inteiro
+        self.assertTrue(pag.evaluate("document.querySelector('#sobre h2').getBoundingClientRect().bottom <= document.querySelector('.sobre__foto').getBoundingClientRect().top"))
+        self.assertTrue(pag.evaluate("(e => e.scrollWidth <= e.clientWidth + 1)(document.querySelector('.rodape__marca'))"))
+
     def test_ver_o_proximo(self):
         # um caminho só: os 3 sites, os 2 atendentes e as automações
         caminho = [("ex-prumo", "ex-talude"), ("ex-talude", "ex-ondalta"), ("ex-ondalta", "atendimento"),

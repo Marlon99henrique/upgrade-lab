@@ -125,6 +125,7 @@ section[id] { scroll-margin-top: calc(var(--altura-cabecalho) + 16px); }
   color: var(--cor-grafite); text-decoration: none;
   font-size: 1.25rem; line-height: 1;
 }
+.topo .marca { min-height: 44px; }
 .marca:visited, .marca:hover { color: var(--cor-grafite); }
 .marca__simbolo { width: 32px; height: 32px; flex: none; }
 .marca__nome { font-weight: 500; letter-spacing: 0.01em; text-transform: uppercase; }
@@ -334,6 +335,8 @@ section[id] { scroll-margin-top: calc(var(--altura-cabecalho) + 16px); }
 .linha-planta--esquerda { left: calc(var(--margem-lateral) * -1); }
 .linha-planta--direita { right: calc(var(--margem-lateral) * -1); }
 @media (max-width: 640px) { .linha-planta { width: 72px; height: 48px; } }
+/* sem margem sobrando ao lado, a linha termina antes do número da seção */
+@media (max-width: 1299px) { .linha-planta--esquerda { height: calc(var(--respiro-secao) * 0.6); } }
 
 /* ---------- Por que ter um site (escura) ---------- */
 .secao--escura .texto-destaque { color: var(--cor-off-white); }
@@ -520,6 +523,14 @@ section[id] { scroll-margin-top: calc(var(--altura-cabecalho) + 16px); }
 
 /* ---------- Quem está por trás (branca) ---------- */
 .sobre__grade { display: grid; gap: var(--espaco-7); }
+/* em tela estreita: primeiro o título, depois a foto e o texto */
+@media (max-width: 899px) {
+  .sobre__grade { display: flex; flex-direction: column; gap: 0; }
+  .sobre__texto { display: contents; }
+  .sobre__texto .rotulo { order: -3; }
+  .sobre__texto h2 { order: -2; }
+  .sobre__grade .sobre__retrato { order: -1; margin-bottom: var(--espaco-6); }
+}
 @media (min-width: 900px) {
   .sobre__grade { grid-template-columns: minmax(240px, 320px) 1fr; gap: var(--espaco-9); align-items: start; }
   .sobre__retrato { position: sticky; top: calc(var(--altura-cabecalho) + var(--espaco-6)); }

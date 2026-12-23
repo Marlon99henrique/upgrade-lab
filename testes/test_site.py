@@ -227,7 +227,10 @@ class TestTodasAsPaginas(unittest.TestCase):
             for ref in refs:
                 if re.match(r"(https?:|mailto:|tel:|#|data:|javascript:)", ref):
                     continue
-                alvo = (pag.parent / ref.split("#")[0].split("?")[0]).resolve()
+                # a página de erro usa o endereço inteiro, porque aparece em qualquer pasta
+                base = SITE if pag.name == "404.html" else pag.parent
+                ref = ref.replace("/upgrade-lab/", "./", 1) if pag.name == "404.html" else ref
+                alvo = (base / ref.split("#")[0].split("?")[0]).resolve()
                 self.assertTrue(alvo.exists(), f"{pag.name}: {ref} não existe")
             for css in {(pag.parent / r).resolve() for r in refs if r.endswith(".css")}:
                 texto = re.sub(r"/\*.*?\*/", "", css.read_text(encoding="utf-8"), flags=re.S)
@@ -269,11 +272,14 @@ class TestTodasAsPaginas(unittest.TestCase):
             self.assertEqual(botao[0].get("data-wa"), "padrao", nome)
             self.assertTrue(botao[0]["href"].startswith("https://wa.me/5561981788041?text="), nome)
 
-    def test_privacidade_lgpd_sem_ia(self):
+    def test_privacidade_lgpd_e_ia_so_no_atendimento(self):
         texto = analisar("privacidade.html").texto_limpo
         self.assertIn("LGPD", texto)
         self.assertIn("seus direitos", texto.lower())
-        self.assertNotIn("inteligência artificial", texto.lower())
+        # a IA só entra no serviço do cliente; o site em si não usa
+        antes, depois = texto.split("Dados dos clientes da sua empresa")
+        self.assertNotIn("inteligência artificial", antes.lower())
+        self.assertIn("inteligência artificial", depois.lower())
 
     def test_legais_com_mesmo_cabecalho_e_rodape(self):
         for nome in ("privacidade.html", "termos.html"):

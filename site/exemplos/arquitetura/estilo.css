@@ -836,7 +836,7 @@ html.movimento-ligado .topo__etiqueta { top: calc(var(--t-cabecalho) + 28px); }
   margin: 24px 0 -0.06em;
   padding: 0 var(--t-margem);
   color: rgba(196, 203, 166, 0.16);
-  font-size: clamp(4.5rem, 1rem + 17.5vw, 18rem);
+  font-size: min(clamp(4.5rem, 1rem + 17.5vw, 18rem), (100vw - 2 * var(--t-margem)) / 5.1);
   font-weight: 600;
   font-stretch: 125%;
   letter-spacing: 0.02em;

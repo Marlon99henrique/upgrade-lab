@@ -177,6 +177,7 @@ Hoje todos os endereços apontam para `https://marlon99henrique.github.io/upgrad
 - `site/sitemap.xml`: as três linhas `<loc>`.
 - `site/robots.txt`: a linha `Sitemap:`.
 - Páginas legais: o `canonical` de `site/privacidade.html` e de `site/termos.html`.
+- `site/404.html` (a página de endereço errado): trocar `/upgrade-lab/` por `/` nos dois botões.
 - Os três exemplos: o `canonical` de cada `site/exemplos/*/index.html`.
 
 Depois, ligue o domínio no GitHub (**Settings → Pages → Custom domain**), crie as entradas de DNS que o GitHub pedir no lugar onde registrou o domínio e marque **Enforce HTTPS** quando aparecer.
