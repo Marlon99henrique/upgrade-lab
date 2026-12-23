@@ -31,7 +31,6 @@ html.movimento-ligado [data-alvo-ancora]:focus { outline: none; }
   @view-transition { navigation: auto; }
 
   .tela--computador { view-transition-name: tela-arquitetura; }
-  .tela--navegador { view-transition-name: tela-catalogo; }
   .tela--celular { view-transition-name: tela-servicos; }
 
   ::view-transition-group(*) {

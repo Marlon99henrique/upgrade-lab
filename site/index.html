@@ -123,23 +123,6 @@
 .talude__contato { display: flex; align-items: center; justify-content: space-between; gap: 3cqw; padding: 7cqw 5cqw; }
 .talude__contato strong { font-size: 2.6cqw; font-weight: 700; text-transform: uppercase; letter-spacing: 0.03em; }
 .talude__contato em { flex: none; padding: 1.1cqw 2cqw; border: 1px solid #C4CBA6; color: #C4CBA6; font-size: 1.05cqw; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; }
-/* Ondalta: foto do site de verdade (o mini-site antigo era a versão clara, que mudou) */
-.inicio .ms--ondalta { --ms-fundo: #0E0E10; }
-.inicio .ms--ondalta [data-camada="rascunho"] .ms__caixa { border-color: #3A3F46; }
-.inicio .ms--ondalta [data-camada="blocos"] .ms__caixa { background: #2A2E33; }
-.inicio .ms--ondalta .ms__caixa--cabecalho { background: #2B2C2E; }
-.inicio .ms--ondalta .ms__caixa--faixa { background: #141416; }
-.ms__foto { display: block; width: 100%; height: auto; }
-.ms__conteudo:has(> .ondalta-onda) { position: relative; }
-.ondalta-onda {
-  position: absolute; left: 3.44%; top: 80.36%; width: 93.13%; height: 6.63%;
-  color: rgba(242, 242, 240, 0.28);
-  -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
-  mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
-}
-.ondalta-onda__svg { display: block; width: 100%; height: 100%; fill: currentColor; }
-.ondalta-onda__svg rect { transform-box: fill-box; transform-origin: 50% 50%; }
-.ondalta-onda__svg rect:nth-child(n + 40):nth-child(-n + 46) { fill: #FF6B61; }
 /* legenda mais longa: no computador fica à esquerda, embaixo das telas, para não passar da borda da tela */
 @media (min-width: 1024px) { .inicio .telas__legenda { justify-content: flex-start; } }
 .inicio__vitrine::before { background: radial-gradient(closest-side, rgba(229, 169, 60, 0.22), transparent); }
@@ -629,34 +612,44 @@ p.sv-msg { color: #E9EDEF; } /* mais forte que .secao--escura p, que deixava a l
               </div>
             </div>
 
-            <div class="tela tela--navegador" data-exemplo="catalogo" role="img" aria-label="Site de exemplo de um catálogo de produtos">
+            <!-- Automação de exemplo: continua a conversa do celular (o horário marcado
+                 vai sozinho para a agenda, a planilha e o lembrete). CSS: css/telas.css -->
+            <div class="tela tela--navegador" data-exemplo="automacao" role="img" aria-label="Automação de exemplo: o horário marcado no WhatsApp vai sozinho para a agenda e para a planilha, e o lembrete fica programado">
               <div class="tela__corpo" aria-hidden="true">
-                <div class="tela__barra"><i></i><i></i><i></i><span class="tela__endereco">upgrade-lab/exemplos/catalogo</span></div>
+                <div class="tela__barra"><i></i><i></i><i></i><span class="auto__titulo">Automação · Clínica Prumo</span><span class="auto__ativa">ativa</span></div>
                 <div class="tela__tela">
-                  <div class="ms ms--ondalta">
+                  <div class="ms ms--auto">
                     <div class="ms__camada" data-camada="rascunho">
-                      <i class="ms__caixa" style="--x:5;--y:2.7;--l:9;--a:2.6"></i>
-                      <i class="ms__caixa" style="--x:68;--y:3.2;--l:27;--a:1.6"></i>
-                      <i class="ms__caixa" style="--x:5;--y:14;--l:38;--a:7.4"></i>
-                      <i class="ms__caixa" style="--x:52;--y:9.5;--l:44;--a:23"></i>
-                      <i class="ms__caixa" style="--x:5;--y:26.8;--l:12;--a:3.6"></i>
-                      <i class="ms__caixa" style="--x:4;--y:40.5;--l:92;--a:18.5"></i>
+                      <i class="ms__caixa" style="--x:5;--y:17;--l:18;--a:17"></i>
+                      <i class="ms__caixa" style="--x:29;--y:17;--l:18;--a:17"></i>
+                      <i class="ms__caixa" style="--x:53;--y:17;--l:18;--a:17"></i>
+                      <i class="ms__caixa" style="--x:77;--y:17;--l:18;--a:17"></i>
+                      <i class="ms__caixa" style="--x:5;--y:40;--l:90;--a:21"></i>
                     </div>
                     <div class="ms__camada" data-camada="blocos">
-                      <i class="ms__caixa" style="--x:5;--y:14;--l:38;--a:7.4"></i>
-                      <i class="ms__caixa" style="--x:52;--y:9.5;--l:44;--a:23"></i>
-                      <i class="ms__caixa" style="--x:5;--y:26.8;--l:12;--a:3.6"></i>
-                      <i class="ms__caixa" style="--x:4;--y:40.5;--l:92;--a:18.5"></i>
+                      <i class="ms__caixa" style="--x:5;--y:17;--l:18;--a:17"></i>
+                      <i class="ms__caixa" style="--x:29;--y:17;--l:18;--a:17"></i>
+                      <i class="ms__caixa" style="--x:53;--y:17;--l:18;--a:17"></i>
+                      <i class="ms__caixa" style="--x:77;--y:17;--l:18;--a:17"></i>
+                      <i class="ms__caixa" style="--x:5;--y:40;--l:90;--a:21"></i>
                     </div>
                     <div class="ms__camada ms__cores" data-camada="cores">
-                      <i class="ms__caixa ms__caixa--cabecalho" style="--x:0;--y:0;--l:100;--a:8"></i>
-                      <i class="ms__caixa ms__caixa--faixa" style="--x:0;--y:8;--l:100;--a:26"></i>
-                      <i class="ms__caixa ms__caixa--botao" style="--x:5.2;--y:26.8;--l:11.5;--a:3.5"></i>
+                      <i class="ms__caixa ms__caixa--painel" style="--x:5;--y:40;--l:90;--a:21"></i>
                     </div>
-                    <div class="ms__conteudo" data-camada="conteudo">
-                      <img class="ms__foto" src="img/capturas/ondalta-topo.webp" width="960" height="634" alt="" fetchpriority="low" decoding="async">
-                      <!-- a onda sonora do site da Ondalta, por cima da foto: mexe como no site (js/topo-conversa.js) -->
-                      <div class="ondalta-onda"><svg class="ondalta-onda__svg" viewBox="0 0 573 64" preserveAspectRatio="none" focusable="false"><rect x="0" y="28" width="3" height="8" rx="1.5"/><rect x="8" y="25" width="3" height="14" rx="1.5"/><rect x="16" y="27" width="3" height="10" rx="1.5"/><rect x="24" y="26" width="3" height="11" rx="1.5"/><rect x="32" y="27" width="3" height="10" rx="1.5"/><rect x="40" y="25" width="3" height="14" rx="1.5"/><rect x="48" y="24" width="3" height="17" rx="1.5"/><rect x="56" y="23" width="3" height="18" rx="1.5"/><rect x="64" y="21" width="3" height="22" rx="1.5"/><rect x="72" y="24" width="3" height="17" rx="1.5"/><rect x="80" y="22" width="3" height="19" rx="1.5"/><rect x="88" y="24" width="3" height="16" rx="1.5"/><rect x="96" y="21" width="3" height="22" rx="1.5"/><rect x="104" y="22" width="3" height="19" rx="1.5"/><rect x="112" y="16" width="3" height="33" rx="1.5"/><rect x="120" y="20" width="3" height="25" rx="1.5"/><rect x="128" y="16" width="3" height="32" rx="1.5"/><rect x="136" y="18" width="3" height="27" rx="1.5"/><rect x="144" y="20" width="3" height="24" rx="1.5"/><rect x="152" y="18" width="3" height="28" rx="1.5"/><rect x="160" y="16" width="3" height="31" rx="1.5"/><rect x="168" y="11" width="3" height="42" rx="1.5"/><rect x="176" y="16" width="3" height="32" rx="1.5"/><rect x="184" y="10" width="3" height="45" rx="1.5"/><rect x="192" y="18" width="3" height="27" rx="1.5"/><rect x="200" y="16" width="3" height="33" rx="1.5"/><rect x="208" y="18" width="3" height="29" rx="1.5"/><rect x="216" y="12" width="3" height="41" rx="1.5"/><rect x="224" y="13" width="3" height="38" rx="1.5"/><rect x="232" y="8" width="3" height="49" rx="1.5"/><rect x="240" y="10" width="3" height="45" rx="1.5"/><rect x="248" y="11" width="3" height="42" rx="1.5"/><rect x="256" y="13" width="3" height="38" rx="1.5"/><rect x="264" y="16" width="3" height="31" rx="1.5"/><rect x="272" y="11" width="3" height="42" rx="1.5"/><rect x="280" y="14" width="3" height="35" rx="1.5"/><rect x="288" y="4" width="3" height="55" rx="1.5"/><rect x="296" y="16" width="3" height="32" rx="1.5"/><rect x="304" y="7" width="3" height="50" rx="1.5"/><rect x="312" y="15" width="3" height="34" rx="1.5"/><rect x="320" y="16" width="3" height="32" rx="1.5"/><rect x="328" y="15" width="3" height="34" rx="1.5"/><rect x="336" y="11" width="3" height="42" rx="1.5"/><rect x="344" y="9" width="3" height="46" rx="1.5"/><rect x="352" y="11" width="3" height="42" rx="1.5"/><rect x="360" y="9" width="3" height="46" rx="1.5"/><rect x="368" y="16" width="3" height="32" rx="1.5"/><rect x="376" y="16" width="3" height="31" rx="1.5"/><rect x="384" y="18" width="3" height="27" rx="1.5"/><rect x="392" y="13" width="3" height="38" rx="1.5"/><rect x="400" y="18" width="3" height="28" rx="1.5"/><rect x="408" y="11" width="3" height="42" rx="1.5"/><rect x="416" y="17" width="3" height="30" rx="1.5"/><rect x="424" y="16" width="3" height="33" rx="1.5"/><rect x="432" y="20" width="3" height="25" rx="1.5"/><rect x="440" y="22" width="3" height="21" rx="1.5"/><rect x="448" y="19" width="3" height="26" rx="1.5"/><rect x="456" y="20" width="3" height="24" rx="1.5"/><rect x="464" y="16" width="3" height="31" rx="1.5"/><rect x="472" y="22" width="3" height="20" rx="1.5"/><rect x="480" y="19" width="3" height="26" rx="1.5"/><rect x="488" y="24" width="3" height="15" rx="1.5"/><rect x="496" y="25" width="3" height="14" rx="1.5"/><rect x="504" y="25" width="3" height="14" rx="1.5"/><rect x="512" y="22" width="3" height="19" rx="1.5"/><rect x="520" y="24" width="3" height="16" rx="1.5"/><rect x="528" y="24" width="3" height="17" rx="1.5"/><rect x="536" y="24" width="3" height="15" rx="1.5"/><rect x="544" y="26" width="3" height="12" rx="1.5"/><rect x="552" y="27" width="3" height="10" rx="1.5"/><rect x="560" y="28" width="3" height="9" rx="1.5"/><rect x="568" y="26" width="3" height="12" rx="1.5"/></svg></div>
+                    <div class="ms__conteudo auto" data-camada="conteudo">
+                      <strong class="auto__chamada">Novo agendamento</strong>
+                      <ol class="auto__etapas">
+                        <li class="auto__etapa"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg></i><b>WhatsApp</b><small>pedido recebido</small></li>
+                        <li class="auto__etapa"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" focusable="false"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18M9 16l2 2 4-4"/></svg></i><b>Agenda</b><small>sábado, às 9h</small></li>
+                        <li class="auto__etapa"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" focusable="false"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 9v12"/></svg></i><b>Planilha</b><small>cliente salvo</small></li>
+                        <li class="auto__etapa"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg></i><b>Lembrete</b><small>um dia antes</small></li>
+                      </ol>
+                      <ul class="auto__registro">
+                        <li><small>23:12</small><span>Pedido recebido no WhatsApp</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></li>
+                        <li><small>23:13</small><span>Horário reservado na agenda</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></li>
+                        <li><small>23:13</small><span>Cliente salvo na planilha</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></li>
+                        <li><small>23:13</small><span>Lembrete programado</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></li>
+                      </ul>
                     </div>
                   </div>
                 </div>
