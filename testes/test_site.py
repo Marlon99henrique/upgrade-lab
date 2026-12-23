@@ -1506,11 +1506,14 @@ class TestPaginaInicial(unittest.TestCase):
         sec = self.html.split("SEÇÃO: METODO", 1)[1].split("FIM: METODO", 1)[0]
         self.assertIn('id="metodo"', sec)
         self.assertIn("Método LAB</h2>", sec)
-        etapas = re.findall(r'<li class="ml__etapa" data-etapa="\d">.*?<h3>(.*?)</h3><p class="ml__frase">.+?</p><p>.+?</p>',
+        etapas = re.findall(r'<li class="ml__etapa" data-etapa="\d">.*?<h3>(.*?)</h3><p>.+?</p><p class="ml__recebe"><b>Você recebe</b> .+?</p>',
                             sec, re.S)
         self.assertEqual(etapas, ["Diagnóstico", "Planejamento", "Desenvolvimento",
                                   "Testes e lançamento", "Evolução contínua"])
-        self.assertIn("Não trabalhamos com soluções improvisadas.", sec)
+        self.assertIn("Nada vai ao ar sem o seu sim.", sec)
+        self.assertEqual(sec.count("ml__selo"), 1)
+        self.assertIn("site, atendimento ou automação", sec)
+        self.assertIn("Quer saber como seria no seu negócio?", sec)
         self.assertRegex(sec, r'data-wa="contato" href="https://wa\.me/5561981788041\?text=[^"]+"[^>]*>Vamos conversar sobre seu projeto')
         self.assertNotIn("como-funciona", self.html)
         js = ler("js/metodo-lab.js")

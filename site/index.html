@@ -301,8 +301,12 @@
 .ml__cartao svg { display: block; width: 32px; height: 32px; margin-bottom: 18px; color: var(--cor-azul); }
 .ml__cartao h3 { margin: 0 0 8px; color: var(--cor-off-white); font-size: 1.25rem; line-height: 1.2; }
 .ml__cartao p { margin: 0; color: var(--cor-cinza); font-size: 0.9375rem; line-height: 1.55; }
-.ml__junto { white-space: nowrap; }
-.ml__cartao .ml__frase { margin-bottom: 12px; color: var(--cor-off-white); font-size: 1rem; font-weight: 600; line-height: 1.4; }
+.ml__cartao .ml__recebe { margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--cor-borda); color: var(--cor-off-white); font-weight: 600; line-height: 1.4; }
+#metodo .texto-destaque, .ml__recebe, .ml-fecho p { text-wrap: balance; }
+.ml__recebe b { display: block; margin-bottom: 4px; color: var(--cor-azul); font-size: 0.8125rem; font-weight: 600; }
+/* a etapa da aprovação: o momento que mais dá segurança a quem contrata */
+.ml__cartao--sim { position: relative; border-color: rgba(229, 169, 60, 0.6); background: linear-gradient(180deg, rgba(229, 169, 60, 0.1), transparent 60%), var(--cor-noite-clara); }
+.ml__selo { position: absolute; top: 24px; right: 20px; padding: 4px 10px; border-radius: 99px; background: var(--cor-azul); color: #0E1113; font-size: 0.75rem; font-weight: 700; line-height: 1.4; white-space: nowrap; }
 @media (hover: hover) { .ml__cartao:hover { translate: 0 -6px; border-color: rgba(229, 169, 60, 0.55); box-shadow: 0 24px 40px -24px rgba(0, 0, 0, 0.9); } }
 @media (min-width: 640px) {
   .ml { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 36px 16px; }
@@ -315,12 +319,13 @@
   .ml__regua::after { clip-path: inset(0 calc(100% - var(--p) * 100%) 0 0); }
   .ml__etapa:last-child .ml__regua { margin-right: 0; -webkit-mask-image: linear-gradient(90deg, #000 30%, transparent); mask-image: linear-gradient(90deg, #000 30%, transparent); }
 }
+@media (min-width: 640px) and (max-width: 1099px) { .ml__cartao { display: flex; flex-direction: column; } .ml__cartao .ml__recebe { margin-top: auto; } .ml__cartao h3 + p { margin-bottom: 18px; } }
 @media (min-width: 900px) { .ml { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (min-width: 1100px) {
   .ml { grid-template-columns: repeat(5, minmax(0, 1fr)); }
   .ml__etapa:last-child { grid-column: auto; }
-  /* nome, frase e texto começam na mesma altura nos cinco cartões */
-  .ml { grid-template-rows: auto auto auto auto 1fr; row-gap: 0; }
+  /* nome, texto e "Você recebe" começam na mesma altura nos cinco cartões */
+  .ml { grid-template-rows: auto auto auto 1fr auto; row-gap: 0; }
   .ml__etapa { grid-row: span 5; grid-template-rows: subgrid; row-gap: 0; }
   .ml__marco { margin-bottom: 18px; }
   .ml__cartao { grid-row: span 4; display: grid; grid-template-rows: subgrid; row-gap: 0; padding: 22px 20px 24px; }
@@ -1134,31 +1139,31 @@ p.sv-msg { color: #E9EDEF; } /* mais forte que .secao--escura p, que deixava a l
         <svg class="linha-planta linha-planta--direita" viewBox="0 0 200 120" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path data-linha d="M200 20 H140 V100" fill="none" stroke="currentColor" stroke-width="1" vector-effect="non-scaling-stroke"/><rect x="137.5" y="97.5" width="5" height="5" fill="#E5A93C"/></svg>
         <div class="rotulo" data-entrada="subir"><span>04</span>Nosso processo</div>
         <h2 data-entrada="mascara">Método LAB</h2>
-        <p class="texto-destaque">Da primeira conversa ao lançamento, cada etapa é pensada para transformar as necessidades do seu negócio em uma solução digital eficiente.</p>
+        <p class="texto-destaque">Cinco etapas, da primeira conversa ao cuidado de todo mês. Nada vai ao ar sem o seu sim.</p>
         <ol class="ml">
           <li class="ml__etapa" data-etapa="1">
             <div class="ml__marco" aria-hidden="true"><span class="ml__numero">01</span><span class="ml__regua"></span></div>
-            <div class="ml__cartao"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5" pathLength="1"/><path d="m15.5 15.5 5 5" pathLength="1"/><path d="M8 10.5h5" pathLength="1"/><path d="M10.5 8v5" pathLength="1"/></svg><h3>Diagnóstico</h3><p class="ml__frase">Primeiro, entendemos o seu negócio.</p><p>Conhecemos sua empresa, seus objetivos, seu público e identificamos as necessidades que o projeto precisa atender.</p></div>
+            <div class="ml__cartao"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5" pathLength="1"/><path d="m15.5 15.5 5 5" pathLength="1"/><path d="M8 10.5h5" pathLength="1"/><path d="M10.5 8v5" pathLength="1"/></svg><h3>Diagnóstico</h3><p>Conhecemos sua empresa, seus clientes e o problema a resolver.</p><p class="ml__recebe"><b>Você recebe</b> Um resumo do que o projeto precisa</p></div>
           </li>
           <li class="ml__etapa" data-etapa="2">
             <div class="ml__marco" aria-hidden="true"><span class="ml__numero">02</span><span class="ml__regua"></span></div>
-            <div class="ml__cartao"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="4" y="4.5" width="16" height="16.5" rx="2" pathLength="1"/><path d="M9 3h6v3.5H9z" pathLength="1"/><path d="M8 11h8" pathLength="1"/><path d="M8 16.5v-2.5h4v2.5z" pathLength="1"/><path d="M15 16.5h1" pathLength="1"/></svg><h3>Planejamento</h3><p class="ml__frase">Toda boa solução começa com uma estratégia.</p><p>Definimos a estrutura do projeto, organização das informações, identidade visual, conteúdo e funcionalidades necessárias.</p></div>
+            <div class="ml__cartao"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="4" y="4.5" width="16" height="16.5" rx="2" pathLength="1"/><path d="M9 3h6v3.5H9z" pathLength="1"/><path d="M8 11h8" pathLength="1"/><path d="M8 16.5v-2.5h4v2.5z" pathLength="1"/><path d="M15 16.5h1" pathLength="1"/></svg><h3>Planejamento</h3><p>Definimos o que entra, a ordem e o visual.</p><p class="ml__recebe"><b>Você recebe</b> O plano, antes de começarmos a montar</p></div>
           </li>
           <li class="ml__etapa" data-etapa="3">
             <div class="ml__marco" aria-hidden="true"><span class="ml__numero">03</span><span class="ml__regua"></span></div>
-            <div class="ml__cartao"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="12.5" rx="2" pathLength="1"/><path d="M12 16.5v4" pathLength="1"/><path d="M8 20.5h8" pathLength="1"/><path d="m9.5 8-2.3 2.3 2.3 2.3" pathLength="1"/><path d="m14.5 8 2.3 2.3-2.3 2.3" pathLength="1"/></svg><h3>Desenvolvimento</h3><p class="ml__frase">Transformamos ideias em realidade.</p><p>Construímos seu site com atenção ao design, desempenho, responsividade e experiência do usuário, respeitando as características da sua empresa.</p></div>
+            <div class="ml__cartao"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="12.5" rx="2" pathLength="1"/><path d="M12 16.5v4" pathLength="1"/><path d="M8 20.5h8" pathLength="1"/><path d="m9.5 8-2.3 2.3 2.3 2.3" pathLength="1"/><path d="m14.5 8 2.3 2.3-2.3 2.3" pathLength="1"/></svg><h3>Desenvolvimento</h3><p>Construímos o seu site, atendimento ou automação.</p><p class="ml__recebe"><b>Você recebe</b> Um link para ver e testar</p></div>
           </li>
           <li class="ml__etapa" data-etapa="4">
             <div class="ml__marco" aria-hidden="true"><span class="ml__numero">04</span><span class="ml__regua"></span></div>
-            <div class="ml__cartao"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9" pathLength="1"/><path d="m8 12.3 2.8 2.8L16.2 9.5" pathLength="1"/></svg><h3>Testes e lançamento</h3><p class="ml__frase">Antes de entrar no ar, tudo precisa funcionar.</p><p>Realizamos testes de navegação, responsividade, formulários, funcionalidades e compatibilidade. Depois, publicamos o projeto para que sua empresa esteja pronta para receber visitantes.</p></div>
+            <div class="ml__cartao ml__cartao--sim"><span class="ml__selo">só com o seu sim</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9" pathLength="1"/><path d="m8 12.3 2.8 2.8L16.2 9.5" pathLength="1"/></svg><h3>Testes e lançamento</h3><p>Conferimos os botões, as respostas e cada passo.</p><p class="ml__recebe"><b>Você recebe</b> Tudo testado, no ar só com o seu sim</p></div>
           </li>
           <li class="ml__etapa" data-etapa="5">
             <div class="ml__marco" aria-hidden="true"><span class="ml__numero">05</span><span class="ml__regua"></span></div>
-            <div class="ml__cartao"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3.5 3.5v17h17" pathLength="1"/><path d="m7.5 15.5 4-4.5 3 2.5 5-6.5" pathLength="1"/><path d="M15.8 7h3.7v3.7" pathLength="1"/></svg><h3>Evolução contínua</h3><p class="ml__frase">Seu negócio evolui. Sua presença digital também.</p><p>Após o lançamento, continuamos cuidando do site conforme o plano contratado, realizando atualizações, ajustes e manutenção para <span class="ml__junto">mantê-lo</span> funcionando adequadamente.</p></div>
+            <div class="ml__cartao"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3.5 3.5v17h17" pathLength="1"/><path d="m7.5 15.5 4-4.5 3 2.5 5-6.5" pathLength="1"/><path d="M15.8 7h3.7v3.7" pathLength="1"/></svg><h3>Evolução contínua</h3><p>Na assinatura, seguimos cuidando todo mês.</p><p class="ml__recebe"><b>Você recebe</b> Ajustes e suporte</p></div>
           </li>
         </ol>
         <div class="ml-fecho" data-entrada="subir">
-          <div><h3>Não trabalhamos com soluções improvisadas.</h3><p>Cada projeto é desenvolvido com planejamento, atenção aos detalhes e compromisso com a qualidade. Seu negócio tem necessidades próprias. Sua solução também deve ter.</p></div>
+          <div><h3>Quer saber como seria no seu negócio?</h3><p>Conte o que você precisa. A primeira etapa começa com uma conversa, sem compromisso.</p></div>
           <a class="botao" data-wa="contato" href="https://wa.me/5561981788041?text=Ol%C3%A1!%20Vi%20o%20site%20da%20Upgrade%20Lab%20e%20quero%20conversar%20sobre%20um%20projeto." target="_blank" rel="noopener">Vamos conversar sobre seu projeto <svg class="botao__seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
         </div>
       </div>
