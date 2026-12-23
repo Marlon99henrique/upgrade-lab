@@ -1503,6 +1503,10 @@ class TestPaginaInicial(unittest.TestCase):
                 self.assertIn(termo, painel, termo)
             self.assertEqual(painel.count('class="pg__mes" '), 12)
         self.assertIn("Uso do WhatsApp e da IA até o volume combinado", atendimento)
+        # decidido em 2026-12-23: só o atendimento tem 30 dias de teste
+        self.assertIn("30 dias para testar", atendimento)
+        self.assertNotIn("30 dias para testar", site)
+        self.assertIn("são de teste", ler("termos.html"))
         self.assertNotIn('class="pg__mes', automacao)
         for termo in ("orçamento por problema", "Paga um valor único", "Sem mensalidade", "Exemplos do que dá para automatizar"):
             self.assertIn(termo, automacao, termo)
