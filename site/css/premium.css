@@ -31,8 +31,8 @@ h2 { text-wrap: balance; }
     radial-gradient(40% 40% at 0% 100%, rgba(36, 71, 199, 0.10), transparent 70%);
 }
 /* Navy com a grade de planta bem fraca (Como funciona) */
-#como-funciona { position: relative; isolation: isolate; }
-#como-funciona::before {
+#como-funciona, #metodo { position: relative; isolation: isolate; }
+#como-funciona::before, #metodo::before {
   content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
   background-image:
     linear-gradient(to right, rgba(143, 168, 255, 0.05) 1px, transparent 1px),

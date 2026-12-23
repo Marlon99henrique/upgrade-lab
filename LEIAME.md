@@ -48,7 +48,7 @@ Depois abra `http://localhost:8000` no navegador. Para ver como fica no celular,
 
 Uma coisa que parece erro, mas não é: **a montagem das telas do topo só acontece uma vez por aba**. Se você recarregar a página, as telas já aparecem prontas. Para ver a montagem de novo, abra o site numa aba nova. Quem ligou "reduzir movimento" no aparelho (ou está sem JavaScript) vê tudo pronto e parado, sempre.
 
-Outra: em "Como funciona" (Método), **no computador** a pessoa escolhe a etapa na barra ou em "Próxima". Nos dois, **cada cena da padaria só toca uma vez**, quando aparece na tela; no computador, "Rever do começo" toca tudo de novo. Para ver de novo, recarregue a página. As cenas estão no `index.html` e os tempos, no estilo da mesma página (procure por "movimento das cenas"). A Casa do Pão é inventada.
+Outra: em "Como funciona" (Método LAB), **a linha entre as etapas se enche conforme a rolagem** e o número acende quando ela chega. Os textos das etapas estão no `index.html` (procure por "SEÇÃO: METODO").
 
 ### Como rodar os testes
 

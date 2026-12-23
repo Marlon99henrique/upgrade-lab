@@ -51,7 +51,7 @@
     radial-gradient(55% 45% at 88% 0%, rgba(229, 169, 60, 0.07), transparent 70%),
     radial-gradient(40% 40% at 0% 100%, rgba(56, 189, 248, 0.04), transparent 70%);
 }
-#como-funciona::before {
+#metodo::before {
   background-image:
     linear-gradient(to right, rgba(243, 244, 246, 0.04) 1px, transparent 1px),
     linear-gradient(to bottom, rgba(243, 244, 246, 0.04) 1px, transparent 1px);
@@ -285,216 +285,60 @@
   .sv-atende .sv-proximo { margin-top: 24px; }
 }
 
-/* método: uma cena por etapa, com a Casa do Pão (padaria de exemplo). As medidas da cena são em em/%,
-   e o tamanho da letra acompanha a largura dela (cqw) */
-.mt { display: grid; gap: 72px; margin: 72px 0 0; padding: 0; list-style: none; }
-.mt__etapa { display: grid; gap: 24px; align-items: center; }
-.mt__numero { display: block; margin-bottom: 14px; color: var(--cor-azul); font-family: "Space Grotesk", sans-serif; font-size: 1rem; font-weight: 600; }
-.mt__numero::after { content: ""; display: inline-block; width: 40px; height: 1px; margin-left: 12px; vertical-align: middle; background: rgba(229, 169, 60, 0.6); }
-.mt__texto h3 { margin: 0 0 10px; color: var(--cor-off-white); font-size: clamp(1.5rem, 1.2rem + 1vw, 2.125rem); }
-.mt__texto p { max-width: 40ch; margin: 0; }
-.mt__nota { margin: 40px 0 0; font-size: var(--fs-pequeno); }
-.mt__barra, .mt__proxima { display: none; }
-@media (min-width: 900px) {
-  .mt { gap: 40px; margin-top: 40px; }
-  .mt__etapa { grid-template-columns: 1fr 1.53fr; gap: 48px; }
-  /* com JavaScript (js/metodo-cenas.js), o visitante escolhe a etapa e vê uma por vez */
-  .mt--escolha .mt__barra { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; margin: 40px 0 16px; }
-  .mt__barra button { display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 56px; padding: 8px 10px; border: 1px solid var(--cor-borda); border-radius: 12px; background: var(--cor-noite-clara); color: var(--cor-off-white); font: inherit; font-size: 1rem; font-weight: 600; line-height: 1.2; cursor: pointer; transition: background-color 0.2s, border-color 0.2s; }
-  .mt__barra button span { color: var(--cor-azul); font-size: 0.875em; }
-  .mt__barra button:hover { border-color: rgba(229, 169, 60, 0.6); }
-  .mt__barra button[aria-selected="true"] { border-color: var(--cor-azul); background: var(--cor-azul); color: #0E1113; }
-  .mt__barra button[aria-selected="true"] span { color: inherit; }
-  .mt__barra button:focus-visible, .mt--escolha .mt__proxima:focus-visible { outline: 2px solid var(--cor-off-white); outline-offset: 2px; }
-  .mt--escolha .mt { display: block; margin: 0; }
-  .mt--escolha .mt__etapa { grid-template-columns: 1.53fr 1fr; padding: 24px 48px 24px 24px; border: 1px solid var(--cor-borda); border-radius: 20px; background: linear-gradient(135deg, rgba(229, 169, 60, 0.06), transparent 50%), var(--cor-noite-clara); }
-  .mt--escolha .mt__etapa[hidden] { display: none; }
-  .mt--escolha .cena { order: -1; border-radius: 12px; }
-  .mt--escolha .mt__numero { display: none; }
-  .mt--escolha .mt__texto h3 { margin-bottom: 16px; font-size: clamp(1.75rem, 0.9rem + 1.6vw, 2.5rem); line-height: 1.1; }
-  .mt--escolha .mt__texto p { font-size: 1.125rem; line-height: 1.6; }
-  .mt--escolha .mt__proxima { display: inline-flex; align-items: center; min-height: 44px; margin-top: 28px; padding: 8px 22px; border: 1px solid rgba(229, 169, 60, 0.55); border-radius: 999px; background: transparent; color: var(--cor-off-white); font: inherit; font-weight: 600; text-align: left; cursor: pointer; transition: background-color 0.2s; }
-  .mt--escolha .mt__proxima:hover { background: rgba(229, 169, 60, 0.12); }
-  .mt--escolha .mt__nota { margin-top: 20px; }
-  .mt__entra { animation: mt-entra 250ms ease-out; }
+/* Método LAB: linha do tempo com 5 etapas. A linha é uma régua de laboratório: cada etapa tem o seu
+   pedaço, que se enche de âmbar conforme a rolagem (--p, em js/metodo-lab.js).
+   Sem JavaScript ou com "reduzir movimento", tudo aparece cheio e aceso, como aqui. */
+.ml { display: grid; gap: 20px; margin: var(--espaco-7) 0 0; padding: 0; list-style: none; }
+.ml__etapa { --p: 1; display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 16px; }
+.ml__marco { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+.ml__numero { color: var(--cor-azul); font-family: "Space Grotesk", sans-serif; font-size: 1.875rem; font-weight: 600; line-height: 1; font-variant-numeric: tabular-nums; }
+.ml__regua { --traco: rgba(255, 255, 255, 0.24); --giro: 180deg; position: relative; flex: 1; width: 10px; margin-bottom: -10px; }
+.ml__regua::before, .ml__regua::after { content: ""; position: absolute; inset: 0; background: linear-gradient(var(--traco), var(--traco)) 0 0 / 2px 100% no-repeat, repeating-linear-gradient(var(--giro), var(--traco) 0 1px, transparent 1px 12px); }
+.ml__regua::after { --traco: var(--cor-azul); clip-path: inset(0 0 calc(100% - var(--p) * 100%) 0); }
+/* a última não termina: o trabalho continua */
+.ml__etapa:last-child .ml__regua { margin-bottom: 0; -webkit-mask-image: linear-gradient(180deg, #000 30%, transparent); mask-image: linear-gradient(180deg, #000 30%, transparent); }
+.ml__cartao { padding: 22px; border: 1px solid var(--cor-borda); border-radius: 16px; background: var(--cor-noite-clara); transition: translate 250ms ease, border-color 250ms ease, box-shadow 250ms ease; }
+.ml__cartao svg { display: block; width: 32px; height: 32px; margin-bottom: 18px; color: var(--cor-azul); }
+.ml__cartao h3 { margin: 0 0 8px; color: var(--cor-off-white); font-size: 1.25rem; line-height: 1.2; }
+.ml__cartao p { margin: 0; color: var(--cor-cinza); font-size: 0.9375rem; line-height: 1.55; }
+.ml__junto { white-space: nowrap; }
+.ml__cartao .ml__frase { margin-bottom: 12px; color: var(--cor-off-white); font-size: 1rem; font-weight: 600; line-height: 1.4; }
+@media (hover: hover) { .ml__cartao:hover { translate: 0 -6px; border-color: rgba(229, 169, 60, 0.55); box-shadow: 0 24px 40px -24px rgba(0, 0, 0, 0.9); } }
+@media (min-width: 640px) {
+  .ml { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 36px 16px; }
+  .ml__etapa { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr; gap: 18px; }
+  .ml__etapa:last-child { grid-column: span 2; }
+  .ml__marco { flex-direction: row; gap: 12px; }
+  .ml__numero { font-size: 2.5rem; }
+  .ml__regua, .ml__etapa:last-child .ml__regua { --giro: 90deg; width: auto; height: 10px; margin: 0 -8px 0 0; }
+  .ml__regua::before, .ml__regua::after { background: linear-gradient(var(--traco), var(--traco)) 0 100% / 100% 2px no-repeat, repeating-linear-gradient(var(--giro), var(--traco) 0 1px, transparent 1px 12px); }
+  .ml__regua::after { clip-path: inset(0 calc(100% - var(--p) * 100%) 0 0); }
+  .ml__etapa:last-child .ml__regua { margin-right: 0; -webkit-mask-image: linear-gradient(90deg, #000 30%, transparent); mask-image: linear-gradient(90deg, #000 30%, transparent); }
 }
-@media (min-width: 900px) and (max-width: 1100px) { .mt__barra button { gap: 6px; font-size: 0.875rem; } .mt--escolha .mt__etapa { gap: 32px; padding-right: 32px; } }
-@keyframes mt-entra { from { opacity: 0; } }
-@media (prefers-reduced-motion: reduce) { .mt__entra { animation: none; } .mt__barra button, .mt--escolha .mt__proxima { transition: none; } }
-.cena { container-type: inline-size; border: 1px solid var(--cor-borda); border-radius: 20px; overflow: hidden; background: radial-gradient(70% 90% at 75% 20%, rgba(229, 169, 60, 0.14), transparent), #171B20; }
-.cena__palco { position: relative; aspect-ratio: 16 / 10; font-size: 1.95cqw; line-height: 1.35; }
-.cena img { display: block; width: 100%; height: 100%; object-fit: cover; }
-#como-funciona .cena p, .cena dl, .cena dd, .cena ol, .cena ul { margin: 0; padding: 0; list-style: none; max-width: none; font-size: 1em; }
-.cena em { font-style: normal; }
-.cena__janela { position: absolute; left: 6%; right: 6%; top: 8%; bottom: 0; display: flex; flex-direction: column; border-radius: 0.9em 0.9em 0 0; overflow: hidden; background: #F6F6F1; box-shadow: 0 3em 5em -2em rgba(0, 0, 0, 0.9); }
-.cena__barra { display: flex; align-items: center; gap: 0.45em; padding: 0.7em 1em; background: #23282E; color: #C9CDD3; }
-.cena__barra i { width: 0.6em; height: 0.6em; border-radius: 50%; background: #4A515A; }
-.cena__barra span { margin-left: 0.6em; }
-.cena__barra em { margin-left: auto; padding: 0.15em 0.8em; border: 1px dashed #E5A93C; border-radius: 99px; color: #E5A93C; font-weight: 600; }
-.cena__barra .cena__estado { display: grid; justify-items: end; padding: 0; border: 0; }
-.cena__estado b { grid-area: 1 / 1; padding: 0.15em 0.8em; border: 1px solid #E5A93C; border-radius: 99px; font-weight: 600; white-space: nowrap; }
-.cena__estado b:last-child { background: #E5A93C; color: #0E1113; }
-.cena__estado b:first-child { display: none; } /* "aguardando" só existe com o movimento */
-.cena__barra .cena__noar { border-style: solid; background: #E5A93C; color: #0E1113; }
-/* o site da Casa do Pão: azul de azulejo e branco-farinha */
-.mg { flex: 1; display: flex; flex-direction: column; gap: 1.5em; padding: 1.4em 2em 0; color: #1C2B5E; }
-.mg__topo { display: flex; align-items: center; gap: 1.8em; font-weight: 500; }
-.mg__topo b, .cena__fone > b { margin-right: auto; font-family: Georgia, "Times New Roman", serif; font-size: 1.75em; font-weight: 700; font-style: italic; line-height: 1; letter-spacing: -0.03em; white-space: nowrap; }
-.cena .cena__fone > b { margin: 0; font-size: 1.4em; }
-.mg__hero { flex: 1; min-height: 0; display: grid; grid-template-columns: 1fr 1.15fr; border-radius: 1em; overflow: hidden; background: #1F3A8F; color: #F6F6F1; }
-.mg__hero > div { align-self: center; }
-.cena .mg__hero > img { height: 0; min-height: 100%; }
-/* cenas com cartões por cima: título menor e sem a frase, para nada ficar coberto */
-.cena--testes .mg__hero > div, .cena--aprovacao .mg__hero > div, .cena--upgrade .mg__hero > div { padding: 1.4em; }
-.cena--testes .mg__hero > div { align-self: start; }
-.cena--testes .mg__hero p, .cena--aprovacao .mg__hero p, .cena--testes .mg__hero em { display: none; }
-.cena--aprovacao .mg__hero em { margin-top: 1.2em; }
-.cena--testes .mg__hero strong, .cena--aprovacao .mg__hero strong, .cena--upgrade .mg__hero strong { font-size: 2.3em; }
-.mg__hero strong, .cena__fone strong { display: block; font-family: Georgia, "Times New Roman", serif; font-size: 2.9em; font-weight: 700; line-height: 1.02; letter-spacing: -0.03em; }
-#como-funciona .mg__hero p { margin: 0.8em 0 1.2em; color: #DCE2F5; }
-.mg__hero em, .cena__fone em { display: inline-block; padding: 0.6em 1.3em; border-radius: 99px; background: #F6F6F1; color: #1F3A8F; font-weight: 700; }
-.mg__paes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1em; height: 9.5em; }
-.mg__paes span { position: relative; overflow: hidden; border-radius: 0.8em 0.8em 0 0; }
-.mg__paes b { position: absolute; left: 0.7em; top: 0.7em; padding: 0.15em 0.7em; border-radius: 99px; background: #F6F6F1; color: #1C2B5E; font-weight: 600; }
-/* 1. diagnóstico */
-.cena__msgs { position: absolute; left: 6%; top: 15%; width: 36%; display: grid; gap: 1em; justify-items: start; }
-#como-funciona .cena__msgs p { padding: 0.8em 1.2em; border-radius: 0.3em 1.2em 1.2em 1.2em; background: #005C4B; color: #E9EDEF; font-size: 1.25em; }
-.cena__msgs p:nth-child(2) { margin-left: 1.6em; }
-.cena__msgs p:nth-child(3) { margin-left: 0.6em; }
-.cena__ficha { position: absolute; right: 7%; top: 11%; bottom: 11%; width: 48%; display: flex; flex-direction: column; padding: 2.2em 2.4em; border-radius: 0.9em; background: #F6F6F1; color: #1A1D21; transform: rotate(1.5deg); box-shadow: 0 3em 5em -2em rgba(0, 0, 0, 0.9); }
-.cena__ficha small { font-size: 1em; color: #5C636C; }
-.cena__ficha > b { font-size: 1.7em; line-height: 1.2; }
-.cena__ficha dl { flex: 1; display: grid; margin-top: 1em; }
-.cena__ficha dl div { align-content: center; border-top: 1px solid #D8D8D0; }
-.cena__ficha dt { color: #5C636C; }
-.cena__ficha dd { font-size: 1.25em; font-weight: 600; }
-.cena__ficha .cena__dor { margin-inline: -1.1em; padding-inline: 1.1em; border: 0; border-radius: 0.6em; background: #F3D9A0; }
-.cena__ficha .cena__dor dt { color: #5B4413; }
-/* 3. testes */
-.cena--testes .cena__janela { right: 26%; }
-.cena__fone { position: absolute; right: 7%; top: 17%; width: 24%; bottom: 9%; display: flex; flex-direction: column; gap: 0.9em; padding: 1.5em 1.2em 1.6em; border: 0.6em solid #05080B; border-radius: 2.6em; background: #F6F6F1; color: #1C2B5E; box-shadow: 0 0 0 1px #3A4048, 0 3em 5em -1em rgba(0, 0, 0, 0.9); }
-.cena__fone img { flex: 1; min-height: 0; border-radius: 0.8em; }
-.cena__fone strong { font-size: 1.9em; }
-.mg__hero > div { padding: 1.5em; }
-.cena--beta .mg__hero strong { font-size: 2.5em; }
-.cena__fone em { background: #1F3A8F; color: #F6F6F1; text-align: center; }
-.cena__testes { position: absolute; left: 3%; bottom: 5%; display: grid; gap: 0.5em; }
-.cena .cena__testes li { padding-block: 0.4em; font-size: 1.15em; }
-.cena__testes li, .cena__meses li { display: flex; align-items: center; gap: 0.7em; padding: 0.6em 1.2em 0.6em 0.8em; border: 1px solid rgba(229, 169, 60, 0.5); border-radius: 0.8em; background: #171B20; color: #F3F4F6; font-size: 1.25em; font-weight: 600; box-shadow: 0 1.2em 2em -1em rgba(0, 0, 0, 0.9); }
-.cena__testes li { width: fit-content; }
-.cena__palco svg { flex: none; width: 1.4em; height: 1.4em; color: #E5A93C; }
-/* 4. aprovação */
-.cena--aprovacao .cena__janela { right: 29%; }
-.cena__conversa { position: absolute; right: 3%; top: 26%; width: 33%; display: grid; gap: 0.9em; }
-#como-funciona .cena__conversa p { padding: 0.9em 1.2em; border-radius: 0.9em; background: #F6F6F1; color: #1A1D21; font-size: 1.2em; box-shadow: 0 1.4em 2.4em -1em rgba(0, 0, 0, 0.9); }
-.cena__conversa b { display: block; color: #5C636C; font-size: 0.85em; font-weight: 600; }
-#como-funciona .cena__conversa .cena__nos { margin-left: 1.6em; background: #2A3037; color: #F3F4F6; }
-.cena__conversa .cena__nos b { color: #A9B0BA; }
-#como-funciona .cena__conversa .cena__sim { display: flex; align-items: center; gap: 0.6em; background: #E5A93C; color: #0E1113; font-weight: 700; }
-.cena__conversa .cena__sim svg { color: #0E1113; }
-/* 5. upgrade contínuo */
-.cena--upgrade .cena__janela { right: 29%; }
-.cena__meses { position: absolute; right: 3%; top: 24%; width: 32%; display: grid; gap: 1.2em; }
-.cena__meses li { flex-direction: column; align-items: flex-start; gap: 0; padding: 0.8em 1.2em; }
-.cena__meses small { color: #E5A93C; font-size: 0.85em; }
-.cena__meses small span::before { content: " · "; }
-.cena .mg__hero > img { grid-column: 2; grid-row: 1; }
-.mg__antes { display: none !important; } /* a foto de antes só existe com o movimento */
-
-/* no computador: nada coberto pelos cartões, e a janela do site igual nas cenas (a troca não dá pulo) */
-@media (min-width: 900px) {
-  .cena__msgs { top: 0; bottom: 0; align-content: center; }
-  #como-funciona .cena__msgs p { background: #202C33; }
-  .cena__barra { flex: none; box-sizing: border-box; height: 3.2em; }
-  .cena__barra em { border-style: solid; }
-  .cena--testes .cena__janela { right: 29%; }
-  .cena .mg__hero { flex: none; height: 15.5em; }
-  .cena--testes .mg__paes b, .cena--upgrade .mg__hero p { display: none; }
-  .cena--upgrade .mg__hero em { margin-top: 1.2em; }
-  .cena:is(.cena--testes, .cena--upgrade) .mg__topo span:last-child { display: none; }
+@media (min-width: 900px) { .ml { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (min-width: 1100px) {
+  .ml { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .ml__etapa:last-child { grid-column: auto; }
+  /* nome, frase e texto começam na mesma altura nos cinco cartões */
+  .ml { grid-template-rows: auto auto auto auto 1fr; row-gap: 0; }
+  .ml__etapa { grid-row: span 5; grid-template-rows: subgrid; row-gap: 0; }
+  .ml__marco { margin-bottom: 18px; }
+  .ml__cartao { grid-row: span 4; display: grid; grid-template-rows: subgrid; row-gap: 0; padding: 22px 20px 24px; }
 }
-@container (min-width: 481px) { .cena--upgrade .cena__meses { top: 34%; gap: 1em; } }
-
-/* movimento das cenas (js/metodo-cenas.js): cada uma toca uma vez, quando aparece na tela.
-   Sem JavaScript ou com "reduzir movimento", tudo fica pronto, como acima. */
-.movimento-ligado .mt--viva .cena { --suave: cubic-bezier(0.22, 1, 0.36, 1); }
-.movimento-ligado .mt--viva :is(.cena__msgs p, .cena__ficha, .cena--beta .cena__janela, .cena--beta .mg__topo, .cena--beta .mg__hero > div, .cena--beta .mg__paes span, .cena--beta .cena__barra em, .cena__fone, .cena__testes li, .cena__conversa p, .cena__noar, .cena__meses li) {
-  opacity: 0; translate: 0 1.2em; transition: opacity 0.45s ease-out, translate 0.55s var(--suave); transition-delay: var(--d, 0s);
-}
-.movimento-ligado .mt--viva .cena--ligada :is(.cena__msgs p, .cena__ficha, .cena--beta .cena__janela, .cena__janela .mg__topo, .mg__hero > div, .mg__paes span, .cena__barra em, .cena__fone, .cena__testes li, .cena__conversa p, .cena__noar, .cena__meses li),
-.movimento-ligado .mt--viva .cena--beta.cena--ligada .cena__janela { opacity: 1; translate: none; }
-/* 1. as mensagens chegam, ninguém responde, a ficha entra e o problema acende */
-.cena__msgs p:nth-child(1) { --d: 0.2s; } .cena__msgs p:nth-child(2) { --d: 0.9s; } .cena__msgs p:nth-child(3) { --d: 1.7s; }
-.cena__ficha { --d: 2.4s; }
-.movimento-ligado .mt--viva .cena__dor { background-color: transparent; transition: background-color 0.5s ease-out 3.1s; }
-.movimento-ligado .mt--viva .cena--ligada .cena__dor { background-color: #F3D9A0; }
-/* 2. o site se monta: janela, menu, título, foto, pães e a etiqueta */
-.cena--beta .cena__janela { --d: 0.1s; } .cena--beta .mg__topo { --d: 0.6s; } .cena--beta .mg__hero > div { --d: 1s; }
-.cena--beta .mg__paes span { --d: 1.9s; } .cena--beta .mg__paes span:nth-child(2) { --d: 2.05s; } .cena--beta .mg__paes span:nth-child(3) { --d: 2.2s; }
-.cena--beta .cena__barra em { --d: 2.8s; }
-.movimento-ligado .mt--viva .cena--beta .mg__hero > img { clip-path: inset(0 100% 0 0); transition: clip-path 0.7s var(--suave) 1.3s; }
-.movimento-ligado .mt--viva .cena--beta.cena--ligada .mg__hero > img { clip-path: inset(0); }
-/* 3. o celular entra e os testes são marcados um a um */
-.cena__fone { --d: 0.3s; } .cena__testes li { --d: 1s; } .cena__testes li:nth-child(2) { --d: 1.7s; } .cena__testes li:nth-child(3) { --d: 2.4s; }
-.movimento-ligado .mt--viva .cena__testes path { stroke-dasharray: 24; stroke-dashoffset: 24; transition: stroke-dashoffset 0.35s ease-out calc(var(--d) + 0.3s); }
-.movimento-ligado .mt--viva .cena--ligada .cena__testes path { stroke-dashoffset: 0; }
-/* 4. o dono pede, a foto troca, ele aprova */
-.cena__conversa p { --d: 0.5s; } .cena__conversa p:nth-child(2) { --d: 2.6s; } .cena__conversa p:nth-child(3) { --d: 3.7s; }
-.movimento-ligado .mt--viva .mg__antes { display: block !important; }
-.movimento-ligado .mt--viva .mg__antes + img { clip-path: inset(0 0 100% 0); transition: clip-path 0.8s var(--suave) 1.7s; }
-.movimento-ligado .mt--viva .cena--ligada .mg__antes + img { clip-path: inset(0); }
-.movimento-ligado .mt--viva .cena__estado b { display: block; transition: opacity 0.3s ease-out var(--fim, 4.1s); }
-.movimento-ligado .mt--viva .cena__estado b:last-child, .movimento-ligado .mt--viva .cena--ligada .cena__estado b:first-child { opacity: 0; }
-.movimento-ligado .mt--viva .cena--ligada .cena__estado b:last-child { opacity: 1; }
-/* 5. entra no ar e ganha uma melhoria por mês */
-.cena__noar { --d: 0.3s; } .cena__meses li { --d: 0.9s; } .cena__meses li:nth-child(2) { --d: 1.6s; } .cena__meses li:nth-child(3) { --d: 2.3s; }
-
-/* no computador a pessoa escolheu a etapa: a ficha e a janela já estão lá, e os detalhes entram depressa */
-@media (min-width: 900px) {
-  .movimento-ligado .mt--viva .mt__etapa .cena :is(.cena__ficha, .cena__janela, .mg__topo) { opacity: 1; translate: none; }
-  .cena__msgs p:nth-child(1) { --d: 0.2s; } .cena__msgs p:nth-child(2) { --d: 0.6s; } .cena__msgs p:nth-child(3) { --d: 1s; }
-  .movimento-ligado .mt--viva .cena__dor { transition-delay: 1.6s; }
-  .cena--beta .mg__hero > div { --d: 0.2s; }
-  .movimento-ligado .mt--viva .cena--beta .mg__hero > img { transition-delay: 0.5s; }
-  .cena--beta .mg__paes span { --d: 0.9s; } .cena--beta .mg__paes span:nth-child(2) { --d: 1.05s; } .cena--beta .mg__paes span:nth-child(3) { --d: 1.2s; }
-  .cena--beta .cena__barra em { --d: 1.6s; }
-  .cena__fone { --d: 0.1s; } .cena__testes li { --d: 0.5s; } .cena__testes li:nth-child(2) { --d: 0.9s; } .cena__testes li:nth-child(3) { --d: 1.3s; }
-  .cena__conversa p { --d: 0.2s; } .cena__conversa p:nth-child(2) { --d: 1.2s; } .cena__conversa p:nth-child(3) { --d: 1.7s; }
-  .movimento-ligado .mt--viva .mg__antes + img { transition-delay: 0.6s; transition-duration: 0.6s; }
-  .cena__estado { --fim: 1.9s; }
-  .cena__noar { --d: 0.1s; } .cena__meses li { --d: 0.4s; } .cena__meses li:nth-child(2) { --d: 0.9s; } .cena__meses li:nth-child(3) { --d: 1.4s; }
-}
-
-/* antes de tocar, some na hora: a espera só vale para entrar */
-.movimento-ligado .mt--viva .cena:not(.cena--ligada) * { transition: none !important; }
-
-/* cena estreita (celular): letra maior e menos coisa dentro do site */
-@container (max-width: 480px) {
-  .cena__palco { aspect-ratio: 1 / 1; font-size: 3cqw; }
-  .mg__topo span { display: none; }
-  .mg { padding: 1.2em 1.2em 0; gap: 1em; }
-  .mg__hero > div { padding: 1.2em; }
-  .cena .mg__hero strong { font-size: 2.1em; }
-  .cena__msgs { left: 5%; top: 6%; width: auto; gap: 0.6em; }
-  #como-funciona .cena__msgs p { padding: 0.5em 1em; font-size: 1.1em; }
-  .cena__ficha { left: 12%; right: 5%; top: 39%; bottom: 5%; width: auto; padding: 1.3em 1.8em; }
-  .cena__ficha dl { margin-top: 0.4em; }
-  .cena--testes .cena__janela { left: 4%; right: 14%; bottom: 24%; border-radius: 0.9em; }
-  .cena__fone { right: 5%; width: 33%; top: 22%; bottom: 6%; }
-  .cena .cena__testes li { font-size: 1.05em; }
-  .cena__fone { padding-inline: 0.9em; }
-  .cena__fone em { padding-inline: 0.4em; }
-  .cena--upgrade .mg__hero p { display: none; }
-  .cena--upgrade .mg__hero em { margin-top: 1.2em; }
-  .cena--aprovacao .cena__janela, .cena--upgrade .cena__janela { left: 4%; right: 4%; top: 4%; bottom: 30%; border-radius: 0.9em; }
-  .cena__conversa { left: 9%; right: 5%; top: auto; bottom: 4%; width: auto; gap: 0.5em; }
-  #como-funciona .cena__conversa p { padding: 0.55em 1.1em; font-size: 1.1em; }
-  .cena__meses { left: 4%; right: 4%; top: auto; bottom: 5%; width: auto; grid-template-columns: repeat(3, 1fr); gap: 0.6em; }
-  .cena__meses li { padding: 0.7em 0.8em; font-size: 1.05em; line-height: 1.25; }
-  .cena__meses small { margin-bottom: 0.3em; }
-  .cena__meses small span { display: block; }
-  .cena__meses small span::before { content: none; }
-}
+/* movimento: o número acende e o ícone se desenha quando a linha chega na etapa */
+.ml--viva :is(.ml__numero, .ml__cartao svg) { color: #6F7782; transition: color 300ms ease; }
+.ml--viva .ml--acesa :is(.ml__numero, .ml__cartao svg) { color: var(--cor-azul); }
+.ml--viva .ml__cartao svg * { stroke-dasharray: 1; }
+.ml--viva .ml--acesa .ml__cartao svg * { animation: ml-desenha 700ms ease-out; }
+@media (hover: hover) { .ml--viva .ml--acesa .ml__cartao:hover svg * { animation-name: ml-redesenha; } }
+@keyframes ml-desenha { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes ml-redesenha { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@media (prefers-reduced-motion: reduce) { .ml__cartao { transition: none; } .ml__cartao:hover { translate: none; } }
+.ml-fecho { display: grid; gap: 24px; align-items: center; margin-top: var(--espaco-6); padding: 28px 24px; border: 1px solid rgba(229, 169, 60, 0.4); border-radius: 18px; background: linear-gradient(135deg, rgba(229, 169, 60, 0.09), transparent 60%), var(--cor-noite-clara); }
+.ml-fecho h3 { margin: 0 0 8px; color: var(--cor-off-white); font-size: clamp(1.375rem, 1.1rem + 1vw, 1.75rem); line-height: 1.2; }
+.ml-fecho p { max-width: 62ch; margin: 0; color: var(--cor-cinza); }
+.ml-fecho .botao { justify-self: start; }
+@media (min-width: 900px) { .ml-fecho { grid-template-columns: 1fr auto; gap: 48px; padding: 32px 36px; } }
 
 /* atendimento: um atendente por vez, com o celular grande como peça principal */
 .sv-escolha--dois { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -777,7 +621,7 @@ p.sv-msg { color: #E9EDEF; } /* mais forte que .secao--escura p, que deixava a l
           <li><a href="#inicio">Início</a></li>
           <li><a href="#servicos">Serviços</a></li>
           <li><a href="#projetos" data-depende="projetos">Projetos</a></li>
-          <li><a href="#como-funciona">Como funciona</a></li>
+          <li><a href="#metodo">Como funciona</a></li>
           <li><a href="#contato">Contato</a></li>
         </ul>
         <a class="botao botao--pequeno" data-wa="padrao" href="https://wa.me/5561981788041?text=Ol%C3%A1!%20Vi%20o%20site%20da%20Upgrade%20Lab%20e%20quero%20saber%20mais." target="_blank" rel="noopener">Falar no WhatsApp</a>
@@ -1284,42 +1128,42 @@ p.sv-msg { color: #E9EDEF; } /* mais forte que .secao--escura p, que deixava a l
     </section>
     <!-- ===== FIM: PROJETOS ===== -->
 
-        <!-- ===== SEÇÃO: COMO-FUNCIONA ===== -->
-    <section class="secao secao--escura secao--noite" id="como-funciona">
+        <!-- ===== SEÇÃO: METODO ===== -->
+    <section class="secao secao--escura secao--noite" id="metodo">
       <div class="container">
         <svg class="linha-planta linha-planta--direita" viewBox="0 0 200 120" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path data-linha d="M200 20 H140 V100" fill="none" stroke="currentColor" stroke-width="1" vector-effect="non-scaling-stroke"/><rect x="137.5" y="97.5" width="5" height="5" fill="#E5A93C"/></svg>
-        <div class="rotulo" data-entrada="subir"><span>04</span>Método</div>
-        <h2 data-entrada="mascara">Nada vai ao ar sem teste e sem o seu sim.</h2>
-        <p class="texto-destaque">Trabalhamos como um laboratório: entender, testar, validar e evoluir. Vale para site, atendimento e automação.</p>
-        <!-- Cada etapa tem a sua cena: a história de um projeto, com a Casa do Pão, uma padaria de exemplo.
-             Tudo é HTML e CSS parado (enfeite: o texto ao lado já diz tudo). -->
-        <div class="mt__barra" role="tablist" aria-label="Escolha a etapa"><button type="button" role="tab" id="mt-aba-1" aria-controls="mt-etapa-1" aria-selected="true"><span aria-hidden="true">01</span>Diagnóstico</button><button type="button" role="tab" id="mt-aba-2" aria-controls="mt-etapa-2" aria-selected="false"><span aria-hidden="true">02</span>Protótipo funcional</button><button type="button" role="tab" id="mt-aba-3" aria-controls="mt-etapa-3" aria-selected="false"><span aria-hidden="true">03</span>Testes</button><button type="button" role="tab" id="mt-aba-4" aria-controls="mt-etapa-4" aria-selected="false"><span aria-hidden="true">04</span>Aprovação</button><button type="button" role="tab" id="mt-aba-5" aria-controls="mt-etapa-5" aria-selected="false"><span aria-hidden="true">05</span>Upgrade contínuo</button></div>
-        <ol class="mt">
-          <li class="mt__etapa" data-etapa="1" id="mt-etapa-1">
-            <div class="mt__texto"><span class="mt__numero" aria-hidden="true">01</span><h3>Diagnóstico</h3><p>Entendemos o seu negócio, o seu cliente e o problema a resolver. Só depois começamos a montar.</p><button type="button" class="mt__proxima">Próxima: Protótipo funcional</button></div>
-            <div class="cena cena--diagnostico" role="img" aria-label="Ficha de uma padaria de exemplo: encomendas se perdem no WhatsApp e falta mostrar o cardápio"><div class="cena__palco" aria-hidden="true"><div class="cena__msgs"><p>Ainda tem pão de grãos?</p><p>Separa 2 pra mim?</p><p>Oi? Tem alguém aí?</p></div><div class="cena__ficha"><small>Ficha do negócio</small><b>Casa do Pão</b><dl><div><dt>Quem compra</dt><dd>Moradores do bairro</dd></div><div class="cena__dor"><dt>O problema</dt><dd>Encomendas se perdem no WhatsApp</dd></div><div><dt>O que falta</dt><dd>Mostrar os pães e organizar os pedidos</dd></div></dl></div></div></div>
+        <div class="rotulo" data-entrada="subir"><span>04</span>Nosso processo</div>
+        <h2 data-entrada="mascara">Método LAB</h2>
+        <p class="texto-destaque">Da primeira conversa ao lançamento, cada etapa é pensada para transformar as necessidades do seu negócio em uma solução digital eficiente.</p>
+        <ol class="ml">
+          <li class="ml__etapa" data-etapa="1">
+            <div class="ml__marco" aria-hidden="true"><span class="ml__numero">01</span><span class="ml__regua"></span></div>
+            <div class="ml__cartao"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5" pathLength="1"/><path d="m15.5 15.5 5 5" pathLength="1"/><path d="M8 10.5h5" pathLength="1"/><path d="M10.5 8v5" pathLength="1"/></svg><h3>Diagnóstico</h3><p class="ml__frase">Primeiro, entendemos o seu negócio.</p><p>Conhecemos sua empresa, seus objetivos, seu público e identificamos as necessidades que o projeto precisa atender.</p></div>
           </li>
-          <li class="mt__etapa" data-etapa="2" id="mt-etapa-2">
-            <div class="mt__texto"><span class="mt__numero" aria-hidden="true">02</span><h3>Protótipo funcional</h3><p>Montamos uma primeira versão que já funciona, para você abrir no celular, clicar e experimentar.</p><button type="button" class="mt__proxima">Próxima: Testes</button></div>
-            <div class="cena cena--beta" role="img" aria-label="Primeira versão do site da padaria, com a etiqueta protótipo"><div class="cena__palco" aria-hidden="true"><div class="cena__janela"><div class="cena__barra"><i></i><i></i><i></i><span>casa do pão</span><em>protótipo</em></div><div class="mg"><div class="mg__topo"><b>casa do pão</b><span>Pães</span><span>Encomendas</span><span>Onde fica</span></div><div class="mg__hero"><div><strong>Pão bom leva tempo.</strong><p>Fermentação natural, forno aceso toda manhã.</p><em>Encomendar</em></div><img src="img/exemplos/padaria-topo-antes-720.webp" width="720" height="480" alt="" loading="lazy" decoding="async"></div><div class="mg__paes"><span><img src="img/exemplos/padaria-campanha-320.webp" width="320" height="240" alt="" loading="lazy" decoding="async"><b>Campanha</b></span><span><img src="img/exemplos/padaria-graos-320.webp" width="320" height="240" alt="" loading="lazy" decoding="async"><b>Grãos</b></span><span><img src="img/exemplos/padaria-fatias-320.webp" width="320" height="240" alt="" loading="lazy" decoding="async"><b>Rústico</b></span></div></div></div></div></div>
+          <li class="ml__etapa" data-etapa="2">
+            <div class="ml__marco" aria-hidden="true"><span class="ml__numero">02</span><span class="ml__regua"></span></div>
+            <div class="ml__cartao"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="4" y="4.5" width="16" height="16.5" rx="2" pathLength="1"/><path d="M9 3h6v3.5H9z" pathLength="1"/><path d="M8 11h8" pathLength="1"/><path d="M8 16.5v-2.5h4v2.5z" pathLength="1"/><path d="M15 16.5h1" pathLength="1"/></svg><h3>Planejamento</h3><p class="ml__frase">Toda boa solução começa com uma estratégia.</p><p>Definimos a estrutura do projeto, organização das informações, identidade visual, conteúdo e funcionalidades necessárias.</p></div>
           </li>
-          <li class="mt__etapa" data-etapa="3" id="mt-etapa-3">
-            <div class="mt__texto"><span class="mt__numero" aria-hidden="true">03</span><h3>Testes</h3><p>Conferimos as telas, os botões, as respostas do atendimento e cada passo da automação.</p><button type="button" class="mt__proxima">Próxima: Aprovação</button></div>
-            <div class="cena cena--testes" role="img" aria-label="O site da padaria no computador e no celular, com os testes do site, do atendente e da automação marcados"><div class="cena__palco" aria-hidden="true"><div class="cena__janela"><div class="cena__barra"><i></i><i></i><i></i><span>casa do pão</span></div><div class="mg"><div class="mg__topo"><b>casa do pão</b><span>Pães</span><span>Encomendas</span><span>Onde fica</span></div><div class="mg__hero"><div><strong>Pão bom leva tempo.</strong><p>Fermentação natural, forno aceso toda manhã.</p><em>Encomendar</em></div><img src="img/exemplos/padaria-topo-antes-720.webp" width="720" height="480" alt="" loading="lazy" decoding="async"></div><div class="mg__paes"><span><img src="img/exemplos/padaria-campanha-320.webp" width="320" height="240" alt="" loading="lazy" decoding="async"><b>Campanha</b></span><span><img src="img/exemplos/padaria-graos-320.webp" width="320" height="240" alt="" loading="lazy" decoding="async"><b>Grãos</b></span><span><img src="img/exemplos/padaria-fatias-320.webp" width="320" height="240" alt="" loading="lazy" decoding="async"><b>Rústico</b></span></div></div></div><div class="cena__fone"><b>casa do pão</b><img src="img/exemplos/padaria-topo-antes-720.webp" width="720" height="480" alt="" loading="lazy" decoding="async"><strong>Pão bom leva tempo.</strong><em>Encomendar</em></div><ul class="cena__testes"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Site abre rápido</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Atendente responde certo</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Encomenda cai na planilha</li></ul></div></div>
+          <li class="ml__etapa" data-etapa="3">
+            <div class="ml__marco" aria-hidden="true"><span class="ml__numero">03</span><span class="ml__regua"></span></div>
+            <div class="ml__cartao"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="12.5" rx="2" pathLength="1"/><path d="M12 16.5v4" pathLength="1"/><path d="M8 20.5h8" pathLength="1"/><path d="m9.5 8-2.3 2.3 2.3 2.3" pathLength="1"/><path d="m14.5 8 2.3 2.3-2.3 2.3" pathLength="1"/></svg><h3>Desenvolvimento</h3><p class="ml__frase">Transformamos ideias em realidade.</p><p>Construímos seu site com atenção ao design, desempenho, responsividade e experiência do usuário, respeitando as características da sua empresa.</p></div>
           </li>
-          <li class="mt__etapa" data-etapa="4" id="mt-etapa-4">
-            <div class="mt__texto"><span class="mt__numero" aria-hidden="true">04</span><h3>Aprovação</h3><p>Você usa, pede os ajustes e decide. Só entra no ar com o seu sim.</p><button type="button" class="mt__proxima">Próxima: Upgrade contínuo</button></div>
-            <div class="cena cena--aprovacao" role="img" aria-label="O dono da padaria pede a troca de uma foto e aprova o site"><div class="cena__palco" aria-hidden="true"><div class="cena__janela"><div class="cena__barra"><i></i><i></i><i></i><span>casa do pão</span><em class="cena__estado"><b>aguardando o seu sim</b><b>aprovado</b></em></div><div class="mg"><div class="mg__topo"><b>casa do pão</b><span>Pães</span><span>Encomendas</span><span>Onde fica</span></div><div class="mg__hero"><div><strong>Pão bom leva tempo.</strong><p>Fermentação natural, forno aceso toda manhã.</p><em>Encomendar</em></div><img class="mg__antes" src="img/exemplos/padaria-topo-antes-720.webp" width="720" height="480" alt="" loading="lazy" decoding="async"><img src="img/exemplos/padaria-topo-600.webp" width="600" height="720" alt="" loading="lazy" decoding="async"></div><div class="mg__paes"><span><img src="img/exemplos/padaria-campanha-320.webp" width="320" height="240" alt="" loading="lazy" decoding="async"><b>Campanha</b></span><span><img src="img/exemplos/padaria-graos-320.webp" width="320" height="240" alt="" loading="lazy" decoding="async"><b>Grãos</b></span><span><img src="img/exemplos/padaria-fatias-320.webp" width="320" height="240" alt="" loading="lazy" decoding="async"><b>Rústico</b></span></div></div></div><div class="cena__conversa"><p><b>Dono da Casa do Pão</b>Troca essa foto por uma do pão grande?</p><p class="cena__nos"><b>Upgrade Lab</b>Trocada. Veja se ficou bom.</p><p class="cena__sim"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Aprovado, pode publicar!</p></div></div></div>
+          <li class="ml__etapa" data-etapa="4">
+            <div class="ml__marco" aria-hidden="true"><span class="ml__numero">04</span><span class="ml__regua"></span></div>
+            <div class="ml__cartao"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9" pathLength="1"/><path d="m8 12.3 2.8 2.8L16.2 9.5" pathLength="1"/></svg><h3>Testes e lançamento</h3><p class="ml__frase">Antes de entrar no ar, tudo precisa funcionar.</p><p>Realizamos testes de navegação, responsividade, formulários, funcionalidades e compatibilidade. Depois, publicamos o projeto para que sua empresa esteja pronta para receber visitantes.</p></div>
           </li>
-          <li class="mt__etapa" data-etapa="5" id="mt-etapa-5">
-            <div class="mt__texto"><span class="mt__numero" aria-hidden="true">05</span><h3>Upgrade contínuo</h3><p>Na assinatura, o trabalho continua todo mês: ajustes de conteúdo, pequenas melhorias e suporte técnico.</p><button type="button" class="mt__proxima">Rever do começo</button></div>
-            <div class="cena cena--upgrade" role="img" aria-label="O site da padaria no ar, com uma melhoria por mês: no site, no atendimento e na automação"><div class="cena__palco" aria-hidden="true"><div class="cena__janela"><div class="cena__barra"><i></i><i></i><i></i><span>casa do pão</span><em class="cena__noar">no ar</em></div><div class="mg"><div class="mg__topo"><b>casa do pão</b><span>Pães</span><span>Encomendas</span><span>Onde fica</span></div><div class="mg__hero"><div><strong>Pão bom leva tempo.</strong><p>Fermentação natural, forno aceso toda manhã.</p><em>Encomendar</em></div><img src="img/exemplos/padaria-topo-600.webp" width="600" height="720" alt="" loading="lazy" decoding="async"></div><div class="mg__paes"><span><img src="img/exemplos/padaria-campanha-320.webp" width="320" height="240" alt="" loading="lazy" decoding="async"><b>Campanha</b></span><span><img src="img/exemplos/padaria-graos-320.webp" width="320" height="240" alt="" loading="lazy" decoding="async"><b>Grãos</b></span><span><img src="img/exemplos/padaria-fatias-320.webp" width="320" height="240" alt="" loading="lazy" decoding="async"><b>Rústico</b></span></div></div></div><ol class="cena__meses"><li><small>Janeiro<span>site</span></small>Cardápio de verão</li><li><small>Fevereiro<span>atendimento</span></small>Horário do feriado</li><li><small>Março<span>automação</span></small>Aviso de pedido pronto</li></ol></div></div>
+          <li class="ml__etapa" data-etapa="5">
+            <div class="ml__marco" aria-hidden="true"><span class="ml__numero">05</span><span class="ml__regua"></span></div>
+            <div class="ml__cartao"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3.5 3.5v17h17" pathLength="1"/><path d="m7.5 15.5 4-4.5 3 2.5 5-6.5" pathLength="1"/><path d="M15.8 7h3.7v3.7" pathLength="1"/></svg><h3>Evolução contínua</h3><p class="ml__frase">Seu negócio evolui. Sua presença digital também.</p><p>Após o lançamento, continuamos cuidando do site conforme o plano contratado, realizando atualizações, ajustes e manutenção para <span class="ml__junto">mantê-lo</span> funcionando adequadamente.</p></div>
           </li>
         </ol>
-        <p class="mt__nota">A Casa do Pão é uma padaria inventada para mostrar o caminho de um projeto.</p>
+        <div class="ml-fecho" data-entrada="subir">
+          <div><h3>Não trabalhamos com soluções improvisadas.</h3><p>Cada projeto é desenvolvido com planejamento, atenção aos detalhes e compromisso com a qualidade. Seu negócio tem necessidades próprias. Sua solução também deve ter.</p></div>
+          <a class="botao" data-wa="contato" href="https://wa.me/5561981788041?text=Ol%C3%A1!%20Vi%20o%20site%20da%20Upgrade%20Lab%20e%20quero%20conversar%20sobre%20um%20projeto." target="_blank" rel="noopener">Vamos conversar sobre seu projeto <svg class="botao__seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+        </div>
       </div>
     </section>
-    <!-- ===== FIM: COMO-FUNCIONA ===== -->
+    <!-- ===== FIM: METODO ===== -->
 
     <!-- ===== SEÇÃO: ASSINATURA ===== -->
     <section class="secao secao--escura" id="assinatura">
@@ -1526,6 +1370,6 @@ p.sv-msg { color: #E9EDEF; } /* mais forte que .secao--escura p, que deixava a l
   <script src="js/telas-foco.js" defer></script>
   <script src="js/servicos-abas.js" defer></script>
   <script src="js/sv-demo.js" defer></script>
-  <script src="js/metodo-cenas.js" defer></script>
+  <script src="js/metodo-lab.js" defer></script>
 </body>
 </html>

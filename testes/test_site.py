@@ -1368,7 +1368,7 @@ class TestPaginaInicial(unittest.TestCase):
     def test_ordem_nova_das_secoes(self):
         # ordem combinada em 2026-12-22: Projetos sobe para depois de Serviços
         ids = re.findall(r'<section\b[^>]*\bid="([\w-]+)"', self.html)
-        self.assertEqual(ids, ["inicio", "por-que", "servicos", "projetos", "como-funciona",
+        self.assertEqual(ids, ["inicio", "por-que", "servicos", "projetos", "metodo",
                                "assinatura", "sobre", "perguntas", "contato"])
         self.assertIn('class="projeto-proximo"', self.html)
         # o formulário tem as pílulas dos serviços
@@ -1502,16 +1502,18 @@ class TestPaginaInicial(unittest.TestCase):
         for termo in ("Sites e atendimento 24h", "adesão + mensalidade", "12 meses", "mês a mês", "rescisão"):
             self.assertIn(termo, assinatura if termo != "rescisão" else sec, termo)
 
-    def test_metodo_em_5_passos(self):
-        sec = self.html.split("SEÇÃO: COMO-FUNCIONA", 1)[1].split("FIM: COMO-FUNCIONA", 1)[0]
-        etapas = re.findall(r'<li class="mt__etapa" data-etapa="\d" id="mt-etapa-\d">.*?<h3>(.*?)</h3>', sec, re.S)
-        self.assertEqual(etapas, ["Diagnóstico", "Protótipo funcional", "Testes", "Aprovação", "Upgrade contínuo"])
-        self.assertIn("Nada vai ao ar sem teste e sem o seu sim.", sec)
-        # cada etapa tem a sua cena, com a padaria de exemplo (e o aviso de que ela é inventada)
-        self.assertEqual(len(re.findall(r'<div class="cena cena--\w+" role="img" aria-label="[^"]+">', sec)), 5)
-        self.assertIn("A Casa do Pão é uma padaria inventada", sec)
-        self.assertNotIn("Miga", self.html)
-        js = ler("js/metodo-cenas.js")
+    def test_metodo_lab_em_5_etapas(self):
+        sec = self.html.split("SEÇÃO: METODO", 1)[1].split("FIM: METODO", 1)[0]
+        self.assertIn('id="metodo"', sec)
+        self.assertIn("Método LAB</h2>", sec)
+        etapas = re.findall(r'<li class="ml__etapa" data-etapa="\d">.*?<h3>(.*?)</h3><p class="ml__frase">.+?</p><p>.+?</p>',
+                            sec, re.S)
+        self.assertEqual(etapas, ["Diagnóstico", "Planejamento", "Desenvolvimento",
+                                  "Testes e lançamento", "Evolução contínua"])
+        self.assertIn("Não trabalhamos com soluções improvisadas.", sec)
+        self.assertRegex(sec, r'data-wa="contato" href="https://wa\.me/5561981788041\?text=[^"]+"[^>]*>Vamos conversar sobre seu projeto')
+        self.assertNotIn("como-funciona", self.html)
+        js = ler("js/metodo-lab.js")
         self.assertIn("movimento-ligado", js)
         self.assertNotIn("innerHTML", js)
 
