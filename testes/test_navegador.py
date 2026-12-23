@@ -150,6 +150,24 @@ class TestNavegador(unittest.TestCase):
         self.assertFalse(pag.locator(".mt__barra").is_visible())
         self.assertEqual(pag.erros, [])
 
+    def test_metodo_no_computador_cena_toca_ao_escolher(self):
+        pag = self.abrir("", **PC)
+        pag.wait_for_timeout(ESPERA)
+        self.assertEqual(pag.locator(".cena--ligada").count(), 0)
+        pronta = """k => { const c = document.querySelectorAll('.cena')[k];
+            return c.classList.contains('cena--ligada') && [...c.querySelectorAll('.cena__msgs p, .cena__testes li, .cena__conversa p, .cena__meses li, .cena__barra em, .cena__estado b:last-child')]
+              .every(e => getComputedStyle(e).opacity === '1'); }"""
+        for k in range(5):
+            pag.click(f"#mt-aba-{k + 1}")
+            # a janela (ou a ficha) nunca aparece vazia
+            self.assertEqual(pag.evaluate("k => getComputedStyle(document.querySelectorAll('.cena')[k].querySelector('.cena__janela, .cena__ficha')).opacity", k), "1")
+            pag.wait_for_function(pronta, arg=k, timeout=9000)
+            self.assertEqual(pag.locator(".cena--ligada").count(), k + 1)
+        pag.click(".mt__etapa:not([hidden]) .mt__proxima")  # "Rever do começo"
+        pag.wait_for_function(pronta, arg=0, timeout=9000)
+        self.assertEqual(pag.locator(".cena--ligada").count(), 1)
+        self.assertEqual(pag.erros, [])
+
     def test_ainda_nao_sei_desmarca_os_outros(self):
         pag = self.abrir("", **dict(PC, reduced_motion="reduce"))
         marcados = lambda: pag.evaluate(

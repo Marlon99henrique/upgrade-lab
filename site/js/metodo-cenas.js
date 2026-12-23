@@ -1,8 +1,8 @@
 /* Seção Método.
    No computador: o visitante escolhe a etapa na barra (ou em "Próxima") e vê uma por vez.
-   Nada troca sozinho.
-   No celular: as etapas ficam uma embaixo da outra e cada cena da Casa do Pão toca uma vez,
-   quando aparece na tela. O movimento está no CSS da página ("movimento das cenas").
+   Nada troca sozinho. No celular: as etapas ficam uma embaixo da outra.
+   Nos dois, cada cena da Casa do Pão toca uma vez, quando aparece na tela; no computador,
+   "Rever do começo" faz todas tocarem de novo. O movimento está no CSS da página ("movimento das cenas").
    Sem JavaScript, as cinco etapas aparecem em sequência, prontas e paradas. */
 (function () {
   'use strict';
@@ -17,6 +17,7 @@
     var semMovimento = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     var atual = 0;
     var vigia = null;
+    var espera = 0;
 
     /* ---------- computador: uma etapa por vez ---------- */
     function marcar() {
@@ -32,7 +33,14 @@
       marcar();
       etapas[atual].classList.add('mt__entra');
       abas[atual].focus({ preventScroll: true });
-      // se a barra ou a etapa não couber inteira onde está, a página se ajusta
+      ajustar();
+      // logo ao abrir, a página refaz medidas e pode cancelar a rolagem: se não saiu do lugar, tenta de novo
+      var antes = window.scrollY;
+      clearTimeout(espera);
+      espera = setTimeout(function () { if (Math.abs(window.scrollY - antes) < 2) ajustar(); }, 600);
+    }
+    // se a barra ou a etapa não couber inteira onde está, a página se ajusta
+    function ajustar() {
       var cabecalho = document.getElementById('topo');
       var alto = cabecalho ? cabecalho.offsetHeight : 0;
       var topo = barra.getBoundingClientRect().top;
@@ -48,10 +56,13 @@
         e.preventDefault();
         escolher(alvo);
       });
-      etapas[i].querySelector('.mt__proxima').addEventListener('click', function () { escolher((i + 1) % abas.length); });
+      etapas[i].querySelector('.mt__proxima').addEventListener('click', function () {
+        if (i === abas.length - 1) recomecar();
+        escolher((i + 1) % abas.length);
+      });
     });
 
-    /* ---------- celular: cada cena toca ao aparecer ---------- */
+    /* ---------- cada cena toca ao aparecer ---------- */
     function ligarCenas() {
       if (!('IntersectionObserver' in window)) return;
       if (!document.documentElement.classList.contains('movimento-ligado')) return;
@@ -65,6 +76,16 @@
         });
       }, { threshold: 0.45 });
       Array.prototype.forEach.call(lista.querySelectorAll('.cena'), function (cena) { vigia.observe(cena); });
+    }
+
+    function recomecar() {
+      if (!vigia) return;
+      etapas.forEach(function (etapa) {
+        var cena = etapa.querySelector('.cena');
+        cena.classList.remove('cena--ligada');
+        vigia.unobserve(cena);
+        vigia.observe(cena);
+      });
     }
 
     function arrumar() {
@@ -81,12 +102,11 @@
       });
       if (largo.matches) {
         lista.setAttribute('role', 'presentation');
-        lista.classList.remove('mt--viva');
         marcar();
       } else {
         lista.removeAttribute('role');
-        ligarCenas();
       }
+      ligarCenas();
     }
     arrumar();
     largo.addEventListener('change', arrumar);

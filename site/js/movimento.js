@@ -104,7 +104,7 @@ function deveMontar(fcpMs, agoraMs, jaMontou) {
    (0,5 = o meio). */
 const COMO_FUNCIONA = {
   estados: ['rascunho', 'cores', 'conteudo', 'pronto', 'no-ar', 'cuidado'],
-  // página inicial: 5 etapas (a versão beta já aparece com texto e foto)
+  // página inicial: 5 etapas (o protótipo já aparece com texto e foto)
   estados5: ['rascunho', 'conteudo', 'pronto', 'no-ar', 'cuidado'],
   troca: 0.4,
   scrub: 0.6,
