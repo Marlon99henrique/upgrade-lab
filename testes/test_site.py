@@ -347,6 +347,9 @@ DISPLAY_NONE_PERMITIDO = {
     ".vitrine": "Prumo: a foto parada de Tratamentos é só do computador; no celular cada tratamento mostra a sua",
     ".vitrine__quadro img": "Prumo: cópias das fotos dos tratamentos (aria-hidden), uma de cada vez",
     ".tratamento__foto": "Prumo: no computador a foto parada (vitrine) mostra a mesma foto",
+    ".destaque--troca .destaque__grade:not(.atual)": "Ondalta: classe posta pelo pedido.js, mostra um destaque por vez",
+    ".produto__pe .produto__acao::after": "Ondalta: o tracinho (enfeite) sai no celular",
+    ".sacola__texto": "Ondalta: no celular a sacola fica só com o ícone (o nome segue para leitor de tela)",
     ".servico__foto": "Talude: foto de enfeite (alt vazio) só no celular; no computador ficam os textos, a pedido do Marlon",
 }
 

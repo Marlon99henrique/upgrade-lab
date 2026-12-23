@@ -135,7 +135,7 @@ São três sites inventados, feitos para mostrar o que a Upgrade Lab entrega. Os
 |---|---|---|
 | `site/exemplos/arquitetura/` | Talude Arquitetura | site institucional (várias seções) |
 | `site/exemplos/servicos/` | Prumo (fisioterapia e pilates) | página única de serviços |
-| `site/exemplos/catalogo/` | Ondalta (fones e caixas de som) | catálogo com filtro e detalhe do produto, sem carrinho |
+| `site/exemplos/catalogo/` | Ondalta (fones e caixas de som) | catálogo com filtro, detalhe do produto e "Meu pedido", que vira mensagem de WhatsApp (sem valor e sem pagamento na página) |
 
 Como funcionam:
 

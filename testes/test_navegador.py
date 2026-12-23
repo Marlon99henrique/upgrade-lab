@@ -485,6 +485,38 @@ class TestNavegador(unittest.TestCase):
                 self.assertLessEqual(pag.evaluate("document.documentElement.scrollWidth"), pag.viewport_size["width"])
                 self.assertEqual(pag.erros, [])
 
+    def test_ondalta_pedido(self):
+        for nome, opcoes in (("pc", PC), ("celular", CELULAR), ("parado", dict(PC, reduced_motion="reduce"))):
+            with self.subTest(nome=nome):
+                pag = self.abrir("exemplos/catalogo/", **opcoes)
+                pag.wait_for_timeout(700)
+                pag.click(".produto:nth-child(3) .quanto__por")
+                pag.click(".produto:nth-child(3) .quanto__passo:last-child")
+                self.assertEqual(pag.inner_text(".sacola__conta"), "2")
+                # detalhe: próximo produto e adicionar
+                pag.click(".produto:nth-child(3) .produto__link", position={"x": 5, "y": 5})
+                self.assertEqual(pag.text_content(".detalhe .quanto__numero"), "2")
+                pag.click('.detalhe [data-passo="1"]')
+                self.assertEqual(pag.text_content("#detalhe-titulo"), "Fone Trilho")
+                pag.click(".detalhe .quanto__por")
+                pag.click(".detalhe__ver-pedido")
+                self.assertEqual(pag.text_content(".pedido__mensagem"),
+                                 "Olá! Vi o site da Ondalta e quero pedir: 2 Fone Brasa e 1 Fone Trilho.")
+                pag.wait_for_timeout(700)
+                caixa = pag.locator(".pedido .botao").bounding_box()
+                self.assertLessEqual(caixa["y"] + caixa["height"], pag.viewport_size["height"])
+                pag.click(".pedido__item:nth-child(2) .quanto__passo:first-child")
+                self.assertEqual(pag.locator(".pedido__item").count(), 1)
+                pag.keyboard.press("Escape")
+                # ajuda para escolher e destaques
+                pag.check("input[name=onde][value=casa]", force=True)
+                pag.check("input[name=quem][value=todos]", force=True)
+                self.assertEqual(pag.text_content(".guia__nome"), "Caixa Estante")
+                pag.click(".destaque__troca button:nth-child(2)")
+                self.assertEqual(pag.get_attribute(".destaque__grade.atual", "data-id"), "cubo")
+                self.assertLessEqual(pag.evaluate("document.documentElement.scrollWidth"), pag.viewport_size["width"])
+                self.assertEqual(pag.erros, [])
+
 
 def contraste(a, b):
     def brilho(cor):

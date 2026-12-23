@@ -416,7 +416,7 @@ class TestServicos(unittest.TestCase):
 
 
 class TestCatalogo(unittest.TestCase):
-    """Ondalta: catálogo com filtro e detalhe do produto, sem carrinho nem preço."""
+    """Ondalta: catálogo com filtro e detalhe do produto, com pedido pelo WhatsApp, sem loja virtual nem preço."""
 
     CATEGORIAS = [("todas", "Todas"), ("fones", "Fones"), ("caixas", "Caixas de som"),
                   ("relogios", "Relógios"), ("acessorios", "Acessórios")]
@@ -443,7 +443,7 @@ class TestCatalogo(unittest.TestCase):
 
     def test_secoes(self):
         ids = [a.get("id") for t, a in self.p.tags if t == "section"]
-        self.assertEqual(ids, ["inicio", "catalogo", "detalhes", "destaque", "como-pedir"])
+        self.assertEqual(ids, ["inicio", "catalogo", "detalhes", "ajuda", "destaque", "como-pedir", "perguntas"])
 
     def test_cabecalho(self):
         cab = re.search(r"<header\b.*?</header>", self.html, re.S).group(0)
@@ -529,8 +529,8 @@ class TestCatalogo(unittest.TestCase):
         self.assertRegex(dlg, r'<dialog\b[^>]*aria-labelledby="detalhe-titulo"')
         self.assertRegex(dlg, r'<h2\b[^>]*id="detalhe-titulo"[^>]*tabindex="-1"')
         self.assertRegex(dlg, r'<button\b[^>]*aria-label="Fechar"')
-        self.assertRegex(dlg, r'<button\b[^>]*data-so-exemplo[^>]*>\s*Consultar disponibilidade\s*</button>')
-        self.assertIn("Página de exemplo: o botão não envia mensagem.", " ".join(dlg.split()))
+        self.assertIn("Combina com", dlg)
+        self.assertEqual(len(re.findall(r"data-passo=", dlg)), 2)
         self.assertNotRegex(dlg, r"<dialog\b[^>]*\bopen\b", "o diálogo nasce fechado")
 
     def test_destaque(self):
@@ -545,15 +545,26 @@ class TestCatalogo(unittest.TestCase):
         self.assertIsNotNone(lista)
         passos = [" ".join(re.sub(r"<[^>]+>", "", x).split())
                   for x in re.findall(r"<h3\b[^>]*>(.*?)</h3>", lista.group(0), re.S)]
-        self.assertEqual(passos, ["Escolha o produto", "Chame no WhatsApp", "Combine a entrega"])
-        self.assertIn('data-so-exemplo', sec)
+        self.assertEqual(passos, ["Monte o pedido", "Mande pelo WhatsApp", "Combine a entrega"])
 
-    def test_sem_carrinho(self):
+    def test_pedido(self):
+        """O pedido vira uma mensagem; sem JS a sacola e a ajuda não aparecem."""
+        dlg = re.search(r'<dialog\b[^>]*id="pedido".*?</dialog>', self.html, re.S).group(0)
+        self.assertRegex(dlg, r'<button\b[^>]*data-so-exemplo[^>]*>\s*Enviar pedido pelo WhatsApp\s*</button>')
+        self.assertIn("Página de exemplo: o botão não envia mensagem.", dlg)
+        self.assertRegex(self.html, r'<button\b[^>]*class="sacola"[^>]*\bhidden\b')
+        self.assertRegex(self.html, r'<section\b[^>]*id="ajuda"[^>]*\bhidden\b')
+        js = ler("exemplos/catalogo/pedido.js")
+        self.assertNotIn("innerHTML", js)
+        self.assertNotRegex(js, r"(local|session)Storage")
+        self.assertNotIn("wa.me", js)
+
+    def test_sem_loja_virtual(self):
         pf = Pagina()
         pf.feed(self.html)
         texto = pf.texto_limpo.lower()
         for proibido in ("carrinho", "comprar agora", "r$", "comprar", "preço", "frete", "estoque",
-                         "parcel", "pagamento", "desconto", "promoção", "avaliação", "★", "%", "loja"):
+                         "parcel", "desconto", "promoção", "avaliação", "★", "%", "loja"):
             self.assertNotIn(proibido, texto, proibido)
         # sem números técnicos inventados (horas de bateria, watts...) nem prazo
         self.assertNotRegex(texto, r"\d+\s*(h|horas?|w|watts?|mah|db|dias?)\b")
@@ -567,7 +578,7 @@ class TestCatalogo(unittest.TestCase):
         tags = re.findall(r"<script\b[^>]*\bsrc=[^>]*>", self.html)
         fontes = [re.search(r'src="([^"]+)"', t).group(1) for t in tags]
         self.assertEqual(fontes, ["../../js/config.js", "../../js/whatsapp.js", "../exemplos.js",
-                                  "catalogo.js", "../aviso.js"])
+                                  "catalogo.js", "pedido.js", "../aviso.js"])
         self.assertNotIn("innerHTML", self.js)
         self.assertNotRegex(self.js, r"(?m)^\s*(import|export)\s")
         self.assertIn("typeof module !== 'undefined'", self.js)

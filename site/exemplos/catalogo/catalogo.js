@@ -32,6 +32,12 @@ function textoDaContagem(quantidade, categoria, rotulo) {
   return `Mostrando ${quantidade} ${palavra} de ${rotulo}`;
 }
 
+/* O que cada produto pede junto ("Combina com", na janela de detalhes) */
+const COMBINA = {
+  estudio: 'suporte', leve: 'capa', brasa: 'suporte', trilho: 'pulso', mini: 'leve', estante: 'cabo',
+  cubo: 'estudio', pulso: 'leve', giro: 'trilho', capa: 'leve', suporte: 'estudio', cabo: 'estante',
+};
+
 function iniciarCatalogo() {
   const grupo = document.querySelector('.filtros');
   const botoes = grupo ? Array.from(grupo.querySelectorAll('button[data-categoria]')) : [];
@@ -81,6 +87,7 @@ function iniciarCatalogo() {
   const titulo = dialogo.querySelector('#detalhe-titulo');
   const descricao = dialogo.querySelector('.detalhe__descricao');
   const lista = dialogo.querySelector('.caracteristicas');
+  const combina = dialogo.querySelector('.combina');
   let quemAbriu = null;
 
   secaoDetalhes.hidden = true;
@@ -101,8 +108,21 @@ function iniciarCatalogo() {
       novo.textContent = li.textContent;
       return novo;
     }));
-    quemAbriu = origem;
-    if (!dialogo.open) dialogo.showModal();
+    dialogo.dataset.produto = id;
+    const par = COMBINA[id];
+    const fichaPar = document.getElementById('produto-' + par);
+    combina.hidden = !fichaPar;
+    if (fichaPar) {
+      combina.dataset.produto = par;
+      combina.href = '#produto-' + par;
+      combina.querySelector('.combina__nome').textContent = fichaPar.querySelector('.ficha__nome').textContent;
+      combina.querySelector('img').src = fichaPar.querySelector('img').getAttribute('src').replace('-800.', '-400.');
+    }
+    if (!dialogo.open) {
+      quemAbriu = origem;
+      dialogo.showModal();
+    }
+    dialogo.dispatchEvent(new Event('trocou')); // o pedido.js acerta a quantidade
     dialogo.scrollTop = 0;
     titulo.focus();
     return true;
@@ -115,6 +135,20 @@ function iniciarCatalogo() {
       if (evento.ctrlKey || evento.metaKey || evento.shiftKey || evento.altKey || evento.button !== 0) return;
       if (abrir(link.dataset.produto, link)) evento.preventDefault();
     });
+  });
+
+  // Anterior e Próximo passam pelos produtos que o filtro deixou na tela.
+  function passar(passo) {
+    const ids = itens.filter((item) => !item.hidden).map((item) => item.querySelector('.produto__link').dataset.produto);
+    const lugar = ids.indexOf(dialogo.dataset.produto);
+    abrir(ids[lugar < 0 ? 0 : (lugar + passo + ids.length) % ids.length]);
+  }
+  dialogo.querySelectorAll('[data-passo]').forEach((botao) => {
+    botao.addEventListener('click', () => { passar(Number(botao.dataset.passo)); botao.focus(); });
+  });
+  dialogo.addEventListener('keydown', (evento) => {
+    if (evento.key === 'ArrowRight') passar(1);
+    if (evento.key === 'ArrowLeft') passar(-1);
   });
 
   dialogo.querySelector('.detalhe__fechar').addEventListener('click', () => dialogo.close());
@@ -269,4 +303,4 @@ if (typeof document !== 'undefined' && typeof window !== 'undefined') {
 }
 
 // Linha usada só pelos testes (no navegador ela não faz nada).
-if (typeof module !== 'undefined') module.exports = { filtrarProdutos, textoDaContagem };
+if (typeof module !== 'undefined') module.exports = { filtrarProdutos, textoDaContagem, COMBINA };

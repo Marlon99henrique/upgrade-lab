@@ -28,6 +28,7 @@
   <script src="../../js/whatsapp.js" defer></script>
   <script src="../exemplos.js" defer></script>
   <script src="catalogo.js" defer></script>
+  <script src="pedido.js" defer></script>
   <script src="../aviso.js" defer></script>
 </head>
 <body>
@@ -62,6 +63,12 @@
           <li><a href="#como-pedir">Como pedir</a></li>
         </ul>
       </nav>
+      <!-- A sacola nasce escondida: o pedido.js mostra e abre a janela "Meu pedido". -->
+      <button class="sacola" type="button" aria-haspopup="dialog" hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 8h14l1 12H4L5 8Z"/><path d="M8.5 10V7a3.5 3.5 0 0 1 7 0v3"/></svg>
+        <span class="sacola__texto">Meu pedido</span>
+        <span class="sacola__conta">0</span>
+      </button>
       <!-- Menu do celular (abaixo de 1024 px): <details> abre e fecha sem JavaScript. -->
       <details class="menu">
         <summary><span class="menu__icone" aria-hidden="true"></span><span class="visualmente-escondido-no-estreito">Menu</span></summary>
@@ -88,7 +95,7 @@
         <div class="topo__texto">
           <p class="no-ar" data-revelar><span class="luz" aria-hidden="true"></span>No ar</p>
           <h1 class="topo__titulo" id="titulo-topo"><span class="topo__linha"><span>Som sem fio,</span></span> <span class="topo__linha"><span>do jeito <em>certo.</em></span></span></h1>
-          <p class="topo__abertura" data-revelar>Fones, caixas de som, relógios e acessórios escolhidos a dedo. Veja o catálogo e chame no WhatsApp para consultar.</p>
+          <p class="topo__abertura" data-revelar>Fones, caixas de som, relógios e acessórios escolhidos a dedo. Escolha o que gostou e mande o pedido pelo WhatsApp.</p>
           <div class="topo__acoes" data-revelar>
             <a class="botao" href="#catalogo">Ver catálogo</a>
             <a class="link-seta link-seta--claro" href="#como-pedir">Como pedir</a>
@@ -124,7 +131,7 @@
         <div class="catalogo__cabeca">
           <p class="rotulo" data-revelar><span>01</span>Catálogo</p>
           <h2 id="titulo-catalogo" data-revelar>Escolha o seu som.</h2>
-          <p class="catalogo__intro" data-revelar>Doze peças escolhidas para ouvir bem, em casa ou na rua. Escolha uma categoria e toque no produto para ver os detalhes.</p>
+          <p class="catalogo__intro" data-revelar>Doze peças escolhidas para ouvir bem, em casa ou na rua. Toque no produto para ver os detalhes. <a class="catalogo__ajuda" href="#ajuda" hidden>Não sabe qual? A gente ajuda</a></p>
         </div>
 
         <div class="catalogo__barra">
@@ -149,7 +156,7 @@
               <p class="produto__categoria">Fones</p>
               <h3 class="produto__nome"><a class="produto__link" href="#produto-estudio" data-produto="estudio"><span class="visualmente-escondido">Ver detalhes de </span>Fone Estúdio</a></h3>
               <p class="produto__frase">Fechado e macio, para ouvir cada detalhe.</p>
-              <span class="produto__acao" aria-hidden="true">Ver detalhes</span>
+              <div class="produto__pe"><span class="produto__acao" aria-hidden="true">Ver detalhes</span></div>
             </div>
           </li>
           <li class="produto" data-categoria="fones">
@@ -161,7 +168,7 @@
               <p class="produto__categoria">Fones</p>
               <h3 class="produto__nome"><a class="produto__link" href="#produto-leve" data-produto="leve"><span class="visualmente-escondido">Ver detalhes de </span>Fone Leve</a></h3>
               <p class="produto__frase">Pequeno, sem fio e com estojo que carrega.</p>
-              <span class="produto__acao" aria-hidden="true">Ver detalhes</span>
+              <div class="produto__pe"><span class="produto__acao" aria-hidden="true">Ver detalhes</span></div>
             </div>
           </li>
           <li class="produto" data-categoria="fones">
@@ -173,7 +180,7 @@
               <p class="produto__categoria">Fones</p>
               <h3 class="produto__nome"><a class="produto__link" href="#produto-brasa" data-produto="brasa"><span class="visualmente-escondido">Ver detalhes de </span>Fone Brasa</a></h3>
               <p class="produto__frase">Conchas vermelhas e almofadas de tecido.</p>
-              <span class="produto__acao" aria-hidden="true">Ver detalhes</span>
+              <div class="produto__pe"><span class="produto__acao" aria-hidden="true">Ver detalhes</span></div>
             </div>
           </li>
           <li class="produto" data-categoria="fones">
@@ -185,7 +192,7 @@
               <p class="produto__categoria">Fones</p>
               <h3 class="produto__nome"><a class="produto__link" href="#produto-trilho" data-produto="trilho"><span class="visualmente-escondido">Ver detalhes de </span>Fone Trilho</a></h3>
               <p class="produto__frase">Leve, apoia na orelha e vai na mochila.</p>
-              <span class="produto__acao" aria-hidden="true">Ver detalhes</span>
+              <div class="produto__pe"><span class="produto__acao" aria-hidden="true">Ver detalhes</span></div>
             </div>
           </li>
           <li class="produto" data-categoria="caixas">
@@ -197,7 +204,7 @@
               <p class="produto__categoria">Caixas de som</p>
               <h3 class="produto__nome"><a class="produto__link" href="#produto-mini" data-produto="mini"><span class="visualmente-escondido">Ver detalhes de </span>Caixa Mini</a></h3>
               <p class="produto__frase">Cabe na palma da mão e vai a qualquer canto.</p>
-              <span class="produto__acao" aria-hidden="true">Ver detalhes</span>
+              <div class="produto__pe"><span class="produto__acao" aria-hidden="true">Ver detalhes</span></div>
             </div>
           </li>
           <li class="produto" data-categoria="caixas">
@@ -209,7 +216,7 @@
               <p class="produto__categoria">Caixas de som</p>
               <h3 class="produto__nome"><a class="produto__link" href="#produto-estante" data-produto="estante"><span class="visualmente-escondido">Ver detalhes de </span>Caixa Estante</a></h3>
               <p class="produto__frase">Graves cheios para a sala ou o escritório.</p>
-              <span class="produto__acao" aria-hidden="true">Ver detalhes</span>
+              <div class="produto__pe"><span class="produto__acao" aria-hidden="true">Ver detalhes</span></div>
             </div>
           </li>
           <li class="produto" data-categoria="caixas">
@@ -221,7 +228,7 @@
               <p class="produto__categoria">Caixas de som</p>
               <h3 class="produto__nome"><a class="produto__link" href="#produto-cubo" data-produto="cubo"><span class="visualmente-escondido">Ver detalhes de </span>Caixa Cubo</a></h3>
               <p class="produto__frase">Par de caixas para a mesa do computador.</p>
-              <span class="produto__acao" aria-hidden="true">Ver detalhes</span>
+              <div class="produto__pe"><span class="produto__acao" aria-hidden="true">Ver detalhes</span></div>
             </div>
           </li>
           <li class="produto" data-categoria="relogios">
@@ -233,7 +240,7 @@
               <p class="produto__categoria">Relógios</p>
               <h3 class="produto__nome"><a class="produto__link" href="#produto-pulso" data-produto="pulso"><span class="visualmente-escondido">Ver detalhes de </span>Relógio Pulso</a></h3>
               <p class="produto__frase">Horas, mensagens e passos no pulso.</p>
-              <span class="produto__acao" aria-hidden="true">Ver detalhes</span>
+              <div class="produto__pe"><span class="produto__acao" aria-hidden="true">Ver detalhes</span></div>
             </div>
           </li>
           <li class="produto" data-categoria="relogios">
@@ -245,7 +252,7 @@
               <p class="produto__categoria">Relógios</p>
               <h3 class="produto__nome"><a class="produto__link" href="#produto-giro" data-produto="giro"><span class="visualmente-escondido">Ver detalhes de </span>Relógio Giro</a></h3>
               <p class="produto__frase">Tela redonda, para quem gosta do clássico.</p>
-              <span class="produto__acao" aria-hidden="true">Ver detalhes</span>
+              <div class="produto__pe"><span class="produto__acao" aria-hidden="true">Ver detalhes</span></div>
             </div>
           </li>
           <li class="produto" data-categoria="acessorios">
@@ -257,7 +264,7 @@
               <p class="produto__categoria">Acessórios</p>
               <h3 class="produto__nome"><a class="produto__link" href="#produto-capa" data-produto="capa"><span class="visualmente-escondido">Ver detalhes de </span>Capa Couro</a></h3>
               <p class="produto__frase">Protege o estojo dos fones no dia a dia.</p>
-              <span class="produto__acao" aria-hidden="true">Ver detalhes</span>
+              <div class="produto__pe"><span class="produto__acao" aria-hidden="true">Ver detalhes</span></div>
             </div>
           </li>
           <li class="produto" data-categoria="acessorios">
@@ -269,7 +276,7 @@
               <p class="produto__categoria">Acessórios</p>
               <h3 class="produto__nome"><a class="produto__link" href="#produto-suporte" data-produto="suporte"><span class="visualmente-escondido">Ver detalhes de </span>Suporte Haste</a></h3>
               <p class="produto__frase">Base de madeira para o fone ficar à mão.</p>
-              <span class="produto__acao" aria-hidden="true">Ver detalhes</span>
+              <div class="produto__pe"><span class="produto__acao" aria-hidden="true">Ver detalhes</span></div>
             </div>
           </li>
           <li class="produto" data-categoria="acessorios">
@@ -281,7 +288,7 @@
               <p class="produto__categoria">Acessórios</p>
               <h3 class="produto__nome"><a class="produto__link" href="#produto-cabo" data-produto="cabo"><span class="visualmente-escondido">Ver detalhes de </span>Cabo Palco</a></h3>
               <p class="produto__frase">Cabo de áudio para instrumentos e caixas.</p>
-              <span class="produto__acao" aria-hidden="true">Ver detalhes</span>
+              <div class="produto__pe"><span class="produto__acao" aria-hidden="true">Ver detalhes</span></div>
             </div>
           </li>
         </ul>
@@ -533,28 +540,119 @@
     </section>
     <!-- ===== FIM: DETALHES DOS PRODUTOS ===== -->
 
+    <!-- ===== SEÇÃO: AJUDA PARA ESCOLHER ===== (só com JavaScript: pedido.js tira o hidden) -->
+    <section class="secao guia" id="ajuda" aria-labelledby="titulo-ajuda" hidden>
+      <div class="moldura guia__grade">
+        <div class="guia__perguntas">
+          <p class="rotulo" data-revelar><span>02</span>Ajuda para escolher</p>
+          <h2 id="titulo-ajuda" data-revelar>Qual combina com você?</h2>
+          <form class="guia__form">
+            <fieldset>
+              <legend>Onde você vai ouvir?</legend>
+              <div class="escolhas">
+                <label class="escolha"><input type="radio" name="onde" value="rua" checked><span>Na rua</span></label>
+                <label class="escolha"><input type="radio" name="onde" value="casa"><span>Em casa</span></label>
+                <label class="escolha"><input type="radio" name="onde" value="trabalho"><span>No trabalho</span></label>
+              </div>
+            </fieldset>
+            <fieldset>
+              <legend>Quem vai ouvir?</legend>
+              <div class="escolhas">
+                <label class="escolha"><input type="radio" name="quem" value="eu" checked><span>Só eu</span></label>
+                <label class="escolha"><input type="radio" name="quem" value="todos"><span>Todo mundo</span></label>
+              </div>
+            </fieldset>
+          </form>
+        </div>
+        <div class="guia__resposta">
+          <div class="guia__foto"><img src="../../img/exemplos/ondalta-produto-leve-800.webp" width="800" height="800" alt="" loading="lazy" decoding="async"></div>
+          <div class="guia__texto">
+            <div aria-live="polite">
+              <p class="guia__rotulo"><span class="luz" aria-hidden="true"></span>A nossa indicação</p>
+              <h3 class="guia__nome">Fone Leve</h3>
+              <p class="guia__motivo">Cabe no bolso e o estojo carrega os fones enquanto você anda.</p>
+            </div>
+            <div class="guia__acoes">
+              <a class="link-seta link-seta--claro" href="#produto-leve" data-produto="leve">Ver detalhes</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- ===== FIM: AJUDA PARA ESCOLHER ===== -->
+
     <!-- ===== SEÇÃO: EM DESTAQUE (palco escuro) ===== -->
     <section class="destaque" id="destaque" aria-labelledby="titulo-destaque">
       <p class="destaque__palavra" aria-hidden="true">Brasa</p>
-      <div class="moldura destaque__grade">
+      <div class="moldura"><p class="rotulo rotulo--escuro" data-revelar><span>03</span>Em destaque</p></div>
+      <!-- Três produtos. Com JavaScript aparece um por vez (pedido.js); sem ele, um embaixo do outro. -->
+      <div class="destaque__cenas">
+      <div class="moldura destaque__grade" data-id="brasa" data-palavra="Brasa">
         <div class="destaque__foto">
           <img src="../../img/exemplos/ondalta-destaque-brasa-720.webp" srcset="../../img/exemplos/ondalta-destaque-brasa-720.webp 720w, ../../img/exemplos/ondalta-destaque-brasa-1200.webp 1200w" sizes="(min-width: 900px) 52vw, 100vw" width="720" height="562" alt="Fone de ouvido com conchas vermelhas e almofadas cinza, em pé sobre um fundo preto." loading="lazy" decoding="async">
         </div>
         <div class="destaque__texto">
-          <p class="rotulo rotulo--escuro" data-revelar><span>02</span>Em destaque</p>
-          <h2 class="destaque__titulo" id="titulo-destaque" data-revelar>Fone Brasa</h2>
-          <p class="destaque__abertura" data-revelar>Conchas abertas, acabamento vermelho e almofadas de tecido. Um fone para ouvir música em casa, sem pressa.</p>
-          <dl class="mesa" data-revelar>
+          <h2 class="destaque__titulo" id="titulo-destaque">Fone Brasa</h2>
+          <p class="destaque__abertura">Conchas abertas, acabamento vermelho e almofadas de tecido. Um fone para ouvir música em casa, sem pressa.</p>
+          <dl class="mesa">
             <div class="mesa__linha"><dt>Conchas</dt><dd>Abertas</dd></div>
             <div class="mesa__linha"><dt>Almofadas</dt><dd>De tecido</dd></div>
             <div class="mesa__linha"><dt>Arco</dt><dd>Ajustável</dd></div>
             <div class="mesa__linha"><dt>Acabamento</dt><dd>Vermelho</dd></div>
           </dl>
-          <div class="destaque__acoes" data-revelar>
+          <div class="destaque__acoes">
             <button type="button" class="botao" data-so-exemplo>Consultar disponibilidade</button>
-            <a class="link-seta link-seta--claro" href="#produto-brasa" data-produto="brasa">Ver detalhes<span class="visualmente-escondido"> do Fone Brasa</span></a>
+            <a class="link-seta link-seta--claro" href="#produto-brasa" data-produto="brasa">Ver detalhes<span class="visualmente-escondido"> de Fone Brasa</span></a>
           </div>
           <p class="nota">Página de exemplo: o botão não envia mensagem.</p>
+        </div>
+      </div>
+      <div class="moldura destaque__grade" data-id="cubo" data-palavra="Cubo">
+        <div class="destaque__foto">
+          <img src="../../img/exemplos/ondalta-produto-cubo-800.webp" width="800" height="800" alt="Duas caixas de som pequenas e quadradas, com luz roxa em volta dos alto-falantes e um cabo enrolado ao lado." loading="lazy" decoding="async">
+        </div>
+        <div class="destaque__texto">
+          <h2 class="destaque__titulo">Caixa Cubo</h2>
+          <p class="destaque__abertura">Duas caixas pequenas para a mesa de trabalho, com uma luz suave em volta do alto-falante.</p>
+          <dl class="mesa">
+            <div class="mesa__linha"><dt>Conjunto</dt><dd>Par de caixas</dd></div>
+            <div class="mesa__linha"><dt>Lugar</dt><dd>Mesa</dd></div>
+            <div class="mesa__linha"><dt>Ligação</dt><dd>Um cabo só</dd></div>
+            <div class="mesa__linha"><dt>Luz</dt><dd>De destaque</dd></div>
+          </dl>
+          <div class="destaque__acoes">
+            <button type="button" class="botao" data-so-exemplo>Consultar disponibilidade</button>
+            <a class="link-seta link-seta--claro" href="#produto-cubo" data-produto="cubo">Ver detalhes<span class="visualmente-escondido"> de Caixa Cubo</span></a>
+          </div>
+          <p class="nota">Página de exemplo: o botão não envia mensagem.</p>
+        </div>
+      </div>
+      <div class="moldura destaque__grade" data-id="pulso" data-palavra="Pulso">
+        <div class="destaque__foto">
+          <img src="../../img/exemplos/ondalta-produto-pulso-800.webp" width="800" height="800" alt="Relógio inteligente de tela quadrada com mostrador colorido, sobre um fundo escuro." loading="lazy" decoding="async">
+        </div>
+        <div class="destaque__texto">
+          <h2 class="destaque__titulo">Relógio Pulso</h2>
+          <p class="destaque__abertura">Mostra as horas, avisa as mensagens do celular e conta os passos do dia, tudo no pulso.</p>
+          <dl class="mesa">
+            <div class="mesa__linha"><dt>Tela</dt><dd>Colorida</dd></div>
+            <div class="mesa__linha"><dt>Formato</dt><dd>Quadrado</dd></div>
+            <div class="mesa__linha"><dt>Avisos</dt><dd>Do celular</dd></div>
+            <div class="mesa__linha"><dt>Pulseira</dt><dd>Trocável</dd></div>
+          </dl>
+          <div class="destaque__acoes">
+            <button type="button" class="botao" data-so-exemplo>Consultar disponibilidade</button>
+            <a class="link-seta link-seta--claro" href="#produto-pulso" data-produto="pulso">Ver detalhes<span class="visualmente-escondido"> de Relógio Pulso</span></a>
+          </div>
+          <p class="nota">Página de exemplo: o botão não envia mensagem.</p>
+        </div>
+      </div>
+      </div>
+      <div class="moldura">
+        <div class="destaque__troca" role="group" aria-label="Trocar o destaque" hidden>
+          <button type="button" aria-pressed="true"><img src="../../img/exemplos/ondalta-produto-brasa-400.webp" width="56" height="56" alt="" loading="lazy" decoding="async"><span>Fone Brasa</span></button>
+          <button type="button" aria-pressed="false"><img src="../../img/exemplos/ondalta-produto-cubo-400.webp" width="56" height="56" alt="" loading="lazy" decoding="async"><span>Caixa Cubo</span></button>
+          <button type="button" aria-pressed="false"><img src="../../img/exemplos/ondalta-produto-pulso-400.webp" width="56" height="56" alt="" loading="lazy" decoding="async"><span>Relógio Pulso</span></button>
         </div>
       </div>
     </section>
@@ -564,43 +662,77 @@
     <section class="secao como-pedir" id="como-pedir" aria-labelledby="titulo-como-pedir">
       <div class="moldura">
         <div class="como-pedir__cabeca">
-          <p class="rotulo" data-revelar><span>03</span>Como pedir</p>
+          <p class="rotulo" data-revelar><span>04</span>Como pedir</p>
           <h2 id="titulo-como-pedir" data-revelar>Do catálogo para a sua mão.</h2>
-          <p data-revelar>Sem cadastro e sem complicação: tudo é combinado pelo WhatsApp.</p>
+          <p data-revelar>Sem cadastro. O pedido chega pronto no WhatsApp, e o resto é conversa.</p>
         </div>
         <div class="passos-area">
           <div class="cabo" aria-hidden="true"><span class="cabo__sinal"></span></div>
           <ol class="passos">
             <li class="passo" data-revelar>
               <span class="passo__numero" aria-hidden="true">01</span>
-              <h3>Escolha o produto</h3>
-              <p>Veja o catálogo, filtre por categoria e abra os detalhes do que gostou.</p>
+              <h3>Monte o pedido</h3>
+              <p>Escolha os produtos e a quantidade de cada um.</p>
+              <div class="cena" aria-hidden="true"><span class="cena__item"><img src="../../img/exemplos/ondalta-produto-brasa-400.webp" width="44" height="44" alt="" loading="lazy" decoding="async"><span class="cena__nome">Fone Brasa</span><span class="cena__quanto">1</span></span><span class="cena__item"><img src="../../img/exemplos/ondalta-produto-suporte-400.webp" width="44" height="44" alt="" loading="lazy" decoding="async"><span class="cena__nome">Suporte Haste</span><span class="cena__quanto">1</span></span></div>
             </li>
             <li class="passo" data-revelar>
               <span class="passo__numero" aria-hidden="true">02</span>
-              <h3>Chame no WhatsApp</h3>
-              <p>Toque em “Consultar disponibilidade” e mande a mensagem. A resposta vem pelo próprio WhatsApp.</p>
+              <h3>Mande pelo WhatsApp</h3>
+              <p>A mensagem já sai escrita, com tudo o que você escolheu.</p>
+              <div class="cena" aria-hidden="true"><span class="cena__balao cena__balao--cliente cena__mensagem">Olá! Vi o site da Ondalta e quero pedir: 1 Fone Brasa e 1 Suporte Haste.</span></div>
             </li>
             <li class="passo" data-revelar>
               <span class="passo__numero" aria-hidden="true">03</span>
               <h3>Combine a entrega</h3>
-              <p>Escolha a forma de entrega ou de retirada que for melhor para você.</p>
+              <p>Valor, pagamento e entrega são acertados ali mesmo.</p>
+              <div class="cena" aria-hidden="true"><span class="cena__balao">Pedido recebido! Prefere entrega ou retirada?</span><span class="cena__balao cena__balao--cliente">Entrega, por favor.</span></div>
             </li>
           </ol>
+        </div>
+      </div>
+    </section>
+    <!-- ===== FIM: COMO PEDIR ===== -->
+
+    <!-- ===== SEÇÃO: PERGUNTAS ===== -->
+    <section class="secao perguntas" id="perguntas" aria-labelledby="titulo-perguntas">
+      <div class="moldura">
+        <div class="perguntas__grade">
+          <div>
+            <p class="rotulo" data-revelar><span>05</span>Perguntas</p>
+            <h2 id="titulo-perguntas" data-revelar>Antes de pedir.</h2>
+          </div>
+          <div class="perguntas__lista">
+            <details class="pergunta" name="perguntas">
+              <summary>Como sei o valor?</summary>
+              <p>Ele vem na resposta do seu pedido, junto com a confirmação de que os produtos estão disponíveis.</p>
+            </details>
+            <details class="pergunta" name="perguntas">
+              <summary>Como eu pago?</summary>
+              <p>A forma de pagamento é combinada na conversa. Aqui no site você não paga nada nem informa cartão.</p>
+            </details>
+            <details class="pergunta" name="perguntas">
+              <summary>Vocês entregam?</summary>
+              <p>Você diz onde está e combina a entrega ou a retirada, do jeito que for melhor.</p>
+            </details>
+            <details class="pergunta" name="perguntas">
+              <summary>E se eu quiser trocar?</summary>
+              <p>É só chamar na mesma conversa. O pedido fica registrado ali, e a troca é combinada com você.</p>
+            </details>
+          </div>
         </div>
         <div class="chamada" data-revelar>
           <div class="chamada__texto">
             <p class="no-ar no-ar--pequeno"><span class="luz" aria-hidden="true"></span>No ar agora</p>
-            <p class="chamada__titulo">Viu algo que gostou? Mande o nome do produto e a conversa começa.</p>
+            <p class="chamada__titulo">Ficou com vontade de ouvir? A conversa começa aqui.</p>
           </div>
           <div class="chamada__acoes">
-            <button type="button" class="botao botao--grande" data-so-exemplo>Consultar disponibilidade</button>
+            <button type="button" class="botao botao--grande" data-so-exemplo>Falar com a Ondalta</button>
             <p class="nota">Página de exemplo: o botão não envia mensagem.</p>
           </div>
         </div>
       </div>
     </section>
-    <!-- ===== FIM: COMO PEDIR ===== -->
+    <!-- ===== FIM: PERGUNTAS ===== -->
 
   </main>
 
@@ -617,6 +749,7 @@
             <li><a href="#catalogo">Catálogo</a></li>
             <li><a href="#destaque">Em destaque</a></li>
             <li><a href="#como-pedir">Como pedir</a></li>
+            <li><a href="#perguntas">Perguntas</a></li>
           </ul>
         </nav>
       </div>
@@ -647,12 +780,46 @@
                   <li>Almofadas macias</li>
                   <li>Sem fio</li>
                 </ul>
+        <!-- o botão "Adicionar ao pedido" é posto aqui pelo pedido.js -->
         <div class="detalhe__acoes">
-          <button type="button" class="botao" data-so-exemplo>Consultar disponibilidade</button>
-          <p class="nota">Página de exemplo: o botão não envia mensagem.</p>
+          <button type="button" class="link-seta link-seta--claro detalhe__ver-pedido" hidden>Ver meu pedido</button>
+        </div>
+        <a class="combina" href="#produto-suporte" data-produto="suporte">
+          <img src="../../img/exemplos/ondalta-produto-suporte-400.webp" width="56" height="56" alt="" loading="lazy" decoding="async">
+          <span><span class="combina__rotulo">Combina com</span><span class="combina__nome">Suporte Haste</span></span>
+        </a>
+        <div class="detalhe__setas">
+          <button type="button" data-passo="-1"><span aria-hidden="true">←</span> Anterior</button>
+          <button type="button" data-passo="1">Próximo <span aria-hidden="true">→</span></button>
         </div>
       </div>
     </div>
   </dialog>
+
+  <!-- ===== MEU PEDIDO (<dialog>) =====
+       Na lateral no computador, de baixo para cima no celular (pedido.js). -->
+  <dialog class="pedido" id="pedido" aria-labelledby="pedido-titulo">
+    <div class="pedido__caixa">
+      <div class="pedido__topo">
+        <h2 class="pedido__titulo" id="pedido-titulo" tabindex="-1">Meu pedido</h2>
+        <span class="pedido__conta"></span>
+        <button class="detalhe__fechar pedido__fechar" type="button" aria-label="Fechar">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+      </div>
+      <div class="pedido__vazio">
+        <p>Ainda não tem nada aqui. Toque em “Adicionar” nos produtos que você gostou.</p>
+      </div>
+      <ul class="pedido__lista"></ul>
+      <button type="button" class="link-seta link-seta--claro pedido__continuar">Escolher produtos</button>
+      <div class="pedido__pe" hidden>
+        <p class="pedido__rotulo">A mensagem que vai pelo WhatsApp</p>
+        <p class="cena__balao cena__balao--cliente pedido__mensagem"></p>
+        <button type="button" class="botao" data-so-exemplo>Enviar pedido pelo WhatsApp</button>
+        <p class="nota">Página de exemplo: o botão não envia mensagem.</p>
+      </div>
+    </div>
+  </dialog>
+  <p class="visualmente-escondido pedido-anuncio" role="status"></p>
 </body>
 </html>

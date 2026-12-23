@@ -5,8 +5,8 @@
    som é o destaque. Ela aparece pouco e sempre com sentido: no nome, na
    placa "No ar" do topo, no filtro ativo, no botão e no cabo que liga os
    passos. Topo, destaque e rodapé são palcos escuros; o catálogo é claro
-   e organizado. Sem carrinho, sem preço: cada produto leva a uma
-   conversa no WhatsApp.
+   e organizado. O pedido é montado na página e vira uma mensagem de
+   WhatsApp: sem valor e sem pagamento aqui.
    Detalhes técnicos (números de canal, índices, rótulos) usam a Geist
    Mono, como os mostradores de uma mesa de som.
    Valores de docs/direcao-de-arte.md, seção "Exemplo: catálogo".
@@ -1210,6 +1210,380 @@ h3 { font-size: var(--o-fs-h3); line-height: 1.3; letter-spacing: -0.015em; }
 @media (min-width: 760px) {
   .detalhe__caixa { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
   .detalhe__foto img { height: 100%; }
+}
+
+/* ---------- Pedido: sacola do cabeçalho ---------- */
+.sacola {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 44px;
+  margin-left: auto;
+  padding: 0 14px;
+  border: 1px solid rgba(242, 242, 240, 0.2);
+  border-radius: 999px;
+  background: none;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: border-color 0.2s, background 0.25s;
+}
+.sacola:hover { border-color: var(--o-luz); }
+.sacola svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linejoin: round; stroke-linecap: round; }
+.sacola__conta {
+  min-width: 22px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: rgba(242, 242, 240, 0.14);
+  font-size: 0.8125rem;
+  line-height: 22px;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+.sacola--cheia .sacola__conta { background: var(--o-vermelho); color: var(--o-branco); }
+@media (max-width: 599px) {
+  .sacola { padding: 0 10px; }
+  .sacola__texto { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+}
+@media (min-width: 1024px) {
+  .sacola { order: 2; margin-left: 0; }
+  .cabecalho__nav { margin-left: auto; }
+}
+
+/* ---------- Pedido: "Adicionar" que vira − 1 + ---------- */
+.produto__pe {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 12px;
+  margin-top: 6px;
+}
+.produto__pe .produto__acao { margin-top: 0; }
+@media (max-width: 559px) {
+  .produto__pe .produto__acao::after { display: none; }
+  .produto__pe .quanto__por { padding: 0 14px; }
+  .produto__pe .quanto__passo { width: 36px; }
+}
+@media (min-width: 560px) {
+  /* os botões ficam na mesma altura em toda a fileira */
+  .produto { grid-template-rows: auto 1fr; align-content: stretch; }
+  .produto__texto { align-self: stretch; grid-template-rows: auto auto 1fr auto; }
+}
+.produto__pe .quanto { position: relative; z-index: 3; } /* acima do link que cobre o cartão */
+.quanto__por,
+.quanto__passos {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  border: 1px solid var(--o-texto);
+  border-radius: 999px;
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+.quanto__por {
+  padding: 0 16px;
+  background: var(--o-texto);
+  color: var(--o-branco);
+  cursor: pointer;
+  transition: background 0.25s, border-color 0.25s;
+}
+.quanto__por:hover { border-color: var(--o-vermelho); background: var(--o-vermelho); }
+.quanto__passo {
+  width: 42px;
+  height: 42px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  font-size: 1.25rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+}
+.quanto__passo:hover { background: var(--o-vermelho); color: var(--o-branco); }
+.quanto__passo:disabled { opacity: 0.35; cursor: default; }
+.quanto__numero { min-width: 1.4em; text-align: center; font-size: 1rem; font-variant-numeric: tabular-nums; }
+/* no escuro (destaque, detalhe, indicação) o botão é o principal */
+.destaque .quanto__por, .detalhe .quanto__por, .guia .quanto__por {
+  min-height: 52px;
+  padding: 0 26px;
+  border-color: var(--o-vermelho);
+  background: var(--o-vermelho);
+  font-size: 1rem;
+}
+.destaque .quanto__por:hover, .detalhe .quanto__por:hover, .guia .quanto__por:hover { background: var(--o-vermelho-forte); }
+.destaque .quanto__passos, .detalhe .quanto__passos, .guia .quanto__passos, .pedido .quanto__passos { border-color: rgba(242, 242, 240, 0.28); }
+.destaque .quanto__passos, .detalhe .quanto__passos, .guia .quanto__passos { min-height: 52px; padding: 0 4px; }
+
+.voo { position: fixed; z-index: 60; border-radius: var(--o-raio-foto); object-fit: cover; pointer-events: none; }
+
+/* ---------- Pedido: a janela ---------- */
+.pedido {
+  width: min(460px, 100%);
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  margin: 0 0 0 auto;
+  padding: 0;
+  border: 0;
+  border-left: 1px solid var(--o-linha-escura);
+  background: var(--o-grafite);
+  color: var(--o-no-escuro);
+  overflow-y: auto;
+}
+.pedido::backdrop { background: rgba(6, 6, 8, 0.72); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+.pedido :focus-visible { outline-color: var(--o-luz); }
+.pedido__caixa { display: flex; flex-direction: column; min-height: 100%; padding: 0 24px; }
+.pedido__topo {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0 -24px;
+  padding: 16px 24px;
+  background: var(--o-grafite);
+}
+.pedido__titulo { font-size: 1.625rem; letter-spacing: -0.03em; }
+.pedido__titulo:focus { outline: none; }
+.pedido__conta { color: var(--o-apoio-escuro); font-size: var(--o-fs-pequeno); }
+.pedido__fechar { position: static; margin-left: auto; }
+.pedido__vazio { padding: 24px 0 8px; color: var(--o-apoio-escuro); }
+.pedido__item {
+  display: grid;
+  grid-template-columns: 72px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 0;
+  border-top: 1px solid var(--o-linha-escura);
+}
+.pedido__item img { width: 72px; height: 72px; border-radius: 12px; object-fit: cover; }
+.pedido__nome { display: grid; gap: 2px; }
+.pedido__nome strong { font-weight: 500; line-height: 1.25; }
+.pedido .produto__categoria { color: var(--o-apoio-escuro); }
+.pedido__continuar { align-self: flex-start; }
+.pedido__pe {
+  position: sticky;
+  bottom: 0;
+  display: grid;
+  gap: 10px;
+  margin: auto -24px 0;
+  padding: 18px 24px 20px;
+  border-top: 1px solid var(--o-linha-escura);
+  background: var(--o-noite);
+}
+.pedido__rotulo { color: var(--o-apoio-escuro); font-size: var(--o-fs-pequeno); }
+.pedido__mensagem { max-height: 7.6em; overflow-y: auto; }
+.pedido .botao { width: 100%; margin-top: 6px; border: 0; cursor: pointer; }
+.pedido .nota { margin-top: 0; color: var(--o-apoio-escuro); text-align: center; }
+.pedido .link-seta, .detalhe .link-seta { padding: 0; border: 0; background: none; cursor: pointer; }
+@media (max-width: 599px) {
+  .pedido {
+    width: 100%;
+    height: fit-content;
+    max-height: 88svh;
+    margin: auto 0 0;
+    border-left: 0;
+    border-top: 1px solid var(--o-linha-escura);
+    border-radius: 24px 24px 0 0;
+  }
+  .pedido__caixa { min-height: 0; padding: 0 20px; }
+  .pedido__topo, .pedido__pe { margin-inline: -20px; padding-inline: 20px; }
+  .pedido__item { grid-template-columns: 56px minmax(0, 1fr) auto; gap: 12px; }
+  .pedido__item img { width: 56px; height: 56px; }
+}
+
+/* balão de conversa (janela do pedido e "Como pedir") */
+.cena__balao {
+  display: block;
+  width: fit-content;
+  max-width: 100%;
+  padding: 10px 14px;
+  border-radius: 14px 14px 14px 4px;
+  background: #1F2C33;
+  color: #E9EDEF;
+  font-size: 0.9375rem;
+  line-height: 1.45;
+}
+.cena__balao--cliente { margin-left: auto; border-radius: 14px 14px 4px 14px; background: #005C4B; }
+
+/* ---------- Ajuda para escolher ---------- */
+.catalogo__ajuda { display: inline-block; padding: 8px 0; color: var(--o-texto); font-weight: 500; text-decoration-color: var(--o-vermelho); text-underline-offset: 5px; }
+.guia { padding-top: 0; }
+.guia__grade { display: grid; gap: 36px; align-items: center; }
+.guia__form { display: grid; gap: 28px; margin-top: clamp(1.75rem, 1rem + 2vw, 2.75rem); }
+.guia fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
+.guia legend { margin-bottom: 12px; padding: 0; font-size: 1.125rem; font-weight: 500; }
+.escolhas { display: flex; flex-wrap: wrap; gap: 8px; }
+.escolha { position: relative; cursor: pointer; }
+.escolha input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; appearance: none; border-radius: 999px; cursor: inherit; }
+.escolha span {
+  display: flex;
+  align-items: center;
+  min-height: 48px;
+  padding: 0 20px;
+  border: 1px solid var(--o-linha);
+  border-radius: 999px;
+  background: var(--o-branco);
+  font-weight: 500;
+  transition: background 0.25s, color 0.2s, border-color 0.2s;
+}
+.escolha input { z-index: 1; }
+.escolha:hover span { border-color: var(--o-texto); }
+.escolha input:checked + span { border-color: var(--o-texto); background: var(--o-texto); color: var(--o-branco); }
+.guia__resposta {
+  display: grid;
+  overflow: hidden;
+  border-radius: calc(var(--o-raio-cartao) + 6px);
+  background: var(--o-noite);
+  color: var(--o-no-escuro);
+}
+.guia__resposta :focus-visible { outline-color: var(--o-luz); }
+.guia__foto img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+.guia__texto { display: grid; align-content: center; gap: 20px; padding: clamp(1.5rem, 1rem + 2vw, 2.5rem); }
+.guia__rotulo { display: flex; align-items: center; gap: 12px; color: var(--o-apoio-escuro); font-size: var(--o-fs-pequeno); }
+.guia__nome { margin: 10px 0; font-size: clamp(2rem, 1.5rem + 1.8vw, 3rem); line-height: 1; letter-spacing: -0.045em; }
+.guia__motivo { min-height: 3.2em; max-width: 34ch; color: var(--o-apoio-escuro); }
+.guia__acoes { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 24px; }
+@media (min-width: 760px) {
+  .guia__resposta { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .guia__foto img { height: 100%; aspect-ratio: auto; min-height: 420px; }
+}
+@media (min-width: 1100px) {
+  .guia__grade { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 56px; }
+  .guia h2 { font-size: clamp(2.25rem, 1.35rem + 2.2vw, 3.5rem); }
+}
+
+/* ---------- Destaques que trocam ---------- */
+.destaque__cenas { display: grid; gap: 72px; }
+.destaque__grade { margin-inline: auto; }
+.destaque__foto img { width: auto; max-height: min(74svh, 640px); margin-inline: auto; }
+.destaque__troca { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: clamp(2rem, 1rem + 2vw, 3rem); }
+.destaque__troca button {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 72px;
+  padding: 8px;
+  border: 1px solid var(--o-linha-escura);
+  border-radius: 16px;
+  background: rgba(22, 23, 27, 0.6);
+  color: var(--o-apoio-escuro);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  line-height: 1.2;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.25s, color 0.25s;
+}
+.destaque__troca button:hover { color: var(--o-no-escuro); }
+.destaque__troca button[aria-pressed="true"] { border-color: var(--o-luz); color: var(--o-no-escuro); }
+.destaque__troca img { width: 56px; height: 56px; border-radius: 10px; object-fit: cover; }
+@media (max-width: 599px) {
+  .destaque__troca button { flex-direction: column; justify-content: flex-start; gap: 8px; font-size: 0.8125rem; text-align: center; }
+}
+/* no computador, o destaque inteiro (com os botões de troca) cabe na tela */
+@media (min-width: 900px) {
+  .destaque { padding: clamp(2rem, 6svh, 6rem) 0; }
+  .destaque__foto img { max-height: min(56svh, 600px); }
+  .destaque__titulo { font-size: clamp(3rem, 1.6rem + 2.6vw, 5rem); }
+  .destaque__texto { gap: 18px; }
+  .destaque__troca { margin-top: 20px; }
+  .mesa { display: grid; grid-template-columns: 1fr 1fr; column-gap: 28px; max-width: 520px; }
+  .mesa__linha { display: grid; gap: 0; padding: 9px 0; }
+}
+/* classe posta pelo pedido.js: as três cenas ocupam o mesmo lugar */
+.destaque--troca .destaque__grade { grid-area: 1 / 1; transition: opacity 0.45s var(--o-curva), visibility 0.45s; }
+.destaque--troca .destaque__grade:not(.atual) { opacity: 0; visibility: hidden; }
+
+/* ---------- Detalhe: combina com, anterior e próximo ---------- */
+.detalhe__acoes { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 22px; }
+.combina {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 8px;
+  border: 1px solid var(--o-linha-escura);
+  border-radius: 14px;
+  text-decoration: none;
+  transition: border-color 0.2s;
+}
+.combina:hover { border-color: var(--o-luz); }
+.combina img { width: 52px; height: 52px; border-radius: 9px; object-fit: cover; }
+.combina__rotulo { display: block; color: var(--o-apoio-escuro); font-size: 0.8125rem; line-height: 1.3; }
+.combina__nome { font-weight: 500; line-height: 1.3; }
+.detalhe__setas {
+  position: sticky;
+  bottom: 0;
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 0 calc(-1 * clamp(1.5rem, 1rem + 2.5vw, 3rem));
+  padding: 10px clamp(1.5rem, 1rem + 2.5vw, 3rem);
+  background: var(--o-grafite);
+}
+.detalhe__setas button { min-height: 44px; padding: 0 16px; border: 1px solid rgba(242, 242, 240, 0.24); border-radius: 999px; background: none; font-size: 0.9375rem; cursor: pointer; transition: border-color 0.2s; }
+.detalhe__setas button:hover { border-color: var(--o-luz); }
+.detalhe__texto { padding-bottom: 8px; }
+
+/* ---------- Como pedir: o desenho de cada passo ---------- */
+.cena {
+  grid-column: 2;
+  display: grid;
+  align-content: center;
+  gap: 10px;
+  min-height: 172px;
+  margin-top: 10px;
+  padding: 18px;
+  border-radius: var(--o-raio-cartao);
+  background: var(--o-noite);
+  color: var(--o-no-escuro);
+}
+.cena__item { display: flex; align-items: center; gap: 12px; padding: 8px; border-radius: 14px; background: var(--o-grafite); font-size: 0.9375rem; font-weight: 500; }
+.cena__item img { width: 44px; height: 44px; border-radius: 9px; object-fit: cover; }
+.cena__quanto { min-width: 30px; margin-left: auto; margin-right: 4px; border-radius: 999px; background: var(--o-vermelho); line-height: 30px; text-align: center; }
+@media (min-width: 900px) {
+  .cena { grid-column: 1; }
+  .passo { grid-template-rows: auto auto auto 1fr; }
+}
+
+/* ---------- Perguntas ---------- */
+.perguntas { padding-top: 0; }
+.perguntas__grade { display: grid; gap: 32px; }
+.pergunta { border-top: 1px solid var(--o-linha); }
+.pergunta:last-child { border-bottom: 1px solid var(--o-linha); }
+.pergunta summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 68px;
+  font-size: 1.125rem;
+  font-weight: 500;
+  list-style: none;
+  cursor: pointer;
+}
+.pergunta summary::-webkit-details-marker { display: none; }
+.pergunta summary::after { content: "+"; color: var(--o-vermelho); font-size: 1.625rem; font-weight: 400; line-height: 1; transition: transform 0.25s var(--o-curva); }
+.pergunta[open] summary::after { transform: rotate(45deg); }
+.pergunta p { max-width: 56ch; padding-bottom: 22px; color: var(--o-apoio); }
+.chamada .botao { border: 0; cursor: pointer; }
+@media (min-width: 900px) {
+  .perguntas__grade { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 48px; }
+}
+
+/* ---------- Movimento do pedido ---------- */
+html.movimento-ligado .sacola.recebeu { animation: recebe 0.5s 0.5s var(--o-curva); }
+@keyframes recebe { 40% { transform: scale(1.14); border-color: var(--o-luz); } }
+html.movimento-ligado .guia__resposta.trocou .guia__foto img { animation: foco 0.7s var(--o-curva); }
+@keyframes foco { from { transform: scale(1.08); filter: blur(5px); } }
+html.movimento-ligado .pedido[open] { animation: lateral 0.4s var(--o-curva); }
+@keyframes lateral { from { transform: translateX(60px); } }
+@media (max-width: 599px) {
+  html.movimento-ligado .pedido[open] { animation-name: gaveta; }
+  @keyframes gaveta { from { transform: translateY(80px); } }
 }
 
 /* =====================================================================
