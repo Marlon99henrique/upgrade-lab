@@ -1494,6 +1494,7 @@ class TestPaginaInicial(unittest.TestCase):
         sec = self.html.split("SEÇÃO: ASSINATURA", 1)[1].split("FIM: ASSINATURA", 1)[0]
         self.assertEqual(sec.count('<article class="contratar__cartao'), 2)
         self.assertIn("A mensalidade do site cobre", sec)
+        self.assertIn("Exemplos do que dá para automatizar", sec.split("<article")[2])
         self.assertIn("A mensalidade do atendimento cobre", sec)
         self.assertIn("Uso do WhatsApp e da IA até o volume combinado", sec)
         self.assertNotIn('class="passos"', sec)

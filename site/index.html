@@ -568,6 +568,9 @@ p.sv-msg { color: #E9EDEF; } /* mais forte que .secao--escura p, que deixava a l
 }
 .contratar__cobranca { margin: 4px 0 var(--espaco-4); color: var(--cor-azul) !important; font-weight: 600; }
 #assinatura .assinatura__nota { max-width: none; margin-top: var(--espaco-5); }
+.contratar__exemplos { margin-top: var(--espaco-5); padding-top: var(--espaco-5); border-top: 1px solid var(--cor-borda); }
+.contratar__cartao .contratar__exemplos .contratar__titulo { margin-top: 0; }
+.contratar__exemplos p:last-child { margin: var(--espaco-4) 0 0; text-wrap: balance; }
 /* próximo passo: o único bloco todo em âmbar da página, com os degraus do logo */
 .passo { position: relative; display: grid; justify-items: start; margin-top: var(--espaco-7); padding: 32px 24px; border-radius: 20px; background: var(--cor-azul); overflow: hidden; }
 .passo > * { position: relative; }
@@ -1224,6 +1227,17 @@ p.sv-msg { color: #E9EDEF; } /* mais forte que .secao--escura p, que deixava a l
               <li><svg class="icone-visto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg><span>Você só fecha se fizer sentido</span></li>
               <li><svg class="icone-visto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg><span>Um valor único, sem mensalidade</span></li>
             </ul>
+            <div class="contratar__exemplos">
+              <p class="contratar__titulo">Exemplos do que dá para automatizar</p>
+              <ul class="lista-visto">
+                <li><svg class="icone-visto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg><span>Pedidos do WhatsApp direto na planilha</span></li>
+                <li><svg class="icone-visto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg><span>Lembrete de horário um dia antes</span></li>
+                <li><svg class="icone-visto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg><span>Relatório do mês pronto no seu WhatsApp</span></li>
+                <li><svg class="icone-visto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg><span>Orçamento em PDF, sem copiar preço à mão</span></li>
+                <li><svg class="icone-visto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg><span>Aviso de vencimento na data certa</span></li>
+              </ul>
+              <p>Não achou a sua? Conte para nós: se a tarefa se repete, vale estudar.</p>
+            </div>
           </article>
         </div>
         <p class="assinatura__nota">Se precisar cancelar a assinatura antes dos 12 meses, valem as condições de rescisão do contrato.</p>
