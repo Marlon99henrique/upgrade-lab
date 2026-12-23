@@ -13,8 +13,8 @@
 
     var semMovimento = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    // começa só com a saudação: o visitante escolhe
-    Array.prototype.forEach.call(conversa.querySelectorAll('[data-inicial]'), function (m) { m.remove(); });
+    // a conversa já começa com "Horários" respondido; o visitante segue pelas outras opções
+    botoes[0].disabled = true;
 
     function balao(texto, quem) {
       var p = document.createElement('p');

@@ -85,7 +85,7 @@
   }
 
   /* Grupos de escolha dentro das abas: a vitrine dos Sites (Prumo, Talude, Ondalta)
-     e a esteira da Automação (8 tarefas). Um item por vez; ao aparecer na tela ou ao trocar,
+     os 2 tipos de atendente e a esteira da Automação (8 tarefas). Um item por vez; ao aparecer na tela ou ao trocar,
      a animação do item recomeça do início. */
   function grupo(seletorCaixa, classeLigado) {
     var caixa = document.querySelector(seletorCaixa);
@@ -96,7 +96,8 @@
     var paineis = botoes.map(function (b) { return document.getElementById(b.getAttribute('aria-controls')); });
     if (!botoes.length || paineis.some(function (p) { return !p; })) return;
     var semMovimento = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    var atual = 0;
+    // começa no item marcado no HTML (aria-selected)
+    var atual = Math.max(0, botoes.map(function (b) { return b.getAttribute('aria-selected'); }).indexOf('true'));
 
     function tocar(painel) {
       // recomeça a animação: o site rolando (vitrine) ou os passos acendendo (esteira)
@@ -133,14 +134,14 @@
         mostrar(alvo, true);
       });
     });
-    paineis.forEach(function (p, i) { if (i) p.hidden = true; });
+    paineis.forEach(function (p, i) { p.hidden = i !== atual; });
 
     if ('IntersectionObserver' in window) {
       new IntersectionObserver(function (entradas) {
         if (entradas[0].isIntersecting) tocar(paineis[atual]);
       }, { threshold: 0.35 }).observe(caixa);
     } else {
-      tocar(paineis[0]);
+      tocar(paineis[atual]);
     }
   }
 
@@ -215,7 +216,7 @@
     });
   }
 
-  function tudo() { segurarParaPausar(); rolarAoVer(); iniciar(); grupo('.sv-vitrine', 'sv-com-vitrine'); grupo('.sv-esteira', 'sv-com-esteira'); }
+  function tudo() { segurarParaPausar(); rolarAoVer(); iniciar(); grupo('.sv-vitrine', 'sv-com-vitrine'); grupo('.sv-demo', 'sv-com-atende'); grupo('.sv-esteira', 'sv-com-esteira'); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', tudo);
   else tudo();
 })();
