@@ -1502,6 +1502,7 @@ class TestPaginaInicial(unittest.TestCase):
             for termo in ("adesão + mensalidade", "12 meses", "mês a mês", "rescisão", "Incluído todo mês"):
                 self.assertIn(termo, painel, termo)
             self.assertEqual(painel.count('class="pg__mes" '), 12)
+            self.assertIn("A mensalidade só começa quando o serviço entra no ar.", painel)
         self.assertIn("Uso do WhatsApp e da IA até o volume combinado", atendimento)
         # decidido em 2026-12-23: só o atendimento tem 30 dias de teste
         self.assertIn("30 dias para testar", atendimento)
