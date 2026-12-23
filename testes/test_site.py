@@ -1490,20 +1490,25 @@ class TestPaginaInicial(unittest.TestCase):
                       "primeiro entendemos o problema, depois desenvolvemos a solução. Um upgrade de cada vez."):
             self.assertIn(frase, texto, frase)
 
-    def test_como_contratar_em_dois_cartoes(self):
+    def test_como_contratar_por_escolha(self):
         sec = self.html.split("SEÇÃO: ASSINATURA", 1)[1].split("FIM: ASSINATURA", 1)[0]
-        self.assertEqual(sec.count('<article class="contratar__cartao'), 2)
-        self.assertIn("A mensalidade do site cobre", sec)
-        self.assertIn("Exemplos do que dá para automatizar", sec.split("<article")[2])
-        self.assertIn("A mensalidade do atendimento cobre", sec)
-        self.assertIn("Uso do WhatsApp e da IA até o volume combinado", sec)
-        self.assertNotIn('class="passos"', sec)
+        paineis = re.findall(r'<article class="pg__painel" id="pg-(\w+)".*?</article>', sec, re.S)
+        self.assertEqual(paineis, ["site", "atendimento", "automacao"])
+        for p in paineis:
+            self.assertIn(f'aria-controls="pg-{p}"', sec)
+        site, atendimento, automacao = sec.split('<article class="pg__painel"')[1:]
+        # o contrato de 12 meses vale para site e atendimento (decidido em 2026-12-22)
+        for painel in (site, atendimento):
+            for termo in ("adesão + mensalidade", "12 meses", "mês a mês", "rescisão", "Incluído todo mês"):
+                self.assertIn(termo, painel, termo)
+            self.assertEqual(painel.count('class="pg__mes"'), 12)
+        self.assertIn("Uso do WhatsApp e da IA até o volume combinado", atendimento)
+        self.assertNotIn('class="pg__mes"', automacao)
+        for termo in ("orçamento por problema", "Paga um valor único", "Sem mensalidade", "Exemplos do que dá para automatizar"):
+            self.assertIn(termo, automacao, termo)
+        self.assertNotIn("R$", sec)
         self.assertEqual(sec.count("data-wa="), 1)
         self.assertRegex(sec, r'(?s)class="passo".*data-wa="valores"[^>]*>Quero saber os valores')
-        # o contrato de 12 meses vale para site e atendimento (decidido em 2026-12-22)
-        assinatura = sec.split("<article")[1]
-        for termo in ("Sites e atendimento 24h", "adesão + mensalidade", "12 meses", "mês a mês", "rescisão"):
-            self.assertIn(termo, assinatura if termo != "rescisão" else sec, termo)
 
     def test_metodo_lab_em_5_etapas(self):
         sec = self.html.split("SEÇÃO: METODO", 1)[1].split("FIM: METODO", 1)[0]

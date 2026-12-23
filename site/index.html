@@ -549,28 +549,67 @@ p.sv-msg { color: #E9EDEF; } /* mais forte que .secao--escura p, que deixava a l
 .tm-cuidado { color: #F3F4F6; }
 
 /* como contratar */
-#assinatura .assinatura__duas { margin-top: var(--espaco-7); gap: var(--espaco-5); }
-.contratar__cartao { padding: 26px 24px 28px; border: 1px solid var(--cor-borda); border-radius: 18px; background: var(--cor-noite-clara); }
-.contratar__cartao--assinatura { border-color: rgba(229, 169, 60, 0.4); background: linear-gradient(180deg, rgba(229, 169, 60, 0.07), transparent 60%), var(--cor-noite-clara); }
-@media (min-width: 900px) { .contratar__cartao { padding: 34px 36px 36px; } }
-#assinatura .contratar__cartao h3 { margin-bottom: 0; font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem); }
-.contratar__cartao .contratar__titulo { margin: var(--espaco-5) 0 var(--espaco-3); font-size: 0.75rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--cor-off-white); }
-.contratar__prazos { display: grid; gap: var(--espaco-4); margin: var(--espaco-5) 0 0; padding-top: var(--espaco-5); border-top: 1px solid var(--cor-borda); }
-.contratar__prazos dt { font-weight: 600; color: var(--cor-off-white); }
-.contratar__prazos dd { margin: 2px 0 0; color: var(--cor-cinza); }
-.contratar__prazos strong { color: var(--cor-off-white); }
-/* no computador, lista e prazos em duas colunas: os dois cartões ficam com altura parecida */
-@media (min-width: 1100px) { .contratar__cartao--assinatura .lista-visto, .contratar__prazos { grid-template-columns: 1fr 1fr; column-gap: var(--espaco-5); } }
-.contratar__selo {
-  display: inline-block; margin-bottom: var(--espaco-3); padding: 4px 10px; border-radius: 999px;
-  font-size: 0.6875rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase;
-  color: #F0CF8E; background: rgba(229, 169, 60, 0.1); border: 1px solid rgba(229, 169, 60, 0.28);
+/* o visitante escolhe o que quer contratar e vê uma forma de pagamento por vez, desenhada
+   (troca em js/servicos-abas.js; sem JavaScript, as três ficam uma embaixo da outra) */
+.pg { margin-top: var(--espaco-7); }
+.pg__escolha { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-bottom: 16px; }
+.pg__escolha[hidden], .pg--ligado .pg__painel[hidden] { display: none; }
+.pg__escolha button { display: flex; align-items: center; gap: 16px; min-width: 0; min-height: 84px; padding: 16px 20px; border: 1px solid var(--cor-borda); border-radius: 14px; background: var(--cor-noite-clara); color: var(--cor-off-white); font: inherit; text-align: left; cursor: pointer; transition: border-color 0.2s, background-color 0.2s; }
+.pg__escolha svg { flex: none; width: 30px; height: 30px; color: var(--cor-azul); }
+.pg__escolha b { display: block; font-size: 1.125rem; line-height: 1.25; }
+.pg__escolha small { display: block; margin-top: 2px; color: var(--cor-cinza); font-size: 0.875rem; }
+.pg__escolha button:hover { border-color: rgba(229, 169, 60, 0.5); }
+.pg__escolha button[aria-selected="true"] { border-color: var(--cor-azul); background: rgba(229, 169, 60, 0.12); box-shadow: inset 0 0 0 1px var(--cor-azul); }
+.pg__escolha button:focus-visible { outline: 2px solid var(--cor-off-white); outline-offset: 2px; }
+.pg__painel { padding: 26px 22px 28px; border: 1px solid var(--cor-borda); border-radius: 20px; background: linear-gradient(135deg, rgba(229, 169, 60, 0.06), transparent 50%), var(--cor-noite-clara); }
+.pg__painel + .pg__painel { margin-top: 20px; }
+.pg--ligado .pg__painel { margin-top: 0; }
+.pg__painel h3 { margin: 0; font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem); line-height: 1.15; }
+.pg__painel h3 + p { max-width: 62ch; margin: 8px 0 0; color: var(--cor-cinza); }
+/* o desenho do pagamento */
+.pg__linha { --q: 40px; display: grid; gap: 26px; margin: 30px 0 0; padding: 0; list-style: none; }
+.pg__linha b { display: block; margin-top: 12px; color: var(--cor-off-white); font-size: 1.125rem; line-height: 1.3; }
+.pg__linha li > span:last-child { display: block; color: var(--cor-cinza); font-size: 0.9375rem; line-height: 1.45; }
+.pg__desenho { display: flex; gap: 6px; }
+.pg__desenho i { display: grid; place-items: center; flex: 0 0 var(--q); height: var(--q); border-radius: 8px; font-family: "Space Grotesk", sans-serif; font-size: 0.9375rem; font-style: normal; font-weight: 600; }
+.pg__uma { background: var(--cor-off-white); color: #0E1113; }
+.pg__mes { background: var(--cor-azul); color: #0E1113; }
+.pg__livre { border: 1px solid rgba(229, 169, 60, 0.7); color: var(--cor-azul); }
+.pg__livre:nth-child(2) { opacity: 0.6; } .pg__livre:nth-child(3) { opacity: 0.3; }
+.pg__icone { border: 1px solid #4A515A; color: var(--cor-off-white); }
+.pg__icone svg { width: 22px; height: 22px; }
+.pg__nada { border: 1px solid #3A4048; }
+.pg__doze { display: grid; grid-template-columns: repeat(6, var(--q)); }
+/* o que está incluído e o que é bom saber */
+.pg__baixo { display: grid; gap: 28px; margin-top: 30px; padding-top: 26px; border-top: 1px solid var(--cor-borda); }
+.pg__baixo h4 { margin: 0 0 14px; color: var(--cor-azul); font-family: inherit; font-size: 1rem; font-weight: 600; }
+.pg__baixo dl { display: grid; gap: 16px; margin: 0; }
+.pg__baixo dt { color: var(--cor-off-white); font-weight: 600; }
+.pg__baixo dd { margin: 2px 0 0; color: var(--cor-cinza); font-size: 0.9375rem; line-height: 1.5; }
+@media (max-width: 639px) {
+  .pg__escolha { gap: 8px; }
+  .pg__escolha button { flex-direction: column; justify-content: flex-start; gap: 8px; padding: 14px 6px 12px; text-align: center; }
+  .pg__escolha b { font-size: 0.9375rem; } .pg__escolha small { font-size: 0.75rem; }
 }
-.contratar__cobranca { margin: 4px 0 var(--espaco-4); color: var(--cor-azul) !important; font-weight: 600; }
-#assinatura .assinatura__nota { max-width: none; margin-top: var(--espaco-5); }
-.contratar__exemplos { margin-top: var(--espaco-5); padding-top: var(--espaco-5); border-top: 1px solid var(--cor-borda); }
-.contratar__cartao .contratar__exemplos .contratar__titulo { margin-top: 0; }
-.contratar__exemplos p:last-child { margin: var(--espaco-4) 0 0; text-wrap: balance; }
+@media (max-width: 899px) {
+  /* em tela estreita, o quadrado fica ao lado do texto */
+  .pg__linha--quatro li, .pg__linha li:first-child { display: grid; grid-template-columns: var(--q) 1fr; column-gap: 14px; }
+  .pg__linha--quatro .pg__desenho, .pg__linha li:first-child .pg__desenho { grid-row: span 2; }
+  .pg__linha--quatro b, .pg__linha li:first-child b { margin-top: 0; }
+  .pg__linha--quatro { gap: 20px; }
+  .pg__linha--quatro .pg__nada + .pg__nada { display: none; }
+}
+@media (min-width: 900px) {
+  .pg__painel { padding: 36px 40px 38px; }
+  .pg__linha { grid-template-columns: auto 1fr auto; column-gap: 32px; margin-top: 34px; }
+  .pg__linha--quatro { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .pg__linha:not(.pg__linha--quatro) li:last-child { width: 200px; } .pg__linha:not(.pg__linha--quatro) li:first-child { width: 150px; }
+  .pg__linha { --q: 48px; }
+  .pg__doze { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+  .pg__baixo { grid-template-columns: 1fr 1.25fr; gap: 56px; margin-top: 36px; padding-top: 32px; }
+}
+@media (min-width: 900px) and (max-width: 1099px) { .pg__linha { --q: 36px; column-gap: 22px; } }
+@media (prefers-reduced-motion: reduce) { .pg__escolha button { transition: none; } }
 /* próximo passo: o único bloco todo em âmbar da página, com os degraus do logo */
 .passo { position: relative; display: grid; justify-items: start; margin-top: var(--espaco-7); padding: 32px 24px; border-radius: 20px; background: var(--cor-azul); overflow: hidden; }
 .passo > * { position: relative; }
@@ -1186,61 +1225,42 @@ p.sv-msg { color: #E9EDEF; } /* mais forte que .secao--escura p, que deixava a l
       <div class="container">
         <svg class="linha-planta linha-planta--esquerda" viewBox="0 0 200 120" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path data-linha d="M0 20 H60 V100" fill="none" stroke="currentColor" stroke-width="1" vector-effect="non-scaling-stroke"/><rect x="57.5" y="97.5" width="5" height="5" fill="#E5A93C"/></svg>
         <div class="rotulo" data-entrada="subir"><span>05</span>Como contratar</div>
-        <h2 data-entrada="mascara">Dois jeitos de contratar, sem surpresa</h2>
+        <h2 data-entrada="mascara">Escolha o que precisa e veja como funciona</h2>
         <p class="texto-destaque">Você fica sabendo o valor antes de fechar, e a conversa é sem compromisso.</p>
-        <div class="assinatura__duas">
-          <article class="contratar__cartao contratar__cartao--assinatura" data-entrada="subir">
-            <span class="contratar__selo">Sites e atendimento 24h</span>
-            <h3>Assinatura</h3>
-            <p class="contratar__cobranca">adesão + mensalidade</p>
-            <p>Você não paga um valor alto de uma vez: começa com a adesão e depois paga só a mensalidade fixa.</p>
-            <p class="contratar__titulo">A mensalidade do site cobre</p>
-            <ul class="lista-visto">
-              <li><svg class="icone-visto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg><span>O site no ar</span></li>
-              <li><svg class="icone-visto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg><span>Domínio</span></li>
-              <li><svg class="icone-visto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg><span>Ajustes de conteúdo</span></li>
-              <li><svg class="icone-visto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg><span>Pequenas melhorias</span></li>
-              <li><svg class="icone-visto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg><span>Suporte técnico</span></li>
-            </ul>
-            <p class="contratar__titulo">A mensalidade do atendimento cobre</p>
-            <ul class="lista-visto">
-              <li><svg class="icone-visto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg><span>O atendente no ar</span></li>
-              <li><svg class="icone-visto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg><span>Ajustes nas respostas</span></li>
-              <li><svg class="icone-visto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg><span>Correção de problemas</span></li>
-              <li><svg class="icone-visto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg><span>Suporte técnico</span></li>
-              <li><svg class="icone-visto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg><span>Uso do WhatsApp e da IA até o volume combinado</span></li>
-            </ul>
-            <dl class="contratar__prazos">
-              <div><dt>Prazo do site</dt><dd>Fica pronto em até 10 dias corridos depois que recebemos todos os materiais (pode variar conforme o projeto).</dd></div>
-              <div><dt>Contrato</dt><dd>O primeiro é de <strong>12 meses</strong>, porque o custo de criação fica dividido nas mensalidades. Depois, segue <strong>mês a mês</strong>, sem fidelidade.</dd></div>
-            </dl>
+        <div class="pg">
+          <div class="pg__escolha" role="tablist" aria-label="O que você quer contratar" hidden><button type="button" role="tab" id="pg-aba-site" aria-controls="pg-site" aria-selected="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="4.500" width="18" height="15" rx="2"/><path d="M3 9h18"/><path d="M6.200 6.800h.01"/><path d="M8.600 6.800h.01"/></svg><span><b>Site</b><small>Assinatura</small></span></button><button type="button" role="tab" id="pg-aba-atendimento" aria-controls="pg-atendimento" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 5h16v11.500H11L6.500 20.500v-4H4z"/><path d="M8 9.200h8"/><path d="M8 12.400h5"/></svg><span><b>Atendimento 24h</b><small>Assinatura</small></span></button><button type="button" role="tab" id="pg-aba-automacao" aria-controls="pg-automacao" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="6" cy="6" r="2.500"/><circle cx="18" cy="12" r="2.500"/><circle cx="6" cy="18" r="2.500"/><path d="M8.500 6H12a3 3 0 0 1 3 3v0"/><path d="M8.500 18H12a3 3 0 0 0 3-3v0"/></svg><span><b>Automação</b><small>Valor único</small></span></button></div>
+          <article class="pg__painel" id="pg-site" role="tabpanel" aria-labelledby="pg-aba-site">
+            <h3>Site por assinatura</h3>
+            <p>Você paga adesão + mensalidade, e nós cuidamos do site todo mês.</p>
+            <ol class="pg__linha">
+              <li><span class="pg__desenho" aria-hidden="true"><i class="pg__uma">1x</i></span><b>Adesão</b><span>Uma vez só, para começar.</span></li>
+              <li><span class="pg__desenho pg__doze" aria-hidden="true"><i class="pg__mes">1</i><i class="pg__mes">2</i><i class="pg__mes">3</i><i class="pg__mes">4</i><i class="pg__mes">5</i><i class="pg__mes">6</i><i class="pg__mes">7</i><i class="pg__mes">8</i><i class="pg__mes">9</i><i class="pg__mes">10</i><i class="pg__mes">11</i><i class="pg__mes">12</i></span><b>12 meses de mensalidade fixa</b><span>O custo de criação fica dividido aqui, em vez de um valor alto de uma vez.</span></li>
+              <li><span class="pg__desenho" aria-hidden="true"><i class="pg__livre"></i><i class="pg__livre"></i><i class="pg__livre"></i></span><b>Depois, mês a mês</b><span>Sem fidelidade: você fica se quiser.</span></li>
+            </ol>
+            <div class="pg__baixo"><div><h4>Incluído todo mês</h4><ul class="lista-visto"><li><svg class="icone-visto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg><span>O site no ar</span></li><li><svg class="icone-visto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg><span>Domínio</span></li><li><svg class="icone-visto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg><span>Ajustes de conteúdo</span></li><li><svg class="icone-visto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg><span>Pequenas melhorias</span></li><li><svg class="icone-visto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg><span>Suporte técnico</span></li></ul></div><div><h4>Bom saber</h4><dl><div><dt>Fica pronto em até 10 dias corridos</dt><dd>Contados depois que recebemos todos os materiais. Pode variar conforme o projeto.</dd></div><div><dt>O domínio é seu desde o começo</dt><dd>Depois dos 12 meses, se você quiser sair, leva também o site.</dd></div><div><dt>Se precisar cancelar antes</dt><dd>Antes dos 12 meses, valem as condições de rescisão do contrato.</dd></div></dl></div></div>
           </article>
-          <article class="contratar__cartao" data-entrada="subir">
-            <span class="contratar__selo">Automação</span>
-            <h3>Sob encomenda</h3>
-            <p class="contratar__cobranca">orçamento por problema</p>
-            <p>Cada problema é diferente, então cada automação tem o seu próprio orçamento.</p>
-            <p class="contratar__titulo">Como funciona</p>
-            <ul class="lista-visto">
-              <li><svg class="icone-visto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg><span>Você conta a tarefa que toma o seu tempo</span></li>
-              <li><svg class="icone-visto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg><span>Estudamos o caso e passamos o orçamento</span></li>
-              <li><svg class="icone-visto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg><span>Você só fecha se fizer sentido</span></li>
-              <li><svg class="icone-visto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg><span>Um valor único, sem mensalidade</span></li>
-            </ul>
-            <div class="contratar__exemplos">
-              <p class="contratar__titulo">Exemplos do que dá para automatizar</p>
-              <ul class="lista-visto">
-                <li><svg class="icone-visto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg><span>Pedidos do WhatsApp direto na planilha</span></li>
-                <li><svg class="icone-visto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg><span>Lembrete de horário um dia antes</span></li>
-                <li><svg class="icone-visto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg><span>Relatório do mês pronto no seu WhatsApp</span></li>
-                <li><svg class="icone-visto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg><span>Orçamento em PDF, sem copiar preço à mão</span></li>
-                <li><svg class="icone-visto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg><span>Aviso de vencimento na data certa</span></li>
-              </ul>
-              <p>Não achou a sua? Conte para nós: se a tarefa se repete, vale estudar.</p>
-            </div>
+          <article class="pg__painel" id="pg-atendimento" role="tabpanel" aria-labelledby="pg-aba-atendimento">
+            <h3>Atendimento 24h por assinatura</h3>
+            <p>Você paga adesão + mensalidade, e o atendente fica no ar todos os dias.</p>
+            <ol class="pg__linha">
+              <li><span class="pg__desenho" aria-hidden="true"><i class="pg__uma">1x</i></span><b>Adesão</b><span>Uma vez só, para começar.</span></li>
+              <li><span class="pg__desenho pg__doze" aria-hidden="true"><i class="pg__mes">1</i><i class="pg__mes">2</i><i class="pg__mes">3</i><i class="pg__mes">4</i><i class="pg__mes">5</i><i class="pg__mes">6</i><i class="pg__mes">7</i><i class="pg__mes">8</i><i class="pg__mes">9</i><i class="pg__mes">10</i><i class="pg__mes">11</i><i class="pg__mes">12</i></span><b>12 meses de mensalidade fixa</b><span>O custo de criação fica dividido aqui, em vez de um valor alto de uma vez.</span></li>
+              <li><span class="pg__desenho" aria-hidden="true"><i class="pg__livre"></i><i class="pg__livre"></i><i class="pg__livre"></i></span><b>Depois, mês a mês</b><span>Sem fidelidade: você fica se quiser.</span></li>
+            </ol>
+            <div class="pg__baixo"><div><h4>Incluído todo mês</h4><ul class="lista-visto"><li><svg class="icone-visto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg><span>O atendente no ar</span></li><li><svg class="icone-visto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg><span>Ajustes nas respostas</span></li><li><svg class="icone-visto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg><span>Correção de problemas</span></li><li><svg class="icone-visto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg><span>Suporte técnico</span></li><li><svg class="icone-visto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg><span>Uso do WhatsApp e da IA até o volume combinado</span></li></ul></div><div><h4>Bom saber</h4><dl><div><dt>Você sabe o volume antes de fechar</dt><dd>Se o seu movimento passar disso, avisamos antes, e nada é cobrado a mais sem o seu sim.</dd></div><div><dt>Chatbot ou agente de IA</dt><dd>A forma de contratar é a mesma. Ajudamos você a escolher na conversa.</dd></div><div><dt>Se precisar cancelar antes</dt><dd>Antes dos 12 meses, valem as condições de rescisão do contrato.</dd></div></dl></div></div>
+          </article>
+          <article class="pg__painel" id="pg-automacao" role="tabpanel" aria-labelledby="pg-aba-automacao">
+            <h3>Automação sob encomenda</h3>
+            <p>É um orçamento por problema: cada tarefa é diferente, então cada automação tem o seu.</p>
+            <ol class="pg__linha pg__linha--quatro">
+              <li><span class="pg__desenho" aria-hidden="true"><i class="pg__icone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 5h16v11.500H11L6.500 20.500v-4H4z"/><path d="M8 9.200h8"/><path d="M8 12.400h5"/></svg></i></span><b>Você conta a tarefa</b><span>Aquela que toma o seu tempo.</span></li>
+              <li><span class="pg__desenho" aria-hidden="true"><i class="pg__icone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 3h8.500L19 7.500V21H6z"/><path d="M14 3.200V8h4.800"/><path d="M9.500 12.500h6"/><path d="M9.500 16.500h6"/></svg></i></span><b>Recebe o orçamento</b><span>Estudamos o caso, e você só fecha se fizer sentido.</span></li>
+              <li><span class="pg__desenho" aria-hidden="true"><i class="pg__uma">1x</i></span><b>Paga um valor único</b><span>Combinado antes de começar.</span></li>
+              <li><span class="pg__desenho" aria-hidden="true"><i class="pg__nada"></i><i class="pg__nada"></i><i class="pg__nada"></i></span><b>Sem mensalidade</b><span>Pronta, ela trabalha para você.</span></li>
+            </ol>
+            <div class="pg__baixo"><div><h4>Exemplos do que dá para automatizar</h4><ul class="lista-visto"><li><svg class="icone-visto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg><span>Pedidos do WhatsApp direto na planilha</span></li><li><svg class="icone-visto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg><span>Lembrete de horário um dia antes</span></li><li><svg class="icone-visto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg><span>Relatório do mês pronto no seu WhatsApp</span></li><li><svg class="icone-visto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg><span>Orçamento em PDF, sem copiar preço à mão</span></li><li><svg class="icone-visto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg><span>Aviso de vencimento na data certa</span></li></ul></div><div><h4>Bom saber</h4><dl><div><dt>Não achou a sua tarefa?</dt><dd>Conte para nós: se ela se repete, vale estudar.</dd></div><div><dt>Começa pequeno</dt><dd>Você pode automatizar uma tarefa só e pedir outras quando fizer sentido.</dd></div></dl></div></div>
           </article>
         </div>
-        <p class="assinatura__nota">Se precisar cancelar a assinatura antes dos 12 meses, valem as condições de rescisão do contrato.</p>
         <div class="passo" data-entrada="subir">
           <span class="passo__degraus" aria-hidden="true"><i></i><i></i><i></i></span>
           <p class="passo__rotulo">Seu próximo passo</p>

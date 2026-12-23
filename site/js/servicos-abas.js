@@ -254,7 +254,7 @@
     });
   }
 
-  function tudo() { segurarParaPausar(); rolarAoVer(); iniciar(); grupo('.sv-vitrine', 'sv-com-vitrine'); grupo('.sv-demo', 'sv-com-atende'); grupo('.sv-esteira', 'sv-com-esteira'); }
+  function tudo() { segurarParaPausar(); rolarAoVer(); iniciar(); grupo('.sv-vitrine', 'sv-com-vitrine'); grupo('.sv-demo', 'sv-com-atende'); grupo('.sv-esteira', 'sv-com-esteira'); grupo('.pg', 'pg--ligado'); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', tudo);
   else tudo();
 })();
