@@ -117,6 +117,11 @@
       if (img) img.style.animation = '';
       painel.classList.add('sv-tocar');
     }
+    function irAoComeco(painel) {
+      var abas = lista.hasAttribute('data-presa') ? lista : document.querySelector('#servicos .sv-abas');
+      var fim = abas ? fimDasAbas(abas) : 0;
+      window.scrollBy({ top: painel.getBoundingClientRect().top - fim - 12, behavior: semMovimento ? 'auto' : 'smooth' });
+    }
     function mostrar(indice, focar) {
       atual = indice;
       botoes.forEach(function (b, i) {
@@ -133,7 +138,11 @@
     lista.hidden = false;
     caixa.classList.add(classeLigado);
     botoes.forEach(function (b, i) {
-      b.addEventListener('click', function () { mostrar(i, false); });
+      b.addEventListener('click', function () {
+        mostrar(i, false);
+        // data-presa: o menu acompanha a leitura; se o começo do item ficou para cima, volta até ele
+        if (lista.hasAttribute('data-presa') && paineis[i].getBoundingClientRect().top < fimDasAbas(lista)) irAoComeco(paineis[i]);
+      });
       b.addEventListener('keydown', function (e) {
         var alvo = e.key === 'ArrowRight' ? (i + 1) % botoes.length
           : e.key === 'ArrowLeft' ? (i - 1 + botoes.length) % botoes.length
@@ -168,9 +177,7 @@
         mostrar(novo, false);
         paineis[novo].tabIndex = -1;
         paineis[novo].focus({ preventScroll: true });
-        var abas = document.querySelector('#servicos .sv-abas');
-        var fim = abas ? fimDasAbas(abas) : 0;
-        window.scrollBy({ top: paineis[novo].getBoundingClientRect().top - fim - 12, behavior: semMovimento ? 'auto' : 'smooth' });
+        irAoComeco(paineis[novo]);
       });
     });
 

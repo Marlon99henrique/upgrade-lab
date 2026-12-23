@@ -149,6 +149,26 @@ class TestNavegador(unittest.TestCase):
         pag = self.abrir("", **dict(PC, reduced_motion="reduce"))
         self.assertEqual(pag.evaluate(cheios), 12)
 
+    def test_como_contratar_menu_desce_no_celular(self):
+        pag = self.abrir("", **CELULAR)
+        pag.wait_for_timeout(ESPERA)
+        sobra = lambda i: pag.evaluate("""i => document.getElementById(i).getBoundingClientRect().top
+            - document.querySelector('.pg__escolha').getBoundingClientRect().bottom""", i)
+        y = pag.evaluate("document.getElementById('pg-site').getBoundingClientRect().top + scrollY")
+        self.rolar(pag, y + 500)
+        topo = pag.evaluate("document.querySelector('.pg__escolha').getBoundingClientRect().top")
+        self.assertTrue(0 <= topo <= 100, topo)  # o menu continua na tela
+        for toque, painel in (("#pg-site .sv-proximo", "pg-atendimento"), ("#pg-atendimento .sv-proximo", "pg-automacao"),
+                              ("#pg-aba-site", "pg-site")):
+            pag.tap(toque)
+            pag.wait_for_timeout(1500)
+            self.assertTrue(pag.locator("#" + painel).is_visible())
+            self.assertTrue(0 <= sobra(painel) <= 100, (painel, sobra(painel)))
+            self.rolar(pag, pag.evaluate("scrollY") + 400)
+        self.assertEqual(pag.erros, [])
+        pc = self.abrir("", **PC)
+        self.assertEqual(pc.locator(".pg .sv-proximo:visible").count(), 0)
+
     def test_ainda_nao_sei_desmarca_os_outros(self):
         pag = self.abrir("", **dict(PC, reduced_motion="reduce"))
         marcados = lambda: pag.evaluate(
