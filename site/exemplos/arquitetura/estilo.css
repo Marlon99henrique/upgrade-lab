@@ -746,16 +746,13 @@ html.movimento-ligado .topo__etiqueta { top: calc(var(--t-cabecalho) + 28px); }
 
 @media (min-width: 900px) {
   .servico {
-    grid-template-columns: 4rem minmax(0, 7fr) minmax(0, 4fr) 180px;
+    grid-template-columns: 4rem minmax(0, 7fr) minmax(0, 4fr);
     align-items: center;
     padding: 40px 0;
   }
   .servico__numero { grid-row: auto; line-height: 1; }
-  .servico__foto { grid-column: auto; width: 180px; margin: 0; }
+  .servico__foto { display: none; } /* no computador, só o texto */
 }
-
-/* A foto que segue o mouse (.fazemos__flutuante) é criada pelo
-   talude.js e só existe com movimento: ver o fim do arquivo. */
 
 /* ---------- Contato: foto da casa em tela cheia ---------- */
 .contato {
@@ -1305,34 +1302,6 @@ html.movimento-ligado .corte__etapas li.acesa { color: var(--t-claro); }
     min-height: calc(100vh - var(--altura-faixa) - var(--t-cabecalho));
     padding: 48px 0;
   }
-}
-
-/* O que fazemos: no computador com mouse, a foto sai da linha e segue
-   o mouse */
-@media (hover: hover) and (pointer: fine) and (min-width: 900px) {
-  html.movimento-ligado .servico { grid-template-columns: 4rem minmax(0, 7fr) minmax(0, 4fr); }
-  html.movimento-ligado .servico__foto { display: none; }
-}
-@media (hover: hover) and (pointer: fine) {
-  html.movimento-ligado .fazemos__flutuante {
-    position: fixed;
-    top: 0;
-    left: 0;
-    z-index: 40;
-    display: block;
-    width: 260px;
-    aspect-ratio: 4 / 5;
-    overflow: hidden;
-    pointer-events: none;
-    opacity: 0;
-    transform: translate3d(var(--mx, 0px), var(--my, 0px), 0) scale(0.85);
-    transition: opacity 0.3s, transform 0.25s cubic-bezier(0.2, 0.7, 0.2, 1);
-  }
-  html.movimento-ligado .fazemos__flutuante.ligada {
-    opacity: 1;
-    transform: translate3d(var(--mx, 0px), var(--my, 0px), 0) scale(1);
-  }
-  html.movimento-ligado .fazemos__flutuante img { width: 100%; height: 100%; object-fit: cover; }
 }
 
 /* A ficha se abre e o desenho da casa se risca */

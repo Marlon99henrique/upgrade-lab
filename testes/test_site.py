@@ -347,6 +347,7 @@ DISPLAY_NONE_PERMITIDO = {
     ".vitrine": "Prumo: a foto parada de Tratamentos é só do computador; no celular cada tratamento mostra a sua",
     ".vitrine__quadro img": "Prumo: cópias das fotos dos tratamentos (aria-hidden), uma de cada vez",
     ".tratamento__foto": "Prumo: no computador a foto parada (vitrine) mostra a mesma foto",
+    ".servico__foto": "Talude: foto de enfeite (alt vazio) só no celular; no computador ficam os textos, a pedido do Marlon",
 }
 
 

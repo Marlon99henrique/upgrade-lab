@@ -13,7 +13,6 @@
    - entradas:         rótulos, títulos, textos e fotos aparecem ao rolar.
    - manifesto:        as palavras do manifesto acendem com a rolagem.
    - corte:            o desenho da casa na encosta se desenha ao rolar.
-   - fotoQueSegue:     em "O que fazemos", a foto segue o mouse.
    ===================================================================== */
 (function () {
   'use strict';
@@ -123,36 +122,7 @@
     });
   }
 
-  function fotoQueSegue() {
-    var secao = document.querySelector('.fazemos');
-    if (!secao || !window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
-    // A caixa só existe com movimento e mouse: sem isso, cada linha
-    // mostra a própria foto.
-    var caixa = document.createElement('div');
-    caixa.className = 'fazemos__flutuante';
-    caixa.setAttribute('aria-hidden', 'true');
-    var img = document.createElement('img');
-    img.alt = '';
-    caixa.appendChild(img);
-    secao.appendChild(caixa);
-    document.querySelectorAll('.servico').forEach(function (linha) {
-      var foto = linha.querySelector('.servico__foto');
-      function seguir(e) {
-        caixa.style.setProperty('--mx', (e.clientX + 24) + 'px');
-        caixa.style.setProperty('--my', (e.clientY - 160) + 'px');
-      }
-      linha.addEventListener('mouseenter', function (e) {
-        if (window.innerWidth < 900) return; // em tela estreita a foto fica na linha
-        seguir(e); // já nasce ao lado do mouse, mesmo quando foi a página que rolou
-        if (foto) img.src = foto.currentSrc || foto.src;
-        caixa.classList.add('ligada');
-      });
-      linha.addEventListener('mouseleave', function () { caixa.classList.remove('ligada'); });
-      linha.addEventListener('mousemove', seguir);
-    });
-  }
-
-  var PARTES = [cabecalhoSolto, fotoDoTopo, entradas, manifesto, corte, fotoQueSegue];
+  var PARTES = [cabecalhoSolto, fotoDoTopo, entradas, manifesto, corte];
 
   function iniciar() {
     try {
