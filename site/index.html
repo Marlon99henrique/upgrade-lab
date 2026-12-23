@@ -212,16 +212,29 @@
 .sv-acao { margin: var(--espaco-5) 0 0; }
 
 /* sites: vitrine com um exemplo por vez (o site rola dentro da tela) */
-.sv-escolha { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 20px; }
+.sv-escolha { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-bottom: 20px; }
 .sv-escolha[hidden] { display: none; }
-.sv-escolha button { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; min-height: 52px; min-width: 150px; padding: 9px 16px; border: 1px solid var(--cor-borda); border-radius: 12px; background: var(--cor-noite-clara); color: var(--cor-off-white); font-family: inherit; text-align: left; cursor: pointer; transition: border-color 180ms ease, background-color 180ms ease; }
-.sv-escolha button b { font-size: 1rem; }
-.sv-escolha button span { font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--cor-cinza); }
+.sv-escolha button { display: flex; align-items: center; gap: 16px; min-width: 0; padding: 10px; border: 1px solid var(--cor-borda); border-radius: 14px; background: var(--cor-noite-clara); color: var(--cor-off-white); font: inherit; text-align: left; cursor: pointer; transition: border-color 0.2s, background-color 0.2s; }
+.sv-escolha img { flex: none; width: 46%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; border-radius: 8px; opacity: 0.75; transition: opacity 0.2s; }
+.sv-escolha__texto { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.sv-escolha button b { font-size: 1.0625rem; }
+.sv-escolha__texto > span { font-size: 0.8125rem; color: var(--cor-cinza); }
+/* o convite muda sozinho: "Ver este site" nos outros, "Vendo agora" no escolhido */
+.sv-escolha em { margin-top: 6px; font-style: normal; font-size: 0.8125rem; font-weight: 600; color: var(--cor-off-white); text-decoration: underline; text-decoration-color: rgba(229, 169, 60, 0.7); text-underline-offset: 4px; }
+.sv-escolha em::before { content: "Ver este site"; }
+.sv-escolha button[aria-selected="true"] em { color: var(--cor-azul); text-decoration: none; }
+.sv-escolha button[aria-selected="true"] em::before { content: "Vendo agora"; }
 .sv-escolha button:hover { border-color: rgba(229, 169, 60, 0.5); }
+.sv-escolha button:hover img, .sv-escolha button[aria-selected="true"] img { opacity: 1; }
 .sv-escolha button[aria-selected="true"] { border-color: var(--cor-azul); background: rgba(229, 169, 60, 0.1); box-shadow: inset 0 0 0 1px var(--cor-azul); }
-.sv-escolha button[aria-selected="true"] span { color: var(--cor-azul); }
 .sv-escolha button:focus-visible { outline: 2px solid var(--cor-azul); outline-offset: 2px; }
-@media (max-width: 639px) { .sv-escolha { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; } .sv-escolha button { min-width: 0; padding: 8px 10px; } .sv-escolha button span { font-size: 0.625rem; } }
+@media (max-width: 899px) {
+  .sv-escolha { gap: 8px; }
+  .sv-escolha button { flex-direction: column; align-items: stretch; gap: 8px; padding: 6px 6px 10px; }
+  .sv-escolha img { width: 100%; }
+  .sv-escolha__texto { padding: 0 4px; }
+}
+@media (max-width: 639px) { .sv-escolha__texto > span, .sv-escolha em { font-size: 0.75rem; } }
 .sv-banner { display: grid; gap: 28px; align-items: center; padding: 20px; border: 1px solid var(--cor-borda); border-radius: 20px; background: linear-gradient(135deg, rgba(229, 169, 60, 0.06), transparent 50%), var(--cor-noite-clara); }
 .sv-banner + .sv-banner { margin-top: 20px; }
 .sv-com-vitrine .sv-banner + .sv-banner { margin-top: 0; }
@@ -768,18 +781,18 @@ p.sv-msg { color: #E9EDEF; } /* mais forte que .secao--escura p, que deixava a l
               <ul class="sv-lista"><li><svg class="sv-visto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg><span>Preparado para aparecer no Google</span></li><li><svg class="sv-visto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg><span>Rápido no celular e no computador</span></li><li><svg class="sv-visto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg><span>Botão do WhatsApp com a mensagem pronta</span></li><li><svg class="sv-visto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg><span>Ajustes de conteúdo e suporte mensal</span></li></ul>
             </div>
           </div>
-          <p class="sv-subtitulo">Três formatos, três sites de exemplo. Veja qual combina com o seu negócio:</p>
+          <p class="sv-subtitulo">São 3 sites de exemplo, um de cada formato. Escolha qual você quer ver:</p>
           <!-- Vitrine: um site de exemplo por vez, rolando dentro da tela, com a explicação ao lado.
                Os botões trocam o site (js/servicos-abas.js). Sem JS, os 3 aparecem um embaixo do outro. -->
           <div class="sv-vitrine">
-            <div class="sv-escolha" role="tablist" aria-label="Escolha o site de exemplo" hidden><button type="button" role="tab" id="esc-prumo" aria-controls="ex-prumo" aria-selected="true"><b>Prumo</b><span>Página única</span></button><button type="button" role="tab" id="esc-talude" aria-controls="ex-talude" aria-selected="false" tabindex="-1"><b>Talude</b><span>Institucional</span></button><button type="button" role="tab" id="esc-ondalta" aria-controls="ex-ondalta" aria-selected="false" tabindex="-1"><b>Ondalta</b><span>Catálogo</span></button></div>
+            <div class="sv-escolha" role="tablist" aria-label="Escolha o site de exemplo" hidden><button type="button" role="tab" id="esc-prumo" aria-controls="ex-prumo" aria-selected="true"><img src="img/capturas/prumo.webp" width="960" height="577" alt="" loading="lazy" decoding="async"><span class="sv-escolha__texto"><b>Prumo</b><span>Página única</span><em aria-hidden="true"></em></span></button><button type="button" role="tab" id="esc-talude" aria-controls="ex-talude" aria-selected="false" tabindex="-1"><img src="img/capturas/talude.webp" width="960" height="577" alt="" loading="lazy" decoding="async"><span class="sv-escolha__texto"><b>Talude</b><span>Institucional</span><em aria-hidden="true"></em></span></button><button type="button" role="tab" id="esc-ondalta" aria-controls="ex-ondalta" aria-selected="false" tabindex="-1"><img src="img/capturas/ondalta.webp" width="960" height="577" alt="" loading="lazy" decoding="async"><span class="sv-escolha__texto"><b>Ondalta</b><span>Catálogo</span><em aria-hidden="true"></em></span></button></div>
             <article class="sv-banner" id="ex-prumo" role="tabpanel" aria-labelledby="esc-prumo">
               <div class="sv-banner__tela" aria-hidden="true">
                 <span class="sv-barra" aria-hidden="true"><i></i><i></i><i></i><b>Prumo · página única</b><em class="sv-pausa"><span class="sv-pausa--mouse">Passe o mouse para pausar</span><span class="sv-pausa--dedo">Segure o dedo para pausar</span></em></span>
                 <span class="sv-banner__janela"><img class="sv-banner__site" style="--dur:20s" src="img/capturas/prumo-inteiro.webp" width="720" height="4242" alt="" loading="lazy" decoding="async"></span>
               </div>
               <div class="sv-banner__texto">
-                <p class="sv-exemplo__fmt">Página única</p>
+                <p class="sv-exemplo__fmt">Site 1 de 3 · Página única</p>
                 <h4>Prumo <small>Clínica de fisioterapia e pilates</small></h4>
                 <dl>
                   <div><dt>Para quem</dt><dd>Para quem presta serviço e quer ser chamado: clínicas, salões, consultórios, oficinas, professores.</dd></div>
@@ -795,7 +808,7 @@ p.sv-msg { color: #E9EDEF; } /* mais forte que .secao--escura p, que deixava a l
                 <span class="sv-banner__janela"><img class="sv-banner__site" style="--dur:24s" src="img/capturas/talude-inteiro.webp" width="720" height="4679" alt="" loading="lazy" decoding="async"></span>
               </div>
               <div class="sv-banner__texto">
-                <p class="sv-exemplo__fmt">Institucional</p>
+                <p class="sv-exemplo__fmt">Site 2 de 3 · Institucional</p>
                 <h4>Talude <small>Escritório de arquitetura</small></h4>
                 <dl>
                   <div><dt>Para quem</dt><dd>Para empresas que vendem confiança: arquitetura, construtoras, escritórios, consultorias.</dd></div>
@@ -811,7 +824,7 @@ p.sv-msg { color: #E9EDEF; } /* mais forte que .secao--escura p, que deixava a l
                 <span class="sv-banner__janela"><img class="sv-banner__site" style="--dur:16s" src="img/capturas/ondalta-inteiro.webp" width="720" height="2916" alt="" loading="lazy" decoding="async"></span>
               </div>
               <div class="sv-banner__texto">
-                <p class="sv-exemplo__fmt">Catálogo</p>
+                <p class="sv-exemplo__fmt">Site 3 de 3 · Catálogo</p>
                 <h4>Ondalta <small>Loja de fones e acessórios</small></h4>
                 <dl>
                   <div><dt>Para quem</dt><dd>Para quem vende produtos: lojas, distribuidores, artesãos, quem vende pelo Instagram.</dd></div>

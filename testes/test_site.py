@@ -1403,6 +1403,11 @@ class TestPaginaInicial(unittest.TestCase):
         for exemplo in ("prumo", "talude", "ondalta"):
             self.assertIn(f"img/capturas/{exemplo}-inteiro.webp", self.html, exemplo)
         self.assertIn('class="sv-escolha" role="tablist"', self.html)
+        # cada botão mostra a foto do site, para ficar claro que são três (2026-12-22)
+        escolha = re.search(r'<div class="sv-escolha".*?</div>', self.html, re.S).group(0)
+        self.assertEqual(re.findall(r'<img src="img/capturas/(\w+)\.webp"', escolha), ["prumo", "talude", "ondalta"])
+        for n in (1, 2, 3):
+            self.assertEqual(self.html.count(f"Site {n} de 3 · "), 1)
         self.assertEqual(self.html.count('class="sv-auto-painel"'), 8)
         self.assertIn('class="sv-tarefas" role="tablist"', self.html)
         self.assertIn('<script src="js/servicos-abas.js" defer></script>', self.html)
