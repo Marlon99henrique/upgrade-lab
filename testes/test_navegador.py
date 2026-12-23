@@ -112,7 +112,11 @@ class TestNavegador(unittest.TestCase):
             pag.wait_for_timeout(ESPERA)
             self.assertEqual(pag.locator(".cena--ligada").count(), 0)
             for k in range(5):
-                pag.locator(".cena").nth(k).scroll_into_view_if_needed()
+                pag.evaluate("""k => { const r = document.querySelectorAll('.cena')[k].getBoundingClientRect();
+                    scrollBy({top: r.top + r.height / 2 - innerHeight / 2, behavior: 'instant'}); }""", k)
+                pag.wait_for_timeout(300)
+                # uma por vez: com esta no meio da tela, a próxima ainda não tocou
+                self.assertEqual(pag.locator(".cena--ligada").count(), k + 1)
                 pag.wait_for_function(fim, arg=k, timeout=9000)
             self.assertEqual(pag.locator(".cena--ligada").count(), 5)
             self.assertEqual(pag.erros, [])

@@ -8,13 +8,15 @@
     var lista = document.querySelector('.mt');
     if (!lista || !('IntersectionObserver' in window)) return;
     if (!document.documentElement.classList.contains('movimento-ligado')) return;
+    // no computador a cena só toca quando chega ao meio da tela: a anterior já saiu
+    var largo = window.matchMedia('(min-width: 900px)').matches;
     var vigia = new IntersectionObserver(function (entradas) {
       entradas.forEach(function (e) {
         if (!e.isIntersecting) return;
         e.target.classList.add('cena--ligada');
         vigia.unobserve(e.target);
       });
-    }, { threshold: 0.45 });
+    }, largo ? { threshold: 0.5, rootMargin: '0px 0px -25% 0px' } : { threshold: 0.45 });
     lista.classList.add('mt--viva');
     Array.prototype.forEach.call(lista.querySelectorAll('.cena'), function (cena) { vigia.observe(cena); });
   }
