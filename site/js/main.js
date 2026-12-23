@@ -65,7 +65,7 @@ function iniciarMenu() {
    (cores-atuais.css). A página tem mais partes do que o menu: SEM_ITEM diz
    a que item cada uma pertence; null = nenhum item fica marcado. */
 function iniciarSecaoAtual() {
-  const SEM_ITEM = { 'por-que': 'inicio', assinatura: document.getElementById('metodo') ? 'metodo' : 'como-funciona', contratar: 'metodo', sobre: null, perguntas: null };
+  const SEM_ITEM = { 'por-que': 'inicio', assinatura: document.getElementById('metodo') ? 'metodo' : 'como-funciona', sobre: null, perguntas: null };
   const lista = document.querySelector('#menu-principal ul');
   const secoes = [...document.querySelectorAll('main > section[id]')];
   if (!lista || !secoes.length) return;
