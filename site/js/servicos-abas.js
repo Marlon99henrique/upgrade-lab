@@ -64,6 +64,8 @@
     abas.forEach(function (aba, i) {
       aba.addEventListener('click', function () {
         mostrar(i, false);
+        // guarda a aba nesta entrada do histórico, para o botão Voltar abrir a mesma
+        history.replaceState(Object.assign({}, history.state, { aba: paineis[i].id }), '');
         // se o visitante já desceu, volta para o começo da solução escolhida
         var fim = fimDasAbas(lista);
         var topo = topoFinal(paineis[i]);
@@ -94,7 +96,7 @@
       // abre a aba antes da rolagem, para o painel já estar visível
       abrirPeloEndereco(link.getAttribute('href'));
     }, true);
-    window.addEventListener('hashchange', function () { abrirPeloEndereco(location.hash); });
+    window.addEventListener('hashchange', function () { abrirPeloEndereco((history.state && history.state.aba) || location.hash); });
 
     var inicial = abrirPeloEndereco(location.hash);
     if (inicial < 0) mostrar(0, false);

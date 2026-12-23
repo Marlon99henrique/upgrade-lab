@@ -193,6 +193,8 @@
 .sv-entra { animation: sv-entra 380ms cubic-bezier(.2, .7, .2, 1); }
 @keyframes sv-entra { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) { .sv-entra { animation: none; } .sv-abas button { transition: none; } }
+/* aqui as abas também ficam presas, abaixo do cabeçalho */
+#servicos .sv-painel :is(a, button) { scroll-margin-top: calc(var(--altura-cabecalho, 72px) + 90px); }
 .sv-painel[id] { scroll-margin-top: calc(var(--altura-topo, 72px) + var(--altura-faixa, 0px) + 120px); }
 
 .sv-topo { display: grid; gap: var(--espaco-6); align-items: start; }
@@ -263,7 +265,6 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .sv-banner__site { animation: none; }
-  .sv-banner__janela { overflow-y: auto; }
   .sv-escolha button { transition: none; }
 }
 .sv-banner__texto h4 { margin: 0 0 16px; color: var(--cor-off-white); font-size: clamp(1.5rem, 1.2rem + 0.8vw, 2rem); }
@@ -1366,7 +1367,7 @@ p.sv-msg { color: #E9EDEF; } /* mais forte que .secao--escura p, que deixava a l
             <div class="rotulo" data-entrada="subir"><span>08</span>Contato</div>
             <h2 data-entrada="mascara">Vamos fazer o próximo upgrade do seu negócio?</h2>
             <p class="texto-destaque">Conte rapidinho sobre a sua empresa e marque o que você precisa. O formulário abre o WhatsApp com a mensagem já escrita: é só apertar enviar, sem compromisso.</p>
-            <p class="contato__direto">Se preferir chamar direto no WhatsApp, <a class="contato__link" data-wa="contato" href="https://wa.me/5561981788041?text=Ol%C3%A1!%20Vi%20o%20site%20da%20Upgrade%20Lab%20e%20quero%20conversar%20sobre%20um%20projeto." target="_blank" rel="noopener">clique aqui</a>.</p>
+            <p class="contato__direto">Se preferir, <a class="contato__link" data-wa="contato" href="https://wa.me/5561981788041?text=Ol%C3%A1!%20Vi%20o%20site%20da%20Upgrade%20Lab%20e%20quero%20conversar%20sobre%20um%20projeto." target="_blank" rel="noopener">chame direto no WhatsApp</a>.</p>
           </div>
           <form class="formulario" id="form-contato" novalidate>
             <div class="campo">

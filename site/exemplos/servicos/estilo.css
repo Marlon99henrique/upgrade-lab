@@ -849,6 +849,7 @@ h3 { font-size: var(--p-fs-h3); line-height: 1.05; }
 
 /* ---------- O espaço (areia, composição de revista) ---------- */
 .espaco { background: var(--p-areia); }
+.espaco .rotulo span { color: #1A6B5B; } /* 5:1 ou mais na areia */
 .espaco__grade { display: grid; gap: 40px; }
 .espaco__foto img { width: 100%; border-radius: var(--p-raio-foto); }
 .espaco__foto--grande img { border-radius: 999px 999px var(--p-raio-foto) var(--p-raio-foto); }
@@ -1092,6 +1093,7 @@ h3 { font-size: var(--p-fs-h3); line-height: 1.05; }
 .rodape__nota { padding-top: 24px; border-top: 1px solid var(--p-linha-escura); grid-column: 1 / -1; }
 .rodape__nota a { color: var(--p-branco); text-underline-offset: 4px; }
 .rodape__gigante {
+  pointer-events: none; /* só enfeite: não pode cobrir o link do rodapé */
   margin: 24px 0 -0.2em;
   background: linear-gradient(to bottom, rgba(143, 209, 189, 0.22), rgba(143, 209, 189, 0));
   -webkit-background-clip: text;

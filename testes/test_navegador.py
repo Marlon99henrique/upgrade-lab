@@ -283,6 +283,37 @@ class TestNavegador(unittest.TestCase):
         pag.click(".sv-zap__recomecar")
         self.assertEqual(pag.locator("#at-chatbot .sv-msg").count(), 1)
 
+    def test_menu_aberto_fecha_ao_girar(self):
+        pag = self.abrir("", viewport={"width": 768, "height": 1024})
+        pag.locator(".topo__menu-botao").click()
+        pag.set_viewport_size({"width": 1024, "height": 768})
+        pag.wait_for_timeout(400)
+        self.assertFalse(pag.evaluate("document.getElementById('menu-principal').matches(':popover-open')"))
+
+    def test_voltar_abre_a_mesma_aba(self):
+        pag = self.abrir("", **PC)
+        pag.wait_for_timeout(ESPERA)
+        pag.click("#por-que a[href='#automacao']")
+        pag.wait_for_timeout(1500)
+        pag.click("#aba-sites")
+        pag.click("#menu-principal a[href='#contato']")
+        pag.wait_for_timeout(1500)
+        pag.go_back()
+        pag.wait_for_timeout(500)
+        self.assertEqual(pag.get_attribute("#aba-sites", "aria-selected"), "true")
+
+    def test_foco_nao_fica_atras_do_cabecalho(self):
+        pag = self.abrir("", **dict(PC, reduced_motion="reduce"))
+        pag.locator(".rodape a").first.focus()
+        for _ in range(40):
+            pag.keyboard.press("Shift+Tab")
+            pag.wait_for_timeout(40)
+            sobra = pag.evaluate("""() => { const e = document.activeElement;
+                if (!e.closest('main') || e.matches('[role=tabpanel]')) return 99;
+                if (e.closest('[aria-hidden=true]')) return -999;
+                return e.getBoundingClientRect().top - document.getElementById('topo').getBoundingClientRect().bottom; }""")
+            self.assertGreaterEqual(sobra, 0, pag.evaluate("document.activeElement.outerHTML.slice(0, 120)"))
+
     def test_celular_muito_estreito(self):
         pag = self.abrir("", **dict(CELULAR, viewport={"width": 320, "height": 640}))
         pag.locator("#aba-atendimento").click()

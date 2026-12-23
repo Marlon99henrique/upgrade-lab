@@ -90,6 +90,8 @@ strong, b { font-weight: 600; }
 
 /* Âncoras param abaixo do cabeçalho fixo */
 section[id] { scroll-margin-top: calc(var(--altura-cabecalho) + 16px); }
+/* andando com a tecla Tab, o item em foco também não fica atrás do cabeçalho */
+main :is(a, button, summary, input, textarea) { scroll-margin-block: calc(var(--altura-cabecalho) + 24px) 24px; }
 
 .secao {
   padding-block: var(--respiro-secao);

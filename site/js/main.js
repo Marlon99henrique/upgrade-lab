@@ -58,7 +58,19 @@ function iniciarMenu() {
   menu.addEventListener('click', (evento) => {
     if (evento.target.closest('a')) menu.hidePopover();
   });
+  // girou o tablet ou alargou a janela com o menu aberto: fecha, porque ali os links já ficam no cabeçalho
+  window.matchMedia('(min-width: 1024px)').addEventListener('change', (evento) => {
+    if (evento.matches && menu.matches(':popover-open')) menu.hidePopover();
+  });
 }
+
+/* Andando com Tab, o navegador deixa o campo de texto grande atrás do
+   cabeçalho (ele só olha para o cursor). Aqui o campo volta a aparecer. */
+document.addEventListener('focusin', (evento) => {
+  const topo = document.getElementById('topo');
+  if (!topo || !evento.target.matches('textarea')) return;
+  if (evento.target.getBoundingClientRect().top < topo.offsetHeight) evento.target.scrollIntoView({ block: 'start' });
+});
 
 /* O menu mostra em que parte da página a pessoa está: o link ganha
    aria-current e, no computador, um traço âmbar desliza até ele

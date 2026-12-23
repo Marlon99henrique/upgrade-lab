@@ -198,6 +198,8 @@
         if (ia.offsetParent === null) podeRepetir = true;
         return;
       }
+      // voltou com a conversa ainda andando: ela segue, sem recomeçar depois
+      if (rodando) { podeRepetir = false; return; }
       if (!jaTocou || podeRepetir) comecar();
     }, { threshold: 0.4 }).observe(ia);
   }
