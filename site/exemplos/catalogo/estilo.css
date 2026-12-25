@@ -74,7 +74,7 @@
   --o-fs-pequeno: 0.875rem;
 
   /* ---------- Espaço, forma e movimento ---------- */
-  --o-largura: 1320px;
+  --o-largura: 1240px;
   --o-margem: clamp(1.25rem, 4vw, 2.75rem);
   --o-respiro: clamp(5rem, 3rem + 6vw, 9.5rem);
   --o-cabecalho: 64px;

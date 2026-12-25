@@ -472,17 +472,148 @@ class TestNavegador(unittest.TestCase):
         parado = self.abrir("", **dict(CELULAR, java_script_enabled=False))
         self.assertEqual(parado.locator(".sv-banner:visible").count(), 6)
 
-    def test_exemplos_novos_funcionam(self):
+    def test_distancia_padrao_dos_lados(self):
+        """Em tela larga, todo exemplo começa na mesma distância da borda (pedido do Marlon)."""
+        logos = {"arquitetura": "header a", "servicos": "header a", "catalogo": "header a",
+                 "moveis": ".marca", "barbearia": ".logo", "cafe": ".logo", "oficina": ".menu .logo"}
+        pastas = {p.parent.name for p in (SITE / "exemplos").glob("*/index.html")}
+        self.assertEqual(pastas, set(logos), "exemplo novo entra nesta lista")
+        for nome, logo in logos.items():
+            pag = self.abrir(f"exemplos/{nome}/", viewport={"width": 1920, "height": 906})
+            if nome == "oficina":
+                pag.click(".entrada .azul")
+            x = pag.locator(logo).first.evaluate("e => e.getBoundingClientRect().left + parseFloat(getComputedStyle(e).paddingLeft)")
+            self.assertAlmostEqual(x, 336, delta=10, msg=nome)
+
+    def test_surgimento_nao_deixa_nada_escondido(self):
+        apagados = ("[...document.querySelectorAll('[data-surge], [data-surge-filhos] > *')]"
+                    ".filter(e => e.offsetHeight && getComputedStyle(e).opacity < 1).length")
+        for nome in ("moveis", "barbearia", "cafe", "oficina"):
+            pag = self.abrir(f"exemplos/{nome}/", **CELULAR)
+            if nome == "moveis":
+                self.assertGreater(pag.evaluate(apagados), 20)  # esperam a pessoa chegar
+            for y in range(0, pag.evaluate("document.documentElement.scrollHeight"), 500):
+                pag.evaluate(f"scrollTo({{top: {y}, behavior: 'instant'}})")
+                pag.wait_for_timeout(60)
+            pag.wait_for_timeout(1300)
+            self.assertEqual(pag.evaluate(apagados), 0, nome)
+            self.assertEqual(pag.erros, [])
+            calma = self.abrir(f"exemplos/{nome}/", reduced_motion="reduce", **CELULAR)
+            self.assertEqual(calma.evaluate(apagados), 0, nome)
+
+    def test_vitta_no_computador(self):
         pag = self.abrir("exemplos/moveis/", **PC)
+        # a tinta muda a sala e o site
+        pag.check("#t-manteiga", force=True)
+        pag.wait_for_timeout(2500)
+        self.assertTrue(pag.locator(".p-manteiga").is_visible())
+        self.assertFalse(pag.locator(".p-azul").is_visible())
+        self.assertEqual(pag.locator("#nome-tinta").inner_text(), "Manteiga")
+        # a rolagem anda pela casa até o último ambiente
+        self.assertIn("casa--anda", pag.locator(".casa").get_attribute("class"))
+        pag.evaluate("(() => { const t = document.querySelector('.casa__trilho').getBoundingClientRect(); scrollTo({top: scrollY + t.bottom - innerHeight, behavior: 'instant'}); })()")
+        pag.wait_for_timeout(500)
+        pag.wait_for_timeout(1200)  # as etiquetas dos móveis já pularam
+        self.assertEqual(pag.evaluate("[...document.querySelectorAll('.comodo:last-child .ponto span')].map(e => getComputedStyle(e).opacity).join()"), "1,1,1")
+        direita = pag.evaluate("document.querySelector('.comodo:last-child').getBoundingClientRect().right")
+        self.assertTrue(PC["viewport"]["width"] * 0.8 < direita <= PC["viewport"]["width"], direita)
+        pag.locator(".comodo:last-child .ponto").first.click()
+        self.assertEqual(pag.locator("#f-nome").inner_text(), "Gaveteiro Arquivo")
+        pag.keyboard.press("Escape")
+        # filtro, ficha e o teste na parede
         pag.click("[data-f=mesas]")
-        self.assertEqual(pag.locator(".pecas li:visible").count(), 2)
-        pag.locator(".peca:visible").first.click()
-        self.assertEqual(pag.locator("#f-nome").inner_text(), "Mesa Pilar")
+        self.assertEqual(pag.locator(".pecas > li:visible").count(), 4)
+        pag.locator(".peca__foto:visible").first.click()
+        self.assertEqual(pag.locator("#f-nome").inner_text(), "Mesa Quatro")
+        self.assertEqual(pag.locator("#f-l").inner_text(), "1,13 m")
+        pag.click("#f-testar")
+        self.assertEqual(pag.locator(".movel").count(), 1)  # as peças de amostra saem
+        self.assertIn("Sobra 2,27 m", pag.locator(".resposta").inner_text())
+        pag.click(".escolhas [data-id=sofa-largo]")
+        pag.click(".escolhas [data-id=rack-veneziana]")
+        self.assertEqual(pag.locator(".movel").count(), 3)
+        self.assertIn("Falta 2,38 m", pag.locator(".resposta").inner_text())
+        pag.locator("#largura").fill("600")
+        self.assertIn("Sobram 22 cm", pag.locator(".resposta").inner_text())
+        self.assertIn("6,00 m", pag.locator(".recado").inner_text())
+        # as setas movem a peça
+        movel = pag.locator(".movel").first
+        antes = movel.bounding_box()["x"]
+        movel.press("ArrowRight")
+        self.assertGreater(movel.bounding_box()["x"], antes)
+        self.assertLessEqual(pag.evaluate("document.documentElement.scrollWidth"), PC["viewport"]["width"])
+        self.assertEqual(pag.erros, [])
+
+    def test_vitta_no_celular_e_sem_js(self):
+        pag = self.abrir("exemplos/moveis/", **CELULAR)
+        self.assertNotIn("casa--anda", pag.locator(".casa").get_attribute("class"))
+        self.assertGreater(pag.evaluate("(e => e.scrollWidth - e.clientWidth)(document.querySelector('.casa__janela'))"), 500)
+        # a casa: aviso de arrastar que some, e as setas vão até o último ambiente
+        self.assertTrue(pag.locator(".casa__aviso").is_visible())
+        self.assertEqual(pag.locator(".casa__guia b").inner_text(), "Sala de estar")
+        self.assertTrue(pag.locator(".casa__guia button").first.is_disabled())
+        for _ in range(8):
+            if pag.locator(".casa__guia button").last.is_disabled():
+                break
+            pag.locator(".casa__guia button").last.tap()
+            pag.wait_for_timeout(900)
+        self.assertEqual(pag.locator(".casa__guia span").inner_text(), "4 de 4")
+        pag.wait_for_timeout(1200)  # as etiquetas pulam e os botões pulsam
+        self.assertEqual(pag.evaluate("[...document.querySelectorAll('.ponto span')].filter(e => { const r = e.getBoundingClientRect(); return r.left > 0 && r.right < innerWidth * .9 && getComputedStyle(e).opacity < 1; }).length"), 0)
+        self.assertEqual(pag.evaluate("getComputedStyle(document.querySelector('.ponto'), '::after').animationName"), "anel")
+        self.assertIn("casa--viu", pag.locator(".casa").get_attribute("class"))
+        pag.tap(".menu summary")
+        pag.tap(".menu a[href='#cabe']")
+        self.assertIsNone(pag.locator(".menu").get_attribute("open"))
+        self.assertLessEqual(pag.evaluate("document.documentElement.scrollWidth"), 390)
+        pequenos = pag.evaluate("[...document.querySelectorAll('.cab button, .menu summary, .ponto, .filtros button, .escolhas button, .risco, .tintas label')].filter(e => e.offsetParent && (e.offsetHeight < 44 || e.offsetWidth < 44)).map(e => e.className || e.textContent)")
+        self.assertEqual(pequenos, [])
+        self.assertEqual(pag.erros, [])
+        parado = self.abrir("exemplos/moveis/", **dict(PC, java_script_enabled=False))
+        self.assertEqual(parado.locator(".pecas > li:visible").count(), 12)
+        self.assertFalse(parado.locator(".medidor").is_visible())
+        parado.check("#t-rosa", force=True)
+        self.assertTrue(parado.locator(".p-rosa").is_visible())  # a tinta funciona só com CSS
+
+    def test_exemplos_novos_funcionam(self):
         pag = self.abrir("exemplos/barbearia/", **PC)
-        pag.check("[name=s][value=Barba]")
-        pag.check("[name=h][value='18h']")
+        pag.wait_for_timeout(1500)
+        cor = "(() => { const c = document.querySelector('.quadro__cadeira'); return c.width + ':' + [...c.getContext('2d').getImageData(c.width / 2, c.height / 2, 9, 9).data].join() })()"
+        inicio = pag.evaluate(cor)
+        pag.evaluate("scrollTo({top: (document.querySelector('.giro').offsetHeight - innerHeight) * .62, behavior: 'instant'})")
+        pag.wait_for_timeout(1500)
+        self.assertNotEqual(pag.evaluate(cor), inicio)  # a cadeira girou
+        self.assertEqual(pag.evaluate("[...document.querySelectorAll('.giro .cena')].map(c => getComputedStyle(c).visibility[0]).join('')"), "hhvh")
+        # o botão do serviço já chega na agenda com a escolha feita
+        # a rolagem passa por um serviço de cada vez, e o vídeo acompanha
+        vistos = []
+        for parte in (.1, .4, .6, .95):
+            pag.evaluate("p => { const s = document.querySelector('.servicos'), f = document.querySelector('.servicos__palco'); scrollTo({top: s.offsetTop - parseFloat(getComputedStyle(f).top) + (s.offsetHeight - f.offsetHeight) * p, behavior: 'instant'}); }", parte)
+            pag.wait_for_timeout(500)
+            vistos.append(pag.locator(".servico--aberto").get_attribute("data-id"))
+            self.assertEqual(pag.locator("video.no-ar").get_attribute("data-id"), vistos[-1])
+        self.assertEqual(vistos, ["corte", "desenho", "navalha", "completo"])
+        pag.locator(".servico__nome").nth(2).click()
+        pag.wait_for_timeout(1500)
+        pag.click("[data-agendar=navalha]")
+        self.assertTrue(pag.is_checked("[name=servico][value=navalha]"))
+        pag.check("[name=barbeiro][value=Caio]")
+        pag.locator("[name=dia]").nth(2).check()
+        pag.locator("[name=hora]:enabled").last.check()
+        hora = pag.locator("#c-hora").inner_text()
+        recado = pag.locator("#c-recado").inner_text()
+        for parte in ("Olá! Vi o site da Lord's Barber", "barba na navalha com Caio", "às " + hora):
+            self.assertIn(parte, recado)
+        self.assertEqual(pag.locator("#c-valor").inner_text(), "R$ 55")
         pag.click(".enviar")
         self.assertIn("Nada foi enviado", pag.locator(".aviso").inner_text())
+        self.assertTrue(pag.locator(".carimbo").is_visible())
+        self.assertEqual(pag.erros, [])
+        parado = self.abrir("exemplos/barbearia/", **dict(PC, java_script_enabled=False))
+        self.assertEqual(parado.locator(".giro .cena:visible").count(), 4)
+        self.assertEqual(parado.locator(".servico__mais:visible").count(), 4)
+        self.assertFalse(parado.locator(".agenda__grade").is_visible())
+        self.assertTrue(parado.locator(".agenda__sem").is_visible())
         pag = self.abrir("exemplos/cafe/", **PC)
         pag.click(".cafes [data-add=noite]")
         self.assertEqual(pag.locator("#total").inner_text(), "R$ 182,00")

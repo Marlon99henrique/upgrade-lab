@@ -3,31 +3,299 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Cedro e Vime · Site de exemplo</title>
-  <meta name="description" content="Site de exemplo criado pela Upgrade Lab: catálogo de móveis. Empresa inventada.">
+  <title>Vitta Móveis · Site de exemplo</title>
+  <meta name="description" content="Site de exemplo criado pela Upgrade Lab: Vitta Móveis, loja de móveis fictícia, com catálogo e teste de medida na parede.">
   <!-- Site de exemplo: fora do Google (não entra no sitemap). -->
   <meta name="robots" content="noindex, nofollow">
   <link rel="canonical" href="https://marlon99henrique.github.io/upgrade-lab/exemplos/moveis/">
-  <link rel="icon" href="../../img/favicon.svg" type="image/svg+xml">
+  <meta name="theme-color" content="#8DAEC5">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:title" content="Vitta Móveis · Site de exemplo">
+  <meta property="og:description" content="Site de exemplo com catálogo, criado pela Upgrade Lab.">
+  <meta property="og:url" content="https://marlon99henrique.github.io/upgrade-lab/exemplos/moveis/">
+  <meta property="og:image" content="https://marlon99henrique.github.io/upgrade-lab/img/capturas/vitta-og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%238DAEC5'/%3E%3Crect y='25' width='32' height='7' fill='%238A5F42'/%3E%3Cpath d='M7 7l9 18 9-18h-5l-4 9-4-9z' fill='%231B2233'/%3E%3C/svg%3E" type="image/svg+xml">
+  <link rel="preload" href="fonts/young-serif.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/figtree-variavel.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../exemplos.css">
   <link rel="stylesheet" href="estilo.css">
   <script src="../../js/config.js" defer></script>
   <script src="../../js/whatsapp.js" defer></script>
   <script src="../exemplos.js" defer></script>
-  <script src="exemplo.js" defer></script>
+  <script src="moveis.js" defer></script>
   <script src="../aviso.js" defer></script>
+  <script src="../surgir.js" defer></script>
 </head>
 <body>
-<aside class="faixa-exemplo" aria-label="Aviso: site de exemplo"><div class="faixa-exemplo__linha">
-<p class="faixa-exemplo__texto">Site de exemplo criado pela Upgrade Lab</p>
-<div class="faixa-exemplo__acoes"><a class="faixa-exemplo__voltar" href="../../">Voltar para a Upgrade Lab</a>
-<a class="faixa-exemplo__botao" data-wa="exemploMoveis" href="https://wa.me/5561981788041?text=Ol%C3%A1!%20Vi%20o%20site%20da%20Upgrade%20Lab%20e%20quero%20um%20site%20como%20o%20exemplo%20de%20cat%C3%A1logo%20de%20m%C3%B3veis." target="_blank" rel="noopener">Quero um site assim</a></div>
-</div></aside>
-<header class="cab"><span class="logo">cedro<i>&amp;</i>vime</span><nav aria-label="Menu"><a href="#catalogo">Catálogo</a><a href="#visita">Visite a loja</a></nav><button type="button" class="zap" data-so-exemplo>Falar no WhatsApp</button></header>
-<main id="catalogo"><div class="lado"><h1>Móveis para a casa que você usa.</h1><p>Escolha uma peça, veja os detalhes e peça informações direto para a loja.</p>
-<div class="filtros" role="group" aria-label="Categorias"><button type="button" aria-pressed="true" data-f="">Todas as peças <span>6</span></button><button type="button" aria-pressed="false" data-f="cadeiras">Cadeiras e poltronas <span>3</span></button><button type="button" aria-pressed="false" data-f="mesas">Mesas <span>2</span></button><button type="button" aria-pressed="false" data-f="sofas">Sofás <span>1</span></button></div></div>
-<ul class="pecas"><li data-cat="cadeiras"><button type="button" class="peca" data-nome="Poltrona Trama" data-texto="Fibra trançada à mão e pés de aço. Vai bem na varanda ou na sala." data-foto="../../img/exemplos/moveis-poltrona.webp"><img src="../../img/exemplos/moveis-poltrona.webp" alt="Poltrona Trama" width="560" height="420"><span><b>Poltrona Trama</b><i>Ver detalhes</i></span></button></li><li data-cat="cadeiras"><button type="button" class="peca" data-nome="Cadeira Olmo" data-texto="Madeira escura de encosto curvo. Confortável para jantares longos." data-foto="../../img/exemplos/moveis-cadeira.webp"><img src="../../img/exemplos/moveis-cadeira.webp" alt="Cadeira Olmo" width="560" height="420"><span><b>Cadeira Olmo</b><i>Ver detalhes</i></span></button></li><li data-cat="mesas"><button type="button" class="peca" data-nome="Mesa Pilar" data-texto="Base central de madeira, sem pés nos cantos. Cabe mais gente em volta." data-foto="../../img/exemplos/moveis-mesa.webp"><img src="../../img/exemplos/moveis-mesa.webp" alt="Mesa Pilar" width="560" height="420"><span><b>Mesa Pilar</b><i>Ver detalhes</i></span></button></li><li data-cat="sofas"><button type="button" class="peca" data-nome="Sofá Domingo" data-texto="Três lugares, encosto em capitonê e tecido cinza fácil de combinar." data-foto="../../img/exemplos/moveis-sofa.webp"><img src="../../img/exemplos/moveis-sofa.webp" alt="Sofá Domingo" width="560" height="420"><span><b>Sofá Domingo</b><i>Ver detalhes</i></span></button></li><li data-cat="mesas"><button type="button" class="peca" data-nome="Mesa Clara" data-texto="Tampo branco e pés de metal, para cozinhas e salas pequenas." data-foto="../../img/exemplos/moveis-jantar.webp"><img src="../../img/exemplos/moveis-jantar.webp" alt="Mesa Clara" width="560" height="420"><span><b>Mesa Clara</b><i>Ver detalhes</i></span></button></li><li data-cat="cadeiras"><button type="button" class="peca" data-nome="Poltrona Leitura" data-texto="Encosto alto e braços largos. Peça de canto, com luz ao lado." data-foto="../../img/exemplos/moveis-leitura.webp"><img src="../../img/exemplos/moveis-leitura.webp" alt="Poltrona Leitura" width="560" height="420"><span><b>Poltrona Leitura</b><i>Ver detalhes</i></span></button></li></ul></main>
-<footer id="visita">Cedro &amp; Vime · Visitas à loja de terça a sábado, das 9h às 18h</footer>
-<dialog aria-labelledby="f-nome"><div class="ficha"><img id="f-foto" src="../../img/exemplos/moveis-sofa.webp" alt="" width="900" height="600"><div><h2 id="f-nome"></h2><p id="f-texto"></p><button type="button" class="zap" data-so-exemplo>Pedir informações no WhatsApp</button><button type="button" class="fechar">Voltar ao catálogo</button></div></div></dialog>
+  <aside class="faixa-exemplo" aria-label="Aviso: site de exemplo">
+    <div class="faixa-exemplo__linha">
+      <p class="faixa-exemplo__texto">
+        <svg class="faixa-exemplo__simbolo" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><rect x="0" y="18" width="11" height="22" fill="#F3F4F6"/><rect x="14" y="29" width="11" height="11" fill="#F3F4F6"/><polygon points="28,6 39,0 39,40 28,40" fill="#E5A93C"/></svg>
+        Site de exemplo criado pela Upgrade Lab
+      </p>
+      <div class="faixa-exemplo__acoes">
+        <a class="faixa-exemplo__voltar" href="../../">Voltar para a Upgrade Lab</a>
+        <a class="faixa-exemplo__botao" data-wa="exemploMoveis" href="https://wa.me/5561981788041?text=Ol%C3%A1!%20Vi%20o%20site%20da%20Upgrade%20Lab%20e%20quero%20um%20site%20como%20o%20exemplo%20de%20cat%C3%A1logo%20de%20m%C3%B3veis." target="_blank" rel="noopener">Quero um site assim</a>
+      </div>
+    </div>
+  </aside>
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+
+  <!-- ===== SEÇÃO: TOPO ===== -->
+  <header class="cab">
+    <a class="marca" href="#inicio">Vitta<small>móveis</small></a>
+    <nav aria-label="Menu"><a href="#casa">Ambientes</a><a href="#catalogo">Catálogo</a><a href="#cabe">Cabe na sua parede?</a><a href="#perguntas">Perguntas</a><a href="#loja">A loja</a></nav>
+    <button type="button" class="botao" data-so-exemplo>Falar com a loja</button>
+    <details class="menu"><summary>Menu</summary><ul><li><a href="#casa">Ambientes</a></li><li><a href="#catalogo">Catálogo</a></li><li><a href="#cabe">Cabe na sua parede?</a></li><li><a href="#perguntas">Perguntas</a></li><li><a href="#loja">A loja</a></li></ul></details>
+  </header>
+
+  <main id="conteudo">
+    <section class="topo" id="inicio">
+      <div class="topo__fotos">
+      <picture class="p-azul"><source media="(max-width: 760px)" srcset="../../img/exemplos/vitta-topo-azul-cel.webp" width="900" height="1350"><img src="../../img/exemplos/vitta-topo-azul.webp" alt="Sala da Vitta Móveis com sofá claro, mesa de centro, poltrona de couro e a luz da janela na parede" width="2312" height="1124" fetchpriority="high" decoding="async"></picture>
+      <picture class="p-manteiga"><source media="(max-width: 760px)" srcset="../../img/exemplos/vitta-topo-manteiga-cel.webp" width="900" height="1350"><img src="../../img/exemplos/vitta-topo-manteiga.webp" alt="" width="2312" height="1124" loading="lazy" decoding="async"></picture>
+      <picture class="p-oliva"><source media="(max-width: 760px)" srcset="../../img/exemplos/vitta-topo-oliva-cel.webp" width="900" height="1350"><img src="../../img/exemplos/vitta-topo-oliva.webp" alt="" width="2312" height="1124" loading="lazy" decoding="async"></picture>
+      <picture class="p-rosa"><source media="(max-width: 760px)" srcset="../../img/exemplos/vitta-topo-rosa-cel.webp" width="900" height="1350"><img src="../../img/exemplos/vitta-topo-rosa.webp" alt="" width="2312" height="1124" loading="lazy" decoding="async"></picture>
+      </div>
+      <div class="topo__texto" data-surge-filhos>
+        <h1>Primeiro a parede. Depois o sofá.</h1>
+        <p>Pinte a sala com a cor da sua casa e veja como os móveis da Vitta ficam nela.</p>
+        <fieldset class="tintas">
+          <legend>Cor da parede: <b id="nome-tinta" aria-live="polite">Azul varanda</b></legend>
+          <label><input type="radio" name="tinta" id="t-azul" value="azul" data-nome="Azul varanda" aria-label="Azul varanda" checked><span style="--lata:#8DAEC5"></span></label>
+          <label><input type="radio" name="tinta" id="t-manteiga" value="manteiga" data-nome="Manteiga" aria-label="Manteiga"><span style="--lata:#DDB560"></span></label>
+          <label><input type="radio" name="tinta" id="t-oliva" value="oliva" data-nome="Oliva" aria-label="Oliva"><span style="--lata:#98A06C"></span></label>
+          <label><input type="radio" name="tinta" id="t-rosa" value="rosa" data-nome="Rosa antigo" aria-label="Rosa antigo"><span style="--lata:#D39C94"></span></label>
+        </fieldset>
+        <div class="topo__acoes"><a class="botao" href="#catalogo">Ver o catálogo</a></div>
+      </div>
+      <a class="continua" href="#casa">A casa continua. Entre <svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"><path d="M8 2v11M3 8.5 8 13.5l5-5"/></svg></a>
+    </section>
+
+    <!-- ===== SEÇÃO: AMBIENTES ===== -->
+    <section class="casa" id="casa">
+      <div class="casa__intro" data-surge-filhos>
+        <h2>Entre. A casa está montada.</h2>
+        <p>São quatro ambientes, com móveis que combinam entre si. Toque nos pontos para conhecer cada peça.</p>
+      </div>
+      <div class="casa__trilho"><div class="casa__palco"><p class="casa__aviso"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>Arraste para o lado<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></p><div class="casa__janela" data-surge>
+        <div class="casa__fila">
+          <article class="comodo">
+            <img src="../../img/exemplos/vitta-casa-estar.webp" alt="Sala verde-oliva com rack ripado, poltrona de couro preto e mesa de centro redonda." width="1500" height="1000" loading="lazy" decoding="async">
+            <h3>Sala de estar</h3>
+            <button type="button" class="ponto esq" style="left:12%;top:73%" data-abre="poltrona-ripa" aria-label="Ver Poltrona Ripa"><span>Poltrona Ripa</span></button>
+            <button type="button" class="ponto baixo" style="left:36%;top:72%" data-abre="rack-veneziana" aria-label="Ver Rack Veneziana"><span>Rack Veneziana</span></button>
+            <button type="button" class="ponto" style="left:60%;top:73%" data-abre="mesa-laco" aria-label="Ver Mesa de centro Laço"><span>Mesa de centro Laço</span></button>
+          </article>
+          <article class="comodo">
+            <img src="../../img/exemplos/vitta-casa-leitura.webp" alt="Parede amarela com estante de gavetas, poltrona giratória de couro e mesa lateral." width="1500" height="1000" loading="lazy" decoding="async">
+            <h3>Canto de leitura</h3>
+            <button type="button" class="ponto" style="left:20%;top:58%" data-abre="estante-andar" aria-label="Ver Estante Andar"><span>Estante Andar</span></button>
+            <button type="button" class="ponto" style="left:59%;top:64%" data-abre="poltrona-giro" aria-label="Ver Poltrona Giro"><span>Poltrona Giro</span></button>
+            <button type="button" class="ponto dir" style="left:84%;top:77%" data-abre="mesa-vao" aria-label="Ver Mesa lateral Vão"><span>Mesa lateral Vão</span></button>
+          </article>
+          <article class="comodo">
+            <img src="../../img/exemplos/vitta-casa-jantar.webp" alt="Parede rosa antigo com mesa de madeira, banco e estante de nichos." width="1500" height="1000" loading="lazy" decoding="async">
+            <h3>Sala de jantar</h3>
+            <button type="button" class="ponto" style="left:37%;top:60%" data-abre="mesa-quatro" aria-label="Ver Mesa Quatro"><span>Mesa Quatro</span></button>
+            <button type="button" class="ponto" style="left:56%;top:77%" data-abre="banco-reto" aria-label="Ver Banco Reto"><span>Banco Reto</span></button>
+            <button type="button" class="ponto dir" style="left:81%;top:48%" data-abre="estante-nicho" aria-label="Ver Estante Nicho"><span>Estante Nicho</span></button>
+          </article>
+          <article class="comodo">
+            <img src="../../img/exemplos/vitta-casa-trabalho.webp" alt="Parede azul com mesa de madeira, luminária laranja e gaveteiro de seis gavetas." width="1500" height="1000" loading="lazy" decoding="async">
+            <h3>Mesa de trabalho</h3>
+            <button type="button" class="ponto" style="left:21%;top:62%" data-abre="gaveteiro-arquivo" aria-label="Ver Gaveteiro Arquivo"><span>Gaveteiro Arquivo</span></button>
+            <button type="button" class="ponto baixo" style="left:59%;top:64%" data-abre="poltrona-ripa" aria-label="Ver Poltrona Ripa"><span>Poltrona Ripa</span></button>
+            <button type="button" class="ponto dir" style="left:78%;top:60%" data-abre="mesa-quatro" aria-label="Ver Mesa Quatro"><span>Mesa Quatro</span></button>
+          </article>
+        </div>
+      </div></div></div>
+      <div class="casa__guia" hidden>
+        <button type="button" data-passo="-1" aria-label="Voltar"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <p role="status"><b>Sala de estar</b><span>1 de 4</span></p>
+        <button type="button" data-passo="1" aria-label="Ver mais da casa"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+      </div>
+      <div class="casa__fim"></div>
+    </section>
+
+    <!-- ===== SEÇÃO: CATÁLOGO ===== -->
+    <section class="catalogo" id="catalogo">
+      <div class="catalogo__cab" data-surge>
+        <h2>Todas as peças,<br>na cor da sua parede</h2>
+        <div class="filtros" role="group" aria-label="Filtrar por uso" hidden><button type="button" aria-pressed="true" data-f="">Todas</button><button type="button" aria-pressed="false" data-f="sentar">Para sentar</button><button type="button" aria-pressed="false" data-f="mesas">Mesas</button><button type="button" aria-pressed="false" data-f="guardar">Para guardar</button></div>
+        <p id="conta" class="so-leitor" aria-live="polite"></p>
+      </div>
+      <ul class="pecas" data-surge-filhos>
+      <li data-id="sofa-largo" data-cat="sentar" data-l="221" data-a="89" data-p="92" data-mat="Linho cru e carvalho" data-artigo="do">
+        <article class="peca">
+          <button type="button" class="peca__foto" data-abre="sofa-largo" aria-label="Ver detalhes: Sofá Largo"><img src="../../img/exemplos/vitta-peca-sofa-largo.webp" alt="Sofá Largo" width="900" height="720" loading="lazy" decoding="async"></button>
+          <h3>Sofá Largo</h3><p>Dois assentos largos e braços baixos. Três pessoas sentam sem disputar espaço.</p>
+          <p class="peca__pe"><span><b>2,21 m</b> de largura</span><button type="button" class="risco" data-abre="sofa-largo" aria-label="Ver a peça: Sofá Largo">Ver a peça</button></p>
+        </article>
+      </li>
+      <li data-id="poltrona-giro" data-cat="sentar" data-l="101" data-a="117" data-p="119" data-mat="Couro, nogueira e aço" data-artigo="da">
+        <article class="peca">
+          <button type="button" class="peca__foto" data-abre="poltrona-giro" aria-label="Ver detalhes: Poltrona Giro"><img src="../../img/exemplos/vitta-peca-poltrona-giro.webp" alt="Poltrona Giro" width="900" height="720" loading="lazy" decoding="async"></button>
+          <h3>Poltrona Giro</h3><p>Concha de madeira, couro macio e uma base que gira. Boa para ler até tarde.</p>
+          <p class="peca__pe"><span><b>1,01 m</b> de largura</span><button type="button" class="risco" data-abre="poltrona-giro" aria-label="Ver a peça: Poltrona Giro">Ver a peça</button></p>
+        </article>
+      </li>
+      <li data-id="poltrona-ripa" data-cat="sentar" data-l="82" data-a="102" data-p="99" data-mat="Couro e carvalho" data-artigo="da">
+        <article class="peca">
+          <button type="button" class="peca__foto" data-abre="poltrona-ripa" aria-label="Ver detalhes: Poltrona Ripa"><img src="../../img/exemplos/vitta-peca-poltrona-ripa.webp" alt="Poltrona Ripa" width="900" height="720" loading="lazy" decoding="async"></button>
+          <h3>Poltrona Ripa</h3><p>Couro preto em madeira clara. O encosto é bonito também visto por trás.</p>
+          <p class="peca__pe"><span><b>0,82 m</b> de largura</span><button type="button" class="risco" data-abre="poltrona-ripa" aria-label="Ver a peça: Poltrona Ripa">Ver a peça</button></p>
+        </article>
+      </li>
+      <li data-id="banco-reto" data-cat="sentar" data-l="130" data-a="45" data-p="36" data-mat="Carvalho maciço" data-artigo="do">
+        <article class="peca">
+          <button type="button" class="peca__foto" data-abre="banco-reto" aria-label="Ver detalhes: Banco Reto"><img src="../../img/exemplos/vitta-peca-banco-reto.webp" alt="Banco Reto" width="900" height="720" loading="lazy" decoding="async"></button>
+          <h3>Banco Reto</h3><p>Uma prancha sobre dois apoios. Serve à mesa de jantar e ao pé da cama.</p>
+          <p class="peca__pe"><span><b>1,30 m</b> de largura</span><button type="button" class="risco" data-abre="banco-reto" aria-label="Ver a peça: Banco Reto">Ver a peça</button></p>
+        </article>
+      </li>
+      <li data-id="mesa-quatro" data-cat="mesas" data-l="113" data-a="80" data-p="71" data-mat="Madeira avermelhada" data-artigo="da">
+        <article class="peca">
+          <button type="button" class="peca__foto" data-abre="mesa-quatro" aria-label="Ver detalhes: Mesa Quatro"><img src="../../img/exemplos/vitta-peca-mesa-quatro.webp" alt="Mesa Quatro" width="900" height="720" loading="lazy" decoding="async"></button>
+          <h3>Mesa Quatro</h3><p>Quatro pés, quatro lugares. Também funciona como mesa de trabalho.</p>
+          <p class="peca__pe"><span><b>1,13 m</b> de largura</span><button type="button" class="risco" data-abre="mesa-quatro" aria-label="Ver a peça: Mesa Quatro">Ver a peça</button></p>
+        </article>
+      </li>
+      <li data-id="mesa-quina" data-cat="mesas" data-l="120" data-a="39" data-p="60" data-mat="Pedra cinza e carvalho" data-artigo="da">
+        <article class="peca">
+          <button type="button" class="peca__foto" data-abre="mesa-quina" aria-label="Ver detalhes: Mesa de centro Quina"><img src="../../img/exemplos/vitta-peca-mesa-quina.webp" alt="Mesa de centro Quina" width="900" height="720" loading="lazy" decoding="async"></button>
+          <h3>Mesa de centro Quina</h3><p>Tampo cinza com cantos de madeira. É baixa e deixa a vista do sofá livre.</p>
+          <p class="peca__pe"><span><b>1,20 m</b> de largura</span><button type="button" class="risco" data-abre="mesa-quina" aria-label="Ver a peça: Mesa de centro Quina">Ver a peça</button></p>
+        </article>
+      </li>
+      <li data-id="mesa-laco" data-cat="mesas" data-l="130" data-a="49" data-p="130" data-mat="Pedra clara e aço" data-artigo="da">
+        <article class="peca">
+          <button type="button" class="peca__foto" data-abre="mesa-laco" aria-label="Ver detalhes: Mesa de centro Laço"><img src="../../img/exemplos/vitta-peca-mesa-laco.webp" alt="Mesa de centro Laço" width="900" height="720" loading="lazy" decoding="async"></button>
+          <h3>Mesa de centro Laço</h3><p>Tampo redondo e claro. Uma fita de aço dá a volta e vira o pé.</p>
+          <p class="peca__pe"><span><b>1,30 m</b> de largura</span><button type="button" class="risco" data-abre="mesa-laco" aria-label="Ver a peça: Mesa de centro Laço">Ver a peça</button></p>
+        </article>
+      </li>
+      <li data-id="mesa-vao" data-cat="mesas" data-l="55" data-a="55" data-p="45" data-mat="Carvalho" data-artigo="da">
+        <article class="peca">
+          <button type="button" class="peca__foto" data-abre="mesa-vao" aria-label="Ver detalhes: Mesa lateral Vão"><img src="../../img/exemplos/vitta-peca-mesa-vao.webp" alt="Mesa lateral Vão" width="900" height="720" loading="lazy" decoding="async"></button>
+          <h3>Mesa lateral Vão</h3><p>Três prateleiras abertas ao lado do sofá: livro, copo e abajur.</p>
+          <p class="peca__pe"><span><b>0,55 m</b> de largura</span><button type="button" class="risco" data-abre="mesa-vao" aria-label="Ver a peça: Mesa lateral Vão">Ver a peça</button></p>
+        </article>
+      </li>
+      <li data-id="rack-veneziana" data-cat="guardar" data-l="244" data-a="68" data-p="52" data-mat="Nogueira e aço" data-artigo="do">
+        <article class="peca">
+          <button type="button" class="peca__foto" data-abre="rack-veneziana" aria-label="Ver detalhes: Rack Veneziana"><img src="../../img/exemplos/vitta-peca-rack-veneziana.webp" alt="Rack Veneziana" width="900" height="720" loading="lazy" decoding="async"></button>
+          <h3>Rack Veneziana</h3><p>Portas ripadas que escondem os aparelhos e os fios da televisão.</p>
+          <p class="peca__pe"><span><b>2,44 m</b> de largura</span><button type="button" class="risco" data-abre="rack-veneziana" aria-label="Ver a peça: Rack Veneziana">Ver a peça</button></p>
+        </article>
+      </li>
+      <li data-id="estante-andar" data-cat="guardar" data-l="114" data-a="188" data-p="49" data-mat="Carvalho e aço preto" data-artigo="da">
+        <article class="peca">
+          <button type="button" class="peca__foto" data-abre="estante-andar" aria-label="Ver detalhes: Estante Andar"><img src="../../img/exemplos/vitta-peca-estante-andar.webp" alt="Estante Andar" width="900" height="720" loading="lazy" decoding="async"></button>
+          <h3>Estante Andar</h3><p>Quatro gavetas embaixo e duas prateleiras abertas em cima.</p>
+          <p class="peca__pe"><span><b>1,14 m</b> de largura</span><button type="button" class="risco" data-abre="estante-andar" aria-label="Ver a peça: Estante Andar">Ver a peça</button></p>
+        </article>
+      </li>
+      <li data-id="estante-nicho" data-cat="guardar" data-l="108" data-a="156" data-p="37" data-mat="Carvalho e laca branca" data-artigo="da">
+        <article class="peca">
+          <button type="button" class="peca__foto" data-abre="estante-nicho" aria-label="Ver detalhes: Estante Nicho"><img src="../../img/exemplos/vitta-peca-estante-nicho.webp" alt="Estante Nicho" width="900" height="720" loading="lazy" decoding="async"></button>
+          <h3>Estante Nicho</h3><p>Nove nichos à mostra e três caixas para o que não precisa aparecer.</p>
+          <p class="peca__pe"><span><b>1,08 m</b> de largura</span><button type="button" class="risco" data-abre="estante-nicho" aria-label="Ver a peça: Estante Nicho">Ver a peça</button></p>
+        </article>
+      </li>
+      <li data-id="gaveteiro-arquivo" data-cat="guardar" data-l="172" data-a="109" data-p="101" data-mat="Cerejeira e latão" data-artigo="do">
+        <article class="peca">
+          <button type="button" class="peca__foto" data-abre="gaveteiro-arquivo" aria-label="Ver detalhes: Gaveteiro Arquivo"><img src="../../img/exemplos/vitta-peca-gaveteiro-arquivo.webp" alt="Gaveteiro Arquivo" width="900" height="720" loading="lazy" decoding="async"></button>
+          <h3>Gaveteiro Arquivo</h3><p>Seis gavetas fundas com puxador de latão, como nos arquivos antigos.</p>
+          <p class="peca__pe"><span><b>1,72 m</b> de largura</span><button type="button" class="risco" data-abre="gaveteiro-arquivo" aria-label="Ver a peça: Gaveteiro Arquivo">Ver a peça</button></p>
+        </article>
+      </li>
+      </ul>
+    </section>
+
+    <!-- ===== SEÇÃO: CABE NA SUA PAREDE? ===== -->
+    <section class="cabe" id="cabe">
+      <div class="cabe__cab" data-surge-filhos>
+        <h2>Cabe na sua parede?</h2>
+        <p>Meça a parede de ponta a ponta. Aqui você encosta os móveis nela, na mesma escala, antes de sair de casa.</p>
+      </div>
+      <div class="medidor" data-surge hidden>
+        <div class="quarto"><div class="quarto__piso"></div><div class="quarto__parede"><p class="quarto__alt">2,60 m de altura</p></div><p class="cota" aria-hidden="true"><span></span></p></div>
+        <div class="painel">
+          <label for="largura">Largura da parede <output id="medida" for="largura"></output></label>
+          <input type="range" id="largura" min="150" max="600" step="5" value="340">
+          <p class="resposta" role="status"></p>
+          <h3>Escolha até quatro peças e arraste cada uma para o lugar</h3>
+          <div class="escolhas"><button type="button" data-id="sofa-largo" aria-pressed="false">Sofá Largo</button><button type="button" data-id="poltrona-giro" aria-pressed="false">Poltrona Giro</button><button type="button" data-id="poltrona-ripa" aria-pressed="false">Poltrona Ripa</button><button type="button" data-id="banco-reto" aria-pressed="false">Banco Reto</button><button type="button" data-id="mesa-quatro" aria-pressed="false">Mesa Quatro</button><button type="button" data-id="mesa-quina" aria-pressed="false">Mesa de centro Quina</button><button type="button" data-id="mesa-laco" aria-pressed="false">Mesa de centro Laço</button><button type="button" data-id="mesa-vao" aria-pressed="false">Mesa lateral Vão</button><button type="button" data-id="rack-veneziana" aria-pressed="false">Rack Veneziana</button><button type="button" data-id="estante-andar" aria-pressed="false">Estante Andar</button><button type="button" data-id="estante-nicho" aria-pressed="false">Estante Nicho</button><button type="button" data-id="gaveteiro-arquivo" aria-pressed="false">Gaveteiro Arquivo</button></div>
+          <p class="recado"></p>
+          <button type="button" class="botao" data-so-exemplo>Mandar esta parede para a loja</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== SEÇÃO: MATERIAIS ===== -->
+    <section class="materia" data-surge-filhos>
+      <h2>De perto, a madeira tem desenho</h2>
+      <figure class="m1"><img src="../../img/exemplos/vitta-perto-poltrona-giro.webp" alt="Detalhe do couro e do braço de madeira da Poltrona Giro" width="900" height="720" loading="lazy" decoding="async"><figcaption>O couro da Poltrona Giro marca com o uso. É assim que ele fica mais bonito.</figcaption></figure>
+      <figure class="m2"><img src="../../img/exemplos/vitta-perto-rack-veneziana.webp" alt="Detalhe das portas ripadas do Rack Veneziana" width="900" height="720" loading="lazy" decoding="async"><figcaption>Ripas claras sobre madeira escura, no Rack Veneziana.</figcaption></figure>
+      <figure class="m3"><img src="../../img/exemplos/vitta-perto-mesa-quina.webp" alt="Detalhe do canto de madeira da Mesa de centro Quina" width="900" height="720" loading="lazy" decoding="async"><figcaption>O encaixe que dá nome à Mesa Quina.</figcaption></figure>
+    </section>
+
+    <!-- ===== SEÇÃO: COMO FUNCIONA ===== -->
+    <section class="passos" id="como-funciona">
+      <h2 data-surge>Do site até a sua sala</h2>
+      <ol data-surge-filhos>
+        <li><b>1</b><div><h3>Você manda a parede</h3><p>A mensagem já sai com a medida e as peças que você escolheu. A loja responde com o valor.</p></div></li>
+        <li><b>2</b><div><h3>A gente confere com você</h3><p>Madeira, tecido, porta, elevador e escada. Tudo é visto antes de fechar o pedido.</p></div></li>
+        <li><b>3</b><div><h3>A peça chega montada</h3><p>A equipe leva, monta no lugar e recolhe a embalagem.</p></div></li>
+      </ol>
+    </section>
+
+    <!-- ===== SEÇÃO: PERGUNTAS ===== -->
+    <section class="perguntas" id="perguntas">
+      <h2 data-surge>Antes de escolher</h2>
+      <div data-surge-filhos>
+        <details><summary>Por que o site não mostra o preço?</summary><p>O valor muda com o tecido, a madeira e a entrega. Mande a peça que você gostou e a loja responde com o valor certo para a sua casa.</p></details>
+        <details><summary>Dá para trocar o tecido ou a madeira?</summary><p>Na maioria das peças, sim. As amostras ficam na loja, e você pode levar para ver em casa, com a luz da sua sala.</p></details>
+        <details><summary>E se não passar no elevador?</summary><p>Conte o tamanho da porta e do elevador na conversa. As estantes, as mesas e o rack podem ir desmontados.</p></details>
+        <details><summary>Posso ver as peças de perto?</summary><p>Pode. Os quatro ambientes do site estão montados na loja, com as mesmas peças.</p></details>
+      </div>
+    </section>
+
+    <!-- ===== SEÇÃO: A LOJA ===== -->
+    <section class="loja" id="loja">
+      <picture><source media="(max-width: 760px)" srcset="../../img/exemplos/vitta-topo-noite-cel.webp" width="900" height="1350"><img src="../../img/exemplos/vitta-topo-noite.webp" alt="A mesma sala à noite, com a luminária acesa sobre a poltrona" width="2312" height="1124" loading="lazy" decoding="async"></picture>
+      <div class="loja__texto" data-surge-filhos>
+        <h2>A luz fica acesa até as 19h</h2>
+        <dl><dt>Terça a sexta</dt><dd>10h às 19h</dd><dt>Sábado</dt><dd>9h às 15h</dd><dt>Endereço</dt><dd>Rua das Acácias, 45</dd></dl>
+        <small>Endereço e horários de exemplo.</small>
+        <button type="button" class="botao" data-so-exemplo>Marcar uma visita</button>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Vitta Móveis é uma empresa fictícia. Este site foi criado pela Upgrade Lab para mostrar um site com catálogo. Os botões da loja não enviam mensagem.</p>
+    <p>Imagens feitas em 3D pela Upgrade Lab, com modelos livres da Poly Haven.</p>
+    <a href="../../">Voltar para a Upgrade Lab</a>
+  </footer>
+
+  <button type="button" class="flutuante" data-so-exemplo aria-label="Falar com a loja pelo WhatsApp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 11.5a8.4 8.4 0 0 1-12.2 7.5L3 21l2-5.8A8.4 8.4 0 1 1 21 11.5Z"/></svg></button>
+
+  <dialog aria-labelledby="f-nome">
+    <button type="button" class="fechar" aria-label="Fechar"></button>
+    <div class="ficha">
+      <div class="ficha__fotos"><img id="f-foto" src="../../img/exemplos/vitta-peca-sofa-largo.webp" alt="" width="900" height="720" loading="lazy"><img id="f-perto" src="../../img/exemplos/vitta-perto-sofa-largo.webp" alt="" width="900" height="720" loading="lazy"></div>
+      <div class="ficha__texto">
+        <h2 id="f-nome">Peça</h2><p id="f-texto"></p>
+        <dl><div><dt>Largura</dt><dd id="f-l"></dd></div><div><dt>Altura</dt><dd id="f-a"></dd></div><div><dt>Profundidade</dt><dd id="f-p"></dd></div><div><dt>Material</dt><dd id="f-mat"></dd></div></dl>
+        <button type="button" class="botao" id="f-testar">Testar na minha parede</button>
+        <button type="button" class="risco" data-so-exemplo>Perguntar o valor</button>
+      </div>
+    </div>
+  </dialog>
 </body>
 </html>

@@ -136,8 +136,8 @@ São sete sites inventados, feitos para mostrar o que a Upgrade Lab entrega. Os 
 | `site/exemplos/arquitetura/` | Talude Arquitetura | site institucional (várias seções) |
 | `site/exemplos/servicos/` | Prumo (fisioterapia e pilates) | página única de serviços |
 | `site/exemplos/catalogo/` | Ondalta (fones e caixas de som) | catálogo com filtro, detalhe do produto e "Meu pedido", que vira mensagem de WhatsApp (sem valor e sem pagamento na página) |
-| `site/exemplos/moveis/` | Cedro e Vime | catálogo com categorias e ficha de cada peça |
-| `site/exemplos/barbearia/` | Navalha 12 | agendamento: serviço, dia e horário |
+| `site/exemplos/moveis/` | Vitta Móveis | catálogo com cor da parede, quatro ambientes, ficha de cada peça e o teste "Cabe na sua parede?" |
+| `site/exemplos/barbearia/` | Lord's Barber | agendamento: a cadeira gira com a rolagem; a pessoa escolhe serviço, barbeiro, dia e horário e vê a mensagem pronta |
 | `site/exemplos/cafe/` | Grão Alto | loja virtual: carrinho, entrega e fim da compra |
 | `site/exemplos/oficina/` | Rota Nove | área do cliente: entrada e acompanhamento do conserto |
 
@@ -150,6 +150,7 @@ Como funcionam:
 - Cada exemplo tem o próprio `index.html`, o próprio `estilo.css` e a própria letra (pasta `fonts/` dentro dele).
 - No alto de cada exemplo há uma faixa escura: "Site de exemplo criado pela Upgrade Lab", o link "Voltar para a Upgrade Lab" e o botão "Quero um site assim", que abre o **seu** WhatsApp com a mensagem daquele exemplo (`exemploArquitetura`, `exemploServicos`, `exemploCatalogo` no `config.js`). A faixa é igual nos três e fica em `site/exemplos/exemplos.css` e `exemplos.js`.
 - Os botões de contato dentro dos exemplos não abrem nada: são os que têm `data-so-exemplo` no HTML e mostram o aviso "Página de exemplo" (`site/exemplos/aviso.js`). Só o "Quero um site assim", da faixa, abre o seu WhatsApp.
+- Para um texto ou uma foto surgir ao rolar a página, escreva `data-surge` dentro da etiqueta dele no HTML (ou `data-surge-filhos` na caixa, para os itens surgirem um depois do outro). Para tirar o efeito, apague essa palavra.
 - A barra de rolagem de cada exemplo tem as cores dele: são as linhas `--barra-...` no começo do `estilo.css`. O desenho é o mesmo nos três (`exemplos.css`).
 - Os exemplos ficam **fora do Google** (`noindex` no começo de cada página e fora do `sitemap.xml`), para não parecerem empresas de verdade.
 - **Catálogo:** os produtos estão no `index.html` da Ondalta. Cada produto tem uma categoria (`data-categoria`), e os botões de filtro usam os mesmos nomes. Sem JavaScript, todos os produtos aparecem e o link de cada um leva à ficha dele, mais abaixo. O filtro e a janela de detalhe ficam em `catalogo.js`.

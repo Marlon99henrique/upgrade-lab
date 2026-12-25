@@ -339,6 +339,10 @@ DISPLAY_NONE_PERMITIDO = {
     ".menu": "exemplos: <details> do celular some no computador (a .cabecalho__nav assume)",
     ".menu summary::-webkit-details-marker": "exemplos: troca a seta padrão do <details>",
     ".pergunta summary::-webkit-details-marker": "exemplos: troca a seta padrão do <details>",
+    ".casa__aviso": "Vitta: o aviso de arrastar só aparece em tela de toque",
+    ".casa--anda .casa__aviso": "Vitta: no computador a rolagem anda pela casa, não se arrasta",
+    ".casa--anda .casa__guia": "Vitta: no computador as setas não são precisas",
+    ".casa--viu .casa__aviso": "Vitta: o aviso some depois do primeiro arraste",
     ".filtros::-webkit-scrollbar": "exemplos: esconde só a barra de rolagem, não o conteúdo",
     ".botao--pequeno::after": "Prumo: a seta (enfeite) sai do botão pequeno",
     ".topo__rotulo::after": "Prumo: o traço do rótulo (enfeite) sai no celular",
@@ -358,6 +362,20 @@ DISPLAY_NONE_PERMITIDO = {
     '.nv-apoio': "seis níveis: no celular entra um texto mais curto",
     "#sites:has(#ex-oficina:not([hidden])) .sv-acao .sv-proximo": "seis níveis: no último, o mesmo botão já está dentro do cartão",
     ".sv-roda-barras i": "seis níveis: clip-path só inclina o topo da barrinha, como no logo",
+    ".cab > .botao": "Vitta e Lord's Barber: em tela menor, o botão flutuante fica no lugar dele",
+    ".quadro__poste": "Lord's Barber: listras do poste (enfeite); no celular o poste não aparece na foto",
+    "html:not(.gira) .quadro i": "Lord's Barber: enfeites da sala, sem função quando a cadeira não gira",
+    "html:not(.gira) .quadro canvas": "Lord's Barber: a tela do giro fica vazia sem JS; a foto da sala continua",
+    "html:not(.gira) .giro__dica": "Lord's Barber: 'Role e a cadeira gira' só vale quando ela gira",
+    ".barra-agendar": "Lord's Barber: a barra fixa de agendar é só do celular, depois do topo",
+    ".carimbo": "Lord's Barber: enfeite que aparece ao reservar; o aviso em texto diz o mesmo",
+    ".topo__fotos picture": "Vitta: só a sala da tinta escolhida aparece (escolha feita em CSS, com :has)",
+    ".tintas input": "Vitta: o rádio fica invisível por cima da lata de tinta desenhada",
+    ".ponto span": "Vitta: nome da peça aparece no mouse e no foco; no celular fica sempre à vista",
+    ".flutuante.guardado": "Vitta: o botão flutuante sai do topo e do medidor, que têm o próprio botão",
+    ".so-leitor": "Vitta: contagem do filtro, só para leitor de tela",
+    ".perguntas summary::-webkit-details-marker": "troca a seta padrão do <details>",
+    ".menu summary::-webkit-details-marker": "troca a seta padrão do <details>",
     ".nv-barra": "seis níveis: clip-path só inclina o topo da barra, como no logo",
     ".nv-tela": "seis níveis: mostra a tela do nível escolhido, por CSS, sem depender de JS",
     ".nv-info": "seis níveis: mostra o texto do nível escolhido, por CSS, sem depender de JS",
@@ -714,6 +732,9 @@ class TestTopo(unittest.TestCase):
         self.assertTrue(fotos, "site/img/exemplos/ está vazia")
         creditos = (SITE.parent / "docs" / "creditos-imagens.md").read_text(encoding="utf-8")
         for f in fotos:
+            if f.name.startswith("vitta-"):  # imagens em 3D nossas, com modelos CC0
+                self.assertRegex(creditos, r"vitta-\*\.webp[\s\S]*polyhaven\.com[\s\S]*CC0")
+                continue
             linha = next((l for l in creditos.splitlines() if f.name in l), None)
             self.assertIsNotNone(linha, f"{f.name} sem crédito em docs/creditos-imagens.md")
             # as do StockSnap são CC0 (uso livre, sem crédito obrigatório)

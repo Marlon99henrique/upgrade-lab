@@ -1,15 +1,15 @@
 /* Grão Alto: site de exemplo (inventado). A faixa do alto vem do ../exemplos.css. */
 @font-face{font-family:"Instrument Serif";src:url(../servicos/fonts/instrument-serif.woff2) format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:"Geist";src:url(../catalogo/fonts/geist-variavel.woff2) format("woff2");font-weight:100 900;font-display:swap}
-:root{--foco:#D9A514;--barra-trilho: #F3C53C;--barra-alto: #B98B0C;--barra-baixo: #6D4A12;--barra-toque: #2B1A0E}
+:root{--foco:#D9A514;--barra-trilho: #F3C53C;--barra-alto: #B98B0C;--barra-baixo: #6D4A12;--barra-toque: #2B1A0E;--barra-celular: #6D4A12}
 *{box-sizing:border-box;min-width:0} body{margin:0;font-size:16px;line-height:1.5;overflow-x:clip} h1,h2,h3,p,ul,ol{margin:0;padding:0} ul,ol{list-style:none}
 img{display:block;max-width:100%} button,input{font:inherit;color:inherit} button{cursor:pointer}
 [hidden]{display:none!important}
 :focus-visible{outline:3px solid var(--foco);outline-offset:3px}
 body{background:#F3C53C;color:#2B1A0E;font-family:Geist,sans-serif} h1,h2,h3,.logo{font-family:"Instrument Serif",serif;font-weight:400}
-.cab{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:16px clamp(20px,4vw,48px)} .logo{font-size:32px} .cab ul{display:flex;gap:26px;font-weight:500}
+.cab{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:16px var(--margem-padrao)} .logo{font-size:32px} .cab ul{display:flex;gap:26px;font-weight:500}
 .sacola{min-height:44px;padding:0 18px;border:0;border-radius:99px;background:#2B1A0E;color:#fff;font-weight:600}
-.tudo{display:grid;grid-template-columns:minmax(0,1fr) 370px;gap:20px;padding:0 clamp(20px,4vw,48px) 48px;align-items:start}
+.tudo{display:grid;grid-template-columns:minmax(0,1fr) 370px;gap:20px;padding:0 var(--margem-padrao) 48px;align-items:start}
 .topo-loja{display:grid;grid-template-columns:1.1fr 1fr;border-radius:18px;overflow:hidden;background:#2B1A0E;color:#FFF3CF} .topo-loja div{padding:clamp(24px,3vw,40px);align-self:center} h1{font-size:clamp(40px,4.6vw,62px);line-height:.98} .topo-loja p{margin-top:14px} .topo-loja img{width:100%;height:100%;min-height:270px;object-fit:cover}
 .cafes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:14px} .cafes li{display:grid;gap:10px;align-content:space-between;padding:12px;border-radius:18px;background:#FFF9E8} .cafes img{width:100%;height:150px;object-fit:cover;border-radius:10px} h3{font-size:25px;line-height:1.1} .cafes p{font-size:14px} .cafes .preco{margin-top:6px;font-size:16px;font-weight:700} .preco span{font-weight:400;font-size:14px} .cafes button{min-height:44px;border:1.5px solid #2B1A0E;border-radius:99px;background:none;font-weight:600} .cafes button:hover{background:#2B1A0E;color:#fff}
 .carrinho{padding:24px;border-radius:18px;background:#fff} .carrinho h2{font-size:32px;line-height:1} .item{display:grid;grid-template-columns:1fr auto auto;gap:10px;align-items:center;padding:12px 0;border-bottom:1px solid #E9DFC6} .item b{display:block} .qt{display:flex;align-items:center;gap:4px} .qt button{width:44px;height:44px;border:1px solid #CFC19C;border-radius:50%;background:none} .qt span{min-width:20px;text-align:center}

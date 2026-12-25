@@ -19,6 +19,11 @@
    gruda logo abaixo dela: top: var(--altura-faixa). */
 :root { --altura-faixa: 0px; }
 
+/* DISTÂNCIA PADRÃO dos lados, igual em todos os sites: em tela larga o
+   conteúdo para em 1240px e alinha com a faixa preta. As fotos podem ir
+   até a borda; texto, menu e botões não. (15px = barra de rolagem.) */
+:root { --margem-padrao: max(clamp(20px, 4vw, 56px), (100vw - 1255px) / 2); }
+
 .faixa-exemplo {
   position: relative;
   z-index: 60;
@@ -124,7 +129,8 @@
 /* =====================================================================
    BARRA DE ROLAGEM
    O mesmo desenho nos três; as cores --barra-* vêm do estilo.css de cada
-   exemplo. Só aparece no computador: no celular quem manda é o aparelho.
+   exemplo. No celular o aparelho desenha a barra dele e só aceita a cor
+   (última regra): --barra-celular, ou --barra-alto se ela não existir.
    ===================================================================== */
 @supports selector(::-webkit-scrollbar) {
   ::-webkit-scrollbar { width: 14px; height: 14px; }
@@ -139,6 +145,9 @@
 }
 @supports not selector(::-webkit-scrollbar) { /* Firefox */
   html { scrollbar-color: var(--barra-alto) var(--barra-trilho); scrollbar-width: thin; }
+}
+@media (hover: none) and (pointer: coarse) { /* celular e tablet */
+  html { scrollbar-color: var(--barra-celular, var(--barra-alto)) transparent; }
 }
 
 /* =====================================================================
@@ -198,3 +207,17 @@
     object-position: top;
   }
 }
+
+/* =====================================================================
+   SURGIMENTO: textos e fotos sobem e aparecem (surgir.js segura os que
+   ainda estão abaixo da tela). Quem pede menos movimento vê tudo parado.
+   ===================================================================== */
+@media screen and (prefers-reduced-motion: no-preference) {
+  [data-surge], [data-surge-filhos] > * {
+    animation: surgir .8s cubic-bezier(.2, .7, .2, 1) calc(var(--vez, 0) * 90ms) backwards;
+  }
+  [data-surge-filhos] > :nth-child(4n + 2) { --vez: 1; }
+  [data-surge-filhos] > :nth-child(4n + 3) { --vez: 2; }
+  [data-surge-filhos] > :nth-child(4n + 4) { --vez: 3; }
+}
+@keyframes surgir { from { opacity: 0.15; transform: translateY(30px); } }

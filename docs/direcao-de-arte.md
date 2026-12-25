@@ -268,13 +268,29 @@ No HTML final, todas aparecem empilhadas e o resultado visível é o site pronto
 
 ## Exemplo: móveis
 
-- Nome: Cedro e Vime
-- Nível 2, site com catálogo. Branco, verde-escuro `#1C4A3A` e terracota `#C2562F`, letra Manrope. Categorias à esquerda, peças grandes à direita.
+- Nome: Vitta Móveis
+- Nível 2, site com catálogo. Era "Cedro e Vime" até 2026-12-25; foi refeito como site de cliente real, a pedido do Marlon.
+- Conceito: **a parede é a página**. O visitante pinta a sala no topo e o site inteiro (fundos, catálogo, ficha e medidor) nasce dessa cor.
+- Letras: Young Serif nos títulos (pesada, de catálogo dos anos 60) e Figtree no texto.
+- Cores: quatro tintas, azul varanda `#8DAEC5`, manteiga `#DDB560`, oliva `#98A06C` e rosa antigo `#D39C94`. Texto e botões em azul-tinta `#1B2233`. Fundos claros são a própria tinta com branco, nunca bege.
+- Movimento-assinatura: o rolo de tinta (a cor nova entra em seis faixas, uma descendo e outra subindo).
+- Seções: topo com as tintas; "Entre. A casa está montada." (quatro ambientes; no computador a rolagem anda pela casa, no celular é com o dedo); catálogo com 12 peças; "Cabe na sua parede?" (móveis em escala real, com a medida do visitante); materiais de perto; três passos; perguntas; a loja à noite, com a mesma sala do topo e a luminária acesa.
+- Imagens: todas em 3D, feitas no Blender com modelos livres da Poly Haven. O sofá e o banco são modelados por nós. Mesma câmera e mesma luz em tudo.
+- Evitar: foto de banco com gente posando, preço, selo de desconto, bege com serifa fina.
 
 ## Exemplo: barbearia
 
-- Nome: Navalha 12
-- Nível 4, site com agendamento. Foto da barbearia na tela toda, tijolo `#A63E17` e creme `#FBEFE6`, letra Archivo em caixa alta. A agenda é a peça principal.
+- Nome: Lord's Barber
+- Nível 4, site com agendamento. Era "Navalha 12" até 2026-12-25; foi refeito no nível da Vitta, a pedido do Marlon.
+- Conceito: **"Sente-se como um lorde"**. A cadeira de barbeiro é a página: gira com a rolagem e para de frente, livre, na hora de agendar.
+- Letras: Rozha One nos títulos (letreiro gordo de barbearia antiga) e Schibsted Grotesk no texto.
+- Cores: verde-garrafa `#17402F` e noite `#0F2C23`, osso `#F1EBDD`, vinho `#8E2430` do couro e latão `#D9B36C`. A agenda fica em fundo claro `#E3EAE0`.
+- Movimento-assinatura: o giro da cadeira (`giro.js`, 48 quadros no computador e 36 no celular). Coisas vivas: listras do poste, luz das luminárias, ponto verde de "próxima vaga" e o carimbo "Reservado".
+- Seções: o giro em quatro cenas; serviços, que passam um a um com a rolagem, com o vídeo trocando junto (no celular os quatro ficam abertos e o vídeo segue a leitura); três barbeiros, cada um com a sua cadeira; a agenda (serviço, barbeiro, dia, horário e o cartão com a mensagem pronta); a casa, com "aberto agora" e perguntas.
+- No celular: a barra "Livre amanhã, 9h / Reservar" anda junto e some quando a agenda está na tela.
+- Imagens: a sala é 3D, feita no Blender com modelos livres da Poly Haven. Vídeos do Mixkit.
+- Os botões de agendar levam à agenda já com a escolha feita. Horários ocupados são inventados por uma conta com a data; domingo, 25/12 e 1/1 fecham.
+- Evitar: preto com tijolo aparente, caveira, navalha cruzada, letra de tatuagem.
 
 ## Exemplo: cafés
 
@@ -326,7 +342,13 @@ No HTML final, todas aparecem empilhadas e o resultado visível é o site pronto
 
 ## Demonstrações e a mensagem do WhatsApp
 
-**Barra de rolagem (2026-12-22):** todo site tem a sua, nas cores dele. Upgrade Lab em âmbar, Prumo em verde e latão, Talude em líquen, Ondalta em vermelho.
+**Barra de rolagem (2026-12-22):** todo site tem a sua, nas cores dele. Upgrade Lab em âmbar, Prumo em verde e latão, Talude em líquen, Ondalta em vermelho. Desde 2026-12-25 a cor vale também no celular (`--barra-celular` ou `--barra-alto`); no iPhone a barra pode continuar cinza.
+
+**Vitta no celular (2026-12-25):** os ambientes se arrastam com o dedo. Aviso "Arraste para o lado" sobre a foto (some no primeiro arraste), um empurrãozinho na primeira vez e setas com o nome do ambiente ("1 de 4"). A rolagem que anda de lado fica só no computador. Nos dois, os nomes dos móveis ficam sempre à vista, pulam quando chegam na tela e cada botão solta um anel de leve.
+
+**Surgimento (2026-12-25):** todo site tem: textos e fotos sobem e aparecem ao entrar na tela. Nos exemplos novos é só pôr `data-surge` (o próprio elemento) ou `data-surge-filhos` (um filho depois do outro) no HTML e chamar `../surgir.js`. Quem pede menos movimento vê tudo parado.
+
+**Distância dos lados (2026-12-25):** igual em todos os sites. Em tela larga o conteúdo para em 1240px, no meio da tela, e alinha com a faixa preta. Fotos e fundos podem ir até a borda; texto, menu e botões não. A medida é `--margem-padrao`, em `site/exemplos/exemplos.css`.
 
 **Desde 2026-12-22**, nos três sites de exemplo só o "Quero um site assim" da faixa abre o WhatsApp. Os botões do negócio inventado ("Agendar avaliação", "Consultar disponibilidade", "Falar com o escritório") têm `data-so-exemplo`, não abrem nada e mostram o aviso "Página de exemplo".
 
@@ -641,5 +663,7 @@ Substitui a cena 3D do "Laboratório interativo". Desenho em `docs/superpowers/s
 - 2026-12-23: os botões de próximo dos sites dizem o tipo, e não o nome do exemplo ("Próximo: site institucional", "Próximo: site de catálogo"): quem chega não conhece a Talude nem a Ondalta.
 - 2026-12-23: na vitrine dos Sites, a Prumo aparece em vídeo, com os efeitos do site (pêndulo, fotos que trocam, pergunta que abre, pedido sendo montado), como a Reforlar em Projetos: toca uma vez quando aparece, pausa com o mouse ou o dedo e volta ao começo.
 - 2026-12-23: a Talude e a Ondalta também aparecem em vídeo na vitrine dos Sites, com os efeitos delas (ficha do projeto, sol na casa e desenho do terreno; filtros, ajuda para escolher e pedido). Na Talude, a luz do sol só aparece depois que a casa é desenhada.
-- 2026-12-24: a vitrine dos Sites virou "Um site para cada etapa do seu negócio": seis níveis, demonstração à esquerda e seis barras crescentes à direita, inspiradas no símbolo da marca. A barra escolhida fica âmbar. Entraram quatro exemplos navegáveis (Cedro e Vime, Navalha 12, Grão Alto e Rota Nove). A Talude saiu da vitrine e continua no topo.
+- 2026-12-24: a vitrine dos Sites virou "Um site para cada etapa do seu negócio": seis níveis, demonstração à esquerda e seis barras crescentes à direita, inspiradas no símbolo da marca. A barra escolhida fica âmbar. Entraram quatro exemplos navegáveis (Cedro e Vime, hoje Vitta Móveis, Navalha 12, hoje Lord's Barber, Grão Alto e Rota Nove). A Talude saiu da vitrine e continua no topo.
 - 2026-12-24: no computador, os seis níveis trocam com a rolagem (a seção fica parada na tela) e as funcionalidades ficam sempre à vista, sem "ver detalhes". No celular, ficou o texto no formato de antes, e as miniaturas viraram um carrossel em arco (a tela do centro grande, as vizinhas inclinadas, as barrinhas do logo mostrando o nível), com os seis níveis. Recusados no celular: cartões empilhados e um por vez como stories.
+- 2026-12-25: o exemplo de móveis virou a Vitta Móveis, um site completo no nível da Prumo e da Reforlar (ver "Exemplo: móveis").
+- 2026-12-25: a barbearia virou a Lord's Barber, com a cadeira em 3D que gira com a rolagem (ver "Exemplo: barbearia").

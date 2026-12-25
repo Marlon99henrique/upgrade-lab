@@ -3,32 +3,183 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Navalha 12 · Site de exemplo</title>
-  <meta name="description" content="Site de exemplo criado pela Upgrade Lab: site com agendamento. Empresa inventada.">
+  <title>Lord's Barber · Site de exemplo</title>
+  <meta name="description" content="Site de exemplo criado pela Upgrade Lab: Lord's Barber, barbearia fictícia, com agendamento por serviço, barbeiro, dia e horário.">
   <!-- Site de exemplo: fora do Google (não entra no sitemap). -->
   <meta name="robots" content="noindex, nofollow">
   <link rel="canonical" href="https://marlon99henrique.github.io/upgrade-lab/exemplos/barbearia/">
-  <link rel="icon" href="../../img/favicon.svg" type="image/svg+xml">
+  <meta name="theme-color" content="#0F2C23">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:title" content="Lord's Barber · Site de exemplo">
+  <meta property="og:description" content="Sente-se como um lorde. Exemplo de site com agendamento, criado pela Upgrade Lab.">
+  <meta property="og:url" content="https://marlon99henrique.github.io/upgrade-lab/exemplos/barbearia/">
+  <meta property="og:image" content="https://marlon99henrique.github.io/upgrade-lab/img/capturas/lord-og.jpg">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230F2C23'/%3E%3Cg transform='translate(11 4)'%3E%3Crect width='10' height='24' fill='%23F1EBDD'/%3E%3Cpath d='M0 9 10 3v5L0 14zM0 21l10-6v5L0 26z' fill='%239E2430'/%3E%3C/g%3E%3C/svg%3E">
+  <link rel="preload" href="fonts/rozha-one.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/schibsted-variavel.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../exemplos.css">
   <link rel="stylesheet" href="estilo.css">
   <script src="../../js/config.js" defer></script>
   <script src="../../js/whatsapp.js" defer></script>
   <script src="../exemplos.js" defer></script>
-  <script src="exemplo.js" defer></script>
+  <script src="giro.js" defer></script>
+  <script src="agenda.js" defer></script>
   <script src="../aviso.js" defer></script>
+  <script src="../surgir.js" defer></script>
 </head>
 <body>
-<aside class="faixa-exemplo" aria-label="Aviso: site de exemplo"><div class="faixa-exemplo__linha">
-<p class="faixa-exemplo__texto">Site de exemplo criado pela Upgrade Lab</p>
-<div class="faixa-exemplo__acoes"><a class="faixa-exemplo__voltar" href="../../">Voltar para a Upgrade Lab</a>
-<a class="faixa-exemplo__botao" data-wa="exemploBarbearia" href="https://wa.me/5561981788041?text=Ol%C3%A1!%20Vi%20o%20site%20da%20Upgrade%20Lab%20e%20quero%20um%20site%20como%20o%20exemplo%20de%20site%20com%20agendamento." target="_blank" rel="noopener">Quero um site assim</a></div>
-</div></aside>
-<div class="palco"><img class="foto" src="../../img/exemplos/barbearia.webp" alt="Três cadeiras de barbeiro diante de uma parede de tijolos" width="1600" height="1000"><header class="cab"><span class="logo">Navalha <i>12</i></span><ul><li>Serviços</li><li>Equipe</li><li>Onde fica</li></ul><button type="button" class="zap" data-so-exemplo>Falar no WhatsApp</button></header>
-<main><div class="texto"><h1>Sua cadeira, na sua hora.</h1><p>Corte, barba e acabamento com horário marcado. Veja o que está livre e peça o seu.</p></div>
-<form class="agenda"><h2>Marque o seu horário</h2>
-<fieldset><legend>Serviço</legend><div class="op" style="--c:3"><label><input type="radio" name="s" value="Corte" checked><span>Corte<small>40 min</small></span></label><label><input type="radio" name="s" value="Barba"><span>Barba<small>30 min</small></span></label><label><input type="radio" name="s" value="Corte e barba"><span>Os dois<small>1h10</small></span></label></div></fieldset>
-<fieldset><legend>Dia</legend><div class="op" id="dias" style="--c:4"></div></fieldset>
-<fieldset><legend>Horários</legend><div class="op" id="horas" style="--c:4"></div></fieldset>
-<button class="enviar" type="submit">Solicitar horário</button><p class="aviso" role="status">A barbearia confirma o horário antes do atendimento.</p></form></main></div>
+  <aside class="faixa-exemplo" aria-label="Aviso: site de exemplo">
+    <div class="faixa-exemplo__linha">
+      <p class="faixa-exemplo__texto">
+        <svg class="faixa-exemplo__simbolo" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><rect x="0" y="18" width="11" height="22" fill="#F3F4F6"/><rect x="14" y="29" width="11" height="11" fill="#F3F4F6"/><polygon points="28,6 39,0 39,40 28,40" fill="#E5A93C"/></svg>
+        Site de exemplo criado pela Upgrade Lab
+      </p>
+      <div class="faixa-exemplo__acoes">
+        <a class="faixa-exemplo__voltar" href="../../">Voltar para a Upgrade Lab</a>
+        <a class="faixa-exemplo__botao" data-wa="exemploBarbearia" href="https://wa.me/5561981788041?text=Ol%C3%A1!%20Vi%20o%20site%20da%20Upgrade%20Lab%20e%20quero%20um%20site%20como%20o%20exemplo%20de%20site%20com%20agendamento." target="_blank" rel="noopener">Quero um site assim</a>
+      </div>
+    </div>
+  </aside>
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+
+  <!-- ===== CABEÇALHO ===== -->
+  <header class="cab">
+    <a class="logo" href="#inicio">Lord's Barber</a>
+    <nav aria-label="Menu"><a href="#servicos">Serviços</a><a href="#cadeiras">Barbeiros</a><a href="#agenda">Agenda</a><a href="#casa">A casa</a></nav>
+    <a class="botao" href="#agenda">Agendar horário</a>
+    <details class="menu"><summary>Menu</summary><ul><li><a href="#servicos">Serviços</a></li><li><a href="#cadeiras">Barbeiros</a></li><li><a href="#agenda">Agenda</a></li><li><a href="#casa">A casa</a></li></ul></details>
+  </header>
+
+  <main id="conteudo">
+    <!-- ===== SEÇÃO: A CADEIRA QUE GIRA (giro.js) ===== -->
+    <section class="giro" id="inicio">
+      <div class="giro__palco">
+        <div class="quadro">
+          <picture><source media="(max-width: 760px)" srcset="../../img/exemplos/lord/sala-cel.webp" width="800" height="1422"><img src="../../img/exemplos/lord/sala.webp" alt="Cadeira de barbeiro de couro vinho e madeira, diante de um espelho dourado, numa parede verde-garrafa" width="1600" height="900" fetchpriority="high" decoding="async"></picture>
+          <canvas class="quadro__cadeira" aria-hidden="true"></canvas>
+          <i class="quadro__poste" aria-hidden="true"></i><i class="quadro__luz" aria-hidden="true"></i><i class="quadro__luz quadro__luz--2" aria-hidden="true"></i>
+        </div>
+        <div class="giro__sombra"></div>
+        <div class="cena cena--1">
+          <h1><span class="junto">Sente-se</span> como um lorde.</h1>
+          <p>Corte, barba e toalha quente, com hora marcada e uma cadeira só sua.</p>
+          <div class="cena__acoes"><a class="botao" href="#agenda">Agendar horário</a><a class="livre" href="#agenda" data-proximo hidden><i></i><span></span></a></div>
+        </div>
+        <div class="cena">
+          <h2>Primeiro a toalha quente. Depois a navalha.</h2>
+          <p>O calor amacia o fio e a pele. Só então a lâmina entra, nova para cada cliente.</p>
+        </div>
+        <div class="cena">
+          <h2>O corte também tem costas.</h2>
+          <p>Antes de levantar, você confere a nuca no espelho de mão. Se faltar um fio, é só ficar sentado.</p>
+        </div>
+        <div class="cena">
+          <h2>Pronto. A cadeira é sua.</h2>
+          <p>Escolha o serviço, o barbeiro e a hora. Leva menos de um minuto.</p>
+          <div class="cena__acoes"><a class="botao" href="#agenda">Escolher meu horário</a></div>
+        </div>
+        <p class="giro__dica" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.6-5.9M20 3v4.5h-4.5"/></svg>Role e a cadeira gira</p>
+      </div>
+    </section>
+
+    <!-- ===== SEÇÃO: SERVIÇOS ===== -->
+    <section class="servicos" id="servicos"><div class="servicos__palco">
+      <div class="servicos__tela"><video class="no-ar" data-id="corte" muted loop playsinline preload="none" poster="../../img/exemplos/lord/corte.webp" width="1120" height="630" aria-hidden="true" tabindex="-1"><source src="video/corte.mp4" type="video/mp4"></video><video class="" data-id="desenho" muted loop playsinline preload="none" poster="../../img/exemplos/lord/desenho.webp" width="1120" height="630" aria-hidden="true" tabindex="-1"><source src="video/desenho.mp4" type="video/mp4"></video><video class="" data-id="navalha" muted loop playsinline preload="none" poster="../../img/exemplos/lord/navalha.webp" width="1120" height="630" aria-hidden="true" tabindex="-1"><source src="video/navalha.mp4" type="video/mp4"></video><video class="" data-id="completo" muted loop playsinline preload="none" poster="../../img/exemplos/lord/completo.webp" width="1120" height="630" aria-hidden="true" tabindex="-1"><source src="video/completo.mp4" type="video/mp4"></video></div>
+      <div class="servicos__texto">
+        <h2 data-surge>O que a casa faz</h2>
+        <ul data-surge>
+          <li class="servico servico--aberto" data-id="corte" data-nome="Corte" data-tempo="40 min" data-valor="R$ 60">
+            <button type="button" class="servico__nome">Corte</button>
+            <div class="servico__mais"><div class="servico__dentro"><p>Tesoura e máquina, lavagem e acabamento na navalha.</p><p class="servico__pe"><b>R$ 60</b><span>40 min</span><a href="#agenda" data-agendar="corte">Agendar corte</a></p></div></div>
+          </li>
+          <li class="servico" data-id="desenho" data-nome="Barba desenhada" data-tempo="30 min" data-valor="R$ 40">
+            <button type="button" class="servico__nome">Barba desenhada</button>
+            <div class="servico__mais"><div class="servico__dentro"><p>Máquina, desenho do contorno e óleo no fim.</p><p class="servico__pe"><b>R$ 40</b><span>30 min</span><a href="#agenda" data-agendar="desenho">Agendar barba desenhada</a></p></div></div>
+          </li>
+          <li class="servico" data-id="navalha" data-nome="Barba na navalha" data-tempo="40 min" data-valor="R$ 55">
+            <button type="button" class="servico__nome">Barba na navalha</button>
+            <div class="servico__mais"><div class="servico__dentro"><p>Toalha quente, espuma no pincel e lâmina nova.</p><p class="servico__pe"><b>R$ 55</b><span>40 min</span><a href="#agenda" data-agendar="navalha">Agendar barba na navalha</a></p></div></div>
+          </li>
+          <li class="servico" data-id="completo" data-nome="Corte e barba" data-tempo="1h10" data-valor="R$ 100">
+            <button type="button" class="servico__nome">Corte e barba</button>
+            <div class="servico__mais"><div class="servico__dentro"><p>Os dois na mesma visita, sem levantar da cadeira.</p><p class="servico__pe"><b>R$ 100</b><span>1h10</span><a href="#agenda" data-agendar="completo">Agendar corte e barba</a></p></div></div>
+          </li>
+        </ul>
+      </div>
+    </div></section>
+
+    <!-- ===== SEÇÃO: BARBEIROS ===== -->
+    <section class="cadeiras" id="cadeiras">
+      <div class="cadeiras__cab" data-surge><h2>Três cadeiras, três mãos</h2><p>Cada barbeiro atende na própria cadeira, do começo ao fim. Escolha quem combina com o seu corte.</p></div>
+      <ul data-surge-filhos>
+        <li class="cadeira" data-barbeiro="Augusto" data-angulo="330">
+          <div class="cadeira__foto"><img src="../../img/exemplos/lord/cadeira-1.webp" alt="Cadeira 1 da barbearia" width="600" height="600" loading="lazy" decoding="async"><canvas width="600" height="600" aria-hidden="true"></canvas><b>1</b></div>
+          <h3>Augusto</h3><p class="cadeira__faz">Navalha e barba cheia</p><p>Vinte anos de navalha. Fala pouco e capricha muito.</p>
+          <a class="livre" href="#agenda" data-barbeiro="Augusto"><i></i><span>Agendar com Augusto</span></a>
+        </li>
+        <li class="cadeira" data-barbeiro="Bento" data-angulo="30">
+          <div class="cadeira__foto"><img src="../../img/exemplos/lord/cadeira-2.webp" alt="Cadeira 2 da barbearia" width="600" height="600" loading="lazy" decoding="async"><canvas width="600" height="600" aria-hidden="true"></canvas><b>2</b></div>
+          <h3>Bento</h3><p class="cadeira__faz">Degradê e corte curto</p><p>O mais procurado para degradê baixo e risca lateral.</p>
+          <a class="livre" href="#agenda" data-barbeiro="Bento"><i></i><span>Agendar com Bento</span></a>
+        </li>
+        <li class="cadeira" data-barbeiro="Caio" data-angulo="180">
+          <div class="cadeira__foto"><img src="../../img/exemplos/lord/cadeira-3.webp" alt="Cadeira 3 da barbearia" width="600" height="600" loading="lazy" decoding="async"><canvas width="600" height="600" aria-hidden="true"></canvas><b>3</b></div>
+          <h3>Caio</h3><p class="cadeira__faz">Tesoura e cabelo comprido</p><p>Corta só na tesoura. Bom para quem está deixando crescer.</p>
+          <a class="livre" href="#agenda" data-barbeiro="Caio"><i></i><span>Agendar com Caio</span></a>
+        </li>
+      </ul>
+    </section>
+
+    <!-- ===== SEÇÃO: AGENDA (agenda.js) ===== -->
+    <section class="agenda" id="agenda">
+      <h2 data-surge>Escolha a sua hora</h2>
+      <p class="agenda__sem">Conte o serviço, o dia e o barbeiro que você prefere. A casa confirma o horário.</p>
+      <form class="agenda__grade" hidden data-surge>
+        <div class="agenda__passos">
+          <fieldset><legend>Serviço</legend><div class="ops ops--servico" id="op-servico"></div></fieldset>
+          <fieldset><legend>Barbeiro</legend><div class="ops ops--barbeiro" id="op-barbeiro"></div></fieldset>
+          <fieldset><legend>Dia</legend><div class="ops ops--dia" id="op-dia"></div></fieldset>
+          <fieldset><legend>Horário</legend><div class="ops ops--hora" id="op-hora"></div><p class="legenda">Riscado já tem dono.</p></fieldset>
+        </div>
+        <aside class="cartao" aria-label="Resumo da reserva">
+          <div class="cartao__listra" aria-hidden="true"></div>
+          <p class="cartao__casa">Lord's Barber</p>
+          <p class="cartao__hora" id="c-hora"></p>
+          <p class="cartao__dia" id="c-dia"></p>
+          <dl><div><dt>Serviço</dt><dd id="c-servico"></dd></div><div><dt>Barbeiro</dt><dd id="c-barbeiro"></dd></div><div><dt>Duração</dt><dd id="c-tempo"></dd></div><div><dt>Valor</dt><dd id="c-valor"></dd></div></dl>
+          <div class="cartao__recado"><p id="c-recado"></p><span class="carimbo" aria-hidden="true">Reservado</span></div>
+          <button class="botao enviar" type="submit">Reservar a cadeira</button>
+          <p class="aviso" role="status"></p>
+        </aside>
+      </form>
+    </section>
+
+    <!-- ===== SEÇÃO: A CASA ===== -->
+    <section class="casa" id="casa">
+      <div class="casa__poste" aria-hidden="true"><i></i></div>
+      <div class="casa__onde" data-surge-filhos>
+        <h2>A casa</h2>
+        <p class="casa__aberto" id="aberto" hidden></p>
+        <dl><dt>Segunda a sexta</dt><dd>9h às 20h</dd><dt>Sábado</dt><dd>9h às 18h</dd><dt>Domingo</dt><dd>Fechado</dd><dt>Endereço</dt><dd>Rua do Alfaiate, 27</dd></dl>
+        <small>Endereço, horários e valores de exemplo.</small>
+        <p><button type="button" class="botao botao--linha" data-so-exemplo>Falar no WhatsApp</button></p>
+      </div>
+      <div class="casa__regras" data-surge-filhos>
+        <details open><summary>E se eu atrasar?</summary><p>Até dez minutos, a cadeira espera. Depois disso, a gente encaixa você no próximo horário livre do dia.</p></details>
+        <details><summary>Posso remarcar?</summary><p>Pode, até duas horas antes. É só responder a mensagem de confirmação.</p></details>
+        <details><summary>Atendem criança?</summary><p>Sim, a partir de cinco anos, com um responsável junto.</p></details>
+        <details><summary>Como eu pago?</summary><p>Na saída, com Pix, cartão ou dinheiro. Nada é cobrado pelo site.</p></details>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p class="rodape__nome">Lord's Barber</p>
+    <p>Lord's Barber é uma empresa fictícia. Este site foi criado pela Upgrade Lab para mostrar um site com agendamento. Nenhum horário é reservado de verdade.</p>
+    <p>Sala em 3D feita pela Upgrade Lab, com modelos livres da Poly Haven. Vídeos: Mixkit.</p>
+    <a href="../../">Voltar para a Upgrade Lab</a>
+  </footer>
+  <a class="barra-agendar" href="#agenda" data-proximo><i></i><span>Agendar horário</span><b>Reservar</b></a>
 </body>
 </html>

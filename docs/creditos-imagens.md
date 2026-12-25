@@ -108,21 +108,32 @@ As imagens postas dentro das telas são do próprio Marlon:
 
 ## Exemplos dos seis níveis (`site/img/exemplos/`)
 
-As do StockSnap são CC0 (uso livre, sem crédito obrigatório). As outras duas são do Unsplash.
+As do StockSnap são CC0 (uso livre, sem crédito obrigatório). A outra é do Unsplash.
 
 | Arquivo | Onde aparece | Autor | Origem |
 |---|---|---|---|
-| `moveis-sofa.webp` | Cedro e Vime | Nathan Fertig | https://stocksnap.io/photo/house-interior-WDVIQZEXML |
-| `moveis-cadeira.webp` | Cedro e Vime | Ryan Riggins | https://stocksnap.io/photo/wooden-chair-0DH6S6OU6Q |
-| `moveis-poltrona.webp` | Cedro e Vime | Tarren Bailey | https://stocksnap.io/photo/patio-furniture-ZHZOIIFITB |
-| `moveis-jantar.webp` | Cedro e Vime | Matt Bango | https://stocksnap.io/photo/dining-table-LTCQNB2L7A |
-| `moveis-leitura.webp` | Cedro e Vime | EVG Photos | https://stocksnap.io/photo/vintage-chair-SHE40GOPPL |
-| `moveis-mesa.webp` | Cedro e Vime | a anotar | StockSnap |
 | `cafe-serra.webp` | Grão Alto | a anotar | StockSnap, foto LQ33FE82WJ |
 | `cafe-vale.webp` | Grão Alto | a anotar | StockSnap, foto X2HTBSJDKF |
 | `cafe-noite.webp` | Grão Alto | a anotar | StockSnap, foto OTQJFKY0L7 |
 | `cafe-xicara.webp` | Grão Alto | a anotar | StockSnap, foto DAGKLM3VK1 |
-| `barbearia.webp` | Navalha 12 | Nathon Oski | https://unsplash.com/photos/black-leather-barber-chair-near-brown-brick-wall-EW_rqoSdDes |
 | `oficina-carro.webp` | Rota Nove | Erik Mclean | https://unsplash.com/photos/white-chevrolet-camaro-parked-on-parking-lot-45BQ1p5geW8 |
 
 As imagens `site/img/capturas/nivel-*.webp` são capturas dos próprios exemplos.
+
+## Vitta Móveis (`site/img/exemplos/vitta-*.webp`)
+
+Imagens em 3D feitas por nós no Blender. Não são fotos de banco. Os móveis, as plantas, os vasos e as texturas são da Poly Haven (https://polyhaven.com), licença CC0: uso livre, até comercial, sem crédito obrigatório. O Sofá Largo, o Banco Reto e a arte do quadro foram feitos por nós.
+Para refazer uma imagem: `scripts/vitta/` (o modo de usar está no começo de `cenas.py`).
+
+## Lord's Barber (`site/img/exemplos/lord/` e `site/exemplos/barbearia/video/`)
+
+A sala, a cadeira que gira (`sala*`, `giro-*`, `cadeira-*`) e a imagem `site/img/capturas/lord-og.jpg` são 3D feito por nós no Blender, com modelos da Poly Haven (https://polyhaven.com), licença CC0. O poste, a parede, o piso e as luminárias foram feitos por nós. Para refazer: `scripts/lord/`.
+
+Os vídeos e as imagens paradas de mesmo nome são do Mixkit (licença gratuita, uso comercial permitido):
+
+| Arquivo | Origem |
+|---|---|
+| `corte` | https://mixkit.co/free-stock-video/43232/ |
+| `desenho` | https://mixkit.co/free-stock-video/40122/ |
+| `navalha` | https://mixkit.co/free-stock-video/43225/ |
+| `completo` | https://mixkit.co/free-stock-video/43279/ |

@@ -205,7 +205,18 @@ class TestCompartilhado(unittest.TestCase):
                 self.assertRegex(css, r"--barra-%s: #" % parte, nome)
             cores.add(re.search(r"--barra-alto: (#\w+)", css).group(1))
         self.assertEqual(len(cores), len(EXEMPLOS), "cada exemplo com a sua cor")
+        self.assertRegex(ler("exemplos/exemplos.css"), r"pointer: coarse\)[^{]*\{[^{]*html \{ scrollbar-color", "a cor vale no celular")
         self.assertIn("scrollbar-color", ler("css/cores-atuais.css"))
+
+    def test_surgimento_em_todos(self):
+        """Todo site tem a animação de surgimento (pedido do Marlon)."""
+        for nome in EXEMPLOS:
+            html = ler(f"exemplos/{nome}/index.html")
+            self.assertRegex(html, r"data-(surge|revelar|entrada)", nome)
+            if "data-surge" in html:
+                self.assertIn('<script src="../surgir.js" defer></script>', html, nome)
+        self.assertRegex(ler("exemplos/exemplos.css"),
+                         r"prefers-reduced-motion: no-preference\) \{\s*\[data-surge\]")
 
     def test_exemplos_js_guarda_da_transicao(self):
         js = ler("exemplos/exemplos.js")
