@@ -4,7 +4,7 @@ A borda de cada quadro e misturada com a foto da sala, para o recorte nao aparec
 import sys
 from pathlib import Path
 import numpy as np
-from PIL import Image
+from PIL import Image, ImageFilter
 R=Path(sys.argv[1]); O=Path('site/img/exemplos/lord'); O.mkdir(parents=True,exist_ok=True)
 def grava(im,n,q): im.save(O/f'{n}.webp',quality=q,method=6)
 def mascara(w,h,lados,m=26):
@@ -14,17 +14,23 @@ def mascara(w,h,lados,m=26):
     if 'c' in lados: a*=np.clip(y/m,0,1)[:,None]
     if 'b' in lados: a*=np.clip((h-1-y)/m,0,1)[:,None]
     return a[...,None]
-tot=0
-for base,nome,pre,saida,passo,(x0,y0,x1,y1),lados,larg,q in (('base','sala','gp','giro-pc',3.75,(.44,.26,.908,1),'edc',749,60),('basec','sala-cel','gc','giro-cel',5,(0,.21,1,.70),'cb',640,56)):
-    p=R/f'{base}-0330.0.png'
-    if not p.exists(): continue
-    B=Image.open(p).convert('RGB'); grava(B,nome,80); W,H=B.size
-    for i in range(int(360/passo)):
-        f=R/f'{pre}-{i*passo:06.1f}.png'
-        if not f.exists(): continue
-        try: a=Image.open(f).convert('RGB')
-        except Exception: continue
-        fundo=B.crop((round(x0*W),round(y0*H),round(x0*W)+a.width,round(y0*H)+a.height)); m=mascara(a.width,a.height,lados)
-        im=Image.fromarray((np.array(a)*m+np.array(fundo)*(1-m)).astype('uint8')); im=im.resize((larg,round(larg*a.height/a.width)),Image.LANCZOS); grava(im,f'{saida}-{i:02d}',q); tot+=1
-        if pre=='gp' and i in (88,8,48): l=min(im.size); im.crop(((im.width-l)//2,0,(im.width-l)//2+l,l)).resize((600,600)).save(O/f'cadeira-{ {88:1,8:2,48:3}[i] }.webp',quality=72)
-print(tot,'quadros',sum(f.stat().st_size for f in O.glob('giro-*.webp'))//1024,'KB')
+PEDIDOS=(('base','sala','gp','giro-pc',1.875,(.44,.26,.908,1),'edc',749,60,42),('basec','sala-cel','gc','giro-cel',2.5,(0,.21,1,.70),'cb',640,56,40))
+def quadro(k):
+    """giro: todas em AVIF leve; as de numero par tambem em WebP, para navegador antigo. fina: a que entra quando a cadeira para"""
+    base,nome,pre,saida,passo,(x0,y0,x1,y1),lados,larg,qw,qa=PEDIDOS[k[0]]; i=k[1]
+    f=R/f'{pre}-{i*passo:06.1f}.png'
+    try: a=Image.open(f).convert('RGB')
+    except Exception: return 0
+    B=Image.open(R/f'{base}-0330.0.png').convert('RGB'); W,H=B.size
+    fundo=B.crop((round(x0*W),round(y0*H),round(x0*W)+a.width,round(y0*H)+a.height)); m=mascara(a.width,a.height,lados)
+    im=Image.fromarray((np.array(a)*m+np.array(fundo)*(1-m)).astype('uint8')); im.filter(ImageFilter.UnsharpMask(1.1,55,2)).save(O/f'fina-{saida[5:]}-{i:03d}.avif',quality=68,speed=4); im=im.resize((larg,round(larg*a.height/a.width)),Image.LANCZOS)
+    im.save(O/f'{saida}-{i:03d}.avif',quality=qa,speed=4)
+    if i%2==0: grava(im,f'{saida}-{i//2:02d}',qw)
+    if pre=='gp' and i in (176,16,96): l=min(im.size); im.crop(((im.width-l)//2,0,(im.width-l)//2+l,l)).resize((600,600)).save(O/f'cadeira-{ {176:1,16:2,96:3}[i] }.webp',quality=72)
+    return 1
+if __name__=='__main__':
+    from multiprocessing import Pool
+    for p in PEDIDOS: grava(Image.open(R/f'{p[0]}-0330.0.png').convert('RGB'),p[1],80)
+    with Pool(4) as x: print(sum(x.map(quadro,[(n,i) for n,p in enumerate(PEDIDOS) for i in range(int(360/p[4]))])),'quadros')
+    for e in ('avif','webp'): print(e,sum(f.stat().st_size for f in O.glob(f'giro-*.{e}'))//1024,'KB')
+    print('finas',sum(f.stat().st_size for f in O.glob('fina-*'))//1024,'KB')

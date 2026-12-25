@@ -1,7 +1,7 @@
 /* =====================================================================
    LORD'S BARBER: a cadeira que gira, os vídeos dos serviços e o menu
    1. Menu e cabeçalho
-   2. Os quadros da cadeira (img/exemplos/lord/giro-*.webp)
+   2. As fotos da cadeira (img/exemplos/lord/giro-*)
    3. O giro: a rolagem vira a cadeira e troca o texto
    4. Serviços: a rolagem passa de um para o outro, e o vídeo acompanha
    Sem JavaScript, a sala fica parada e todos os textos aparecem.
@@ -29,73 +29,130 @@
     todos('main > section').forEach(function (s) { onde.observe(s); });
   }
 
-  /* ----- 2. Os quadros: o mais perto do ângulo pedido, entre os que já chegaram ----- */
-  var tipo = celular.matches ? { nome: 'cel', n: 72 } : { nome: 'pc', n: 96 };
-  var quadros = [], pinta = [];
-  function perto(angulo) {
-    var i = Math.round((((angulo % 360) + 360) % 360) / 360 * tipo.n) % tipo.n;
-    for (var d = 0; d <= tipo.n / 2; d++) {
-      var a = quadros[(i + d) % tipo.n] || quadros[(i - d + tipo.n) % tipo.n];
-      if (a) return d < 9 ? a : null;
+  /* ----- 2. As fotos da cadeira -----
+     brutas: as fotos baixadas, ainda fechadas (pouca memória).
+     prontas: as abertas, que podem ir para a tela na hora. Só umas dezenas ficam abertas;
+     as que não são usadas há mais tempo são soltas. Abrir é feito fora da página, sem travar.
+     AVIF tem o dobro de fotos com o mesmo peso; quem não conhece AVIF recebe as WebP. */
+  var tipo = celular.matches ? { nome: 'cel', n: 144 } : { nome: 'pc', n: 192 };
+  var LIMITE = celular.matches ? 36 : 52;
+  var brutas = [], prontas = {}, uso = {}, vez = 0, pinta = [], pintando = false, meia = false;
+  var simples = location.protocol === 'file:' || !window.fetch || !window.createImageBitmap;
+  function volta(i) { return ((i % tipo.n) + tipo.n) % tipo.n; }
+  function repinta() {
+    if (pintando) return;
+    pintando = true;
+    requestAnimationFrame(function () { pintando = false; pinta.forEach(function (f) { f(true); }); });
+  }
+  function pede(i) {
+    i = volta(i); uso[i] = ++vez;
+    if (prontas[i] || !brutas[i]) return;
+    if (simples) { prontas[i] = brutas[i]; return; }
+    prontas[i] = 'abrindo';
+    createImageBitmap(brutas[i]).then(function (b) {
+      prontas[i] = b;
+      var abertas = Object.keys(prontas).filter(function (k) { return prontas[k] !== 'abrindo'; });
+      if (abertas.length > LIMITE) {
+        abertas.sort(function (a, c) { return uso[a] - uso[c]; }).slice(0, abertas.length - LIMITE)
+          .forEach(function (k) { prontas[k].close(); delete prontas[k]; });
+      }
+      repinta();
+    }, function () { delete prontas[i]; });
+  }
+  function foto(i) { i = volta(i); pede(i); return prontas[i] && prontas[i] !== 'abrindo' ? prontas[i] : null; }
+  function perto(i) { // a foto aberta mais próxima, enquanto a certa não chega
+    for (var d = 0; d <= tipo.n / 10; d++) {
+      var a = prontas[volta(i + d)], b = prontas[volta(i - d)];
+      if (a && a !== 'abrindo') return a;
+      if (b && b !== 'abrindo') return b;
     }
     return null;
   }
+  function posicao(graus) { return (((graus % 360) + 360) % 360) / 360 * tipo.n; }
+  function baixa(i, avif) {
+    var nome = '../../img/exemplos/lord/giro-' + tipo.nome + '-' + String(i).padStart(avif ? 3 : 2, '0') + (avif ? '.avif' : '.webp');
+    if (!simples) return fetch(nome).then(function (r) { if (!r.ok) throw r.status; return r.blob(); });
+    return new Promise(function (ok, nao) { var im = new Image(); im.onload = function () { ok(im); }; im.onerror = nao; im.src = nome; });
+  }
   function carregar() {
-    var ordem = [], visto = {};
-    [8, 4, 2, 1].forEach(function (p) { for (var i = 0; i < tipo.n; i += p) if (!visto[i]) { visto[i] = 1; ordem.push(i); } });
-    function proximo() {
-      if (!ordem.length) return;
-      var i = ordem.shift(), im = new Image();
-      im.onload = function () { quadros[i] = im; pinta.forEach(function (f) { f(true); }); proximo(); };
-      im.onerror = proximo;
-      im.src = '../../img/exemplos/lord/giro-' + tipo.nome + '-' + (i < 10 ? '0' : '') + i + '.webp';
+    function todas(avif) {
+      var ordem = [], visto = {};
+      [8, 4, 2, 1].forEach(function (p) { for (var i = 0; i < tipo.n; i += p) if (!visto[i]) { visto[i] = 1; ordem.push(i); } });
+      function proximo() {
+        if (!ordem.length) return;
+        var i = ordem.shift();
+        baixa(i, avif).then(function (b) { brutas[i] = b; repinta(); }).catch(function () {}).then(proximo);
+      }
+      for (var k = 0; k < 8; k++) proximo();
     }
-    for (var k = 0; k < 6; k++) proximo();
+    function semAvif() { meia = true; tipo.n /= 2; todas(false); }
+    if (simples) { semAvif(); return; }
+    baixa(0, true).then(function (b) { return createImageBitmap(b); }).then(function (b) { b.close(); todas(true); if (agora === alvo) window.setTimeout(afina, 600); }).catch(semAvif);
   }
 
   /* ----- 3. O giro ----- */
   var tela = um('.quadro__cadeira'), pincel = tela.getContext('2d'), sala = um('.quadro'), cenas = todos('.giro .cena'), dica = um('.giro__dica');
-  // [quanto da rolagem, ângulo da cadeira]: ela descansa em cada cena
-  var PASSOS = [[0, 330], [.07, 330], [.29, 450], [.39, 465], [.57, 540], [.67, 555], [.9, 720], [1, 720]];
-  var JANELAS = [[-1, 0, .1, .2], [.22, .3, .4, .47], [.5, .58, .68, .75], [.8, .9, 2, 3]];
-  var alvo = 0, agora = 0, ultimo = null, andando = false, relogio = 0;
+  /* A volta tem velocidade constante: acelera só na saída e freia só na chegada.
+     (Descansar em cada cena parecia travamento.) */
+  var SAI = .03, CHEGA = .93, DE = 330, ATE = 720, RAMPA = .1;
+  var JANELAS = [[-1, 0, .08, .17], [.18, .24, .32, .38], [.41, .47, .58, .65], [.75, .85, 2, 3]];
+  var alvo = 0, agora = 0, ultimo = null, andando = false, relogio = 0, ritmo = 0;
   function suave(t) { return t * t * (3 - 2 * t); }
   function angulo(p) {
-    for (var i = 1; i < PASSOS.length; i++) {
-      if (p <= PASSOS[i][0]) { var a = PASSOS[i - 1], b = PASSOS[i]; return a[1] + (b[1] - a[1]) * suave((p - a[0]) / (b[0] - a[0])); }
-    }
-    return 720;
+    var q = Math.max(0, Math.min(1, (p - SAI) / (CHEGA - SAI))), a;
+    if (q < RAMPA) a = q * q / (2 * RAMPA);
+    else if (q > 1 - RAMPA) a = 1 - RAMPA - (1 - q) * (1 - q) / (2 * RAMPA);
+    else a = q - RAMPA / 2;
+    return DE + (ATE - DE) * a / (1 - RAMPA);
   }
-  /* As fotos perto da posição atual ficam abertas e prontas na memória; as de longe são
-     soltas. Sem isso, o navegador abre cada foto na hora de mostrar e o giro engasga. */
-  var prontas = {}, PERTO = 9;
-  function prepara(i) {
-    if (!window.createImageBitmap) return;
-    Object.keys(prontas).forEach(function (k) {
-      var d = Math.abs(k - i); d = Math.min(d, tipo.n - d);
-      if (d > PERTO + 3) { if (prontas[k].close) prontas[k].close(); delete prontas[k]; }
-    });
-    for (var d = -PERTO; d <= PERTO; d++) (function (k) {
-      if (prontas[k] || !quadros[k]) return;
-      prontas[k] = {};
-      createImageBitmap(quadros[k]).then(function (b) { if (prontas[k]) prontas[k] = b; else b.close(); }, function () {});
-    })((i + d + tipo.n) % tipo.n);
-  }
-  function foto(k) { return prontas[k] && prontas[k].width ? prontas[k] : quadros[k]; }
-  /* andando, mistura as duas fotos vizinhas; parada, mostra uma só, bem nítida */
+  /* Rápido, mistura as duas fotos vizinhas (o olho não vê, só sente liso).
+     Devagar ou parada, mostra uma foto só: misturar ali deixaria a cadeira borrada. */
   function desenha(forca) {
-    var p = (((angulo(agora) % 360) + 360) % 360) / 360 * tipo.n, i = Math.floor(p), resto = p - i, i2 = (i + 1) % tipo.n;
-    i %= tipo.n;
-    if (agora === alvo) { if (resto >= .5) i = i2; resto = 0; }
-    var chave = i + ':' + resto.toFixed(2);
+    var p = posicao(angulo(agora)), i = Math.floor(p), resto = p - i;
+    var fotosPorSegundo = Math.abs(ritmo) * (ATE - DE) / (CHEGA - SAI) / 360 * tipo.n;
+    if (fotosPorSegundo < 22) { i = Math.round(p); resto = 0; }
+    var chave = volta(i) + ':' + resto.toFixed(2);
+    if (agora !== alvo) finaNaTela = -1;
+    else if (finaNaTela === volta(i)) return; // já está com a foto fina: não troca pela leve
     if (chave === ultimo && !forca) return;
-    prepara(i);
-    var a = quadros[i] ? foto(i) : perto(angulo(agora)); if (!a) return;
+    var lado = ritmo < 0 ? -1 : 1; // abre antes as fotos do lado para onde a cadeira vai
+    for (var d = 14; d >= -4; d--) pede(i + d * lado);
+    var a = foto(i), b = resto > .03 ? foto(i + 1) : null;
+    if (!a) { a = perto(i); b = null; }
+    if (!a) return;
     var l = a.naturalWidth || a.width, h = a.naturalHeight || a.height;
     if (tela.width !== l) { tela.width = l; tela.height = h; }
     pincel.globalAlpha = 1; pincel.drawImage(a, 0, 0);
-    if (resto > .04 && quadros[i] && quadros[i2]) { pincel.globalAlpha = resto; pincel.drawImage(foto(i2), 0, 0); }
+    if (b) { pincel.globalAlpha = resto; pincel.drawImage(b, 0, 0); }
     ultimo = chave;
+  }
+  /* Parou: entra a foto fina, com todo o detalhe do couro. As do giro são leves para
+     baixar depressa, e paradas parecem borradas. Só baixa a do lugar onde parou. */
+  var finas = {}, finaNaTela = -1, avisoFina = 0;
+  function pedeFina(i) {
+    if (simples || meia || !brutas.length) return null;
+    if (!finas[i]) {
+      finas[i] = fetch('../../img/exemplos/lord/fina-' + tipo.nome + '-' + String(i).padStart(3, '0') + '.avif')
+        .then(function (r) { if (!r.ok) throw r.status; return r.blob(); });
+      finas[i].catch(function () { delete finas[i]; });
+    }
+    return finas[i];
+  }
+  function lugar(p) { return volta(Math.round(posicao(angulo(p)))); }
+  function afina() {
+    var i = lugar(agora), f = pedeFina(i);
+    if (!f || finaNaTela === i) return;
+    f.then(function (b) { return createImageBitmap(b); }).then(function (b) {
+      var vezes = 0;
+      (function clareia() { // entra em 6 quadros, sem piscar
+        if (agora !== alvo || lugar(agora) !== i) { b.close(); return; }
+        finaNaTela = i; ultimo = null; vezes++;
+        if (tela.width !== b.width) { tela.width = b.width; tela.height = b.height; vezes = 6; }
+        pincel.globalAlpha = vezes >= 6 ? 1 : .35;
+        pincel.drawImage(b, 0, 0);
+        if (vezes < 6) requestAnimationFrame(clareia); else b.close();
+      })();
+    }).catch(function () {});
   }
   function mostra() {
     cenas.forEach(function (c, i) {
@@ -108,12 +165,18 @@
     sala.style.transform = 'scale(' + (1 + .07 * agora).toFixed(4) + ')';
     dica.style.opacity = Math.max(0, 1 - agora * 14).toFixed(2);
   }
-  function passo(t) { // o mesmo ritmo em tela de 60 ou de 120 quadros por segundo
-    var dt = relogio ? Math.min(60, t - relogio) : 16; relogio = t;
-    agora += (alvo - agora) * (1 - Math.exp(-dt / 120));
-    if (Math.abs(alvo - agora) < .0004) agora = alvo;
+  /* Uma mola leva a cadeira até onde a rolagem está. Como ela guarda o embalo,
+     os cliques da roda do mouse emendam um no outro, sem tranco. */
+  var MOLA = celular.matches ? 16 : 10;
+  function passo(t) {
+    var dt = Math.min(.05, relogio ? (t - relogio) / 1000 : .016); relogio = t;
+    for (var k = 0; k < 4; k++) {
+      ritmo += ((alvo - agora) * MOLA * MOLA - 2 * MOLA * ritmo) * dt / 4;
+      agora += ritmo * dt / 4;
+    }
+    if (Math.abs(alvo - agora) < .001 && Math.abs(ritmo) < .012) { agora = alvo; ritmo = 0; }
     mostra(); desenha();
-    if (agora !== alvo) requestAnimationFrame(passo); else { andando = false; relogio = 0; }
+    if (agora !== alvo) requestAnimationFrame(passo); else { andando = false; relogio = 0; afina(); }
   }
   function rolar() {
     var y = window.scrollY, r = giro.getBoundingClientRect(), alto = window.innerHeight;
@@ -124,6 +187,9 @@
     var topo = parseFloat(getComputedStyle(um('.giro__palco')).top) || 0;
     alvo = Math.max(0, Math.min(1, (topo - r.top) / (r.height - um('.giro__palco').offsetHeight)));
     if (y < 2) alvo = 0;
+    // a rolagem parou: já vai buscando a foto fina do lugar de chegada
+    window.clearTimeout(avisoFina);
+    avisoFina = window.setTimeout(function () { if (r.bottom > 0) pedeFina(lugar(alvo)); }, 90);
     if (!andando) { andando = true; requestAnimationFrame(passo); }
   }
   window.addEventListener('scroll', rolar, { passive: true });
@@ -136,20 +202,23 @@
       if (i > 0 && e.target.matches(':focus-visible')) window.scrollTo({ top: window.scrollY + giro.getBoundingClientRect().bottom - window.innerHeight, behavior: 'instant' });
     });
     var economia = navigator.connection && navigator.connection.saveData;
-    if (!economia) { if (document.readyState === 'complete') carregar(); else window.addEventListener('load', carregar); }
+    if (!economia) { carregar(); }
 
     /* as três cadeiras dos barbeiros giram um pouco conforme a página passa, e uma volta com o mouse em cima */
     todos('.cadeira').forEach(function (li) {
       var c = um('canvas', li), base = +li.dataset.angulo, extra = 0, pedido = 0, antes = null, ligado = false;
       function pinte(forca) {
         var r = li.getBoundingClientRect(); if (r.bottom < -80 || r.top > window.innerHeight + 80) return;
-        var q = perto(base + extra + (r.top + r.height / 2 - window.innerHeight / 2) / window.innerHeight * 130);
-        if (!q || (q === antes && !forca)) return;
-        antes = q;
-        var l = Math.min(q.naturalWidth, q.naturalHeight); c.getContext('2d').drawImage(q, (q.naturalWidth - l) / 2, 0, l, l, 0, 0, 600, 600);
+        var i = Math.round(posicao(base + extra + (r.top + r.height / 2 - window.innerHeight / 2) / window.innerHeight * 130));
+        if (i === antes && !forca) return;
+        for (var d = 4; d >= -4; d--) pede(i + d);
+        var q = foto(i) || perto(i); if (!q) return;
+        antes = i;
+        var w = q.naturalWidth || q.width, h = q.naturalHeight || q.height, l = Math.min(w, h);
+        c.getContext('2d').drawImage(q, (w - l) / 2, 0, l, l, 0, 0, 600, 600);
       }
-      function volta() { extra += (pedido - extra) * .06; if (Math.abs(pedido - extra) < .5) { extra = pedido; ligado = false; } pinte(); if (ligado) requestAnimationFrame(volta); }
-      function girar() { pedido += 360; if (!ligado) { ligado = true; requestAnimationFrame(volta); } }
+      function rodopio() { extra += (pedido - extra) * .06; if (Math.abs(pedido - extra) < .5) { extra = pedido; ligado = false; } pinte(); if (ligado) requestAnimationFrame(rodopio); }
+      function girar() { pedido += 360; if (!ligado) { ligado = true; requestAnimationFrame(rodopio); } }
       li.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') girar(); });
       um('.cadeira__foto', li).addEventListener('click', girar);
       window.addEventListener('scroll', function () { requestAnimationFrame(function () { pinte(); }); }, { passive: true });

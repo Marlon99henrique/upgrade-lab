@@ -602,9 +602,11 @@ class TestNavegador(unittest.TestCase):
         pag.wait_for_timeout(1500)
         cor = "(() => { const c = document.querySelector('.quadro__cadeira'); return c.width + ':' + [...c.getContext('2d').getImageData(c.width / 2, c.height / 2, 9, 9).data].join() })()"
         inicio = pag.evaluate(cor)
-        pag.evaluate("scrollTo({top: (document.querySelector('.giro').offsetHeight - innerHeight) * .62, behavior: 'instant'})")
+        pag.evaluate("scrollTo({top: (document.querySelector('.giro').offsetHeight - innerHeight) * .55, behavior: 'instant'})")
         pag.wait_for_timeout(1500)
         self.assertNotEqual(pag.evaluate(cor), inicio)  # a cadeira girou
+        # parada, entra a foto fina (748 de largura; as do giro têm 749)
+        self.assertEqual(pag.evaluate("document.querySelector('.quadro__cadeira').width"), 748)
         self.assertEqual(pag.evaluate("[...document.querySelectorAll('.giro .cena')].map(c => getComputedStyle(c).visibility[0]).join('')"), "hhvh")
         # o botão do serviço já chega na agenda com a escolha feita
         # a rolagem passa por um serviço de cada vez, e o vídeo acompanha

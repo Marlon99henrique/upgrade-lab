@@ -1538,6 +1538,13 @@ class TestPaginaInicial(unittest.TestCase):
         for exemplo in ("servicos", "moveis", "catalogo", "barbearia", "cafe", "oficina"):
             self.assertIn(f'href="exemplos/{exemplo}/"', self.html)
 
+    def test_barbearia_cobre_a_tela_quando_a_barra_do_celular_some(self):
+        # 2026-12-25: com svh sobrava uma faixa lisa embaixo da cadeira ao rolar no celular
+        css = (SITE / "exemplos" / "barbearia" / "estilo.css").read_text(encoding="utf-8")
+        palco = re.search(r"html\.gira \.giro__palco \{(.*?)\}", css).group(1)
+        self.assertIn("height: calc(100lvh", palco)
+        self.assertIn("--barra: calc(100lvh - 100svh)", css)
+
     def test_faixa_em_calibracao(self):
         faixa = re.search(r'<aside class="calibracao".*?</aside>', self.html, re.S).group(0)
         self.assertEqual(re.findall(r"<li>(.*?)</li>", faixa),
