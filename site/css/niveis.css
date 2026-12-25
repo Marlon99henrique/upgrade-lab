@@ -1,0 +1,200 @@
+/* =====================================================================
+   OS SEIS NÍVEIS (Serviços > Sites)
+   Demonstração à esquerda, seis barras crescentes à direita (como no logo).
+   A barra escolhida fica dourada e troca a tela e o texto.
+   Para acrescentar um nível: repita as 4 peças no HTML e some o número
+   nas listas do fim deste arquivo.
+   ===================================================================== */
+.nv { position: relative; margin-top: clamp(48px, 6vw, 80px); }
+.nv-titulo { margin: 0; max-width: 18ch; color: var(--cor-off-white); font-family: var(--titulo); font-size: clamp(1.75rem, 1.2rem + 2.2vw, 2.75rem); font-weight: 600; line-height: 1.1; letter-spacing: -0.025em; }
+.nv-apoio { margin: 16px 0 32px; max-width: 68ch; }
+.nv .nv-opcao { position: absolute; top: 200px; left: 0; width: 1px; height: 1px; margin: 0; opacity: 0; pointer-events: none; }
+
+.nv-palco { display: grid; grid-template-columns: minmax(0, 1fr) clamp(270px, 27vw, 340px); gap: 24px; align-items: stretch; }
+.nv-telas { display: grid; }
+.nv-tela { grid-area: 1 / 1; margin: 0; overflow: hidden; border: 1px solid var(--cor-borda); border-radius: 14px; background: var(--cor-navy); visibility: hidden; transition: visibility 0.4s; }
+.nv-tela img, .nv-tela video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; }
+.nv-tela figcaption { display: flex; justify-content: space-between; align-items: center; gap: 12px; min-height: 48px; padding: 8px 18px; font-size: 0.875rem; color: var(--cor-cinza); }
+.nv-tela figcaption b { font-size: 1rem; color: var(--cor-off-white); }
+
+.nv-barras { display: flex; align-items: flex-end; gap: 6px; border-bottom: 1px solid var(--cor-linha-planta); }
+.nv-barra { position: relative; flex: 1 1 0; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; gap: 12px; margin: 0; padding: 30px 0 14px; cursor: pointer;
+  color: #D1D5DB; background: linear-gradient(180deg, #343B43, #1C2126); clip-path: polygon(0 16px, 100% 0, 100% 100%, 0 100%); transition: background-color 0.25s, color 0.25s; }
+.nv-barra--1 { height: 40%; } .nv-barra--2 { height: 51%; } .nv-barra--3 { height: 63%; }
+.nv-barra--4 { height: 75%; } .nv-barra--5 { height: 87%; } .nv-barra--6 { height: 100%; }
+.nv-barra__nome { writing-mode: vertical-rl; transform: rotate(180deg); font: 600 1rem/1 var(--titulo); white-space: nowrap; }
+.nv-barra__num { font: 600 1.125rem/1 var(--titulo); }
+.nv-barra:hover { color: var(--cor-azul-royal); }
+
+.nv-infos { display: grid; margin-top: 32px; }
+.nv-info { grid-area: 1 / 1; display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 24px clamp(32px, 6vw, 88px); align-content: start; visibility: hidden; }
+.nv .nv-num { display: flex; align-items: baseline; gap: 2px; margin: 0 0 10px; color: var(--cor-cinza); }
+.nv-num b { color: var(--cor-azul); font: 600 2.75rem/1 var(--titulo); letter-spacing: -0.03em; }
+.nv-num span { margin-left: 14px; color: var(--cor-azul); font-weight: 600; }
+.nv-info h4 { margin: 0; color: var(--cor-off-white); font-family: var(--titulo); font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem); line-height: 1.15; }
+.nv .nv-desc { margin: 12px 0 0; color: var(--cor-off-white); font-size: 1.0625rem; }
+.nv .nv-ind { margin: 14px 0 0; font-size: 0.9375rem; } .nv-ind b { color: var(--cor-off-white); }
+.nv-acoes { display: flex; flex-wrap: wrap; gap: 12px; margin: 24px 0 0; }
+.nv .nv-ver, .nv .nv-ver:visited { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 24px; border: 1px solid var(--cor-linha-planta); border-radius: var(--raio-pilula); color: var(--cor-off-white); font-weight: 600; text-decoration: none; }
+.nv .nv-ver:hover { border-color: var(--cor-azul); color: var(--cor-azul-royal); }
+
+/* tablet e celular: as barras viram uma régua de níveis embaixo da tela */
+@media (max-width: 899px) {
+  .nv-palco { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  .nv-barras { height: 104px; }
+  .nv-barra { min-height: 48px; padding: 16px 0 12px; clip-path: polygon(0 8px, 100% 0, 100% 100%, 0 100%); }
+  .nv-barra__nome { position: absolute; width: 1px; height: 1px; overflow: hidden; }
+  .nv-infos { margin-top: 24px; }
+  .nv-info { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 479px) {
+  .nv-acoes > * { flex: 1 1 100%; justify-content: center; }
+  .nv-tela figcaption { padding: 8px 14px; font-size: 0.8125rem; }
+}
+
+/* ---------- o nível escolhido ---------- */
+.nv:has(#nv1:checked) .nv-tela--1,
+.nv:has(#nv2:checked) .nv-tela--2,
+.nv:has(#nv3:checked) .nv-tela--3,
+.nv:has(#nv4:checked) .nv-tela--4,
+.nv:has(#nv5:checked) .nv-tela--5,
+.nv:has(#nv6:checked) .nv-tela--6 { visibility: visible; z-index: 1; }
+.nv:has(#nv1:checked) .nv-info--1,
+.nv:has(#nv2:checked) .nv-info--2,
+.nv:has(#nv3:checked) .nv-info--3,
+.nv:has(#nv4:checked) .nv-info--4,
+.nv:has(#nv5:checked) .nv-info--5,
+.nv:has(#nv6:checked) .nv-info--6 { visibility: visible; }
+.nv:has(#nv1:checked) .nv-barra--1,
+.nv:has(#nv2:checked) .nv-barra--2,
+.nv:has(#nv3:checked) .nv-barra--3,
+.nv:has(#nv4:checked) .nv-barra--4,
+.nv:has(#nv5:checked) .nv-barra--5,
+.nv:has(#nv6:checked) .nv-barra--6 { color: #0E1113; background: #E5A93C; }
+.nv:has(#nv1:focus-visible) .nv-barra--1,
+.nv:has(#nv2:focus-visible) .nv-barra--2,
+.nv:has(#nv3:focus-visible) .nv-barra--3,
+.nv:has(#nv4:focus-visible) .nv-barra--4,
+.nv:has(#nv5:focus-visible) .nv-barra--5,
+.nv:has(#nv6:focus-visible) .nv-barra--6 { box-shadow: inset 0 0 0 3px #38BDF8; }
+@media (prefers-reduced-motion: no-preference) {
+.nv:has(#nv1:checked) .nv-tela--1,
+.nv:has(#nv2:checked) .nv-tela--2,
+.nv:has(#nv3:checked) .nv-tela--3,
+.nv:has(#nv4:checked) .nv-tela--4,
+.nv:has(#nv5:checked) .nv-tela--5,
+.nv:has(#nv6:checked) .nv-tela--6 { animation: nv-tela-entra 0.45s cubic-bezier(0.22, 1, 0.36, 1); }
+.nv:has(#nv1:checked) .nv-info--1,
+.nv:has(#nv2:checked) .nv-info--2,
+.nv:has(#nv3:checked) .nv-info--3,
+.nv:has(#nv4:checked) .nv-info--4,
+.nv:has(#nv5:checked) .nv-info--5,
+.nv:has(#nv6:checked) .nv-info--6 { animation: nv-sobe 0.4s cubic-bezier(0.22, 1, 0.36, 1); }
+}
+@media (prefers-reduced-motion: reduce) { .nv-tela, .nv-barra { transition: none; } }
+@keyframes nv-tela-entra { from { opacity: 0.15; transform: translateX(20px); } }
+@keyframes nv-sobe { from { opacity: 0.15; transform: translateY(10px); } }
+/* navegador antigo, sem :has(): os textos aparecem um embaixo do outro e a primeira tela fica à vista */
+@supports not selector(:has(a)) { .nv-info { visibility: visible; grid-area: auto; margin-bottom: 40px; } .nv-tela--1 { visibility: visible; } }
+
+/* =====================================================================
+   COMPUTADOR: a rolagem troca o nível
+   O niveis.js põe .nv--rola quando a tela tem altura e largura para isso.
+   Com "reduzir movimento", tela baixa ou sem JavaScript, fica só o clique.
+   ===================================================================== */
+.nv-preso { position: relative; }
+.nv .nv-opcao { top: 40%; }
+
+/* o que só existe com a rolagem */
+.nv-pe { display: none; }
+
+/* ---------- computador: preso na tela ---------- */
+.nv--rola .nv-trilho { height: calc(var(--nv-alto) + 6 * var(--nv-passo)); }
+.nv--rola .nv-preso { position: sticky; top: var(--nv-topo);
+  display: grid; gap: 16px 32px;
+  grid-template-columns: minmax(0, 1fr) 320px; }
+/* a imagem cresce até onde a altura da tela deixa; as barras ficam com o resto */
+.nv--rola .nv-palco { align-self: center; grid-template-columns: minmax(0, calc((100svh - var(--nv-abas) - 150px) * 1.6)) minmax(200px, 1fr); }
+.nv--rola .nv-barra { gap: 10px; }
+.nv--rola .nv-barra__nome { font-size: 0.9375rem; }
+@media (max-width: 1240px) { .nv--rola .nv-barra { gap: 8px; } .nv--rola .nv-barra--1 { height: 46%; } .nv--rola .nv-barra--2 { height: 55%; } .nv--rola .nv-barra__nome { font-size: 0.8125rem; } }
+.nv--rola .nv-infos { margin: 0; align-items: center; }
+.nv--rola .nv-info { display: block; }
+.nv--rola .nv-num { margin-bottom: 6px; white-space: nowrap; }
+.nv--rola .nv-num b { font-size: 2.25rem; }
+.nv--rola .nv-num span { margin-left: 10px; font-size: 0.9375rem; }
+.nv--rola .nv-info h4 { font-size: 1.5rem; }
+.nv--rola .nv-desc { margin-top: 8px; font-size: 0.9375rem; line-height: 1.42; }
+/* o que o nível tem fica sempre à vista, sem precisar clicar */
+.nv--rola .nv-info .sv-lista-titulo { position: absolute; width: 1px; height: 1px; overflow: hidden; }
+.nv--rola .nv-info .sv-lista { gap: 5px; margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--cor-linha-planta); }
+.nv--rola .nv-info .sv-lista li { gap: 9px; color: var(--cor-off-white); font-size: 0.9375rem; line-height: 1.35; }
+.nv--rola .nv-info .sv-visto { width: 16px; height: 16px; }
+.nv--rola .nv-acoes { flex-wrap: nowrap; margin-top: 18px; gap: 8px; }
+.nv--rola .nv-acoes > * { flex: 1 1 auto; justify-content: center; min-height: 48px; padding: 0 14px; font-size: 0.9375rem; white-space: nowrap; }
+/* "Indicado para" ocupa a linha de baixo, embaixo da imagem */
+.nv--rola .nv-ind { position: absolute; left: 0; bottom: 22px; transform: translateY(50%); width: calc(100% - 350px); max-width: none; margin: 0; font-size: 0.875rem; line-height: 1.4; }
+/* só aparece, sem deslizar: o deslize tiraria o "Indicado para" do lugar */
+@media (prefers-reduced-motion: no-preference) { .nv--rola.nv--rola .nv-info.nv-info { animation-name: nv-surge; } }
+@keyframes nv-surge { from { opacity: 0.15; } }
+
+/* as barras já percorridas ficam em âmbar apagado: dá para ver a subida */
+.nv--rola .nv-barra.nv-barra--feita { color: #F3E3C0; background: #57431F; }
+
+.nv--rola .nv-pe { grid-column: 1 / -1; display: flex; justify-content: flex-end; align-items: center; gap: 24px; }
+.nv .nv-dica { margin: 0; font-size: 0.875rem; color: var(--cor-cinza); }
+.nv .nv-pular, .nv .nv-pular:visited { display: inline-flex; align-items: center; min-height: 44px; color: var(--cor-cinza); font-size: 0.9375rem; }
+.nv-pular:focus-visible { outline: 2px solid var(--cor-azul); outline-offset: 2px; border-radius: 4px; }
+.nv .nv-pular:hover { color: var(--cor-off-white); }
+.nv--rola #nv-depois { scroll-margin-top: calc(var(--nv-abas) + 24px); }
+
+/* =====================================================================
+   CELULAR E TABLET EM PÉ (até 899px): um carrossel em arco para
+   escolher o site e, embaixo, o texto do que está no centro.
+   A troca é do servicos-abas.js, que também dá a cada tela a sua
+   distância do centro (--d: 0 no meio, 1 na vizinha).
+   ===================================================================== */
+.nvm { display: none; }
+@media (max-width: 899px) {
+  .nv-trilho, .nv-apoio { display: none; }
+  .nvm { display: block; margin-top: 16px; }
+  .nvm .sv-subtitulo { margin-top: 0; }
+  .nvm .sv-proximo:not([hidden]) { max-width: 100%; padding-inline: 16px; font-size: 0.9375rem; white-space: normal; }
+  .nvm .sv-subtitulo { margin-bottom: 6px; }
+  .sv-roda { --tela: min(70vw, 460px); position: relative; display: flex; gap: 0; margin-inline: calc(50% - 50vw); padding: 16px calc(50vw - var(--tela) / 2) 40px; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; }
+  .sv-roda::-webkit-scrollbar { height: 0; }
+  .sv-roda button { --d: 0; flex: 0 0 var(--tela); min-width: 0; padding: 0; border: 0; background: none; color: var(--cor-cinza); font: inherit; cursor: pointer; scroll-snap-align: center; scroll-snap-stop: always; }
+  .sv-roda__nome { display: block; margin-top: 12px; font-size: 0.9375rem; font-weight: 600; text-align: center; }
+  .sv-roda__nome b { margin-right: 4px; color: var(--cor-azul); }
+  .sv-roda button[aria-selected="true"] .sv-roda__nome { color: var(--cor-off-white); }
+  .sv-roda button[aria-selected="true"] .sv-banner__tela { border-color: var(--cor-azul); }
+  .sv-roda button:focus-visible { outline: none; }
+  .sv-roda button:focus-visible .sv-banner__tela { outline: 3px solid var(--cor-azul); outline-offset: 3px; }
+  /* as barras do logo mostram em que nível a pessoa está */
+  .sv-roda-barras { display: flex; justify-content: center; align-items: flex-end; gap: 5px; height: 26px; margin: -18px 0 22px; }
+  .sv-roda-barras i { width: 14px; background: #3A424B; clip-path: polygon(0 3px, 100% 0, 100% 100%, 0 100%); transition: background-color 0.25s; }
+  .sv-roda-barras i.cheia { background: var(--cor-azul); }
+  .sv-roda-barras i:nth-child(1) { height: 30%; } .sv-roda-barras i:nth-child(2) { height: 44%; } .sv-roda-barras i:nth-child(3) { height: 58%; }
+  .sv-roda-barras i:nth-child(4) { height: 72%; } .sv-roda-barras i:nth-child(5) { height: 86%; } .sv-roda-barras i:nth-child(6) { height: 100%; }
+  .sv-banner { display: grid; grid-template-columns: minmax(0, 1fr); gap: 28px; align-items: center; padding: 20px; border: 1px solid var(--cor-borda); border-radius: 20px; background: linear-gradient(135deg, rgba(229, 169, 60, 0.06), transparent 50%), var(--cor-noite-clara); }
+  .sv-banner + .sv-banner { margin-top: 20px; }
+  .sv-com-vitrine .sv-banner + .sv-banner { margin-top: 0; }
+  .sv-com-vitrine .sv-banner[hidden] { display: none; }
+  .sv-banner__tela { display: block; border: 1px solid var(--cor-borda); border-radius: 12px; overflow: hidden; background: #0B0D0F; text-decoration: none; box-shadow: 0 30px 60px -30px rgba(0, 0, 0, 0.8); }
+  .sv-banner__janela { display: block; position: relative; aspect-ratio: 16 / 10; overflow: hidden; }
+  .sv-banner__video { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; }
+  .sv-banner__tela { -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; }
+  .sv-banner__tela.sv-segurando .sv-pausa { color: var(--cor-azul); }
+  .sv-banner__texto h4 { margin: 0 0 16px; color: var(--cor-off-white); font-size: clamp(1.5rem, 1.2rem + 0.8vw, 2rem); }
+  .sv-banner__texto h4 small { display: block; margin-top: 2px; font-size: 0.9375rem; font-weight: 400; color: var(--cor-cinza); }
+  .sv-banner__texto dl { display: grid; gap: 14px; margin: 0 0 24px; }
+  .sv-banner__texto dt { font-size: 0.8125rem; font-weight: 600; color: var(--cor-off-white); }
+  .sv-banner__texto dd { margin: 2px 0 0; font-size: 0.9375rem; line-height: 1.5; color: var(--cor-cinza); }
+  /* o último nível já tem o "Ver o Atendimento 24h": o de baixo sai para não repetir */
+  #sites:has(#ex-oficina:not([hidden])) .sv-acao .sv-proximo { display: none; }
+  .sv-banner__zap, .sv-banner__zap:visited { display: flex; align-items: center; width: fit-content; min-height: 48px; margin-top: 6px; color: var(--cor-off-white); font-weight: 600; text-decoration: underline; text-decoration-color: var(--cor-azul); text-underline-offset: 5px; }
+}
+@media (max-width: 899px) and (prefers-reduced-motion: no-preference) {
+  /* a inclinação fica no miolo: no botão, ela tirava a tela do centro ao encaixar */
+  .sv-roda__item { display: block; transform: translate(calc(var(--d) * -6px), calc(var(--d) * var(--d) * 20px)) rotate(calc(var(--d) * 6deg)) scale(calc(1 - var(--d) * var(--d) * 0.08)); transform-origin: 50% 100%; }
+}

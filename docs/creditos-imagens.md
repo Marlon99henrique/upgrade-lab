@@ -105,3 +105,24 @@ de `fonte`, `licenca` e `credito` lá e de uma linha nesta tabela.
 As imagens postas dentro das telas são do próprio Marlon:
 `arquivos/telas/reforlar.png` (captura do site da Reforlar) e
 `arquivos/telas/conversa.png` (a conversa de exemplo do site).
+
+## Exemplos dos seis níveis (`site/img/exemplos/`)
+
+As do StockSnap são CC0 (uso livre, sem crédito obrigatório). As outras duas são do Unsplash.
+
+| Arquivo | Onde aparece | Autor | Origem |
+|---|---|---|---|
+| `moveis-sofa.webp` | Cedro e Vime | Nathan Fertig | https://stocksnap.io/photo/house-interior-WDVIQZEXML |
+| `moveis-cadeira.webp` | Cedro e Vime | Ryan Riggins | https://stocksnap.io/photo/wooden-chair-0DH6S6OU6Q |
+| `moveis-poltrona.webp` | Cedro e Vime | Tarren Bailey | https://stocksnap.io/photo/patio-furniture-ZHZOIIFITB |
+| `moveis-jantar.webp` | Cedro e Vime | Matt Bango | https://stocksnap.io/photo/dining-table-LTCQNB2L7A |
+| `moveis-leitura.webp` | Cedro e Vime | EVG Photos | https://stocksnap.io/photo/vintage-chair-SHE40GOPPL |
+| `moveis-mesa.webp` | Cedro e Vime | a anotar | StockSnap |
+| `cafe-serra.webp` | Grão Alto | a anotar | StockSnap, foto LQ33FE82WJ |
+| `cafe-vale.webp` | Grão Alto | a anotar | StockSnap, foto X2HTBSJDKF |
+| `cafe-noite.webp` | Grão Alto | a anotar | StockSnap, foto OTQJFKY0L7 |
+| `cafe-xicara.webp` | Grão Alto | a anotar | StockSnap, foto DAGKLM3VK1 |
+| `barbearia.webp` | Navalha 12 | Nathon Oski | https://unsplash.com/photos/black-leather-barber-chair-near-brown-brick-wall-EW_rqoSdDes |
+| `oficina-carro.webp` | Rota Nove | Erik Mclean | https://unsplash.com/photos/white-chevrolet-camaro-parked-on-parking-lot-45BQ1p5geW8 |
+
+As imagens `site/img/capturas/nivel-*.webp` são capturas dos próprios exemplos.

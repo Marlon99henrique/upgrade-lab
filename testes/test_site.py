@@ -348,6 +348,22 @@ DISPLAY_NONE_PERMITIDO = {
     ".destaque--troca .destaque__grade:not(.atual)": "Ondalta: classe posta pelo pedido.js, mostra um destaque por vez",
     ".produto__pe .produto__acao::after": "Ondalta: o tracinho (enfeite) sai no celular",
     ".sacola__texto": "Ondalta: no celular a sacola fica só com o ícone (o nome segue para leitor de tela)",
+    ".cab nav": "exemplo de móveis: menu de âncoras some no celular; o catálogo já é a página",
+    ".cab ul": "exemplos de barbearia e cafés: menu de enfeite some no celular",
+    ".peca i": "exemplo de móveis: o 'Ver detalhes' sai no celular; a peça inteira é o botão",
+    ".nv .nv-opcao": "seis níveis: a opção nativa; quem se vê é a barra (label)",
+    ".nv-pe": "seis níveis: dica e pular só servem com a rolagem ligada pelo JS",
+    ".nv-trilho": "seis níveis: no celular entram os cartões, com os mesmos textos",
+    '.nvm': "seis níveis: versão do celular; no computador entra o bloco com as barras",
+    '.nv-apoio': "seis níveis: no celular entra um texto mais curto",
+    "#sites:has(#ex-oficina:not([hidden])) .sv-acao .sv-proximo": "seis níveis: no último, o mesmo botão já está dentro do cartão",
+    ".sv-roda-barras i": "seis níveis: clip-path só inclina o topo da barrinha, como no logo",
+    ".nv-barra": "seis níveis: clip-path só inclina o topo da barra, como no logo",
+    ".nv-tela": "seis níveis: mostra a tela do nível escolhido, por CSS, sem depender de JS",
+    ".nv-info": "seis níveis: mostra o texto do nível escolhido, por CSS, sem depender de JS",
+    ".br-car>input": "protótipo das barras: a opção nativa; quem se vê é a barra (label)",
+    ".br-torre": "protótipo das barras: clip-path só inclina o topo da barra, como no logo",
+    ".br-info": "protótipo das barras: mostra a explicação da barra aberta, por CSS, sem depender de JS",
     ".servico__foto": "Talude: foto de enfeite (alt vazio) só no celular; no computador ficam os textos, a pedido do Marlon",
 }
 
@@ -700,7 +716,8 @@ class TestTopo(unittest.TestCase):
         for f in fotos:
             linha = next((l for l in creditos.splitlines() if f.name in l), None)
             self.assertIsNotNone(linha, f"{f.name} sem crédito em docs/creditos-imagens.md")
-            self.assertRegex(linha, r"https://(unsplash\.com|www\.pexels\.com)/", f.name)
+            # as do StockSnap são CC0 (uso livre, sem crédito obrigatório)
+            self.assertRegex(linha, r"https://(unsplash\.com|www\.pexels\.com)/|StockSnap|stocksnap\.io/photo/", f.name)
 
     def test_imagens_tem_tamanho(self):
         for pag in paginas_html():
@@ -1400,6 +1417,32 @@ class TestPaginaInicial(unittest.TestCase):
         self.assertIn("prefers-reduced-motion", js)
         self.assertNotIn("innerHTML", js)
 
+    def test_seis_niveis(self):
+        """Serviços > Sites: cada nível tem opção, tela, barra e texto com o mesmo número (2026-12-24)."""
+        self.assertIn("Um site para cada etapa do seu negócio.", self.html)
+        self.assertIn("não pacotes fechados", self.html)
+        self.assertEqual(re.findall(r'id="nv(\d)"[^>]* checked', self.html), ["1"])
+        exemplos = ["servicos", "moveis", "catalogo", "barbearia", "cafe", "oficina"]
+        for n, exemplo in enumerate(exemplos, 1):
+            for peca in (f'id="nv{n}"', f'class="nv-tela nv-tela--{n}"', f'for="nv{n}"', f'class="nv-info nv-info--{n}"'):
+                self.assertEqual(self.html.count(peca), 1, peca)
+            # computador e celular têm blocos próprios, com o mesmo botão e a mesma lista
+            self.assertEqual(self.html.count(f'data-wa="nivel{n}"'), 2)
+            info = re.search(rf'<article class="nv-info nv-info--{n}">.*?</article>', self.html, re.S).group(0)
+            cel = re.findall(r'<article class="sv-banner" .*?</article>', self.html, re.S)[n - 1]
+            for item in re.findall(r"</svg><span>(.*?)</span>", info):
+                self.assertIn(item.lower(), cel.lower(), n)
+            self.assertEqual(re.findall(r"<h4>(.*?)</h4>", info), re.findall(r"<h4>(.*?) <small>", cel), n)
+            self.assertIn(re.search(r'nv-desc">(.*?)</p>', info).group(1), cel, n)
+            self.assertIn(f'href="exemplos/{exemplo}/"', cel)
+            self.assertIn(f'class="nv-ver" href="exemplos/{exemplo}/"', self.html)
+            self.assertTrue((SITE / "exemplos" / exemplo / "index.html").is_file(), exemplo)
+        for exemplo in ("moveis", "barbearia", "cafe", "oficina"):
+            self.assertIn(f'src="img/capturas/nivel-{exemplo}.webp"', self.html)
+            self.assertTrue((SITE / "img" / "capturas" / f"nivel-{exemplo}.webp").is_file(), exemplo)
+        self.assertEqual(self.html.count("· site fictício"), 12)  # 6 no computador e 6 no celular
+        self.assertIn('<script src="js/niveis.js" defer></script>', self.html)
+
     def test_servicos_em_abas(self):
         # as 3 soluções, uma por vez; sem JS as abas ficam escondidas e os painéis empilhados
         self.assertIn('class="sv-abas" role="tablist"', self.html)
@@ -1408,17 +1451,12 @@ class TestPaginaInicial(unittest.TestCase):
             self.assertIn(f'id="{i}" role="tabpanel"', self.html, i)
             self.assertIn(f'aria-controls="{i}"', self.html, i)
         self.assertNotIn('role="tabpanel" hidden', self.html)
-        # cada site aparece em vídeo, com os efeitos dele (2026-12-23)
-        for exemplo in ("prumo", "talude", "ondalta"):
+        # Prumo e Ondalta aparecem em vídeo, com os efeitos delas
+        for exemplo in ("prumo", "ondalta"):
             self.assertIn(f'poster="img/capturas/{exemplo}-poster.webp"><source src="img/capturas/{exemplo}.mp4"', self.html, exemplo)
             for arquivo in (f"{exemplo}.mp4", f"{exemplo}-poster.webp"):
                 self.assertTrue((SITE / "img" / "capturas" / arquivo).is_file(), arquivo)
-        self.assertIn('class="sv-escolha" role="tablist"', self.html)
-        # cada botão mostra a foto do site, para ficar claro que são três (2026-12-22)
-        escolha = re.search(r'<div class="sv-escolha".*?</div>', self.html, re.S).group(0)
-        self.assertEqual(re.findall(r'<img src="img/capturas/(\w+)\.webp"', escolha), ["prumo", "talude", "ondalta"])
-        for n in (1, 2, 3):
-            self.assertEqual(self.html.count(f"Site {n} de 3 · "), 1)
+        self.assertIn('class="sv-escolha sv-escolha--dois"', self.html)
         self.assertEqual(self.html.count('class="sv-auto-painel"'), 8)
         self.assertIn('class="sv-tarefas" role="tablist"', self.html)
         self.assertIn('<script src="js/servicos-abas.js" defer></script>', self.html)
@@ -1475,7 +1513,8 @@ class TestPaginaInicial(unittest.TestCase):
         for tela in ("computador", "navegador", "celular"):
             self.assertIn(f'<div class="tela tela--{tela}"', self.html)
         self.assertNotIn('<a class="tela ', self.html)
-        for exemplo in ("servicos", "arquitetura", "catalogo"):
+        # a Talude (arquitetura) saiu da vitrine em 2026-12-24: fica só na tela do topo
+        for exemplo in ("servicos", "moveis", "catalogo", "barbearia", "cafe", "oficina"):
             self.assertIn(f'href="exemplos/{exemplo}/"', self.html)
 
     def test_faixa_em_calibracao(self):

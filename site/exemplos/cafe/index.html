@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Grão Alto · Site de exemplo</title>
+  <meta name="description" content="Site de exemplo criado pela Upgrade Lab: loja virtual. Empresa inventada.">
+  <!-- Site de exemplo: fora do Google (não entra no sitemap). -->
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="canonical" href="https://marlon99henrique.github.io/upgrade-lab/exemplos/cafe/">
+  <link rel="icon" href="../../img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../exemplos.css">
+  <link rel="stylesheet" href="estilo.css">
+  <script src="../../js/config.js" defer></script>
+  <script src="../../js/whatsapp.js" defer></script>
+  <script src="../exemplos.js" defer></script>
+  <script src="exemplo.js" defer></script>
+  <script src="../aviso.js" defer></script>
+</head>
+<body>
+<aside class="faixa-exemplo" aria-label="Aviso: site de exemplo"><div class="faixa-exemplo__linha">
+<p class="faixa-exemplo__texto">Site de exemplo criado pela Upgrade Lab</p>
+<div class="faixa-exemplo__acoes"><a class="faixa-exemplo__voltar" href="../../">Voltar para a Upgrade Lab</a>
+<a class="faixa-exemplo__botao" data-wa="exemploCafe" href="https://wa.me/5561981788041?text=Ol%C3%A1!%20Vi%20o%20site%20da%20Upgrade%20Lab%20e%20quero%20um%20site%20como%20o%20exemplo%20de%20loja%20virtual." target="_blank" rel="noopener">Quero um site assim</a></div>
+</div></aside>
+<header class="cab"><span class="logo">Grão Alto</span><ul><li>Cafés</li><li>Assinatura</li><li>Como preparar</li></ul><button type="button" class="sacola">Carrinho (<span id="conta">0</span>)</button></header>
+<div class="tudo"><main><section class="topo-loja"><div><h1>Torrado ontem, na sua xícara amanhã.</h1><p>Cafés de pequenos produtores, moídos na hora do envio.</p></div><img src="../../img/exemplos/cafe-xicara.webp" alt="Xícara de café com grãos ao lado" width="960" height="680"></section><ul class="cafes"><li><img src="../../img/exemplos/cafe-serra.webp" alt="" width="480" height="480"><div><h3>Serra Alta</h3><p>Doce, com caramelo</p><p class="preco">R$ 42,00 <span>250 g</span></p></div><button type="button" data-add="serra" aria-label="Adicionar Serra Alta ao carrinho">Adicionar</button></li><li><img src="../../img/exemplos/cafe-vale.webp" alt="" width="480" height="480"><div><h3>Vale Manso</h3><p>Suave, com castanha</p><p class="preco">R$ 38,00 <span>250 g</span></p></div><button type="button" data-add="vale" aria-label="Adicionar Vale Manso ao carrinho">Adicionar</button></li><li><img src="../../img/exemplos/cafe-noite.webp" alt="" width="480" height="480"><div><h3>Noite Longa</h3><p>Encorpado, com cacau</p><p class="preco">R$ 45,00 <span>250 g</span></p></div><button type="button" data-add="noite" aria-label="Adicionar Noite Longa ao carrinho">Adicionar</button></li></ul></main>
+<aside class="carrinho" id="carrinho" tabindex="-1" aria-label="Carrinho"><h2>Seu carrinho</h2><div id="itens"></div><p class="soma"><span>Entrega</span><span id="entrega"></span></p><p class="soma t"><span>Total</span><span id="total"></span></p><fieldset><legend>Pagamento</legend><div class="pg"><label><input type="radio" name="p" checked>Pix</label><label><input type="radio" name="p">Cartão</label></div></fieldset><button type="button" class="pagar">Finalizar compra</button><p class="aviso" role="status">Loja de exemplo: nenhuma compra é feita.</p><button type="button" class="zap" data-so-exemplo>Tirar dúvida no WhatsApp</button></aside></div>
+</body>
+</html>

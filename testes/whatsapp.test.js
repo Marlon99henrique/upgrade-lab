@@ -15,6 +15,8 @@ const {
 const CONFIG = require(path.join(SITE, 'js', 'config.js'));
 const CHAVES = ['padrao', 'flutuante', 'servicos', 'assinatura', 'final',
   'exemploArquitetura', 'exemploServicos', 'exemploCatalogo',
+  'exemploMoveis', 'exemploBarbearia', 'exemploCafe', 'exemploOficina',
+  'nivel1', 'nivel2', 'nivel3', 'nivel4', 'nivel5', 'nivel6',
   'atendimento', 'automacao', 'valores', 'contato'];
 
 test('limparNumero: número com parênteses e traço ganha o 55', () => {

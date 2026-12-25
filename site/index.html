@@ -42,6 +42,8 @@
   <link rel="stylesheet" href="css/telas.css">
   <link rel="stylesheet" href="css/premium.css">
   <link rel="stylesheet" href="css/movimento.css">
+  <!-- Serviços > Sites: os seis níveis -->
+  <link rel="stylesheet" href="css/niveis.css">
   <!-- Cores e letras atuais (obsidiana e âmbar): vem depois de todo o CSS. O bloco abaixo é só desta página. -->
   <link rel="stylesheet" href="css/cores-atuais.css">
   <style>
@@ -149,7 +151,7 @@
 #por-que .porque__solucao:hover span { transform: translateX(3px); }
 @media (prefers-reduced-motion: reduce) { #por-que .porque__solucao span { transition: none; } }
 
-.sv-zap__conversa, .sv-banner__janela, .projeto__janela { scrollbar-color: rgba(229, 169, 60, 0.6) transparent; scrollbar-width: thin; }
+.sv-zap__conversa, .projeto__janela { scrollbar-color: rgba(229, 169, 60, 0.6) transparent; scrollbar-width: thin; }
 /* serviços: as 3 soluções em abas (uma por vez). Sem JS, as abas somem e os 3 painéis ficam empilhados */
 .sv-abas {
   display: flex; flex-wrap: wrap; gap: 8px; margin: var(--espaco-6) 0 var(--espaco-5);
@@ -211,7 +213,8 @@
 .sv-visto { flex: none; width: 18px; height: 18px; margin-top: 2px; padding: 3px; border-radius: 50%; background: rgba(229, 169, 60, 0.16); color: var(--cor-azul); }
 .sv-subtitulo { margin: var(--espaco-7, 56px) 0 var(--espaco-5); color: var(--cor-off-white); font-weight: 600; font-size: 1.125rem; }
 .sv-nota { margin: var(--espaco-5) 0 0; color: var(--cor-cinza); font-size: var(--fs-pequeno); }
-.sv-acao { margin: var(--espaco-5) 0 0; }
+.sv-acao { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; margin: var(--espaco-5) 0 0; }
+.sv-acao .sv-proximo:not([hidden]) { margin-top: 0; }
 
 /* sites: vitrine com um exemplo por vez (o site rola dentro da tela) */
 .sv-escolha { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-bottom: 20px; }
@@ -238,25 +241,15 @@
   .sv-escolha__texto { padding: 0 4px; }
 }
 @media (max-width: 639px) { .sv-escolha__texto > span, .sv-escolha em { font-size: 0.75rem; } }
-.sv-banner { display: grid; gap: 28px; align-items: center; padding: 20px; border: 1px solid var(--cor-borda); border-radius: 20px; background: linear-gradient(135deg, rgba(229, 169, 60, 0.06), transparent 50%), var(--cor-noite-clara); }
-.sv-banner + .sv-banner { margin-top: 20px; }
-.sv-com-vitrine .sv-banner + .sv-banner { margin-top: 0; }
-.sv-com-vitrine .sv-banner[hidden] { display: none; }
-@media (min-width: 900px) { .sv-banner { grid-template-columns: 1.35fr 1fr; gap: 44px; padding: 24px 40px 24px 24px; } }
-.sv-banner__tela { display: block; border: 1px solid var(--cor-borda); border-radius: 12px; overflow: hidden; background: #0B0D0F; text-decoration: none; box-shadow: 0 30px 60px -30px rgba(0, 0, 0, 0.8); }
-.sv-banner__janela { display: block; position: relative; aspect-ratio: 16 / 10; overflow: hidden; }
-.sv-banner__video { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; }
 /* só com mouse de verdade: no celular o :hover fica preso depois do toque */
 @media (hover: hover) and (pointer: fine) {
-  .sv-banner__tela:hover .sv-pausa, .projeto__palco:hover .sv-pausa { color: var(--cor-azul); }
+  .projeto__palco:hover .sv-pausa { color: var(--cor-azul); }
 }
-.sv-banner__tela { -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; }
 /* aviso na barra da tela: mouse no computador, dedo no celular */
 .sv-pausa { margin-left: auto; padding-left: 10px; font-style: normal; font-size: 0.6875rem; color: var(--cor-cinza); white-space: nowrap; }
 .sv-pausa::before { content: "❚❚"; margin-right: 6px; font-size: 0.5625rem; letter-spacing: -1px; color: var(--cor-azul); }
 .sv-pausa--dedo { display: none; }
 @media (hover: none) { .sv-pausa--mouse { display: none; } .sv-pausa--dedo { display: inline; } }
-.sv-banner__tela.sv-segurando .sv-pausa { color: var(--cor-azul); }
 .projeto__palco.sv-segurando .sv-pausa { color: var(--cor-azul); }
 .projeto__palco { -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; }
 .sem-js .sv-pausa--dedo { display: none !important; }
@@ -264,11 +257,6 @@
 @media (prefers-reduced-motion: reduce) {
   .sv-escolha button { transition: none; }
 }
-.sv-banner__texto h4 { margin: 0 0 16px; color: var(--cor-off-white); font-size: clamp(1.5rem, 1.2rem + 0.8vw, 2rem); }
-.sv-banner__texto h4 small { display: block; margin-top: 2px; font-size: 0.9375rem; font-weight: 400; color: var(--cor-cinza); }
-.sv-banner__texto dl { display: grid; gap: 14px; margin: 0 0 24px; }
-.sv-banner__texto dt { font-size: 0.8125rem; font-weight: 600; color: var(--cor-off-white); }
-.sv-banner__texto dd { margin: 2px 0 0; font-size: 0.9375rem; line-height: 1.5; color: var(--cor-cinza); }
 .sv-exemplo__fmt { margin: 0 0 4px; font-size: 0.6875rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--cor-azul); }
 .sv-barra { display: flex; align-items: center; gap: 5px; padding: 8px 12px; background: #14181B; }
 .sv-barra i { width: 7px; height: 7px; border-radius: 50%; background: #3A4048; }
@@ -951,66 +939,220 @@ p.sv-msg { color: #E9EDEF; } /* mais forte que .secao--escura p, que deixava a l
               <ul class="sv-lista"><li><svg class="sv-visto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg><span>Preparado para aparecer no Google</span></li><li><svg class="sv-visto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg><span>Rápido no celular e no computador</span></li><li><svg class="sv-visto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg><span>Botão do WhatsApp com a mensagem pronta</span></li><li><svg class="sv-visto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg><span>Ajustes de conteúdo e suporte mensal</span></li></ul>
             </div>
           </div>
-          <p class="sv-subtitulo">São 3 sites de exemplo, um de cada formato. Escolha qual você quer ver:</p>
-          <!-- Vitrine: um site de exemplo por vez, rolando dentro da tela, com a explicação ao lado.
-               Os botões trocam o site (js/servicos-abas.js). Sem JS, os 3 aparecem um embaixo do outro. -->
-          <div class="sv-vitrine">
-            <div class="sv-escolha" role="tablist" aria-label="Escolha o site de exemplo" hidden><button type="button" role="tab" id="esc-prumo" aria-controls="ex-prumo" aria-selected="true"><img src="img/capturas/prumo.webp" width="960" height="577" alt="" loading="lazy" decoding="async"><span class="sv-escolha__texto"><b>Prumo</b><span>Página única</span><em aria-hidden="true"></em></span></button><button type="button" role="tab" id="esc-talude" aria-controls="ex-talude" aria-selected="false" tabindex="-1"><img src="img/capturas/talude.webp" width="960" height="577" alt="" loading="lazy" decoding="async"><span class="sv-escolha__texto"><b>Talude</b><span>Institucional</span><em aria-hidden="true"></em></span></button><button type="button" role="tab" id="esc-ondalta" aria-controls="ex-ondalta" aria-selected="false" tabindex="-1"><img src="img/capturas/ondalta.webp" width="960" height="577" alt="" loading="lazy" decoding="async"><span class="sv-escolha__texto"><b>Ondalta</b><span>Catálogo</span><em aria-hidden="true"></em></span></button></div>
-            <article class="sv-banner" id="ex-prumo" role="tabpanel" aria-labelledby="esc-prumo">
-              <!-- Vídeo do site com os efeitos dele (feito com scripts/gravar_site.py): toca uma vez e volta ao começo -->
-              <div class="sv-banner__tela" aria-hidden="true" data-rolar>
-                <span class="sv-barra" aria-hidden="true"><i></i><i></i><i></i><b>Prumo · página única</b><em class="sv-pausa"><span class="sv-pausa--mouse">Passe o mouse para pausar</span><span class="sv-pausa--dedo">Segure o dedo para pausar</span></em></span>
-                <span class="sv-banner__janela"><video class="sv-banner__video" muted playsinline preload="none" width="960" height="600" poster="img/capturas/prumo-poster.webp"><source src="img/capturas/prumo.mp4" type="video/mp4"></video></span>
+          <!-- ===== OS SEIS NÍVEIS =====
+               Cada nível tem 4 peças com o mesmo número: a opção (nv1), a tela, a barra e o texto.
+               A troca é só CSS (niveis.css), então funciona sem JavaScript. O niveis.js toca os vídeos. -->
+          <div class="nv">
+            <h4 class="nv-titulo">Um site para cada etapa do seu negócio.</h4>
+            <p class="nv-apoio">Cada negócio tem necessidades diferentes. Explore as possibilidades e descubra o que podemos construir para sua empresa. Quanto mais avançado o projeto, mais recursos e possibilidades seu cliente terá à disposição.</p>
+            <div class="nv-trilho"><div class="nv-preso">
+            <input class="nv-opcao" type="radio" name="nivel" id="nv1" aria-label="Nível 1: Site de apresentação" checked>
+            <input class="nv-opcao" type="radio" name="nivel" id="nv2" aria-label="Nível 2: Site com catálogo">
+            <input class="nv-opcao" type="radio" name="nivel" id="nv3" aria-label="Nível 3: Catálogo com carrinho">
+            <input class="nv-opcao" type="radio" name="nivel" id="nv4" aria-label="Nível 4: Site com agendamento">
+            <input class="nv-opcao" type="radio" name="nivel" id="nv5" aria-label="Nível 5: Loja virtual">
+            <input class="nv-opcao" type="radio" name="nivel" id="nv6" aria-label="Nível 6: Área do cliente">
+            <div class="nv-palco">
+              <div class="nv-telas">
+              <figure class="nv-tela nv-tela--1"><video muted playsinline preload="none" width="960" height="600" poster="img/capturas/prumo-poster.webp"><source src="img/capturas/prumo.mp4" type="video/mp4"></video><figcaption><b>Prumo</b><span>Clínica de pilates · site fictício</span></figcaption></figure>
+              <figure class="nv-tela nv-tela--2"><img src="img/capturas/nivel-moveis.webp" width="1280" height="800" alt="Prévia do site fictício Cedro &amp; Vime: loja de móveis" loading="lazy" decoding="async"><figcaption><b>Cedro &amp; Vime</b><span>Loja de móveis · site fictício</span></figcaption></figure>
+              <figure class="nv-tela nv-tela--3"><video muted playsinline preload="none" width="960" height="600" poster="img/capturas/ondalta-poster.webp"><source src="img/capturas/ondalta.mp4" type="video/mp4"></video><figcaption><b>Ondalta</b><span>Loja de fones · site fictício</span></figcaption></figure>
+              <figure class="nv-tela nv-tela--4"><img src="img/capturas/nivel-barbearia.webp" width="1280" height="800" alt="Prévia do site fictício Navalha 12: barbearia" loading="lazy" decoding="async"><figcaption><b>Navalha 12</b><span>Barbearia · site fictício</span></figcaption></figure>
+              <figure class="nv-tela nv-tela--5"><img src="img/capturas/nivel-cafe.webp" width="1280" height="800" alt="Prévia do site fictício Grão Alto: loja de cafés" loading="lazy" decoding="async"><figcaption><b>Grão Alto</b><span>Loja de cafés · site fictício</span></figcaption></figure>
+              <figure class="nv-tela nv-tela--6"><img src="img/capturas/nivel-oficina.webp" width="1280" height="800" alt="Prévia do site fictício Rota Nove: oficina mecânica" loading="lazy" decoding="async"><figcaption><b>Rota Nove</b><span>Oficina mecânica · site fictício</span></figcaption></figure>
               </div>
-              <div class="sv-banner__texto">
-                <p class="sv-exemplo__fmt">Site 1 de 3 · Página única</p>
-                <h4>Prumo <small>Clínica de fisioterapia e pilates</small></h4>
-                <dl>
-                  <div><dt>Para quem</dt><dd>Para quem presta serviço e quer ser chamado: clínicas, salões, consultórios, oficinas, professores.</dd></div>
-                  <div><dt>A dor que resolve</dt><dd>O cliente não entende o que você faz nem sabe como marcar, e desiste antes de chamar.</dd></div>
-                  <div><dt>Como ajuda</dt><dd>Tudo em uma página: os serviços, como funciona, os horários e um botão que abre o WhatsApp para agendar.</dd></div>
-                </dl>
-                <a class="botao sv-banner__visitar" href="exemplos/servicos/">Visitar o site <svg class="botao__seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
-                <button type="button" class="sv-proximo" hidden>Próximo: site institucional <svg class="botao__seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></button>
+              <div class="nv-barras">
+              <label class="nv-barra nv-barra--1" for="nv1"><span class="nv-barra__nome">Apresentação</span><span class="nv-barra__num">1</span></label>
+              <label class="nv-barra nv-barra--2" for="nv2"><span class="nv-barra__nome">Catálogo</span><span class="nv-barra__num">2</span></label>
+              <label class="nv-barra nv-barra--3" for="nv3"><span class="nv-barra__nome">Carrinho</span><span class="nv-barra__num">3</span></label>
+              <label class="nv-barra nv-barra--4" for="nv4"><span class="nv-barra__nome">Agendamento</span><span class="nv-barra__num">4</span></label>
+              <label class="nv-barra nv-barra--5" for="nv5"><span class="nv-barra__nome">Loja virtual</span><span class="nv-barra__num">5</span></label>
+              <label class="nv-barra nv-barra--6" for="nv6"><span class="nv-barra__nome">Área do cliente</span><span class="nv-barra__num">6</span></label>
               </div>
-            </article>
-            <article class="sv-banner" id="ex-talude" role="tabpanel" aria-labelledby="esc-talude">
-              <div class="sv-banner__tela" aria-hidden="true" data-rolar>
-                <span class="sv-barra" aria-hidden="true"><i></i><i></i><i></i><b>Talude · institucional</b><em class="sv-pausa"><span class="sv-pausa--mouse">Passe o mouse para pausar</span><span class="sv-pausa--dedo">Segure o dedo para pausar</span></em></span>
-                <span class="sv-banner__janela"><video class="sv-banner__video" muted playsinline preload="none" width="960" height="600" poster="img/capturas/talude-poster.webp"><source src="img/capturas/talude.mp4" type="video/mp4"></video></span>
+            </div>
+            <div class="nv-infos">
+            <article class="nv-info nv-info--1">
+              <div>
+                <p class="nv-num"><b>01</b>/06 <span>O começo</span></p>
+                <h4>Site de apresentação</h4>
+                <p class="nv-desc">O visitante conhece sua empresa, seus serviços e encontra facilmente seus canais de contato.</p>
+                <p class="nv-ind"><b>Indicado para</b> clínicas, profissionais autônomos, prestadores de serviços, salões e pequenas empresas.</p>
               </div>
-              <div class="sv-banner__texto">
-                <p class="sv-exemplo__fmt">Site 2 de 3 · Institucional</p>
-                <h4>Talude <small>Escritório de arquitetura</small></h4>
-                <dl>
-                  <div><dt>Para quem</dt><dd>Para empresas que vendem confiança: arquitetura, construtoras, escritórios, consultorias.</dd></div>
-                  <div><dt>A dor que resolve</dt><dd>Quem ainda não te conhece não confia de primeira, e um perfil de rede social não mostra o seu trabalho direito.</dd></div>
-                  <div><dt>Como ajuda</dt><dd>Várias seções com quem somos, os trabalhos em galeria e o jeito de trabalhar. O cliente chega à conversa já confiando.</dd></div>
-                </dl>
-                <a class="botao sv-banner__visitar" href="exemplos/arquitetura/">Visitar o site <svg class="botao__seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
-                <button type="button" class="sv-proximo" hidden>Próximo: site de catálogo <svg class="botao__seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></button>
-              </div>
-            </article>
-            <article class="sv-banner" id="ex-ondalta" role="tabpanel" aria-labelledby="esc-ondalta">
-              <div class="sv-banner__tela" aria-hidden="true" data-rolar>
-                <span class="sv-barra" aria-hidden="true"><i></i><i></i><i></i><b>Ondalta · catálogo</b><em class="sv-pausa"><span class="sv-pausa--mouse">Passe o mouse para pausar</span><span class="sv-pausa--dedo">Segure o dedo para pausar</span></em></span>
-                <span class="sv-banner__janela"><video class="sv-banner__video" muted playsinline preload="none" width="960" height="600" poster="img/capturas/ondalta-poster.webp"><source src="img/capturas/ondalta.mp4" type="video/mp4"></video></span>
-              </div>
-              <div class="sv-banner__texto">
-                <p class="sv-exemplo__fmt">Site 3 de 3 · Catálogo</p>
-                <h4>Ondalta <small>Loja de fones e acessórios</small></h4>
-                <dl>
-                  <div><dt>Para quem</dt><dd>Para quem vende produtos: lojas, distribuidores, artesãos, quem vende pelo Instagram.</dd></div>
-                  <div><dt>A dor que resolve</dt><dd>O cliente pergunta foto, detalhe e disponibilidade de cada produto, um por um, no WhatsApp.</dd></div>
-                  <div><dt>Como ajuda</dt><dd>Os produtos por categoria, cada um com foto e detalhes. O cliente monta o pedido no site, e ele chega no WhatsApp com os produtos e as quantidades.</dd></div>
-                </dl>
-                <a class="botao sv-banner__visitar" href="exemplos/catalogo/">Visitar o site <svg class="botao__seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
-                <button type="button" class="sv-proximo" data-ir="aba-atendimento" data-abre="esc-chatbot" hidden>Ver o Atendimento 24h <svg class="botao__seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></button>
+              <div>
+                <p class="sv-lista-titulo">Principais funcionalidades</p>
+                <ul class="sv-lista"><li><svg class="sv-visto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg><span>Apresentação profissional</span></li><li><svg class="sv-visto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg><span>Serviços e diferenciais</span></li><li><svg class="sv-visto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg><span>Galeria de imagens</span></li><li><svg class="sv-visto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg><span>Botão de WhatsApp</span></li><li><svg class="sv-visto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg><span>Informações de localização</span></li></ul>
+                <p class="nv-acoes"><a class="botao" data-wa="nivel1" href="https://wa.me/5561981788041?text=Ol%C3%A1!%20Vi%20o%20site%20da%20Upgrade%20Lab%20e%20quero%20um%20site%20como%20o%20do%20n%C3%ADvel%201%3A%20Site%20de%20apresenta%C3%A7%C3%A3o." target="_blank" rel="noopener">Quero um site assim</a><a class="nv-ver" href="exemplos/servicos/">Ver exemplo</a></p>
               </div>
             </article>
+            <article class="nv-info nv-info--2">
+              <div>
+                <p class="nv-num"><b>02</b>/06 <span>Mais possibilidades</span></p>
+                <h4>Site com catálogo</h4>
+                <p class="nv-desc">Além de apresentar sua empresa, você organiza seus produtos ou serviços em um catálogo digital.</p>
+                <p class="nv-ind"><b>Indicado para</b> lojas, distribuidores, restaurantes, prestadores de serviços e empresas com vários produtos.</p>
+              </div>
+              <div>
+                <p class="sv-lista-titulo">Principais funcionalidades</p>
+                <ul class="sv-lista"><li><svg class="sv-visto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg><span>Tudo do nível anterior</span></li><li><svg class="sv-visto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg><span>Catálogo de produtos ou serviços</span></li><li><svg class="sv-visto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg><span>Fotos e descrições</span></li><li><svg class="sv-visto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg><span>Categorias</span></li><li><svg class="sv-visto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg><span>Botões para pedir informações pelo WhatsApp</span></li></ul>
+                <p class="nv-acoes"><a class="botao" data-wa="nivel2" href="https://wa.me/5561981788041?text=Ol%C3%A1!%20Vi%20o%20site%20da%20Upgrade%20Lab%20e%20quero%20um%20site%20como%20o%20do%20n%C3%ADvel%202%3A%20Site%20com%20cat%C3%A1logo." target="_blank" rel="noopener">Quero um site assim</a><a class="nv-ver" href="exemplos/moveis/">Ver exemplo</a></p>
+              </div>
+            </article>
+            <article class="nv-info nv-info--3">
+              <div>
+                <p class="nv-num"><b>03</b>/06 <span>Facilitando pedidos</span></p>
+                <h4>Catálogo com carrinho</h4>
+                <p class="nv-desc">Seu cliente pode selecionar produtos, montar um pedido e encaminhá-lo para sua empresa.</p>
+                <p class="nv-ind"><b>Indicado para</b> lojas, distribuidoras, confeitarias e negócios que trabalham com pedidos personalizados.</p>
+              </div>
+              <div>
+                <p class="sv-lista-titulo">Principais funcionalidades</p>
+                <ul class="sv-lista"><li><svg class="sv-visto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg><span>Tudo do nível anterior</span></li><li><svg class="sv-visto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg><span>Carrinho de compras</span></li><li><svg class="sv-visto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg><span>Seleção de quantidades</span></li><li><svg class="sv-visto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg><span>Resumo do pedido</span></li><li><svg class="sv-visto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg><span>Envio do pedido pelo WhatsApp</span></li></ul>
+                <p class="nv-acoes"><a class="botao" data-wa="nivel3" href="https://wa.me/5561981788041?text=Ol%C3%A1!%20Vi%20o%20site%20da%20Upgrade%20Lab%20e%20quero%20um%20site%20como%20o%20do%20n%C3%ADvel%203%3A%20Cat%C3%A1logo%20com%20carrinho." target="_blank" rel="noopener">Quero um site assim</a><a class="nv-ver" href="exemplos/catalogo/">Ver exemplo</a></p>
+              </div>
+            </article>
+            <article class="nv-info nv-info--4">
+              <div>
+                <p class="nv-num"><b>04</b>/06 <span>Sua agenda digital</span></p>
+                <h4>Site com agendamento</h4>
+                <p class="nv-desc">Facilite a marcação de horários e permita que seus clientes encontrem os melhores horários para atendimento.</p>
+                <p class="nv-ind"><b>Indicado para</b> clínicas, consultórios, salões, estúdios e profissionais que trabalham com horário marcado.</p>
+              </div>
+              <div>
+                <p class="sv-lista-titulo">Principais funcionalidades</p>
+                <ul class="sv-lista"><li><svg class="sv-visto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg><span>Apresentação dos serviços</span></li><li><svg class="sv-visto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg><span>Calendário de disponibilidade</span></li><li><svg class="sv-visto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg><span>Solicitação de agendamento</span></li><li><svg class="sv-visto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg><span>Seleção de horários</span></li><li><svg class="sv-visto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg><span>Confirmação de solicitações</span></li></ul>
+                <p class="nv-acoes"><a class="botao" data-wa="nivel4" href="https://wa.me/5561981788041?text=Ol%C3%A1!%20Vi%20o%20site%20da%20Upgrade%20Lab%20e%20quero%20um%20site%20como%20o%20do%20n%C3%ADvel%204%3A%20Site%20com%20agendamento." target="_blank" rel="noopener">Quero um site assim</a><a class="nv-ver" href="exemplos/barbearia/">Ver exemplo</a></p>
+              </div>
+            </article>
+            <article class="nv-info nv-info--5">
+              <div>
+                <p class="nv-num"><b>05</b>/06 <span>Vendendo pela internet</span></p>
+                <h4>Loja virtual</h4>
+                <p class="nv-desc">Transforme seu catálogo em uma loja virtual, permitindo que seus clientes realizem compras diretamente pelo site.</p>
+                <p class="nv-ind"><b>Indicado para</b> comércios, marcas próprias e empresas que desejam vender pela internet.</p>
+              </div>
+              <div>
+                <p class="sv-lista-titulo">Principais funcionalidades</p>
+                <ul class="sv-lista"><li><svg class="sv-visto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg><span>Catálogo completo</span></li><li><svg class="sv-visto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg><span>Carrinho de compras</span></li><li><svg class="sv-visto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg><span>Checkout</span></li><li><svg class="sv-visto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg><span>Integração com meios de pagamento</span></li><li><svg class="sv-visto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg><span>Gestão de pedidos</span></li></ul>
+                <p class="nv-acoes"><a class="botao" data-wa="nivel5" href="https://wa.me/5561981788041?text=Ol%C3%A1!%20Vi%20o%20site%20da%20Upgrade%20Lab%20e%20quero%20um%20site%20como%20o%20do%20n%C3%ADvel%205%3A%20Loja%20virtual." target="_blank" rel="noopener">Quero um site assim</a><a class="nv-ver" href="exemplos/cafe/">Ver exemplo</a></p>
+              </div>
+            </article>
+            <article class="nv-info nv-info--6">
+              <div>
+                <p class="nv-num"><b>06</b>/06 <span>Experiência completa</span></p>
+                <h4>Área do cliente</h4>
+                <p class="nv-desc">Ofereça um ambiente exclusivo para seus clientes acessarem informações, acompanharem solicitações e utilizarem recursos personalizados.</p>
+                <p class="nv-ind"><b>Indicado para</b> empresas que desejam oferecer uma experiência digital mais completa aos seus clientes.</p>
+              </div>
+              <div>
+                <p class="sv-lista-titulo">Principais funcionalidades</p>
+                <ul class="sv-lista"><li><svg class="sv-visto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg><span>Tudo conforme as necessidades do projeto</span></li><li><svg class="sv-visto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg><span>Cadastro e login</span></li><li><svg class="sv-visto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg><span>Área exclusiva do cliente</span></li><li><svg class="sv-visto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg><span>Histórico de pedidos ou serviços</span></li><li><svg class="sv-visto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg><span>Acompanhamento de solicitações</span></li><li><svg class="sv-visto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 6 9 17l-5-5"/></svg><span>Recursos personalizados</span></li></ul>
+                <p class="nv-acoes"><a class="botao" data-wa="nivel6" href="https://wa.me/5561981788041?text=Ol%C3%A1!%20Vi%20o%20site%20da%20Upgrade%20Lab%20e%20quero%20um%20site%20como%20o%20do%20n%C3%ADvel%206%3A%20%C3%81rea%20do%20cliente." target="_blank" rel="noopener">Quero um site assim</a><a class="nv-ver" href="exemplos/oficina/">Ver exemplo</a></p>
+              </div>
+            </article>
+            </div>
+            <div class="nv-pe"><p class="nv-dica">Role para ver o próximo</p><a class="nv-pular" href="#nv-depois">Pular exemplos</a></div>
+            </div></div>
+            <!-- Celular e tablet em pé: um exemplo por vez, com os mesmos textos do bloco de cima.
+                 Os botões trocam o site (js/servicos-abas.js). Sem JS, os 6 aparecem um embaixo do outro. -->
+            <div class="nvm sv-vitrine">
+              <p class="sv-subtitulo">São 6 sites de exemplo, um de cada nível. Passe para o lado:</p>
+              <div class="sv-roda" role="tablist" aria-label="Escolha o nível de site" data-carrossel>
+                <button type="button" role="tab" id="esc-prumo" aria-controls="ex-prumo" aria-selected="true"><span class="sv-roda__item"><span class="sv-banner__tela" aria-hidden="true" data-rolar><span class="sv-barra" aria-hidden="true"><i></i><i></i><i></i><b>Prumo</b><em class="sv-pausa"><span class="sv-pausa--mouse">Passe o mouse para pausar</span><span class="sv-pausa--dedo">Segure para pausar</span></em></span><span class="sv-banner__janela"><video class="sv-banner__video" muted playsinline preload="none" width="960" height="600" poster="img/capturas/prumo-poster.webp"><source src="img/capturas/prumo.mp4" type="video/mp4"></video></span></span><span class="sv-roda__nome"><b>1</b> Apresentação</span></span></button>
+                <button type="button" role="tab" id="esc-moveis" aria-controls="ex-moveis" aria-selected="false" tabindex="-1"><span class="sv-roda__item"><span class="sv-banner__tela" aria-hidden="true"><span class="sv-barra" aria-hidden="true"><i></i><i></i><i></i><b>Cedro &amp; Vime</b></span><span class="sv-banner__janela"><img class="sv-banner__video" src="img/capturas/nivel-moveis.webp" width="1280" height="800" alt="" loading="lazy" decoding="async"></span></span><span class="sv-roda__nome"><b>2</b> Catálogo</span></span></button>
+                <button type="button" role="tab" id="esc-ondalta" aria-controls="ex-ondalta" aria-selected="false" tabindex="-1"><span class="sv-roda__item"><span class="sv-banner__tela" aria-hidden="true" data-rolar><span class="sv-barra" aria-hidden="true"><i></i><i></i><i></i><b>Ondalta</b><em class="sv-pausa"><span class="sv-pausa--mouse">Passe o mouse para pausar</span><span class="sv-pausa--dedo">Segure para pausar</span></em></span><span class="sv-banner__janela"><video class="sv-banner__video" muted playsinline preload="none" width="960" height="600" poster="img/capturas/ondalta-poster.webp"><source src="img/capturas/ondalta.mp4" type="video/mp4"></video></span></span><span class="sv-roda__nome"><b>3</b> Carrinho</span></span></button>
+                <button type="button" role="tab" id="esc-barbearia" aria-controls="ex-barbearia" aria-selected="false" tabindex="-1"><span class="sv-roda__item"><span class="sv-banner__tela" aria-hidden="true"><span class="sv-barra" aria-hidden="true"><i></i><i></i><i></i><b>Navalha 12</b></span><span class="sv-banner__janela"><img class="sv-banner__video" src="img/capturas/nivel-barbearia.webp" width="1280" height="800" alt="" loading="lazy" decoding="async"></span></span><span class="sv-roda__nome"><b>4</b> Agendamento</span></span></button>
+                <button type="button" role="tab" id="esc-cafe" aria-controls="ex-cafe" aria-selected="false" tabindex="-1"><span class="sv-roda__item"><span class="sv-banner__tela" aria-hidden="true"><span class="sv-barra" aria-hidden="true"><i></i><i></i><i></i><b>Grão Alto</b></span><span class="sv-banner__janela"><img class="sv-banner__video" src="img/capturas/nivel-cafe.webp" width="1280" height="800" alt="" loading="lazy" decoding="async"></span></span><span class="sv-roda__nome"><b>5</b> Loja virtual</span></span></button>
+                <button type="button" role="tab" id="esc-oficina" aria-controls="ex-oficina" aria-selected="false" tabindex="-1"><span class="sv-roda__item"><span class="sv-banner__tela" aria-hidden="true"><span class="sv-barra" aria-hidden="true"><i></i><i></i><i></i><b>Rota Nove</b></span><span class="sv-banner__janela"><img class="sv-banner__video" src="img/capturas/nivel-oficina.webp" width="1280" height="800" alt="" loading="lazy" decoding="async"></span></span><span class="sv-roda__nome"><b>6</b> Área do cliente</span></span></button>
+              </div>
+              <div class="sv-roda-barras" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <article class="sv-banner" id="ex-prumo" role="tabpanel" aria-labelledby="esc-prumo">
+                <div class="sv-banner__texto">
+                  <p class="sv-exemplo__fmt">Site 1 de 6 · O começo</p>
+                  <h4>Site de apresentação <small>Exemplo: Prumo, clínica de pilates · site fictício</small></h4>
+                  <dl>
+                    <div><dt>Para quem</dt><dd>Clínicas, profissionais autônomos, prestadores de serviços, salões e pequenas empresas.</dd></div>
+                    <div><dt>Como ajuda</dt><dd>O visitante conhece sua empresa, seus serviços e encontra facilmente seus canais de contato.</dd></div>
+                    <div><dt>O que tem</dt><dd>Apresentação profissional, serviços e diferenciais, galeria de imagens, botão de WhatsApp, informações de localização.</dd></div>
+                  </dl>
+                  <a class="botao sv-banner__visitar" href="exemplos/servicos/">Visitar o site <svg class="botao__seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+                  <button type="button" class="sv-proximo" hidden>Próximo: site com catálogo <svg class="botao__seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></button>
+                  <a class="sv-banner__zap" data-wa="nivel1" href="https://wa.me/5561981788041?text=Ol%C3%A1!%20Vi%20o%20site%20da%20Upgrade%20Lab%20e%20quero%20um%20site%20como%20o%20do%20n%C3%ADvel%201%3A%20Site%20de%20apresenta%C3%A7%C3%A3o." target="_blank" rel="noopener">Quero um site assim</a>
+                </div>
+              </article>
+              <article class="sv-banner" id="ex-moveis" role="tabpanel" aria-labelledby="esc-moveis">
+                <div class="sv-banner__texto">
+                  <p class="sv-exemplo__fmt">Site 2 de 6 · Mais possibilidades</p>
+                  <h4>Site com catálogo <small>Exemplo: Cedro &amp; Vime, loja de móveis · site fictício</small></h4>
+                  <dl>
+                    <div><dt>Para quem</dt><dd>Lojas, distribuidores, restaurantes, prestadores de serviços e empresas com vários produtos.</dd></div>
+                    <div><dt>Como ajuda</dt><dd>Além de apresentar sua empresa, você organiza seus produtos ou serviços em um catálogo digital.</dd></div>
+                    <div><dt>O que tem</dt><dd>Tudo do nível anterior, catálogo de produtos ou serviços, fotos e descrições, categorias, botões para pedir informações pelo WhatsApp.</dd></div>
+                  </dl>
+                  <a class="botao sv-banner__visitar" href="exemplos/moveis/">Visitar o site <svg class="botao__seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+                  <button type="button" class="sv-proximo" hidden>Próximo: catálogo com carrinho <svg class="botao__seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></button>
+                  <a class="sv-banner__zap" data-wa="nivel2" href="https://wa.me/5561981788041?text=Ol%C3%A1!%20Vi%20o%20site%20da%20Upgrade%20Lab%20e%20quero%20um%20site%20como%20o%20do%20n%C3%ADvel%202%3A%20Site%20com%20cat%C3%A1logo." target="_blank" rel="noopener">Quero um site assim</a>
+                </div>
+              </article>
+              <article class="sv-banner" id="ex-ondalta" role="tabpanel" aria-labelledby="esc-ondalta">
+                <div class="sv-banner__texto">
+                  <p class="sv-exemplo__fmt">Site 3 de 6 · Facilitando pedidos</p>
+                  <h4>Catálogo com carrinho <small>Exemplo: Ondalta, loja de fones · site fictício</small></h4>
+                  <dl>
+                    <div><dt>Para quem</dt><dd>Lojas, distribuidoras, confeitarias e negócios que trabalham com pedidos personalizados.</dd></div>
+                    <div><dt>Como ajuda</dt><dd>Seu cliente pode selecionar produtos, montar um pedido e encaminhá-lo para sua empresa.</dd></div>
+                    <div><dt>O que tem</dt><dd>Tudo do nível anterior, carrinho de compras, seleção de quantidades, resumo do pedido, envio do pedido pelo WhatsApp.</dd></div>
+                  </dl>
+                  <a class="botao sv-banner__visitar" href="exemplos/catalogo/">Visitar o site <svg class="botao__seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+                  <button type="button" class="sv-proximo" hidden>Próximo: site com agendamento <svg class="botao__seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></button>
+                  <a class="sv-banner__zap" data-wa="nivel3" href="https://wa.me/5561981788041?text=Ol%C3%A1!%20Vi%20o%20site%20da%20Upgrade%20Lab%20e%20quero%20um%20site%20como%20o%20do%20n%C3%ADvel%203%3A%20Cat%C3%A1logo%20com%20carrinho." target="_blank" rel="noopener">Quero um site assim</a>
+                </div>
+              </article>
+              <article class="sv-banner" id="ex-barbearia" role="tabpanel" aria-labelledby="esc-barbearia">
+                <div class="sv-banner__texto">
+                  <p class="sv-exemplo__fmt">Site 4 de 6 · Sua agenda digital</p>
+                  <h4>Site com agendamento <small>Exemplo: Navalha 12, barbearia · site fictício</small></h4>
+                  <dl>
+                    <div><dt>Para quem</dt><dd>Clínicas, consultórios, salões, estúdios e profissionais que trabalham com horário marcado.</dd></div>
+                    <div><dt>Como ajuda</dt><dd>Facilite a marcação de horários e permita que seus clientes encontrem os melhores horários para atendimento.</dd></div>
+                    <div><dt>O que tem</dt><dd>Apresentação dos serviços, calendário de disponibilidade, solicitação de agendamento, seleção de horários, confirmação de solicitações.</dd></div>
+                  </dl>
+                  <a class="botao sv-banner__visitar" href="exemplos/barbearia/">Visitar o site <svg class="botao__seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+                  <button type="button" class="sv-proximo" hidden>Próximo: loja virtual <svg class="botao__seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></button>
+                  <a class="sv-banner__zap" data-wa="nivel4" href="https://wa.me/5561981788041?text=Ol%C3%A1!%20Vi%20o%20site%20da%20Upgrade%20Lab%20e%20quero%20um%20site%20como%20o%20do%20n%C3%ADvel%204%3A%20Site%20com%20agendamento." target="_blank" rel="noopener">Quero um site assim</a>
+                </div>
+              </article>
+              <article class="sv-banner" id="ex-cafe" role="tabpanel" aria-labelledby="esc-cafe">
+                <div class="sv-banner__texto">
+                  <p class="sv-exemplo__fmt">Site 5 de 6 · Vendendo pela internet</p>
+                  <h4>Loja virtual <small>Exemplo: Grão Alto, loja de cafés · site fictício</small></h4>
+                  <dl>
+                    <div><dt>Para quem</dt><dd>Comércios, marcas próprias e empresas que desejam vender pela internet.</dd></div>
+                    <div><dt>Como ajuda</dt><dd>Transforme seu catálogo em uma loja virtual, permitindo que seus clientes realizem compras diretamente pelo site.</dd></div>
+                    <div><dt>O que tem</dt><dd>Catálogo completo, carrinho de compras, checkout, integração com meios de pagamento, gestão de pedidos.</dd></div>
+                  </dl>
+                  <a class="botao sv-banner__visitar" href="exemplos/cafe/">Visitar o site <svg class="botao__seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+                  <button type="button" class="sv-proximo" hidden>Próximo: área do cliente <svg class="botao__seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></button>
+                  <a class="sv-banner__zap" data-wa="nivel5" href="https://wa.me/5561981788041?text=Ol%C3%A1!%20Vi%20o%20site%20da%20Upgrade%20Lab%20e%20quero%20um%20site%20como%20o%20do%20n%C3%ADvel%205%3A%20Loja%20virtual." target="_blank" rel="noopener">Quero um site assim</a>
+                </div>
+              </article>
+              <article class="sv-banner" id="ex-oficina" role="tabpanel" aria-labelledby="esc-oficina">
+                <div class="sv-banner__texto">
+                  <p class="sv-exemplo__fmt">Site 6 de 6 · Experiência completa</p>
+                  <h4>Área do cliente <small>Exemplo: Rota Nove, oficina mecânica · site fictício</small></h4>
+                  <dl>
+                    <div><dt>Para quem</dt><dd>Empresas que desejam oferecer uma experiência digital mais completa aos seus clientes.</dd></div>
+                    <div><dt>Como ajuda</dt><dd>Ofereça um ambiente exclusivo para seus clientes acessarem informações, acompanharem solicitações e utilizarem recursos personalizados.</dd></div>
+                    <div><dt>O que tem</dt><dd>Tudo conforme as necessidades do projeto, cadastro e login, área exclusiva do cliente, histórico de pedidos ou serviços, acompanhamento de solicitações, recursos personalizados.</dd></div>
+                  </dl>
+                  <a class="botao sv-banner__visitar" href="exemplos/oficina/">Visitar o site <svg class="botao__seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+                  <button type="button" class="sv-proximo" data-ir="aba-atendimento" data-abre="esc-chatbot" hidden>Ver o Atendimento 24h <svg class="botao__seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></button>
+                  <a class="sv-banner__zap" data-wa="nivel6" href="https://wa.me/5561981788041?text=Ol%C3%A1!%20Vi%20o%20site%20da%20Upgrade%20Lab%20e%20quero%20um%20site%20como%20o%20do%20n%C3%ADvel%206%3A%20%C3%81rea%20do%20cliente." target="_blank" rel="noopener">Quero um site assim</a>
+                </div>
+              </article>
+            </div>
+            <p class="sv-nota" id="nv-depois">Os níveis mostram possibilidades de desenvolvimento, não pacotes fechados. Cada projeto é avaliado individualmente. Os sites desta vitrine são fictícios e foram criados no laboratório.</p>
           </div>
-          <p class="sv-nota">Modelos funcionais criados no laboratório para você testar cada formato na prática.</p>
-          <p class="sv-acao"><a class="botao" data-wa="servicos" href="https://wa.me/5561981788041?text=Ol%C3%A1!%20Vi%20o%20site%20da%20Upgrade%20Lab%20e%20quero%20um%20site%20para%20o%20meu%20neg%C3%B3cio." target="_blank" rel="noopener">Quero um site <svg class="botao__seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a></p>
+          <p class="sv-acao"><a class="botao" data-wa="servicos" href="https://wa.me/5561981788041?text=Ol%C3%A1!%20Vi%20o%20site%20da%20Upgrade%20Lab%20e%20quero%20um%20site%20para%20o%20meu%20neg%C3%B3cio." target="_blank" rel="noopener">Quero um site <svg class="botao__seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a><button type="button" class="sv-proximo" data-ir="aba-atendimento" data-abre="esc-chatbot" hidden>Ver o Atendimento 24h <svg class="botao__seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></button></p>
         </div>
 
         <!-- ===== 02 ATENDIMENTO 24H ===== -->
@@ -1443,6 +1585,7 @@ p.sv-msg { color: #E9EDEF; } /* mais forte que .secao--escura p, que deixava a l
   <script src="js/topo-conversa.js" defer></script>
   <script src="js/telas-foco.js" defer></script>
   <script src="js/servicos-abas.js" defer></script>
+  <script src="js/niveis.js" defer></script>
   <script src="js/sv-demo.js" defer></script>
   <script src="js/metodo-lab.js" defer></script>
 </body>

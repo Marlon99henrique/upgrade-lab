@@ -37,6 +37,17 @@ const CONFIG = {
     automacao: 'Olá! Vi o site da Upgrade Lab e quero uma automação para a minha empresa.',
     valores: 'Olá! Vi o site da Upgrade Lab e quero saber os valores.',
     contato: 'Olá! Vi o site da Upgrade Lab e quero conversar sobre um projeto.',
+    // Os seis níveis (Serviços > Sites) e os exemplos de cada um
+    exemploMoveis: 'Olá! Vi o site da Upgrade Lab e quero um site como o exemplo de catálogo de móveis.',
+    exemploBarbearia: 'Olá! Vi o site da Upgrade Lab e quero um site como o exemplo de site com agendamento.',
+    exemploCafe: 'Olá! Vi o site da Upgrade Lab e quero um site como o exemplo de loja virtual.',
+    exemploOficina: 'Olá! Vi o site da Upgrade Lab e quero um site como o exemplo de área do cliente.',
+    nivel1: 'Olá! Vi o site da Upgrade Lab e quero um site como o do nível 1: Site de apresentação.',
+    nivel2: 'Olá! Vi o site da Upgrade Lab e quero um site como o do nível 2: Site com catálogo.',
+    nivel3: 'Olá! Vi o site da Upgrade Lab e quero um site como o do nível 3: Catálogo com carrinho.',
+    nivel4: 'Olá! Vi o site da Upgrade Lab e quero um site como o do nível 4: Site com agendamento.',
+    nivel5: 'Olá! Vi o site da Upgrade Lab e quero um site como o do nível 5: Loja virtual.',
+    nivel6: 'Olá! Vi o site da Upgrade Lab e quero um site como o do nível 6: Área do cliente.',
     exemploCatalogo: 'Olá! Vi o site da Upgrade Lab e quero um site como o exemplo de catálogo de produtos.',
   },
 

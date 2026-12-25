@@ -139,8 +139,65 @@
     else paineis[inicial].scrollIntoView();
   }
 
-  /* Grupos de escolha dentro das abas: a vitrine dos Sites (Prumo, Talude, Ondalta)
-     os 2 tipos de atendente e a esteira da Automação (8 tarefas). Um item por vez; ao aparecer na tela ou ao trocar,
+  /* Botão que leva a outro serviço: data-ir é a aba; data-abre, o item que já aparece escolhido nela. */
+  function irParaServico(botao) {
+    var aba = document.getElementById(botao.getAttribute('data-ir'));
+    if (!aba) return false;
+    var primeiro = document.getElementById(botao.getAttribute('data-abre'));
+    if (primeiro) primeiro.click();
+    aba.click();
+    var servico = document.getElementById(aba.getAttribute('aria-controls'));
+    servico.focus({ preventScroll: true });
+    pararNoComeco(function () { return topoFinal(servico) - fimDasAbas(document.querySelector('#servicos .sv-abas')) - 16; });
+    return true;
+  }
+
+  // "Ver o Atendimento 24h", no fim de Sites: fica fora dos grupos de escolha
+  function ligarProximoServico() {
+    if (!document.querySelector('#servicos .sv-com-abas, #servicos.sv-com-abas')) return;
+    Array.prototype.forEach.call(document.querySelectorAll('.sv-acao .sv-proximo[data-ir]'), function (botao) {
+      botao.hidden = false;
+      botao.addEventListener('click', function () { irParaServico(botao); });
+    });
+  }
+
+  /* Carrossel em arco (vitrine dos Sites no celular). Quem está no centro é o escolhido.
+     aoParar(i) avisa qual ficou no centro depois que o dedo solta. */
+  function carrossel(lista, botoes, aoParar) {
+    var barras = lista.parentNode.querySelectorAll('.sv-roda-barras i');
+    var calmo = window.matchMedia('(prefers-reduced-motion: reduce)');
+    var quadro = 0, parou = 0;
+    function passo() { return botoes[1].offsetLeft - botoes[0].offsetLeft; }
+    function desenhar() {
+      quadro = 0;
+      var largura = passo();
+      if (!largura) return; // escondido no computador
+      var onde = lista.scrollLeft / largura, meio = Math.round(onde);
+      botoes.forEach(function (b, i) { b.style.setProperty('--d', Math.max(-1.5, Math.min(1.5, i - onde)).toFixed(3)); });
+      Array.prototype.forEach.call(barras, function (b, i) { b.classList.toggle('cheia', i <= meio); });
+    }
+    function pedir() { if (!quadro) quadro = window.requestAnimationFrame(desenhar); }
+    lista.addEventListener('scroll', function () {
+      pedir();
+      window.clearTimeout(parou);
+      parou = window.setTimeout(function () {
+        var largura = passo();
+        if (largura) aoParar(Math.max(0, Math.min(botoes.length - 1, Math.round(lista.scrollLeft / largura))));
+      }, 110);
+    }, { passive: true });
+    window.addEventListener('resize', pedir);
+    // o carrossel também desenha quando a aba Sites volta a aparecer
+    if ('ResizeObserver' in window) new ResizeObserver(pedir).observe(lista);
+    desenhar();
+    return {
+      centralizar: function (i) {
+        var x = i * passo();
+        if (Math.abs(lista.scrollLeft - x) > 2) lista.scrollTo({ left: x, behavior: calmo.matches ? 'auto' : 'smooth' });
+      }
+    };
+  }
+
+  /* Grupos de escolha dentro das abas: os 2 tipos de atendente e a esteira da Automação (8 tarefas). Um item por vez; ao aparecer na tela ou ao trocar,
      a animação do item recomeça do início. */
   function grupo(seletorCaixa, classeLigado) {
     var caixa = document.querySelector(seletorCaixa);
@@ -157,12 +214,16 @@
     if (lista.hasAttribute('data-celular-do-comeco') && window.matchMedia('(max-width: 899px)').matches) atual = 0;
 
     function tocar(painel) {
-      // recomeça a animação do item (os vídeos da vitrine são do rolarAoVer)
+      // recomeça a animação do item
       painel.classList.remove('sv-tocar');
       void painel.offsetWidth;
       painel.classList.add('sv-tocar');
     }
     function irAoComeco(painel) {
+      if (roda) { // no carrossel, a tela do site fica acima do texto: o começo é ela
+        pararNoComeco(function () { return lista.getBoundingClientRect().top - fimDasAbas(document.querySelector('#servicos .sv-abas')); });
+        return;
+      }
       if (lista.hasAttribute('data-presa') && getComputedStyle(lista).position !== 'sticky') {
         // tela larga: o menu não fica preso, então sobe até ele, logo abaixo do cabeçalho
         var cabecalho = document.getElementById('topo');
@@ -183,10 +244,12 @@
       });
       if (!semMovimento) { void paineis[indice].offsetWidth; paineis[indice].classList.add('sv-entra'); }
       tocar(paineis[indice]);
-      if (focar) botoes[indice].focus();
+      if (focar) botoes[indice].focus({ preventScroll: !!roda });
+      if (roda) roda.centralizar(indice);
     }
     lista.hidden = false;
     caixa.classList.add(classeLigado);
+    var roda = lista.hasAttribute('data-carrossel') ? carrossel(lista, botoes, function (i) { if (i !== atual) mostrar(i, false); }) : null;
     botoes.forEach(function (b, i) {
       b.addEventListener('click', function () {
         mostrar(i, false);
@@ -215,16 +278,7 @@
       botao.hidden = false;
       botao.addEventListener('click', function () {
         // o último item leva para o serviço seguinte: abre a aba dele, que já sobe até o começo
-        var aba = document.getElementById(botao.getAttribute('data-ir'));
-        if (aba) {
-          var primeiro = document.getElementById(botao.getAttribute('data-abre'));
-          if (primeiro) primeiro.click();
-          aba.click();
-          var servico = document.getElementById(aba.getAttribute('aria-controls'));
-          servico.focus({ preventScroll: true });
-          pararNoComeco(function () { return topoFinal(servico) - fimDasAbas(document.querySelector('#servicos .sv-abas')) - 16; });
-          return;
-        }
+        if (irParaServico(botao)) return;
         var novo = (i + 1) % paineis.length;
         mostrar(novo, false);
         paineis[novo].tabIndex = -1;
@@ -246,8 +300,7 @@
     }
   }
 
-  /* Também vale para os vídeos da vitrine dos Sites (um em cada item).
-     Projetos: os vídeos do site da Reforlar tocam um por vez e uma vez só:
+  /* Projetos: os vídeos do site da Reforlar tocam um por vez e uma vez só:
      primeiro o computador, depois o celular; no fim, os dois voltam para a
      imagem do topo do site. Se o visitante sai da seção e volta, recomeça.
      Mouse em cima ou dedo segurando pausa; ao soltar, continua de onde parou.
@@ -285,7 +338,7 @@
       }, { threshold: 0.35 }).observe(bloco);
 
       // mouse em cima (ou dedo segurando) pausa o vídeo que estiver tocando
-      var palco = bloco.querySelector('.projeto__palco') || bloco /* na vitrine, a própria tela */;
+      var palco = bloco.querySelector('.projeto__palco') || bloco;
       function pausar() {
         pausado = true;
         palco.classList.add('sv-segurando');
@@ -308,7 +361,7 @@
     });
   }
 
-  /* Vitrine dos Sites: no celular, segurar o dedo na tela pausa o site que rola. */
+  /* Vitrine do celular: o aviso "Segure o dedo para pausar" acende enquanto o dedo segura. */
   function segurarParaPausar() {
     Array.prototype.forEach.call(document.querySelectorAll('.sv-banner__tela'), function (tela) {
       function solta() { tela.classList.remove('sv-segurando'); }
@@ -319,7 +372,7 @@
     });
   }
 
-  function tudo() { segurarParaPausar(); rolarAoVer(); iniciar(); grupo('.sv-vitrine', 'sv-com-vitrine'); grupo('.sv-demo', 'sv-com-atende'); grupo('.sv-esteira', 'sv-com-esteira'); grupo('.pg', 'pg--ligado'); }
+  function tudo() { segurarParaPausar(); rolarAoVer(); iniciar(); grupo('.sv-vitrine', 'sv-com-vitrine'); ligarProximoServico(); grupo('.sv-demo', 'sv-com-atende'); grupo('.sv-esteira', 'sv-com-esteira'); grupo('.pg', 'pg--ligado'); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', tudo);
   else tudo();
 })();

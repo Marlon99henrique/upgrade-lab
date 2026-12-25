@@ -1,0 +1,18 @@
+/* Rota Nove: site de exemplo (inventado). A faixa do alto vem do ../exemplos.css. */
+@font-face{font-family:"Geist";src:url(../catalogo/fonts/geist-variavel.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{--foco:#0B5BD3;--barra-trilho: #E9EEF6;--barra-alto: #7FA6E0;--barra-baixo: #0B5BD3;--barra-toque: #0B3F94}
+*{box-sizing:border-box;min-width:0} body{margin:0;font-size:16px;line-height:1.5;overflow-x:clip} h1,h2,h3,p,ul,ol{margin:0;padding:0} ul,ol{list-style:none}
+img{display:block;max-width:100%} button,input{font:inherit;color:inherit} button{cursor:pointer}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--foco);outline-offset:3px}
+body{background:#E9EEF6;color:#0F1C30;font-family:Geist,sans-serif} h1,h2{letter-spacing:-.03em;line-height:1.1}
+.logo{font-weight:800;font-size:22px;letter-spacing:-.03em} .logo i{font-style:normal;color:#6FB0FF}
+.entrada{display:grid;place-items:center;min-height:calc(100svh - var(--altura-faixa));padding:24px;background:#0D1F3C} .entrada form{display:grid;gap:14px;width:min(400px,100%);padding:32px;border-radius:16px;background:#fff} .entrada .logo i{color:#0B5BD3} .entrada label{display:grid;gap:4px;font-weight:600;font-size:14px} .entrada input{min-height:48px;padding:0 14px;border:1px solid #C3CEDF;border-radius:10px;background:#F4F7FB;color:#4A5A72;font-weight:400;font-size:16px} .entrada p{font-size:14px;color:#4A5A72}
+.azul{min-height:48px;padding:0 22px;border:0;border-radius:10px;background:#0B5BD3;color:#fff;font-weight:600}
+.app{display:grid;grid-template-columns:220px minmax(0,1fr);min-height:calc(100svh - var(--altura-faixa))} 
+.menu{display:flex;flex-direction:column;gap:6px;padding:24px 16px;background:#0D1F3C;color:#fff} .menu .logo{padding:0 12px 20px} .menu button{min-height:46px;padding:0 12px;border:0;border-radius:10px;background:none;color:#C6D5EC;text-align:left;font-weight:500} .menu [aria-pressed=true]{background:#1C3765;color:#fff} .menu .sair{margin-top:auto}
+main{padding:clamp(20px,3vw,36px)} h2{font-size:20px} h1,.titulo{font-size:32px} .sub{margin-top:6px;color:#4A5A72}
+.grade{display:grid;grid-template-columns:1.5fr 1fr;gap:16px;margin-top:22px} .bl{padding:22px;border-radius:16px;background:#fff} .carro{grid-column:1/-1;display:grid;grid-template-columns:320px 1fr;padding:0;overflow:hidden} .carro img{width:100%;height:100%;object-fit:cover} .carro>div{padding:24px}
+.etapas{display:grid;grid-template-columns:repeat(5,1fr);margin-top:26px;font-size:14px;color:#4A5A72} .etapas li{position:relative;padding-top:24px} .etapas li:before{content:"";position:absolute;top:6px;left:0;right:0;height:4px;background:#D5DEEC} .etapas li:after{content:"";position:absolute;top:0;left:0;width:16px;height:16px;border-radius:50%;background:#D5DEEC} .etapas .ok:before,.etapas .ok:after,.etapas .agora:after{background:#0B5BD3} .etapas .agora{color:#0B5BD3;font-weight:700} .etapas .agora:after{box-shadow:0 0 0 5px #CFE0FA} .etapas li:last-child:before{content:none}
+.linha{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid #E1E8F2} .linha:last-child{border:0} .linha span{color:#4A5A72} .bl .azul{margin-top:16px} .bl p{margin-top:8px}
+@media(max-width:860px){.app{grid-template-columns:minmax(0,1fr);align-content:start}.menu{flex-direction:row;flex-wrap:wrap;padding:12px}.menu .logo{width:100%;padding:4px 8px}.menu .sair{margin:0}.grade,.carro{grid-template-columns:minmax(0,1fr)}.carro img{height:170px}.etapas{grid-template-columns:minmax(0,1fr)}.etapas li{padding:0 0 14px 28px}.etapas li:before{top:0;bottom:0;left:6px;right:auto;width:4px;height:auto}}

@@ -333,10 +333,13 @@ class TestNavegador(unittest.TestCase):
         pag = self.abrir("", **CELULAR)
         pag.wait_for_timeout(1000)
         cdp = pag.context.new_cdp_session(pag)
-        pag.tap("#esc-talude")
-        site = "document.querySelector('.sv-banner:not([hidden]) video').paused"
+        site = "document.querySelector('.nv-tela--3 video').paused"
         video = "document.querySelector('.projeto__palco').classList.contains('sv-segurando')"
-        for alvo, pausado in ((".sv-banner:not([hidden]) .sv-banner__janela", site), (".projeto__palco", video)):
+        vitrine = "document.querySelector('#esc-ondalta .sv-banner__tela').classList.contains('sv-segurando')"
+        for passo in ("prumo", "moveis"):
+            pag.locator(f"#ex-{passo} .sv-proximo").tap()
+            pag.wait_for_timeout(1500)
+        for alvo, pausado in (("#esc-ondalta .sv-banner__tela", vitrine), (".projeto__palco", video)):
             pag.locator(alvo).first.scroll_into_view_if_needed()
             pag.wait_for_timeout(700)
             pag.wait_for_function("!(" + pausado + ")", timeout=10000)
@@ -357,49 +360,148 @@ class TestNavegador(unittest.TestCase):
         # no computador, o mouse em cima continua pausando
         pc = self.abrir("", **PC)
         pc.wait_for_timeout(1000)
-        pc.click("#esc-talude")
-        pc.locator(".sv-banner:not([hidden]) .sv-banner__janela").first.hover()
+        pc.click(".nv-barra--3")
+        pc.locator(".nv-tela--3").hover()
         pc.wait_for_timeout(300)
         self.assertTrue(pc.evaluate(site))
         pc.mouse.move(5, 300)
         pc.wait_for_function("!(" + site + ")", timeout=10000)
 
-    def test_video_da_prumo_na_vitrine(self):
-        """Toca quando aparece, pausa com o mouse em cima e recomeça ao voltar para a Prumo."""
+    def test_videos_dos_niveis(self):
+        """Toca quando aparece, pausa com o mouse em cima e para ao trocar de nível."""
         pag = self.abrir("", **PC)
         pag.wait_for_timeout(1000)
-        v = "document.querySelector('#ex-prumo video')"
+        v = "document.querySelector('.nv-tela--1 video')"
         self.assertTrue(pag.evaluate(v + ".paused"))
-        pag.evaluate("document.querySelector('#esc-prumo').scrollIntoView({block: 'start', behavior: 'instant'})")
-        pag.click("#esc-prumo")
+        pag.evaluate("document.querySelector('.nv-palco').scrollIntoView({block: 'center', behavior: 'instant'})")
         pag.mouse.move(5, 300)
         pag.wait_for_function(v + ".currentTime > 0.5", timeout=15000)
-        pag.hover("#ex-prumo .sv-banner__janela")
+        pag.hover(".nv-tela--1")
         pag.wait_for_timeout(200)
         self.assertTrue(pag.evaluate(v + ".paused"))
         parado = pag.evaluate(v + ".currentTime")
         pag.mouse.move(5, 300)
         pag.wait_for_function(f"{v}.currentTime > {parado} + 0.3", timeout=15000)
-        pag.click("#esc-talude")
-        pag.wait_for_timeout(600)
+        pag.click(".nv-barra--3")
+        pag.mouse.move(5, 300)
+        pag.wait_for_function("document.querySelector('.nv-tela--3 video').currentTime > 0.5", timeout=15000)
         self.assertTrue(pag.evaluate(v + ".paused"))
-        for outro in ("talude", "ondalta"):
-            pag.click(f"#esc-{outro}")
-            pag.mouse.move(5, 300)
-            pag.wait_for_function(f"document.querySelector('#ex-{outro} video').currentTime > 0.5", timeout=15000)
         self.assertEqual(pag.erros, [])
         # com "reduzir movimento" fica parado na primeira tela
         calmo = self.abrir("#sites", **dict(PC, reduced_motion="reduce"))
         calmo.wait_for_timeout(1200)
         self.assertTrue(calmo.evaluate(v + ".paused"))
 
+    def test_seis_niveis_trocam(self):
+        """Cada barra troca a tela e o texto; vale pelo teclado, com "reduzir movimento" e sem JavaScript."""
+        visivel = "s => [...document.querySelectorAll(s)].filter(e => getComputedStyle(e).visibility === 'visible').map(e => e.className.slice(-1)).join()"
+        for tela in (PC, dict(PC, reduced_motion="reduce"), dict(PC, java_script_enabled=False)):
+            pag = self.abrir("", **tela)
+            pag.wait_for_timeout(800)
+            for n in (1, 2, 3, 4, 5, 6):
+                pag.locator(f".nv-barra--{n}").click()
+                pag.wait_for_timeout(1000)
+                self.assertEqual(pag.locator(f"#nv{n}").is_checked(), True)
+                if tela.get("java_script_enabled", True):
+                    self.assertEqual(pag.evaluate(visivel, ".nv-tela"), str(n))
+                    self.assertEqual(pag.evaluate(visivel, ".nv-info"), str(n))
+                self.assertTrue(pag.locator(f".nv-info--{n} .nv-ver").is_visible())
+                self.assertFalse(pag.locator(f".nv-info--{n % 6 + 1}").is_visible())
+        pag = self.abrir("", **PC)
+        pag.locator("#nv1").focus()
+        pag.keyboard.press("ArrowRight")
+        self.assertTrue(pag.locator("#nv2").is_checked())
+
+    def test_niveis_com_a_rolagem(self):
+        """No computador, a seção fica parada e a rolagem passa do nível 1 ao 6."""
+        pag = self.abrir("", **PC)
+        pag.wait_for_timeout(1000)
+        pag.evaluate("scrollTo({top: document.querySelector('.nv-trilho').getBoundingClientRect().top + scrollY - 300, behavior: 'instant'})")
+        pag.mouse.move(683, 400)
+        vistos = []
+        for _ in range(30):
+            pag.mouse.wheel(0, 100)
+            pag.wait_for_timeout(200)
+            nivel = pag.evaluate("document.querySelector('.nv-opcao:checked').id")
+            if nivel not in vistos:
+                vistos.append(nivel)
+            if nivel != "nv1" and len(vistos) < 6:  # preso, inteiro na tela
+                r = pag.evaluate("(r => [r.top, r.bottom, innerHeight])(document.querySelector('.nv-preso').getBoundingClientRect())")
+                self.assertTrue(r[0] > 100 and r[1] <= r[2], r)
+        self.assertEqual(vistos, ["nv1", "nv2", "nv3", "nv4", "nv5", "nv6"])
+        self.assertEqual(pag.erros, [])
+
+    def test_niveis_no_celular(self):
+        """No celular, o carrossel: "Próximo" passa pelos seis, o dedo e o toque na tela vizinha também trocam."""
+        pag = self.abrir("", **CELULAR)
+        pag.wait_for_timeout(800)
+        self.assertFalse(pag.locator(".nv-trilho").is_visible())
+        ordem = ["prumo", "moveis", "ondalta", "barbearia", "cafe", "oficina"]
+        for atual, novo in zip(ordem, ordem[1:]):
+            pag.locator(f"#ex-{atual} .sv-proximo").click()
+            pag.wait_for_timeout(1200)
+            self.assertEqual(pag.locator(".sv-banner:visible").count(), 1)
+            folga = pag.evaluate("() => document.querySelector('.sv-roda').getBoundingClientRect().top - document.querySelector('.sv-abas').getBoundingClientRect().bottom")
+            fora = pag.evaluate("id => (r => Math.abs(r.left + r.width / 2 - innerWidth / 2))(document.getElementById(id).getBoundingClientRect())", "esc-" + novo)
+            self.assertLess(fora, 4, novo)  # a tela escolhida fica no centro
+            self.assertTrue(-2 <= folga <= 90, (novo, folga))
+        # o último leva ao Atendimento 24h, sem repetir o botão embaixo
+        self.assertEqual(pag.locator("#sites .sv-proximo:visible").count(), 1)
+        pag.locator("#ex-oficina .sv-proximo").click()
+        pag.wait_for_timeout(1500)
+        self.assertTrue(pag.locator("#at-chatbot").is_visible())
+        pag.locator("#aba-sites").click()
+        pag.wait_for_timeout(800)
+        pag.evaluate("document.querySelector('.sv-roda').scrollTo({left: 0, behavior: 'smooth'})")
+        pag.wait_for_timeout(1800)
+        self.assertTrue(pag.locator("#ex-prumo").is_visible())
+        pag.locator("#esc-moveis").evaluate("e => e.click()")
+        pag.wait_for_timeout(1000)
+        self.assertTrue(pag.locator("#ex-moveis").is_visible())
+        self.assertLessEqual(pag.evaluate("document.documentElement.scrollWidth"), 390)
+        self.assertEqual(pag.erros, [])
+        # na tela mais estreita, as seis têm a mesma largura e a última para reta, no centro
+        estreito = self.abrir("", **dict(CELULAR, viewport={"width": 320, "height": 640}))
+        estreito.wait_for_timeout(800)
+        medidas = estreito.evaluate("[...document.querySelectorAll('.sv-roda > button')].map(b => b.offsetWidth)")
+        self.assertEqual(len(set(medidas)), 1, medidas)
+        estreito.locator("#esc-oficina").evaluate("e => e.click()")
+        estreito.wait_for_timeout(2000)
+        self.assertLess(abs(float(estreito.evaluate("document.getElementById('esc-oficina').style.getPropertyValue('--d')"))), 0.02)
+        # sem JavaScript, os seis aparecem um embaixo do outro
+        parado = self.abrir("", **dict(CELULAR, java_script_enabled=False))
+        self.assertEqual(parado.locator(".sv-banner:visible").count(), 6)
+
+    def test_exemplos_novos_funcionam(self):
+        pag = self.abrir("exemplos/moveis/", **PC)
+        pag.click("[data-f=mesas]")
+        self.assertEqual(pag.locator(".pecas li:visible").count(), 2)
+        pag.locator(".peca:visible").first.click()
+        self.assertEqual(pag.locator("#f-nome").inner_text(), "Mesa Pilar")
+        pag = self.abrir("exemplos/barbearia/", **PC)
+        pag.check("[name=s][value=Barba]")
+        pag.check("[name=h][value='18h']")
+        pag.click(".enviar")
+        self.assertIn("Nada foi enviado", pag.locator(".aviso").inner_text())
+        pag = self.abrir("exemplos/cafe/", **PC)
+        pag.click(".cafes [data-add=noite]")
+        self.assertEqual(pag.locator("#total").inner_text(), "R$ 182,00")
+        pag.click(".pagar")
+        self.assertIn("Nada foi cobrado", pag.locator(".carrinho .aviso").inner_text())
+        pag = self.abrir("exemplos/oficina/", **PC)
+        pag.click(".entrada .azul")
+        pag.click("[data-tela=historico]")
+        self.assertTrue(pag.locator("#historico").is_visible())
+
     def test_ver_o_proximo_com_a_roda_em_movimento(self):
         """Um resto de rolagem logo após o clique não pode deixar a pessoa no meio do conteúdo."""
         for tela in (PC, dict(viewport={"width": 390, "height": 780})):
             pag = self.abrir("", **tela)
             pag.wait_for_timeout(1200)
-            for i, painel in enumerate(("ex-talude", "ex-ondalta", "atendimento", "at-agente", "automacao")):
-                botao = pag.locator("#servicos .sv-proximo").nth(i)
+            pag.locator("#aba-atendimento").click()
+            pag.locator("#esc-chatbot").click()
+            for i, painel in enumerate(("at-agente", "automacao")):
+                botao = pag.locator("#atendimento .sv-proximo").nth(i)
                 for _ in range(10):  # a rolagem do passo anterior pode ainda estar terminando
                     botao.evaluate("e => scrollTo({top: e.getBoundingClientRect().top + scrollY - innerHeight / 2, behavior: 'instant'})")
                     pag.wait_for_timeout(150)
@@ -420,14 +522,12 @@ class TestNavegador(unittest.TestCase):
                 self.assertTrue(0 <= falta <= 40, f"{painel} parou a {falta:.0f} px do menu ({tela['viewport']['width']})")
 
     def test_ver_o_proximo(self):
-        # um caminho só: os 3 sites, os 2 atendentes e as automações
-        caminho = [("ex-prumo", "ex-talude"), ("ex-talude", "ex-ondalta"), ("ex-ondalta", "atendimento"),
-                   ("at-chatbot", "at-agente"), ("at-agente", "automacao")]
+        # um caminho só: os sites, os 2 atendentes e as automações
+        caminho = [("sites", "atendimento"), ("at-chatbot", "at-agente"), ("at-agente", "automacao")]
         for tela in (CELULAR, PC):
             pag = self.abrir("", **tela)
-            pag.locator("#aba-sites").click()
             for atual, novo in caminho:
-                pag.locator(f"#{atual} .sv-proximo").click()
+                pag.locator(f"#{atual} .sv-proximo").last.click()
                 pag.wait_for_timeout(1500)
                 self.assertFalse(pag.locator("#" + atual).is_visible())
                 # o começo do novo aparece logo abaixo das abas presas

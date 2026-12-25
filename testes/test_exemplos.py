@@ -20,6 +20,10 @@ EXEMPLOS = {
     "arquitetura": ("exemploArquitetura", "## Exemplo: arquitetura"),
     "servicos": ("exemploServicos", "## Exemplo: serviços"),
     "catalogo": ("exemploCatalogo", "## Exemplo: catálogo"),
+    "moveis": ("exemploMoveis", "## Exemplo: móveis"),
+    "barbearia": ("exemploBarbearia", "## Exemplo: barbearia"),
+    "cafe": ("exemploCafe", "## Exemplo: cafés"),
+    "oficina": ("exemploOficina", "## Exemplo: oficina"),
 }
 
 

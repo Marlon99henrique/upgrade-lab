@@ -23,7 +23,7 @@ site/                        ← o site. SÓ ESTA PASTA vai para a internet.
   js/movimento.js            ← as animações (montagem do topo, rolagem, vitrine 3D)
   js/telas-foco.js           ← no topo, a tela sob o mouse cresce e vem para a frente
   js/vendor/                 ← bibliotecas de animação (GSAP e Lenis), guardadas aqui
-  exemplos/                  ← os três sites de exemplo (cada um na sua pasta)
+  exemplos/                  ← os sites de exemplo (cada um na sua pasta)
   img/  fonts/               ← imagens e as letras (Space Grotesk e Inter)
   robots.txt, sitemap.xml    ← ajudam o Google a encontrar as páginas
 testes/                      ← testes automáticos (conferem as regras do site)
@@ -129,13 +129,21 @@ O visual oficial é **obsidiana e âmbar** (desde dezembro de 2026).
 
 ## Os sites de exemplo
 
-São três sites inventados, feitos para mostrar o que a Upgrade Lab entrega. Os nomes são inventados e **não são clientes**:
+São sete sites inventados, feitos para mostrar o que a Upgrade Lab entrega. Os nomes são inventados e **não são clientes**:
 
 | Pasta | Empresa inventada | Tipo |
 |---|---|---|
 | `site/exemplos/arquitetura/` | Talude Arquitetura | site institucional (várias seções) |
 | `site/exemplos/servicos/` | Prumo (fisioterapia e pilates) | página única de serviços |
 | `site/exemplos/catalogo/` | Ondalta (fones e caixas de som) | catálogo com filtro, detalhe do produto e "Meu pedido", que vira mensagem de WhatsApp (sem valor e sem pagamento na página) |
+| `site/exemplos/moveis/` | Cedro e Vime | catálogo com categorias e ficha de cada peça |
+| `site/exemplos/barbearia/` | Navalha 12 | agendamento: serviço, dia e horário |
+| `site/exemplos/cafe/` | Grão Alto | loja virtual: carrinho, entrega e fim da compra |
+| `site/exemplos/oficina/` | Rota Nove | área do cliente: entrada e acompanhamento do conserto |
+
+Nos quatro últimos, nada é enviado, cobrado ou guardado. Os valores do café são inventados.
+
+**Os seis níveis (Serviços > Sites):** cada nível tem quatro peças no `index.html` com o mesmo número: a opção (`nv1`), a tela (`nv-tela--1`), a barra (`nv-barra--1`) e o texto (`nv-info--1`). No computador, a rolagem da página troca o nível; para deixar mais curta ou mais comprida, mude `PASSO` em `js/niveis.js`. No celular, aparece um carrossel em arco com as telas (`sv-roda`) e, embaixo, o texto da tela que está no centro (`sv-banner`), com os mesmos textos. **Para mudar um texto, mude nos dois lugares: no `nv-info` e no `sv-banner`.** O visual dos dois fica em `css/niveis.css`. As mensagens do WhatsApp são `nivel1` a `nivel6` no `config.js`. Se mudar um dos quatro exemplos novos, refaça a imagem da vitrine: `python scripts/capturar_niveis.py cafe` (ou `moveis`, `barbearia`, `oficina`).
 
 Como funcionam:
 
@@ -207,7 +215,7 @@ As fotos dos sites de exemplo são do Unsplash (uso livre). A lista de cada foto
 
 A sua foto (`site/img/foto.webp`) e as imagens dos projetos (`projeto-reforlar.webp`, `projeto-reforlar-celular.webp`) são suas.
 
-As imagens em `site/img/capturas/` (`prumo.webp`, `talude.webp`, `ondalta.webp`) são capturas de tela dos três sites de exemplo, usadas nos cartões de Serviços. Se mudar um exemplo, tire a captura de novo (960 × 577, formato webp). Na aba Sites, cada um aparece em vídeo, com os efeitos dele (`prumo.mp4`, `talude.mp4`, `ondalta.mp4`, com as imagens paradas `-poster.webp`). Se mudar um desses sites, grave o vídeo de novo: `python scripts/gravar_site.py prumo` (ou `talude`, ou `ondalta`). Leva uns 2 minutos. A `prumo-og.jpg` (1200 × 630) é a imagem que aparece quando o link da Prumo é enviado no WhatsApp.
+As imagens em `site/img/capturas/` (`prumo.webp`, `talude.webp`, `ondalta.webp`) são capturas de tela da Prumo, da Talude e da Ondalta, usadas nos protótipos guardados. Se mudar um exemplo, tire a captura de novo (960 × 577, formato webp). Na aba Sites, a Prumo (nível 1) e a Ondalta (nível 3) aparecem em vídeo, com os efeitos dele (`prumo.mp4`, `talude.mp4`, `ondalta.mp4`, com as imagens paradas `-poster.webp`). Se mudar um desses sites, grave o vídeo de novo: `python scripts/gravar_site.py prumo` (ou `talude`, ou `ondalta`). Leva uns 2 minutos. A `prumo-og.jpg` (1200 × 630) é a imagem que aparece quando o link da Prumo é enviado no WhatsApp.
 
 ## Protótipo do fundo em vídeo: os 4 capítulos (dez/2026)
 
@@ -260,7 +268,7 @@ Em `site/js/config.js`, a linha `modo: 'prototipo'` diz em que modo o site está
 - **Os vídeos do fundo** (só na página guardada em protótipos) são de banco (Mixkit). Podem ficar no modo real, porque a licença permite, mas o ideal é trocar por imagens próprias com o tempo.
 - **A conversa do Atendimento 24h:** "Clínica Prumo", inventada para mostrar como o robô atende. Ela aparece no celular do topo e na aba Atendimento 24h do `index.html`. Quando tiver um cliente de verdade (e a autorização dele), troque nos dois lugares.
 - **As 8 tarefas da Automação:** Pedidos do WhatsApp, Lembrete de horário, Relatório do mês e as outras, marcadas como "Casos de exemplo".
-- **Os 3 formatos:** Prumo, Talude e Ondalta são sites de exemplo feitos pela Upgrade Lab (o painel avisa que não são clientes).
+- **Os seis níveis:** os sites da vitrine são inventados (a legenda diz "site fictício" e a nota avisa que são possibilidades, não pacotes).
 - **Projetos:** só trabalho real (Reforlar e o próprio site). Não entra exemplo aqui.
 
 ### Como desligar os efeitos
