@@ -300,10 +300,10 @@ No HTML final, todas aparecem empilhadas e o resultado visível é o site pronto
 - Letras: Tenor Sans nos títulos (etiqueta de roupa, elegante e sem serifa) e Hanken Grotesk no texto.
 - Cores: lavanda da cortina `#D9CFDF`, berinjela `#2A1424`, carmim `#A3123A` nos botões e champanhe da seda `#E4CDA4`.
 - Movimento-assinatura: a cortina. Ela abre quando a página chega e fecha e abre no "Monte por mim". Cada peça cai no corpo ao ser escolhida; o casaco chega de lado.
-- Seções: provador (4 de cima, 3 de baixo, casaco, vestido, 3 cores cada, tamanho); quatro looks prontos por ocasião; coleção com filtro e troca de cor; fotos de perto; medidor de tamanho (busto, cintura e quadril); perguntas. O "Meu pedido" abre do lado e mostra a mensagem do WhatsApp.
+- Seções: provador (4 de cima, 3 de baixo, casaco, vestido, 3 cores cada); quatro looks prontos por ocasião; coleção com filtro e troca de cor; fotos de perto; perguntas. O "Meu pedido" abre do lado e mostra a mensagem do WhatsApp.
 - No celular: o botão "Pôr o look no pedido" anda junto enquanto o provador está na tela.
 - Imagens: 3D feito no Blender com corpo e roupas da comunidade MakeHuman (créditos no rodapé e em `creditos-imagens.md`). Cada peça é uma camada com a própria sombra, na mesma câmera.
-- Evitar: bege com serifa fina, preço, selo de desconto, modelo de banco posando.
+- Evitar: tamanho e medidas do corpo (pode ofender; o Marlon tirou em 2026-12-25, fica para a conversa com a loja), bege com serifa fina, preço, selo de desconto, modelo de banco posando.
 
 ## Exemplo: cafés
 

@@ -138,7 +138,7 @@ São oito sites inventados, feitos para mostrar o que a Upgrade Lab entrega. Os 
 | `site/exemplos/catalogo/` | Ondalta (fones e caixas de som) | loja virtual: preço, carrinho, entrega, pagamento e acompanhamento do pedido, tudo de mentira |
 | `site/exemplos/moveis/` | Vitta Móveis | catálogo com cor da parede, quatro ambientes, ficha de cada peça e o teste "Cabe na sua parede?" |
 | `site/exemplos/barbearia/` | Lord's Barber | agendamento: a cadeira gira com a rolagem; a pessoa escolhe serviço, barbeiro, dia e horário e vê a mensagem pronta |
-| `site/exemplos/moda/` | Vellora | loja de roupas com provador: a peça escolhida aparece no manequim, com 3 cores e tamanho, e o look vira um pedido de WhatsApp |
+| `site/exemplos/moda/` | Vellora | loja de roupas com provador: a peça escolhida aparece no manequim, com 3 cores, e o look vira um pedido de WhatsApp |
 | `site/exemplos/cafe/` | Grão Alto | loja virtual simples. **Guardado:** saiu da vitrine em 2026-12-25, quando a Ondalta virou a loja virtual |
 | `site/exemplos/oficina/` | Rota Nove | área do cliente: entrada e acompanhamento do conserto |
 

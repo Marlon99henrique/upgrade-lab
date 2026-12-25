@@ -612,26 +612,25 @@ class TestNavegador(unittest.TestCase):
         self.assertEqual(set(pag.evaluate(no_corpo)), {"regata-champanhe.webp", "pantalona-ebano.webp", "casaco-marinho.webp"})
         self.assertIn("Casaco Laço", pag.locator(".palco .manequim").get_attribute("aria-label"))
         # o pedido vira a mensagem do WhatsApp
-        pag.click("[for=tam-P]")
         pag.click("[data-pedir]")
         self.assertEqual(pag.locator("[data-conta]").inner_text(), "3")
         pag.click("[aria-label='Mais uma Regata Lume']")
         pag.click("[aria-label='Tirar Casaco Laço']")
         self.assertEqual(pag.locator(".recado").inner_text().split("\n"), [
-            "Olá! Vi o site da Vellora e quero este pedido:", "2x Regata Lume, champanhe, tamanho P",
-            "1x Pantalona Siena, ébano, tamanho P", "Tem na loja?"])
+            "Olá! Vi o site da Vellora e quero este pedido:", "2x Regata Lume, champanhe",
+            "1x Pantalona Siena, ébano", "Tem na loja?"])
         pag.keyboard.press("Escape")
         self.assertFalse(pag.locator(".pedido").is_visible())
         # o vestido ocupa o corpo todo
         pag.check("#op-vestido")
         pag.wait_for_timeout(900)
         self.assertNotIn("pantalona-ebano.webp", pag.evaluate(no_corpo))
-        # filtro da coleção e o medidor de tamanho
+        # filtro da coleção
         pag.click("[data-filtro=baixo]")
         pag.wait_for_timeout(600)
         self.assertEqual(pag.locator(".carta:visible").count(), 3)
-        pag.locator(".reguas input").first.fill("104")
-        self.assertNotEqual(pag.locator("[data-res=cima]").inner_text(), "M")
+        # tamanho não aparece: é assunto da conversa com a loja (pedido do Marlon)
+        self.assertNotIn("tamanho", pag.locator("body").text_content().lower())
         self.assertLessEqual(pag.evaluate("document.documentElement.scrollWidth"), PC["viewport"]["width"])
         self.assertEqual(pag.erros, [])
 
@@ -646,13 +645,12 @@ class TestNavegador(unittest.TestCase):
         pag.tap("#op-pantalona", position={"x": 20, "y": 100})
         self.assertTrue(pag.is_checked("#op-pantalona"))
         self.assertLessEqual(pag.evaluate("document.documentElement.scrollWidth"), 390)
-        pequenos = pag.evaluate("[...document.querySelectorAll('.cab button, .menu summary, .tam label, .look__pecas button, .filtros button, .carta button')].filter(e => e.offsetParent && (e.offsetHeight < 24 || e.offsetWidth < 24)).map(e => e.className || e.textContent)")
+        pequenos = pag.evaluate("[...document.querySelectorAll('.cab button, .menu summary, .look__pecas button, .filtros button, .carta button')].filter(e => e.offsetParent && (e.offsetHeight < 24 || e.offsetWidth < 24)).map(e => e.className || e.textContent)")
         self.assertEqual(pequenos, [])
         self.assertEqual(pag.erros, [])
         parado = self.abrir("exemplos/moda/", **dict(PC, java_script_enabled=False))
         self.assertEqual(parado.locator(".carta:visible").count(), 9)
         self.assertFalse(parado.locator(".arara").is_visible())  # controle que não funcionaria não aparece
-        self.assertTrue(parado.locator(".tabela").count())
 
     def test_exemplos_novos_funcionam(self):
         pag = self.abrir("exemplos/barbearia/", **PC)

@@ -44,9 +44,9 @@
 
   <header class="cab">
     <a class="logo" href="#provador">Vellora</a>
-    <nav aria-label="Principal"><a href="#provador">Provador</a><a href="#looks">Looks</a><a href="#colecao">Coleção</a><a href="#tamanhos">Tamanhos</a><a href="#perguntas">Perguntas</a></nav>
+    <nav aria-label="Principal"><a href="#provador">Provador</a><a href="#looks">Looks</a><a href="#colecao">Coleção</a><a href="#perguntas">Perguntas</a></nav>
     <button class="sacola" type="button" data-abrir-pedido hidden>Meu pedido <b data-conta>0</b></button>
-    <details class="menu"><summary>Menu</summary><nav aria-label="Menu do celular"><a href="#provador">Provador</a><a href="#looks">Looks</a><a href="#colecao">Coleção</a><a href="#tamanhos">Tamanhos</a><a href="#perguntas">Perguntas</a></nav></details>
+    <details class="menu"><summary>Menu</summary><nav aria-label="Menu do celular"><a href="#provador">Provador</a><a href="#looks">Looks</a><a href="#colecao">Coleção</a><a href="#perguntas">Perguntas</a></nav></details>
   </header>
 
   <main id="conteudo">
@@ -83,7 +83,6 @@
       </form>
       <div class="look" hidden>
         <ul class="look__pecas" aria-live="polite"></ul>
-        <fieldset class="tam"><legend>Tamanho</legend><input type="radio" name="tam" id="tam-PP" value="PP"><label for="tam-PP">PP</label><input type="radio" name="tam" id="tam-P" value="P"><label for="tam-P">P</label><input type="radio" name="tam" id="tam-M" value="M" checked><label for="tam-M">M</label><input type="radio" name="tam" id="tam-G" value="G"><label for="tam-G">G</label><input type="radio" name="tam" id="tam-GG" value="GG"><label for="tam-GG">GG</label></fieldset>
         <button class="botao" type="button" data-pedir>Pôr o look no pedido</button>
       </div>
     </section>
@@ -137,7 +136,7 @@
           <button type="button" class="carta__foto" data-provar aria-label="Provar Blusa Aura"><img class="camada" src="../../img/exemplos/vellora/manequim.webp" alt="" width="1000" height="1800" loading="lazy"><img class="camada camada--peca" src="../../img/exemplos/vellora/blusa-rubi.webp" alt="Blusa Aura no manequim" width="1000" height="1800" loading="lazy"><img class="camada" src="../../img/exemplos/vellora/pantalona-ebano.webp" alt="" width="1000" height="1800" loading="lazy"><span class="carta__provar">Provar no manequim</span></button>
           <div class="carta__linha"><h3>Blusa Aura</h3><span class="cores" role="group" aria-label="Cor"><button type="button" class="cor" data-cor="rubi" data-nome="Rubi" aria-label="Rubi" aria-pressed="true" style="--c:#8E1230"></button><button type="button" class="cor" data-cor="marfim" data-nome="Marfim" aria-label="Marfim" aria-pressed="false" style="--c:#EFE6D6"></button><button type="button" class="cor" data-cor="esmeralda" data-nome="Esmeralda" aria-label="Esmeralda" aria-pressed="false" style="--c:#0F4A41"></button></span></div>
           <p class="carta__tecido">Cetim franzido · <span data-nome-cor>Rubi</span></p>
-          <p>O franzido sai da gola e desce solto. Veste o busto sem marcar.</p>
+          <p>O franzido sai da gola e desce solto. Cai leve, sem marcar.</p>
           <button type="button" class="linha" data-por hidden>Pôr no pedido</button>
         </li>
         <li class="carta carta--saia" data-peca="saia" data-nome="Saia Valsa" data-grupo="baixo">
@@ -179,7 +178,7 @@
           <button type="button" class="carta__foto" data-provar aria-label="Provar Saia Compasso"><img class="camada" src="../../img/exemplos/vellora/manequim.webp" alt="" width="1000" height="1800" loading="lazy"><img class="camada" src="../../img/exemplos/vellora/gola-preta.webp" alt="" width="1000" height="1800" loading="lazy"><img class="camada camada--peca" src="../../img/exemplos/vellora/camadas-champanhe.webp" alt="Saia Compasso no manequim" width="1000" height="1800" loading="lazy"><span class="carta__provar">Provar no manequim</span></button>
           <div class="carta__linha"><h3>Saia Compasso</h3><span class="cores" role="group" aria-label="Cor"><button type="button" class="cor" data-cor="champanhe" data-nome="Champanhe" aria-label="Champanhe" aria-pressed="true" style="--c:#C09A6B"></button><button type="button" class="cor" data-cor="preta" data-nome="Preta" aria-label="Preta" aria-pressed="false" style="--c:#1D1A1D"></button><button type="button" class="cor" data-cor="rosa" data-nome="Rosa-seco" aria-label="Rosa-seco" aria-pressed="false" style="--c:#B97A80"></button></span></div>
           <p class="carta__tecido">Crepe acetinado · <span data-nome-cor>Champanhe</span></p>
-          <p>Três camadas até o meio da perna. Leve e sem volume no quadril.</p>
+          <p>Três camadas até o meio da perna. Leve, com movimento a cada passo.</p>
           <button type="button" class="linha" data-por hidden>Pôr no pedido</button>
         </li>
         <li class="carta carta--vestido" data-peca="vestido" data-nome="Vestido Vésper" data-grupo="completa">
@@ -205,29 +204,8 @@
       <div class="dentro perto__grade">
         <h2 id="t-perto" data-surge>Chegue mais perto</h2>
         <figure data-surge><img src="../../img/exemplos/vellora/perto-laco.webp" alt="Laço fino fechando a gola do Casaco Laço" width="1100" height="1300" loading="lazy"><figcaption><b>O laço é o fecho</b> Sem botão para cair nem zíper para prender.</figcaption></figure>
-        <figure data-surge><img src="../../img/exemplos/vellora/perto-gola.webp" alt="Franzido da Blusa Aura saindo da gola" width="1100" height="1300" loading="lazy"><figcaption><b>Franzido desde a gola</b> O tecido cai reto e não abre no busto.</figcaption></figure>
+        <figure data-surge><img src="../../img/exemplos/vellora/perto-gola.webp" alt="Franzido da Blusa Aura saindo da gola" width="1100" height="1300" loading="lazy"><figcaption><b>Franzido desde a gola</b> O tecido nasce preso na gola e cai solto.</figcaption></figure>
         <figure data-surge><img src="../../img/exemplos/vellora/perto-barra.webp" alt="Barra larga da Saia Valsa sobre a bota" width="1100" height="1300" loading="lazy"><figcaption><b>Barra com peso</b> A saia volta para o lugar depois do vento.</figcaption></figure>
-      </div>
-    </section>
-
-    <!-- ===== TAMANHOS ===== -->
-    <section class="tamanhos" id="tamanhos" aria-labelledby="t-tamanhos">
-      <div class="dentro tamanhos__grade">
-        <div class="medido" aria-hidden="true"><div class="manequim"><img class="camada" src="../../img/exemplos/vellora/manequim.webp" alt="" width="1000" height="1800" loading="lazy"><img class="camada" src="../../img/exemplos/vellora/gola-preta.webp" alt="" width="1000" height="1800" loading="lazy"><img class="camada" src="../../img/exemplos/vellora/pantalona-ebano.webp" alt="" width="1000" height="1800" loading="lazy"><i class="fita fita--busto"><b>Busto</b></i><i class="fita fita--cintura"><b>Cintura</b></i><i class="fita fita--quadril"><b>Quadril</b></i></div></div>
-        <div class="tamanhos__texto">
-          <h2 id="t-tamanhos" data-surge>Qual é o seu tamanho aqui?</h2>
-          <p data-surge>Passe a fita onde o manequim mostra e mova as réguas.</p>
-          <form class="reguas" hidden>
-          <label class="regua" for="m-busto"><span>Busto</span><output id="v-busto">90 cm</output><input type="range" id="m-busto" min="76" max="110" value="90"></label>
-          <label class="regua" for="m-cintura"><span>Cintura</span><output id="v-cintura">72 cm</output><input type="range" id="m-cintura" min="58" max="92" value="72"></label>
-          <label class="regua" for="m-quadril"><span>Quadril</span><output id="v-quadril">98 cm</output><input type="range" id="m-quadril" min="84" max="118" value="98"></label>
-            <p class="resultado" role="status"><span>Em cima <b data-res="cima">M</b></span><span>Embaixo <b data-res="baixo">M</b></span><span>Vestido <b data-res="vestido">M</b></span></p>
-            <button type="button" class="botao" data-usar-tam>Usar no provador</button>
-          </form>
-          <details class="tabela"><summary>Ver a tabela de medidas</summary>
-            <table><caption>Até quantos centímetros cada tamanho veste</caption><thead><tr><th scope="col">Tamanho</th><th scope="col">Busto</th><th scope="col">Cintura</th><th scope="col">Quadril</th></tr></thead><tbody><tr data-tam="PP"><th scope="row">PP</th><td>82</td><td>64</td><td>90</td></tr><tr data-tam="P"><th scope="row">P</th><td>86</td><td>68</td><td>94</td></tr><tr data-tam="M"><th scope="row">M</th><td>90</td><td>72</td><td>98</td></tr><tr data-tam="G"><th scope="row">G</th><td>96</td><td>78</td><td>104</td></tr><tr data-tam="GG"><th scope="row">GG</th><td>102</td><td>84</td><td>110</td></tr></tbody></table>
-          </details>
-        </div>
       </div>
     </section>
 
@@ -237,7 +215,7 @@
         <div><h2 id="t-perguntas" data-surge>Antes de fechar</h2>
           <p data-surge>Ficou outra dúvida? Chame a gente, de segunda a sábado, das 9h às 19h.</p>
           <p data-surge><button type="button" class="botao botao--linha" data-so-exemplo>Falar no WhatsApp</button></p></div>
-        <div class="perguntas__lista" data-surge-filhos><details><summary>Como eu compro?</summary><p>Você monta o pedido aqui e ele vai pronto para o nosso WhatsApp, com peça, cor, tamanho e quantidade. A gente confirma se tem na loja, passa o valor e combina o pagamento.</p></details><details><summary>Posso trocar o tamanho?</summary><p>Pode. São 30 dias para trocar, com a etiqueta ainda na peça.</p></details><details><summary>Vocês entregam?</summary><p>Entregamos na cidade no mesmo dia e mandamos pelo correio para o resto do país. Se preferir, separe e busque na loja.</p></details><details><summary>Estou entre dois tamanhos. E agora?</summary><p>Leve o maior nas peças de cetim e o menor na malha, que cede. Na dúvida, mande suas medidas junto com o pedido.</p></details><details><summary>A cor é igual à da tela?</summary><p>Chega bem perto, mas cada tela mostra um pouco diferente. A gente manda foto da peça na luz do dia antes de fechar.</p></details></div>
+        <div class="perguntas__lista" data-surge-filhos><details><summary>Como eu compro?</summary><p>Você monta o pedido aqui e ele vai pronto para o nosso WhatsApp, com peça, cor e quantidade. A gente confirma se tem na loja, acerta os detalhes com você e combina o pagamento.</p></details><details><summary>Posso trocar uma peça?</summary><p>Pode. São 30 dias para trocar, com a etiqueta ainda na peça.</p></details><details><summary>Vocês entregam?</summary><p>Entregamos na cidade no mesmo dia e mandamos pelo correio para o resto do país. Se preferir, separe e busque na loja.</p></details><details><summary>A cor é igual à da tela?</summary><p>Chega bem perto, mas cada tela mostra um pouco diferente. A gente manda foto da peça na luz do dia antes de fechar.</p></details></div>
       </div>
     </section>
   </main>

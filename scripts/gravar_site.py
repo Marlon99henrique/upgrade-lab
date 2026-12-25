@@ -93,7 +93,7 @@ ROTEIROS = {
         ("ir", "#looks", 2.4), ("ficar", 1.6),
         ("ir", ".cartas", 2.6), ("ficar", 1.2),
         ("ir", ".perto", 3.0), ("ficar", 1.2),
-        ("ir", "#tamanhos", 2.4), ("arrastar", ".reguas input", 104, 1.6), ("ficar", 1.0),
+        ("ir", "#perguntas", 2.4), ("ficar", 1.0),
         ("topo", 2.8), ("ficar", 0.4),
         ("tocar", "[data-pedir]"), ("ficar", 0.6), ("tocar", ".sacola"), ("ficar", 2.4),
         ("tocar", "[data-fechar]"), ("ficar", 0.8),

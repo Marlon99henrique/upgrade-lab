@@ -4,10 +4,10 @@
    2. Provador: veste o manequim
    3. Coleção e looks prontos
    4. Meu pedido: a lista e a mensagem do WhatsApp
-   5. Tamanhos
-   6. Menu e detalhes
-   Nada é enviado: é um site de exemplo. Sem JavaScript, a coleção, os
-   looks e a tabela de medidas continuam na página.
+   5. Menu e detalhes
+   Nada é enviado: é um site de exemplo. Sem JavaScript, a coleção
+   e os looks continuam na página. Tamanho não aparece no site: é
+   assunto da conversa com a loja (pedido do Marlon, 2026-12-25).
    ===================================================================== */
 (function () {
   'use strict';
@@ -15,9 +15,8 @@
   function todos(s, d) { return Array.prototype.slice.call((d || document).querySelectorAll(s)); }
   var calmo = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var IMG = '../../img/exemplos/vellora/';
-  var TAMANHOS = ['PP', 'P', 'M', 'G', 'GG'];
   document.documentElement.classList.add('js');
-  todos('.arara, .look, .sacola, .filtros, .reguas, [data-por], [data-vestir]').forEach(function (e) { e.hidden = false; });
+  todos('.arara, .look, .sacola, .filtros, [data-por], [data-vestir]').forEach(function (e) { e.hidden = false; });
 
   /* ----- 1. Peças e cores ----- */
   var PECAS = {};
@@ -31,7 +30,7 @@
   function fala(t) { um('[data-fala]').textContent = t; }
 
   /* ----- 2. Provador ----- */
-  var veste = { cima: 'blusa', baixo: 'saia', vestido: null, casaco: null }, tamanho = 'M', cor = {};
+  var veste = { cima: 'blusa', baixo: 'saia', vestido: null, casaco: null }, cor = {};
   Object.keys(PECAS).forEach(function (p) { cor[p] = PECAS[p].cores[0].id; });
   var provador = um('.provador'), pano = um('.pano'), lista = um('.look__pecas');
 
@@ -103,8 +102,6 @@
   um('.arara').addEventListener('pointerover', function (e) {
     if (e.target.matches('input')) new Image().src = arquivo(e.target.value, cor[e.target.value]);
   });
-  todos('.tam input').forEach(function (i) { i.addEventListener('change', function () { tamanho = i.value; }); });
-  function mudaTamanho(t) { tamanho = t; um('#tam-' + t).checked = true; }
 
   function vestirLook(texto) { // "gola:preta pantalona:ebano"
     veste.casaco = null; veste.vestido = null;
@@ -160,18 +157,18 @@
 
   /* ----- 4. Meu pedido ----- */
   var pedido = [], janela = um('.pedido'), sacola = um('.sacola');
-  try { pedido = JSON.parse(sessionStorage.getItem('vellora') || '[]').filter(function (i) { return PECAS[i.peca] && PECAS[i.peca].cores.some(function (c) { return c.id === i.cor; }) && TAMANHOS.indexOf(i.tam) >= 0 && i.qtd > 0; }); } catch (e) { pedido = []; }
+  try { pedido = JSON.parse(sessionStorage.getItem('vellora-pedido') || '[]').filter(function (i) { return PECAS[i.peca] && PECAS[i.peca].cores.some(function (c) { return c.id === i.cor; }) && i.qtd > 0; }); } catch (e) { pedido = []; }
   function acrescenta(pecas) {
     pecas.forEach(function (x) {
-      var igual = pedido.filter(function (i) { return i.peca === x[0] && i.cor === x[1] && i.tam === tamanho; })[0];
-      if (igual) igual.qtd++; else pedido.push({ peca: x[0], cor: x[1], tam: tamanho, qtd: 1 });
+      var igual = pedido.filter(function (i) { return i.peca === x[0] && i.cor === x[1]; })[0];
+      if (igual) igual.qtd++; else pedido.push({ peca: x[0], cor: x[1], qtd: 1 });
     });
     mostraPedido(); abrePedido();
   }
   function abrePedido() { if (!janela.open) { janela.showModal(); janela.scrollTop = 0; } }
   function recado() {
     return "Olá! Vi o site da Vellora e quero este pedido:\n" + pedido.map(function (i) {
-      return i.qtd + 'x ' + PECAS[i.peca].nome + ', ' + nomeDaCor(i.peca, i.cor).toLowerCase() + ', tamanho ' + i.tam;
+      return i.qtd + 'x ' + PECAS[i.peca].nome + ', ' + nomeDaCor(i.peca, i.cor).toLowerCase();
     }).join('\n') + '\nTem na loja?';
   }
   function botao(texto, rotulo, faz, classe) { var b = document.createElement('button'); b.type = 'button'; b.textContent = texto; if (rotulo) b.setAttribute('aria-label', rotulo); if (classe) b.className = classe; b.addEventListener('click', faz); return b; }
@@ -182,52 +179,26 @@
     um('.pedido__vazio').hidden = total > 0; um('.pedido__pe').hidden = total === 0;
     ul.textContent = '';
     pedido.forEach(function (i, k) {
-      var p = PECAS[i.peca], li = document.createElement('li'), im = new Image(76, 86), nome = document.createElement('b'), c = document.createElement('small'), qtd = document.createElement('span'), n = document.createElement('span'), tam = document.createElement('select');
+      var p = PECAS[i.peca], li = document.createElement('li'), im = new Image(76, 86), nome = document.createElement('b'), c = document.createElement('small'), qtd = document.createElement('span'), n = document.createElement('span');
       im.src = IMG + 'mini-' + i.peca + '-' + i.cor + '.webp'; im.alt = '';
       nome.textContent = p.nome; c.textContent = nomeDaCor(i.peca, i.cor); nome.appendChild(c);
-      TAMANHOS.forEach(function (t) { var o = document.createElement('option'); o.textContent = t; o.selected = t === i.tam; tam.appendChild(o); });
-      tam.className = 'pedido__tam'; tam.setAttribute('aria-label', 'Tamanho de ' + p.nome);
-      tam.addEventListener('change', function () {
-        var outro = pedido.filter(function (x) { return x !== i && x.peca === i.peca && x.cor === i.cor && x.tam === tam.value; })[0];
-        if (outro) { outro.qtd += i.qtd; pedido.splice(k, 1); mostraPedido(); } else { i.tam = tam.value; mostraPedido([k, '.pedido__tam']); }
-      });
       qtd.className = 'conta'; n.textContent = i.qtd;
       qtd.appendChild(botao('−', 'Menos uma ' + p.nome, function () { if (i.qtd > 1) { i.qtd--; mostraPedido([k, '.conta button:first-child']); } else { pedido.splice(k, 1); mostraPedido(); } }));
       qtd.appendChild(n);
       qtd.appendChild(botao('+', 'Mais uma ' + p.nome, function () { i.qtd++; mostraPedido([k, '.conta button:last-child']); }));
-      [im, nome, qtd, tam, botao('Tirar', 'Tirar ' + p.nome, function () { pedido.splice(k, 1); mostraPedido(); }, 'tira')].forEach(function (e) { li.appendChild(e); });
+      [im, nome, qtd, botao('Tirar', 'Tirar ' + p.nome, function () { pedido.splice(k, 1); mostraPedido(); }, 'tira')].forEach(function (e) { li.appendChild(e); });
       ul.appendChild(li);
     });
     um('.recado').textContent = total ? recado() : '';
     if (janela.open) { var alvo = foco ? um(foco[1], ul.children[foco[0]]) : um('[data-fechar]'); if (alvo) alvo.focus({ preventScroll: true }); }
-    try { sessionStorage.setItem('vellora', JSON.stringify(pedido)); } catch (e) { /* navegação privada */ }
+    try { sessionStorage.setItem('vellora-pedido', JSON.stringify(pedido)); } catch (e) { /* navegação privada */ }
   }
   um('[data-pedir]').addEventListener('click', function () { acrescenta(noCorpo().map(function (p) { return [p, cor[p]]; })); });
   sacola.addEventListener('click', abrePedido);
   um('[data-fechar]').addEventListener('click', function () { janela.close(); });
   janela.addEventListener('click', function (e) { if (e.target === janela) janela.close(); });
 
-  /* ----- 5. Tamanhos ----- */
-  var linhas = todos('.tabela tbody tr'), res = {};
-  function serve(coluna, cm) { // o menor tamanho que veste essa medida
-    for (var i = 0; i < linhas.length; i++) if (cm <= +linhas[i].children[coluna].textContent) return i;
-    return linhas.length;
-  }
-  function medir() {
-    var b = serve(1, +um('#m-busto').value), q = Math.max(serve(2, +um('#m-cintura').value), serve(3, +um('#m-quadril').value));
-    res = { cima: b, baixo: q, vestido: Math.max(b, q) };
-    Object.keys(res).forEach(function (k) { var e = um('[data-res="' + k + '"]'), t = TAMANHOS[res[k]] || 'GG+'; if (e.textContent !== t) e.textContent = t; });
-    linhas.forEach(function (l, i) { l.classList.toggle('meu', i === res.vestido); });
-    um('[data-usar-tam]').textContent = 'Usar ' + (TAMANHOS[res.vestido] || 'GG') + ' no provador';
-  }
-  ['busto', 'cintura', 'quadril'].forEach(function (m) {
-    var r = um('#m-' + m);
-    r.addEventListener('input', function () { um('#v-' + m).textContent = r.value + ' cm'; pulsa(um('.fita--' + m), 'fita--mexe'); medir(); });
-    um('#v-' + m).textContent = r.value + ' cm'; // o navegador pode lembrar a medida de antes
-  });
-  um('[data-usar-tam]').addEventListener('click', function () { mudaTamanho(TAMANHOS[res.vestido] || 'GG'); vaiAoProvador(); });
-
-  /* ----- 6. Menu e detalhes ----- */
+  /* ----- 5. Menu e detalhes ----- */
   var cab = um('.cab'), menu = um('.menu');
   menu.addEventListener('click', function (e) { if (e.target.closest('a')) menu.open = false; });
   document.addEventListener('click', function (e) { if (!menu.contains(e.target)) menu.open = false; });
@@ -245,6 +216,5 @@
     }, { rootMargin: '-45% 0px -50% 0px' });
     todos('main > section').forEach(function (s) { olho.observe(s); });
   }
-  tamanho = (um('.tam input:checked') || um('#tam-M')).value;
-  mostraLook(); mostraPedido(); medir(); rolar();
+  mostraLook(); mostraPedido(); rolar();
 })();
