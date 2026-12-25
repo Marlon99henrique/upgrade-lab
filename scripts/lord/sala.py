@@ -3,9 +3,9 @@
     python scripts/vitta/baixar.py D:/vitta/ph BarberShopChair_01 ornate_mirror_01 ClassicConsole_01 mantel_clock_01 brass_goblets
     set VITTA=D:/vitta
     blender -b -P scripts/lord/sala.py -- pc 1 330 base
-    blender -b -P scripts/lord/sala.py -- pc 1 0,7.5,15,...,352.5 gp .44,.26,.908,1
+    blender -b -P scripts/lord/sala.py -- pc 1 0,3.75,7.5,...,356.25 gp .44,.26,.908,1
     blender -b -P scripts/lord/sala.py -- cel 1 330 basec
-    blender -b -P scripts/lord/sala.py -- cel 1 0,10,20,...,350 gc 0,.21,1,.70
+    blender -b -P scripts/lord/sala.py -- cel 1 0,5,10,...,355 gc 0,.21,1,.70
     python scripts/lord/tratar.py D:/vitta/r
 Pedido: pc ou cel, qualidade (0.16 = rascunho), angulos, nome e o pedaco da tela que vai ser feito.
 """

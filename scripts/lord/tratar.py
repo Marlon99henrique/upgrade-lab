@@ -15,7 +15,7 @@ def mascara(w,h,lados,m=26):
     if 'b' in lados: a*=np.clip((h-1-y)/m,0,1)[:,None]
     return a[...,None]
 tot=0
-for base,nome,pre,saida,passo,(x0,y0,x1,y1),lados,larg,q in (('base','sala','gp','giro-pc',7.5,(.44,.26,.908,1),'edc',749,60),('basec','sala-cel','gc','giro-cel',10,(0,.21,1,.70),'cb',640,56)):
+for base,nome,pre,saida,passo,(x0,y0,x1,y1),lados,larg,q in (('base','sala','gp','giro-pc',3.75,(.44,.26,.908,1),'edc',749,60),('basec','sala-cel','gc','giro-cel',5,(0,.21,1,.70),'cb',640,56)):
     p=R/f'{base}-0330.0.png'
     if not p.exists(): continue
     B=Image.open(p).convert('RGB'); grava(B,nome,80); W,H=B.size
@@ -26,5 +26,5 @@ for base,nome,pre,saida,passo,(x0,y0,x1,y1),lados,larg,q in (('base','sala','gp'
         except Exception: continue
         fundo=B.crop((round(x0*W),round(y0*H),round(x0*W)+a.width,round(y0*H)+a.height)); m=mascara(a.width,a.height,lados)
         im=Image.fromarray((np.array(a)*m+np.array(fundo)*(1-m)).astype('uint8')); im=im.resize((larg,round(larg*a.height/a.width)),Image.LANCZOS); grava(im,f'{saida}-{i:02d}',q); tot+=1
-        if pre=='gp' and i in (44,4,24): l=min(im.size); im.crop(((im.width-l)//2,0,(im.width-l)//2+l,l)).resize((600,600)).save(O/f'cadeira-{ {44:1,4:2,24:3}[i] }.webp',quality=72)
+        if pre=='gp' and i in (88,8,48): l=min(im.size); im.crop(((im.width-l)//2,0,(im.width-l)//2+l,l)).resize((600,600)).save(O/f'cadeira-{ {88:1,8:2,48:3}[i] }.webp',quality=72)
 print(tot,'quadros',sum(f.stat().st_size for f in O.glob('giro-*.webp'))//1024,'KB')

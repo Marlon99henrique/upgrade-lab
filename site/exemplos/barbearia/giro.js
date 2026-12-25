@@ -30,19 +30,19 @@
   }
 
   /* ----- 2. Os quadros: o mais perto do ângulo pedido, entre os que já chegaram ----- */
-  var tipo = celular.matches ? { nome: 'cel', n: 36 } : { nome: 'pc', n: 48 };
+  var tipo = celular.matches ? { nome: 'cel', n: 72 } : { nome: 'pc', n: 96 };
   var quadros = [], pinta = [];
   function perto(angulo) {
     var i = Math.round((((angulo % 360) + 360) % 360) / 360 * tipo.n) % tipo.n;
     for (var d = 0; d <= tipo.n / 2; d++) {
       var a = quadros[(i + d) % tipo.n] || quadros[(i - d + tipo.n) % tipo.n];
-      if (a) return d < 5 ? a : null;
+      if (a) return d < 9 ? a : null;
     }
     return null;
   }
   function carregar() {
     var ordem = [], visto = {};
-    [6, 3, 2, 1].forEach(function (p) { for (var i = 0; i < tipo.n; i += p) if (!visto[i]) { visto[i] = 1; ordem.push(i); } });
+    [8, 4, 2, 1].forEach(function (p) { for (var i = 0; i < tipo.n; i += p) if (!visto[i]) { visto[i] = 1; ordem.push(i); } });
     function proximo() {
       if (!ordem.length) return;
       var i = ordem.shift(), im = new Image();
@@ -50,15 +50,15 @@
       im.onerror = proximo;
       im.src = '../../img/exemplos/lord/giro-' + tipo.nome + '-' + (i < 10 ? '0' : '') + i + '.webp';
     }
-    for (var k = 0; k < 5; k++) proximo();
+    for (var k = 0; k < 6; k++) proximo();
   }
 
   /* ----- 3. O giro ----- */
-  var tela = um('.quadro__cadeira'), sala = um('.quadro'), cenas = todos('.giro .cena'), dica = um('.giro__dica');
+  var tela = um('.quadro__cadeira'), pincel = tela.getContext('2d'), sala = um('.quadro'), cenas = todos('.giro .cena'), dica = um('.giro__dica');
   // [quanto da rolagem, ângulo da cadeira]: ela descansa em cada cena
-  var PASSOS = [[0, 330], [.07, 330], [.29, 446], [.39, 458], [.57, 536], [.67, 548], [.9, 720], [1, 720]];
+  var PASSOS = [[0, 330], [.07, 330], [.29, 450], [.39, 465], [.57, 540], [.67, 555], [.9, 720], [1, 720]];
   var JANELAS = [[-1, 0, .1, .2], [.22, .3, .4, .47], [.5, .58, .68, .75], [.8, .9, 2, 3]];
-  var alvo = 0, agora = 0, ultimo = null, andando = false;
+  var alvo = 0, agora = 0, ultimo = null, andando = false, relogio = 0;
   function suave(t) { return t * t * (3 - 2 * t); }
   function angulo(p) {
     for (var i = 1; i < PASSOS.length; i++) {
@@ -66,12 +66,36 @@
     }
     return 720;
   }
+  /* As fotos perto da posição atual ficam abertas e prontas na memória; as de longe são
+     soltas. Sem isso, o navegador abre cada foto na hora de mostrar e o giro engasga. */
+  var prontas = {}, PERTO = 9;
+  function prepara(i) {
+    if (!window.createImageBitmap) return;
+    Object.keys(prontas).forEach(function (k) {
+      var d = Math.abs(k - i); d = Math.min(d, tipo.n - d);
+      if (d > PERTO + 3) { if (prontas[k].close) prontas[k].close(); delete prontas[k]; }
+    });
+    for (var d = -PERTO; d <= PERTO; d++) (function (k) {
+      if (prontas[k] || !quadros[k]) return;
+      prontas[k] = {};
+      createImageBitmap(quadros[k]).then(function (b) { if (prontas[k]) prontas[k] = b; else b.close(); }, function () {});
+    })((i + d + tipo.n) % tipo.n);
+  }
+  function foto(k) { return prontas[k] && prontas[k].width ? prontas[k] : quadros[k]; }
+  /* andando, mistura as duas fotos vizinhas; parada, mostra uma só, bem nítida */
   function desenha(forca) {
-    var q = perto(angulo(agora));
-    if (q && (forca || q !== ultimo)) {
-      if (tela.width !== q.naturalWidth) { tela.width = q.naturalWidth; tela.height = q.naturalHeight; }
-      tela.getContext('2d').drawImage(q, 0, 0); ultimo = q;
-    }
+    var p = (((angulo(agora) % 360) + 360) % 360) / 360 * tipo.n, i = Math.floor(p), resto = p - i, i2 = (i + 1) % tipo.n;
+    i %= tipo.n;
+    if (agora === alvo) { if (resto >= .5) i = i2; resto = 0; }
+    var chave = i + ':' + resto.toFixed(2);
+    if (chave === ultimo && !forca) return;
+    prepara(i);
+    var a = quadros[i] ? foto(i) : perto(angulo(agora)); if (!a) return;
+    var l = a.naturalWidth || a.width, h = a.naturalHeight || a.height;
+    if (tela.width !== l) { tela.width = l; tela.height = h; }
+    pincel.globalAlpha = 1; pincel.drawImage(a, 0, 0);
+    if (resto > .04 && quadros[i] && quadros[i2]) { pincel.globalAlpha = resto; pincel.drawImage(foto(i2), 0, 0); }
+    ultimo = chave;
   }
   function mostra() {
     cenas.forEach(function (c, i) {
@@ -84,11 +108,12 @@
     sala.style.transform = 'scale(' + (1 + .07 * agora).toFixed(4) + ')';
     dica.style.opacity = Math.max(0, 1 - agora * 14).toFixed(2);
   }
-  function passo() {
-    agora += (alvo - agora) * .16;
+  function passo(t) { // o mesmo ritmo em tela de 60 ou de 120 quadros por segundo
+    var dt = relogio ? Math.min(60, t - relogio) : 16; relogio = t;
+    agora += (alvo - agora) * (1 - Math.exp(-dt / 120));
     if (Math.abs(alvo - agora) < .0004) agora = alvo;
     mostra(); desenha();
-    if (agora !== alvo) requestAnimationFrame(passo); else andando = false;
+    if (agora !== alvo) requestAnimationFrame(passo); else { andando = false; relogio = 0; }
   }
   function rolar() {
     var y = window.scrollY, r = giro.getBoundingClientRect(), alto = window.innerHeight;

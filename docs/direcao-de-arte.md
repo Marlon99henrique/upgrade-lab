@@ -285,7 +285,7 @@ No HTML final, todas aparecem empilhadas e o resultado visível é o site pronto
 - Conceito: **"Sente-se como um lorde"**. A cadeira de barbeiro é a página: gira com a rolagem e para de frente, livre, na hora de agendar.
 - Letras: Rozha One nos títulos (letreiro gordo de barbearia antiga) e Schibsted Grotesk no texto.
 - Cores: verde-garrafa `#17402F` e noite `#0F2C23`, osso `#F1EBDD`, vinho `#8E2430` do couro e latão `#D9B36C`. A agenda fica em fundo claro `#E3EAE0`.
-- Movimento-assinatura: o giro da cadeira (`giro.js`, 48 quadros no computador e 36 no celular). Coisas vivas: listras do poste, luz das luminárias, ponto verde de "próxima vaga" e o carimbo "Reservado".
+- Movimento-assinatura: o giro da cadeira (`giro.js`, 96 quadros no computador e 72 no celular, com as fotos vizinhas misturadas durante o movimento). Coisas vivas: listras do poste, luz das luminárias, ponto verde de "próxima vaga" e o carimbo "Reservado".
 - Seções: o giro em quatro cenas; serviços, que passam um a um com a rolagem, com o vídeo trocando junto (no celular os quatro ficam abertos e o vídeo segue a leitura); três barbeiros, cada um com a sua cadeira; a agenda (serviço, barbeiro, dia, horário e o cartão com a mensagem pronta); a casa, com "aberto agora" e perguntas.
 - No celular: a barra "Livre amanhã, 9h / Reservar" anda junto e some quando a agenda está na tela.
 - Imagens: a sala é 3D, feita no Blender com modelos livres da Poly Haven. Vídeos do Mixkit.

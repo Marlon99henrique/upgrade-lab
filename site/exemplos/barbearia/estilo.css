@@ -64,7 +64,10 @@ h2 { font-size: clamp(2.3rem, 4.8vw, 4.25rem); line-height: 1; }
 .quadro img, .quadro picture { position: absolute; inset: 0; width: 100%; height: 100%; }
 /* o pedaço da foto onde a cadeira gira (o mesmo recorte de scripts/lord/sala.py) */
 .quadro__cadeira { position: absolute; left: 44%; top: 26%; width: 46.8%; height: 74%; }
-.quadro__poste { position: absolute; left: 91.1%; top: 11.9%; width: 2.72%; height: 21.7%; background: linear-gradient(90deg, rgba(0, 0, 0, .55), rgba(255, 255, 255, .12) 32%, rgba(0, 0, 0, .05) 55%, rgba(0, 0, 0, .55)), var(--listra); background-size: 100% 100%, 100% 67.88px; }
+.quadro__poste { position: absolute; left: 91.1%; top: 11.9%; width: 2.72%; height: 21.7%; overflow: hidden; }
+/* as listras são uma peça só, que sobe: não obriga a redesenhar a sala */
+.quadro__poste::before, .casa__poste i::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: calc(100% + 67.88px); background: var(--listra); background-size: 100% 67.88px; }
+.quadro__poste::after, .casa__poste i::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(0, 0, 0, .55), rgba(255, 255, 255, .16) 32%, rgba(0, 0, 0, .03) 55%, rgba(0, 0, 0, .55)); }
 .quadro__luz { position: absolute; left: 39.5%; top: -2%; width: 15.5%; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle, rgba(255, 222, 170, .42), rgba(255, 222, 170, 0) 68%); }
 .quadro__luz--2 { left: 73.6%; }
 .giro__sombra { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(9, 28, 22, .82), rgba(9, 28, 22, .5) 38%, rgba(9, 28, 22, 0) 62%); }
@@ -79,6 +82,7 @@ h2 { font-size: clamp(2.3rem, 4.8vw, 4.25rem); line-height: 1; }
 
 /* com JavaScript e movimento ligado: a sala para e a rolagem gira a cadeira */
 html.gira .giro { height: 520vh; }
+html.gira .quadro, html.gira .giro .cena { will-change: transform, opacity; }
 html.gira .giro__palco { position: sticky; top: var(--altura-faixa); }
 html.gira .cena { position: absolute; left: 0; top: 0; height: 100%; display: flex; flex-direction: column; justify-content: center; padding: var(--cab) 0 0 var(--lado); max-width: calc(var(--lado) + 650px); }
 /* sem ele: as outras cenas viram um texto em colunas, logo abaixo da foto */
@@ -173,7 +177,7 @@ html.passa .servico--aberto::after { content: ""; position: absolute; left: 0; r
 .casa__poste { position: relative; min-height: 420px; padding: 34px 0; }
 .casa__poste::before, .casa__poste::after { content: ""; position: absolute; left: -6px; right: -6px; height: 34px; border-radius: 10px; background: linear-gradient(90deg, #7A5727, #F0D59B 35%, #B98A45 60%, #6A4A20); }
 .casa__poste::before { top: 0; border-radius: 40px 40px 8px 8px; } .casa__poste::after { bottom: 0; border-radius: 8px 8px 40px 40px; }
-.casa__poste i { display: block; height: 100%; background: linear-gradient(90deg, rgba(0, 0, 0, .5), rgba(255, 255, 255, .22) 30%, rgba(0, 0, 0, 0) 55%, rgba(0, 0, 0, .5)), var(--listra); background-size: 100% 100%, 100% 67.88px; }
+.casa__poste i { position: relative; display: block; height: 100%; overflow: hidden; }
 .casa__aberto { display: inline-flex; margin-top: 16px; padding: 8px 16px; border-radius: 20px; background: var(--noite); font-weight: 650; }
 .casa dl { display: grid; grid-template-columns: auto 1fr; gap: 8px 24px; margin: 24px 0 14px; }
 .casa dt { color: #C9D6CC; } .casa dd { font-weight: 700; }
@@ -193,14 +197,14 @@ footer a { display: inline-block; padding: 10px 0; color: var(--osso); }
 .barra-agendar { position: fixed; left: 0; bottom: 0; visibility: hidden; }
 
 /* ===== VIDA: listras que sobem, luz que respira, ponto que pulsa ===== */
-@keyframes sobe { to { background-position: 0 0, 0 -67.88px; } }
+@keyframes sobe { to { transform: translateY(-67.88px); } }
 @keyframes corre { to { background-position: 67.88px 0; } }
 @keyframes respira { 50% { opacity: .35; } }
 @keyframes anel { from { transform: scale(1); opacity: .8; } 75%, to { transform: scale(3); opacity: .01; } }
 @keyframes gira { to { transform: rotate(-360deg); } }
 @keyframes carimba { from { scale: 2.4; opacity: .15; } 60% { scale: .92; } }
 @media (prefers-reduced-motion: no-preference) {
-  .quadro__poste, .casa__poste i { animation: sobe 2.6s linear infinite; }
+  .quadro__poste::before, .casa__poste i::before { animation: sobe 2.6s linear infinite; }
   .cartao__listra { animation: corre 3s linear infinite; }
   .quadro__luz { animation: respira 5s ease-in-out infinite; } .quadro__luz--2 { animation-delay: -2.2s; }
   .livre i::after, .barra-agendar i::after, .giro__dica::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: #7BD88F; animation: anel 2.2s cubic-bezier(.2, .6, .3, 1) infinite; }
