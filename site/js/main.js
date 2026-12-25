@@ -140,7 +140,9 @@ function iniciarTopoQueSome() {
     const fim = document.documentElement.scrollHeight - window.innerHeight;
     const y = Math.min(Math.max(window.scrollY, 0), fim); // sem o "elástico" do iPhone
     const escondido = document.documentElement.classList.contains('topo-escondido');
-    if (!celular.matches || y < topo.offsetHeight * 2) { esconder(false); ancora = y; return; }
+    // topo-fica: um botão da página está levando a pessoa a um começo (servicos-abas.js)
+    const fica = document.documentElement.classList.contains('topo-fica');
+    if (!celular.matches || fica || y < topo.offsetHeight * 2) { esconder(false); ancora = y; return; }
     // a âncora acompanha o ponto mais longe na direção atual
     ancora = escondido ? Math.max(ancora, y) : Math.min(ancora, y);
     if (!escondido && y - ancora > FOLGA && !emUso()) {

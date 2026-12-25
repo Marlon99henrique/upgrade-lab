@@ -12,9 +12,12 @@
     abas.style.transition = 'none';
     var fim = (parseFloat(getComputedStyle(abas).top) || 0) + abas.offsetHeight;
     abas.style.transition = '';
-    // ao subir, o cabeçalho recolhido volta e empurra as abas para baixo
+    // no celular, os dois menus recolhidos voltam ao subir: conta onde eles vão ficar
     var cabecalho = document.getElementById('topo');
-    if (cabecalho && document.documentElement.classList.contains('topo-escondido')) fim += cabecalho.offsetHeight;
+    if (cabecalho && document.documentElement.classList.contains('topo-escondido')) {
+      if (abas.classList.contains('sv-abas')) fim = 10 + abas.offsetHeight;
+      fim += cabecalho.offsetHeight;
+    }
     return fim;
   }
 
@@ -30,12 +33,18 @@
      página, e o visitante ficava no meio do conteúdo novo. Por isso insiste até a página parar no
      lugar (no máximo 2,4 s) e desiste se o visitante voltar a rolar depois de uma pausa.
      falta() diz quantos pixels faltam até o começo. */
-  var conferindo = 0;
+  var conferindo = 0, soltarMenus = 0;
   function pararNoComeco(falta) {
     window.clearInterval(conferindo);
+    window.clearTimeout(soltarMenus);
+    // quem é levado a um começo vê os menus, mesmo se o salto for para baixo
+    var pagina = document.documentElement;
+    pagina.classList.add('topo-fica');
+    pagina.classList.remove('topo-escondido');
     var certas = 0, vezes = 0, ultimaRoda = Date.now();
     function parar() {
       window.clearInterval(conferindo);
+      soltarMenus = window.setTimeout(function () { pagina.classList.remove('topo-fica'); }, 150);
       window.removeEventListener('wheel', girou);
       window.removeEventListener('touchstart', parar);
       window.removeEventListener('keydown', parar);
@@ -164,7 +173,8 @@
   /* Carrossel em arco (vitrine dos Sites no celular). Quem está no centro é o escolhido.
      aoParar(i) avisa qual ficou no centro depois que o dedo solta. */
   function carrossel(lista, botoes, aoParar) {
-    var barras = lista.parentNode.querySelectorAll('.sv-roda-barras i');
+    var caixa = lista.closest('.sv-vitrine');
+    var aviso = caixa.querySelector('.sv-roda-aviso');
     var calmo = window.matchMedia('(prefers-reduced-motion: reduce)');
     var quadro = 0, parou = 0;
     function passo() { return botoes[1].offsetLeft - botoes[0].offsetLeft; }
@@ -172,9 +182,10 @@
       quadro = 0;
       var largura = passo();
       if (!largura) return; // escondido no computador
-      var onde = lista.scrollLeft / largura, meio = Math.round(onde);
+      var onde = lista.scrollLeft / largura;
       botoes.forEach(function (b, i) { b.style.setProperty('--d', Math.max(-1.5, Math.min(1.5, i - onde)).toFixed(3)); });
-      Array.prototype.forEach.call(barras, function (b, i) { b.classList.toggle('cheia', i <= meio); });
+      // quem já andou não precisa mais do convite para arrastar
+      if (Math.abs(onde) > 0.15) { caixa.classList.add('sv-viu'); caixa.classList.remove('sv-convida'); }
     }
     function pedir() { if (!quadro) quadro = window.requestAnimationFrame(desenhar); }
     lista.addEventListener('scroll', function () {
@@ -186,6 +197,15 @@
       }, 110);
     }, { passive: true });
     window.addEventListener('resize', pedir);
+    aviso.hidden = false;
+    // as telas dão um empurrãozinho para o lado quando o carrossel aparece
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (e, vigia) {
+        if (!e[e.length - 1].isIntersecting) return;
+        vigia.disconnect();
+        if (!caixa.classList.contains('sv-viu')) caixa.classList.add('sv-convida');
+      }, { threshold: 0.7 }).observe(lista);
+    }
     // o carrossel também desenha quando a aba Sites volta a aparecer
     if ('ResizeObserver' in window) new ResizeObserver(pedir).observe(lista);
     desenhar();

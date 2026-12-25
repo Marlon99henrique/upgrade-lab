@@ -431,12 +431,34 @@ class TestNavegador(unittest.TestCase):
         self.assertEqual(vistos, ["nv1", "nv2", "nv3", "nv4", "nv5", "nv6"])
         self.assertEqual(pag.erros, [])
 
+    def test_indicado_para_nao_pula(self):
+        """Ao trocar de nível, o "Indicado para" fica no mesmo lugar desde o primeiro instante."""
+        pag = self.abrir("", viewport={"width": 1366, "height": 650})
+        pag.wait_for_timeout(1000)
+        self.assertIn("nv--rola", pag.locator(".nv").get_attribute("class"))
+        lugares = pag.evaluate("""() => [1, 2, 3, 4, 5, 6].map(n => {
+            document.getElementById('nv' + n).checked = true;
+            const r = document.querySelector('.nv-info--' + n + ' .nv-ind').getBoundingClientRect();
+            const p = document.querySelector('.nv-preso').getBoundingClientRect();
+            return [r.left - p.left, r.width].map(Math.round).join();
+        })""")
+        self.assertEqual(len(set(lugares)), 1, lugares)
+
     def test_niveis_no_celular(self):
         """No celular, o carrossel: "Próximo" passa pelos seis, o dedo e o toque na tela vizinha também trocam."""
         pag = self.abrir("", **CELULAR)
         pag.wait_for_timeout(800)
         self.assertFalse(pag.locator(".nv-trilho").is_visible())
         ordem = ["prumo", "moveis", "ondalta", "barbearia", "cafe", "oficina"]
+        # o convite para arrastar aparece, e some no primeiro arraste
+        convite = pag.locator(".sv-roda-aviso")
+        self.assertEqual(convite.evaluate("e => getComputedStyle(e).opacity"), "1")
+        pag.evaluate("(r => r.scrollTo({left: r.children[1].offsetLeft - r.children[0].offsetLeft, behavior: 'smooth'}))(document.querySelector('.sv-roda'))")
+        pag.wait_for_timeout(1500)
+        self.assertTrue(pag.locator("#ex-moveis").is_visible())
+        self.assertEqual(convite.evaluate("e => getComputedStyle(e).opacity"), "0")
+        pag.locator("#esc-prumo").evaluate("e => e.click()")
+        pag.wait_for_timeout(1200)
         for atual, novo in zip(ordem, ordem[1:]):
             pag.locator(f"#ex-{atual} .sv-proximo").click()
             pag.wait_for_timeout(1200)
@@ -713,6 +735,12 @@ class TestNavegador(unittest.TestCase):
         y = pag.evaluate("document.getElementById('sites').getBoundingClientRect().top + scrollY")
         self.rolar(pag, y + 900)
         self.assertLessEqual(self.topo_do_cabecalho(pag), 0)
+        # o menu das soluções some junto com o principal e volta ao subir um pouco
+        fundo = "document.querySelector('.sv-abas').getBoundingClientRect().bottom"
+        self.assertLessEqual(pag.evaluate(fundo), 0)
+        self.rolar(pag, y + 800)
+        pag.wait_for_timeout(500)
+        self.assertGreater(pag.evaluate(fundo), 100)
         pag.tap("#aba-automacao")
         pag.wait_for_timeout(1500)
         sobra = pag.evaluate("document.getElementById('automacao').getBoundingClientRect().top"

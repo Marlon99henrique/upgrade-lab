@@ -346,6 +346,10 @@ No HTML final, todas aparecem empilhadas e o resultado visível é o site pronto
 
 **Vitta no celular (2026-12-25):** os ambientes se arrastam com o dedo. Aviso "Arraste para o lado" sobre a foto (some no primeiro arraste), um empurrãozinho na primeira vez e setas com o nome do ambiente ("1 de 4"). A rolagem que anda de lado fica só no computador. Nos dois, os nomes dos móveis ficam sempre à vista, pulam quando chegam na tela e cada botão solta um anel de leve.
 
+**Convite do carrossel (2026-12-25):** na vitrine dos Sites no celular, nada de texto mandando passar para o lado. Quem avisa é o aviso "Arraste para o lado" e um empurrãozinho nas telas; os dois somem no primeiro arraste. A fileira de setas e barrinhas embaixo da tela foi retirada a pedido do Marlon.
+
+**Menu das soluções (2026-12-25):** no celular, some ao descer e volta ao subir, junto com o menu principal. Nos botões que levam a um começo ("Próximo"), os dois aparecem.
+
 **Surgimento (2026-12-25):** todo site tem: textos e fotos sobem e aparecem ao entrar na tela. Nos exemplos novos é só pôr `data-surge` (o próprio elemento) ou `data-surge-filhos` (um filho depois do outro) no HTML e chamar `../surgir.js`. Quem pede menos movimento vê tudo parado.
 
 **Distância dos lados (2026-12-25):** igual em todos os sites. Em tela larga o conteúdo para em 1240px, no meio da tela, e alinha com a faixa preta. Fotos e fundos podem ir até a borda; texto, menu e botões não. A medida é `--margem-padrao`, em `site/exemplos/exemplos.css`.

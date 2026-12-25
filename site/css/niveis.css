@@ -134,8 +134,9 @@
 .nv--rola .nv-acoes > * { flex: 1 1 auto; justify-content: center; min-height: 48px; padding: 0 14px; font-size: 0.9375rem; white-space: nowrap; }
 /* "Indicado para" ocupa a linha de baixo, embaixo da imagem */
 .nv--rola .nv-ind { position: absolute; left: 0; bottom: 22px; transform: translateY(50%); width: calc(100% - 350px); max-width: none; margin: 0; font-size: 0.875rem; line-height: 1.4; }
-/* só aparece, sem deslizar: o deslize tiraria o "Indicado para" do lugar */
-@media (prefers-reduced-motion: no-preference) { .nv--rola.nv--rola .nv-info.nv-info { animation-name: nv-surge; } }
+/* só a transparência muda: com movimento, o "Indicado para" (preso ao rodapé da vitrine) pulava.
+   O #sites é preciso para ganhar das regras com :has(#nv1) lá de cima */
+@media (prefers-reduced-motion: no-preference) { #sites .nv--rola.nv--rola .nv-info.nv-info { animation-name: nv-surge; } }
 @keyframes nv-surge { from { opacity: 0.15; } }
 
 /* as barras já percorridas ficam em âmbar apagado: dá para ver a subida */
@@ -161,7 +162,7 @@
   .nvm .sv-subtitulo { margin-top: 0; }
   .nvm .sv-proximo:not([hidden]) { max-width: 100%; padding-inline: 16px; font-size: 0.9375rem; white-space: normal; }
   .nvm .sv-subtitulo { margin-bottom: 6px; }
-  .sv-roda { --tela: min(70vw, 460px); position: relative; display: flex; gap: 0; margin-inline: calc(50% - 50vw); padding: 16px calc(50vw - var(--tela) / 2) 40px; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; }
+  .sv-roda { --tela: min(70vw, 460px); position: relative; display: flex; gap: 0; margin-inline: calc(50% - 50vw); padding: 16px calc(50vw - var(--tela) / 2) 34px; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; }
   .sv-roda::-webkit-scrollbar { height: 0; }
   .sv-roda button { --d: 0; flex: 0 0 var(--tela); min-width: 0; padding: 0; border: 0; background: none; color: var(--cor-cinza); font: inherit; cursor: pointer; scroll-snap-align: center; scroll-snap-stop: always; }
   .sv-roda__nome { display: block; margin-top: 12px; font-size: 0.9375rem; font-weight: 600; text-align: center; }
@@ -170,12 +171,17 @@
   .sv-roda button[aria-selected="true"] .sv-banner__tela { border-color: var(--cor-azul); }
   .sv-roda button:focus-visible { outline: none; }
   .sv-roda button:focus-visible .sv-banner__tela { outline: 3px solid var(--cor-azul); outline-offset: 3px; }
-  /* as barras do logo mostram em que nível a pessoa está */
-  .sv-roda-barras { display: flex; justify-content: center; align-items: flex-end; gap: 5px; height: 26px; margin: -18px 0 22px; }
-  .sv-roda-barras i { width: 14px; background: #3A424B; clip-path: polygon(0 3px, 100% 0, 100% 100%, 0 100%); transition: background-color 0.25s; }
-  .sv-roda-barras i.cheia { background: var(--cor-azul); }
-  .sv-roda-barras i:nth-child(1) { height: 30%; } .sv-roda-barras i:nth-child(2) { height: 44%; } .sv-roda-barras i:nth-child(3) { height: 58%; }
-  .sv-roda-barras i:nth-child(4) { height: 72%; } .sv-roda-barras i:nth-child(5) { height: 86%; } .sv-roda-barras i:nth-child(6) { height: 100%; }
+  .sv-roda-caixa { position: relative; }
+  /* convite: some no primeiro arraste (classe sv-viu, no JS) */
+  .sv-roda-aviso:not([hidden]) { position: absolute; z-index: 2; left: 50%; bottom: 86px; display: flex; align-items: center; gap: 10px; min-height: 44px; margin: 0; padding: 0 18px; border-radius: 99px; background: var(--cor-azul); color: #0E1113; font-size: 1rem; font-weight: 700; white-space: nowrap; pointer-events: none; transform: translateX(-50%); box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45); transition: opacity 0.3s; }
+  .sv-roda-aviso svg { flex: none; width: 24px; height: 24px; }
+  .sv-viu .sv-roda-aviso { opacity: 0; }
+  @media (prefers-reduced-motion: no-preference) {
+    .sv-convida .sv-roda button { animation: sv-empurra 1.5s 0.5s cubic-bezier(0.4, 0, 0.2, 1) 2; }
+    .sv-convida .sv-roda-aviso svg { animation: sv-balanca 1.5s 0.5s ease-in-out infinite; }
+  }
+  @keyframes sv-empurra { 45% { transform: translateX(-44px); } 100% { transform: none; } }
+  @keyframes sv-balanca { 25% { transform: translateX(-4px); } 75% { transform: translateX(4px); } }
   .sv-banner { display: grid; grid-template-columns: minmax(0, 1fr); gap: 28px; align-items: center; padding: 20px; border: 1px solid var(--cor-borda); border-radius: 20px; background: linear-gradient(135deg, rgba(229, 169, 60, 0.06), transparent 50%), var(--cor-noite-clara); }
   .sv-banner + .sv-banner { margin-top: 20px; }
   .sv-com-vitrine .sv-banner + .sv-banner { margin-top: 0; }

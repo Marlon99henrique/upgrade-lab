@@ -361,7 +361,7 @@ DISPLAY_NONE_PERMITIDO = {
     '.nvm': "seis níveis: versão do celular; no computador entra o bloco com as barras",
     '.nv-apoio': "seis níveis: no celular entra um texto mais curto",
     "#sites:has(#ex-oficina:not([hidden])) .sv-acao .sv-proximo": "seis níveis: no último, o mesmo botão já está dentro do cartão",
-    ".sv-roda-barras i": "seis níveis: clip-path só inclina o topo da barrinha, como no logo",
+    ".sv-viu .sv-roda-aviso": "carrossel do celular: o convite para arrastar some depois do primeiro arraste",
     ".cab > .botao": "Vitta e Lord's Barber: em tela menor, o botão flutuante fica no lugar dele",
     ".quadro__poste": "Lord's Barber: listras do poste (enfeite); no celular o poste não aparece na foto",
     "html:not(.gira) .quadro i": "Lord's Barber: enfeites da sala, sem função quando a cadeira não gira",
