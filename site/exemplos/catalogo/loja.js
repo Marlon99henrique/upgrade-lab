@@ -1,25 +1,31 @@
 /* =====================================================================
-   ONDALTA: "Meu pedido", ajuda para escolher e destaques que trocam
+   ONDALTA: a loja virtual (carrinho, entrega, pagamento e acompanhamento),
+   a ajuda para escolher e os destaques que trocam
    ---------------------------------------------------------------------
-   Não é loja virtual: a pessoa junta os produtos e o pedido vira uma
-   mensagem de WhatsApp. Sem valor e sem pagamento na página.
-   O pedido fica só na tela aberta: nada é guardado no aparelho.
-   Sem JavaScript nada disto aparece, e o catálogo continua completo
-   (cada ficha tem o botão "Consultar disponibilidade").
+   É uma loja de exemplo: nada é cobrado, enviado ou guardado no aparelho,
+   e a página não pede nenhum dado da pessoa.
+   Os preços ficam no index.html (cartão, ficha e destaque): mude nos três.
+   A entrega e a compra mínima para ela sair de graça ficam logo abaixo.
+   Sem JavaScript, os produtos e os preços continuam todos na página.
    Os textos entram sempre com textContent (nunca como HTML).
    ===================================================================== */
 
+const ENTREGA = { normal: 18, rapida: 36, loja: 0 }; // R$
+const GRATIS_A_PARTIR = 500; // R$ em produtos: a entrega normal sai de graça
+const PARCELAS = [1, 2, 3, 6];
 const MAXIMO = 9; // de cada produto
 
-/** "a", "a e b", "a, b e c" */
-function juntar(partes) {
-  if (partes.length < 2) return partes.join('');
-  return partes.slice(0, -1).join(', ') + ' e ' + partes[partes.length - 1];
+/** 1234.5 vira "R$ 1.234,50"; valor redondo fica sem os centavos. */
+function reais(valor) {
+  const [inteiro, centavos] = valor.toFixed(2).split('.');
+  return 'R$ ' + inteiro.replace(/\B(?=(\d{3})+$)/g, '.') + (centavos === '00' ? '' : ',' + centavos);
 }
 
-/** A mensagem que o cliente mandaria. itens: [{nome, quantidade}] */
-function mensagemDoPedido(itens) {
-  return `Olá! Vi o site da Ondalta e quero pedir: ${juntar(itens.map((i) => `${i.quantidade} ${i.nome}`))}.`;
+/** Soma os produtos e a entrega. itens: [{preco, quantidade}] */
+function fazerConta(itens, entrega) {
+  const produtos = itens.reduce((soma, i) => soma + i.preco * i.quantidade, 0);
+  const frete = entrega === 'normal' && produtos >= GRATIS_A_PARTIR ? 0 : ENTREGA[entrega];
+  return { produtos, frete, total: produtos + frete };
 }
 
 function contarItens(quantidade) {
@@ -37,7 +43,7 @@ const INDICACOES = {
   'trabalho-todos': ['cubo', 'São duas caixas pequenas, uma de cada lado do computador.'],
 };
 
-function iniciarPedido() {
+function iniciarLoja() {
   const janela = document.getElementById('pedido');
   const sacola = document.querySelector('.sacola');
   if (!janela || !sacola || typeof janela.showModal !== 'function') return;
@@ -49,6 +55,7 @@ function iniciarPedido() {
       nome: link.lastChild.textContent.trim(),
       categoria: item.querySelector('.produto__categoria').textContent,
       foto: item.querySelector('img').getAttribute('src'),
+      preco: Number(item.querySelector('.produto__preco').firstChild.textContent.replace(/\D/g, '')),
     });
   });
 
@@ -70,7 +77,7 @@ function iniciarPedido() {
     if (nova) pedido.set(id, nova); else pedido.delete(id);
     atualizar();
     const total = Array.from(pedido.values()).reduce((a, b) => a + b, 0);
-    anuncio.textContent = `${produtos.get(id).nome}: ${nova || 'fora do pedido'}. Pedido: ${contarItens(total)}.`;
+    anuncio.textContent = `${produtos.get(id).nome}: ${nova || 'fora do carrinho'}. Carrinho: ${contarItens(total)}.`;
   }
 
   /* Um controle: "Adicionar" que vira − 1 + depois do toque.
@@ -109,7 +116,7 @@ function iniciarPedido() {
       mais.disabled = q >= MAXIMO;
       por.setAttribute('aria-label', `${texto}: ${produto.nome}`);
       passos.setAttribute('aria-label', `Quantidade de ${produto.nome}`);
-      menos.setAttribute('aria-label', q === 1 ? `Tirar ${produto.nome} do pedido` : `Um ${produto.nome} a menos`);
+      menos.setAttribute('aria-label', q === 1 ? `Tirar ${produto.nome} do carrinho` : `Um ${produto.nome} a menos`);
       mais.setAttribute('aria-label', `Mais um ${produto.nome}`);
     }
     controles.push(mostrar);
@@ -154,7 +161,7 @@ function iniciarPedido() {
     foto.alt = '';
     foto.width = foto.height = 72;
     const texto = criar('div', 'pedido__nome');
-    texto.append(criar('span', 'produto__categoria', produto.categoria), criar('strong', '', produto.nome));
+    texto.append(criar('span', 'produto__categoria', produto.categoria), criar('strong', '', produto.nome), criar('span', 'pedido__preco'));
     const passos = criar('div', 'quanto__passos');
     passos.setAttribute('role', 'group');
     passos.setAttribute('aria-label', `Quantidade de ${produto.nome}`);
@@ -180,28 +187,29 @@ function iniciarPedido() {
       const nome = produtos.get(id).nome;
       const [menos, mais] = li.querySelectorAll('button');
       li.querySelector('.quanto__numero').textContent = q;
-      menos.setAttribute('aria-label', q === 1 ? `Tirar ${nome} do pedido` : `Um ${nome} a menos`);
+      li.querySelector('.pedido__preco').textContent = reais(produtos.get(id).preco * q);
+      menos.setAttribute('aria-label', q === 1 ? `Tirar ${nome} do carrinho` : `Um ${nome} a menos`);
       mais.setAttribute('aria-label', `Mais um ${nome}`);
       mais.disabled = q >= MAXIMO;
     });
   }
 
+  let etapa = 'carrinho';
   const verPedido = detalhe && detalhe.querySelector('.detalhe__ver-pedido');
   function atualizar() {
-    const itens = Array.from(pedido, ([id, quantidade]) => ({ id, quantidade, nome: produtos.get(id).nome }));
+    const itens = Array.from(pedido, ([id, quantidade]) => ({ id, quantidade, nome: produtos.get(id).nome, preco: produtos.get(id).preco }));
     const total = itens.reduce((soma, i) => soma + i.quantidade, 0);
     controles.forEach((mostrar) => mostrar());
     atualizarLista();
     sacola.querySelector('.sacola__conta').textContent = total;
     sacola.classList.toggle('sacola--cheia', total > 0);
-    sacola.setAttribute('aria-label', `Meu pedido: ${contarItens(total)}`);
+    sacola.setAttribute('aria-label', `Carrinho: ${contarItens(total)}`);
     janela.querySelector('.pedido__vazio').hidden = total > 0;
-    janela.querySelector('.pedido__pe').hidden = total === 0;
-    janela.querySelector('.pedido__conta').textContent = total ? contarItens(total) : '';
-    if (total) janela.querySelector('.pedido__mensagem').textContent = mensagemDoPedido(itens);
+    janela.querySelector('.pedido__conta').textContent = total && etapa !== 'feito' ? contarItens(total) : '';
+    mostrarContas(itens);
     if (verPedido) verPedido.hidden = total === 0;
-    // Em "Como pedir", o desenho passa a mostrar o pedido de verdade.
-    const exemplo = [{ id: 'brasa', quantidade: 1, nome: 'Fone Brasa' }, { id: 'suporte', quantidade: 1, nome: 'Suporte Haste' }];
+    // Em "Como comprar", o desenho passa a mostrar o carrinho de verdade.
+    const exemplo = [{ id: 'brasa', quantidade: 1, nome: 'Fone Brasa', preco: produtos.get('brasa').preco }, { id: 'suporte', quantidade: 1, nome: 'Suporte Haste', preco: produtos.get('suporte').preco }];
     const mostra = total ? itens : exemplo;
     document.querySelectorAll('.cena__item').forEach((linha, i) => {
       const item = mostra[i];
@@ -211,19 +219,100 @@ function iniciarPedido() {
       linha.querySelector('.cena__nome').textContent = item.nome;
       linha.querySelector('.cena__quanto').textContent = item.quantidade;
     });
-    const balao = document.querySelector('.cena__mensagem');
-    if (balao) {
-      const curto = mostra.length > 3 ? mostra.slice(0, 3) : mostra;
-      const resto = mostra.length - curto.length;
-      balao.textContent = resto
-        ? `${mensagemDoPedido(curto).slice(0, -1)} e mais ${resto}.`.replace(' e ' + curto[2].quantidade, ', ' + curto[2].quantidade)
-        : mensagemDoPedido(mostra);
-    }
+    const conta = fazerConta(mostra, entrega());
+    document.querySelector('.cena__produtos').textContent = reais(conta.produtos);
+    document.querySelector('.cena__entrega').textContent = conta.frete ? reais(conta.frete) : 'Grátis';
+    document.querySelector('.cena__total').textContent = reais(conta.total);
   }
+
+  /* ---------- As telas da compra ---------- */
+  const TELAS = {
+    carrinho: ['Carrinho', 'Escolher a entrega'],
+    entrega: ['Entrega', 'Ir para o pagamento'],
+    pagamento: ['Pagamento', 'Finalizar a compra'],
+    feito: ['Pedido 1042', ''],
+  };
+  const ORDEM = ['carrinho', 'entrega', 'pagamento', 'feito'];
+  let andamento = 1; // em que etapa do acompanhamento o pedido está
+  function entrega() { return janela.querySelector('[name=entrega]:checked').value; }
+  const rastro = Array.from(janela.querySelectorAll('.rastro li'));
+  const passar = janela.querySelector('.rastro__passar');
+  const escolheParcela = janela.querySelector('#parcelas');
+
+  function mostrarContas(itens) {
+    const conta = fazerConta(itens, entrega());
+    const noCartao = janela.querySelector('[name=pagar]:checked').value === 'cartao';
+    const falta = GRATIS_A_PARTIR - conta.produtos;
+    const gratis = janela.querySelector('.gratis');
+    gratis.hidden = !itens.length;
+    gratis.textContent = falta > 0 ? `Faltam ${reais(falta)} para a entrega sair de graça.` : 'A entrega normal saiu de graça.';
+    gratis.style.setProperty('--cheio', Math.min(1, conta.produtos / GRATIS_A_PARTIR));
+    janela.querySelector('.pedido__pe').hidden = !itens.length || etapa === 'feito';
+    janela.querySelector('[data-valor-normal]').textContent = falta > 0 ? reais(ENTREGA.normal) : 'Grátis';
+    janela.querySelector('[data-conta-produtos]').textContent = reais(conta.produtos);
+    janela.querySelector('[data-conta-entrega]').textContent = conta.frete ? reais(conta.frete) : 'Grátis';
+    janela.querySelector('[data-linha-entrega]').hidden = etapa === 'carrinho';
+    janela.querySelector('[data-conta-total]').textContent = reais(etapa === 'carrinho' ? conta.produtos : conta.total);
+    janela.querySelector('.parcelas').hidden = !noCartao;
+    const escolhida = escolheParcela.value || '1';
+    escolheParcela.replaceChildren(...PARCELAS.map((n) => {
+      const opcao = criar('option', '', `${n}x de ${reais(conta.total / n)}`);
+      opcao.value = n;
+      return opcao;
+    }));
+    escolheParcela.value = escolhida;
+  }
+
+  function irPara(nova) {
+    etapa = nova;
+    janela.dataset.etapa = nova;
+    janela.querySelectorAll('[data-tela]').forEach((tela) => { tela.hidden = tela.dataset.tela !== nova; });
+    janela.querySelector('.trilha').hidden = nova === 'feito';
+    janela.querySelectorAll('[data-trilha]').forEach((li) => {
+      const n = ORDEM.indexOf(li.dataset.trilha);
+      li.classList.toggle('passou', n < ORDEM.indexOf(nova));
+      if (li.dataset.trilha === nova) li.setAttribute('aria-current', 'step'); else li.removeAttribute('aria-current');
+    });
+    janela.querySelector('.pedido__titulo').textContent = TELAS[nova][0];
+    janela.querySelector('.pedido__avancar').textContent = TELAS[nova][1];
+    janela.querySelector('.pedido__voltar').hidden = nova === 'carrinho';
+    atualizar();
+    janela.scrollTop = 0;
+    if (janela.open) janela.querySelector('.pedido__titulo').focus({ preventScroll: true });
+  }
+
+  function mostrarRastro() {
+    rastro.forEach((li, i) => {
+      li.classList.toggle('feita', i <= andamento);
+      if (i === andamento) li.setAttribute('aria-current', 'step'); else li.removeAttribute('aria-current');
+    });
+    passar.hidden = andamento >= rastro.length - 1;
+    janela.querySelector('.pedido__titulo').textContent = 'Pedido 1042';
+  }
+
+  janela.querySelector('.pedido__avancar').addEventListener('click', () => {
+    if (etapa !== 'pagamento') { irPara(ORDEM[ORDEM.indexOf(etapa) + 1]); return; }
+    const naLoja = entrega() === 'loja';
+    janela.querySelector('[data-rastro-envio]').textContent = naLoja ? 'Pronto para retirar' : 'Saiu para entrega';
+    janela.querySelector('[data-rastro-fim]').textContent = naLoja ? 'Retirado' : 'Entregue';
+    andamento = 1;
+    pedido.clear();
+    irPara('feito');
+    mostrarRastro();
+  });
+  janela.querySelector('.pedido__voltar').addEventListener('click', () => irPara(ORDEM[ORDEM.indexOf(etapa) - 1]));
+  janela.querySelectorAll('[name=entrega], [name=pagar]').forEach((o) => o.addEventListener('change', atualizar));
+  passar.addEventListener('click', () => {
+    andamento += 1;
+    mostrarRastro();
+    anuncio.textContent = rastro[andamento].textContent;
+    if (passar.hidden) janela.querySelector('.feito__voltar').focus();
+  });
 
   let quemAbriu = null;
   function abrirPedido(origem) {
     quemAbriu = origem;
+    irPara('carrinho');
     janela.showModal();
     janela.scrollTop = 0;
     janela.querySelector('.pedido__titulo').focus();
@@ -236,13 +325,13 @@ function iniciarPedido() {
   });
   document.querySelectorAll('.destaque__grade').forEach((item) => {
     const consultar = item.querySelector('[data-so-exemplo]');
-    consultar.after(criarControle(() => item.dataset.id, 'Adicionar ao pedido'));
+    consultar.after(criarControle(() => item.dataset.id, 'Adicionar ao carrinho'));
     consultar.hidden = true;
     item.querySelector('.nota').hidden = true;
   });
   if (detalhe) {
     detalhe.querySelector('.detalhe__acoes').prepend(
-      criarControle(() => detalhe.dataset.produto || 'estudio', 'Adicionar ao pedido'));
+      criarControle(() => detalhe.dataset.produto || 'estudio', 'Adicionar ao carrinho'));
     detalhe.addEventListener('trocou', atualizar);
     verPedido.addEventListener('click', () => { detalhe.close(); abrirPedido(sacola); });
   }
@@ -250,11 +339,11 @@ function iniciarPedido() {
   sacola.hidden = false;
   sacola.addEventListener('click', () => abrirPedido(sacola));
   janela.querySelector('.pedido__fechar').addEventListener('click', () => janela.close());
-  janela.querySelector('.pedido__continuar').addEventListener('click', () => {
+  janela.querySelectorAll('.pedido__continuar, .feito__voltar').forEach((b) => b.addEventListener('click', () => {
     quemAbriu = null;
     janela.close();
     document.getElementById('catalogo').scrollIntoView();
-  });
+  }));
   janela.addEventListener('click', (evento) => { if (evento.target === janela) janela.close(); });
   janela.addEventListener('close', () => { if (quemAbriu) quemAbriu.focus({ preventScroll: true }); });
 
@@ -280,7 +369,7 @@ function iniciarPedido() {
       resposta.classList.add('trocou');
       atualizar();
     };
-    resposta.querySelector('.guia__acoes').prepend(criarControle(() => indicado, 'Adicionar ao pedido'));
+    resposta.querySelector('.guia__acoes').prepend(criarControle(() => indicado, 'Adicionar ao carrinho'));
     form.addEventListener('change', responder);
     form.addEventListener('submit', (evento) => evento.preventDefault());
     guia.hidden = false;
@@ -306,7 +395,7 @@ function iniciarPedido() {
   atualizar();
 }
 
-if (typeof document !== 'undefined' && typeof window !== 'undefined') iniciarPedido();
+if (typeof document !== 'undefined' && typeof window !== 'undefined') iniciarLoja();
 
 // Linha usada só pelos testes (no navegador ela não faz nada).
-if (typeof module !== 'undefined') module.exports = { juntar, mensagemDoPedido, contarItens, INDICACOES };
+if (typeof module !== 'undefined') module.exports = { reais, fazerConta, contarItens, INDICACOES };

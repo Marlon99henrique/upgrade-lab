@@ -1,12 +1,12 @@
 /* =====================================================================
-   ONDALTA (site de exemplo da Upgrade Lab): catálogo de áudio
+   ONDALTA (site de exemplo da Upgrade Lab): loja virtual de áudio
    Versão premium: "estúdio à noite".
    Conceito "No ar": a luz vermelha de "gravando / no ar" dos estúdios de
    som é o destaque. Ela aparece pouco e sempre com sentido: no nome, na
    placa "No ar" do topo, no filtro ativo, no botão e no cabo que liga os
    passos. Topo, destaque e rodapé são palcos escuros; o catálogo é claro
-   e organizado. O pedido é montado na página e vira uma mensagem de
-   WhatsApp: sem valor e sem pagamento aqui.
+   e organizado. É uma loja virtual de exemplo, com preço,
+   entrega e pagamento de mentira (loja.js).
    Detalhes técnicos (números de canal, índices, rótulos) usam a Geist
    Mono, como os mostradores de uma mesa de som.
    Valores de docs/direcao-de-arte.md, seção "Exemplo: catálogo".
@@ -1494,7 +1494,7 @@ h3 { font-size: var(--o-fs-h3); line-height: 1.3; letter-spacing: -0.015em; }
   .mesa { display: grid; grid-template-columns: 1fr 1fr; column-gap: 28px; max-width: 520px; }
   .mesa__linha { display: grid; gap: 0; padding: 9px 0; }
 }
-/* classe posta pelo pedido.js: as três cenas ocupam o mesmo lugar */
+/* classe posta pelo loja.js: as três cenas ocupam o mesmo lugar */
 .destaque--troca .destaque__grade { grid-area: 1 / 1; transition: opacity 0.45s var(--o-curva), visibility 0.45s; }
 .destaque--troca .destaque__grade:not(.atual) { opacity: 0; visibility: hidden; }
 
@@ -1573,6 +1573,63 @@ h3 { font-size: var(--o-fs-h3); line-height: 1.3; letter-spacing: -0.015em; }
 @media (min-width: 900px) {
   .perguntas__grade { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 48px; }
 }
+
+/* ---------- Loja: preços ---------- */
+.produto__preco { margin-top: 8px; font-size: 1.125rem; font-weight: 600; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+.produto__preco span { display: block; color: var(--o-apoio); font-size: 0.8125rem; font-weight: 400; letter-spacing: 0; }
+.preco { margin: 18px 0 4px; font-size: 1.75rem; font-weight: 600; letter-spacing: -0.03em; line-height: 1.2; font-variant-numeric: tabular-nums; }
+.preco span { display: block; color: var(--o-apoio); font-size: 0.9375rem; font-weight: 400; letter-spacing: 0; }
+.detalhe .preco { margin: 10px 0 0; }
+.destaque .preco span, .detalhe .preco span { color: var(--o-apoio-escuro); }
+
+/* ---------- Loja: carrinho, entrega, pagamento e acompanhamento ---------- */
+.trilha { display: flex; gap: 6px; margin: 0; padding: 10px 0 14px; list-style: none; color: var(--o-apoio-escuro); font-size: var(--o-fs-pequeno); }
+.trilha li { flex: 1; padding-top: 9px; border-top: 3px solid rgba(242, 242, 240, 0.18); }
+.trilha .passou, .trilha [aria-current] { border-color: var(--o-luz); color: var(--o-no-escuro); }
+.trilha [aria-current] { font-weight: 600; }
+.pedido .pedido__vazio { padding: 8px 0; }
+.gratis { padding: 0 0 12px; color: var(--o-apoio-escuro); font-size: var(--o-fs-pequeno); }
+.gratis::after { content: ""; display: block; height: 4px; margin-top: 8px; border-radius: 4px; background: linear-gradient(90deg, var(--o-luz) calc(var(--cheio, 0) * 100%), rgba(242, 242, 240, 0.18) 0); }
+.pedido__preco { font-variant-numeric: tabular-nums; }
+.opcoes { display: grid; gap: 10px; margin: 0; padding: 0; border: 0; }
+.opcoes legend { padding: 0 0 10px; font-weight: 500; }
+.opcao { display: flex; align-items: center; gap: 14px; min-height: 62px; padding: 8px 16px; border-radius: 14px; background: rgba(242, 242, 240, 0.07); box-shadow: inset 0 0 0 1px transparent; cursor: pointer; }
+.opcao:hover { background: rgba(242, 242, 240, 0.11); }
+.opcao:has(:checked) { box-shadow: inset 0 0 0 2px var(--o-luz); }
+.opcao input { flex: none; width: 20px; height: 20px; margin: 0; accent-color: var(--o-luz); }
+.opcao__texto { display: grid; }
+.opcao__texto strong { font-weight: 500; }
+.opcao__texto span { color: var(--o-apoio-escuro); font-size: var(--o-fs-pequeno); }
+.opcao__valor { margin-left: auto; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.endereco { display: grid; margin-bottom: 16px; }
+.endereco strong { font-weight: 500; }
+.endereco span, .pedido__nota { color: var(--o-apoio-escuro); font-size: var(--o-fs-pequeno); }
+.pedido__nota { margin-top: 16px; }
+.parcelas { display: flex; align-items: center; gap: 12px; margin-top: 16px; }
+.parcelas select { flex: 1; min-height: 48px; padding: 0 12px; border: 1px solid rgba(242, 242, 240, 0.28); border-radius: 10px; background: var(--o-noite); color: var(--o-no-escuro); font: inherit; }
+.contas { display: grid; gap: 4px; margin: 0; }
+.contas div { display: flex; justify-content: space-between; color: var(--o-apoio-escuro); }
+.contas dd { margin: 0; font-variant-numeric: tabular-nums; }
+.contas .contas__total { color: var(--o-no-escuro); font-size: 1.25rem; font-weight: 600; }
+.pedido__botoes { display: flex; align-items: center; gap: 20px; }
+.pedido__voltar { flex: none; min-height: 44px; }
+.pedido:not([data-etapa="pagamento"]) .nota { position: absolute; left: -9999px; } /* o aviso aparece na hora de pagar */
+.feito__frase { padding-top: 20px; font-size: 1.125rem; line-height: 1.45; }
+.rastro { margin: 20px 0 26px; padding: 0; list-style: none; }
+.rastro li { position: relative; min-height: 58px; padding-left: 36px; color: var(--o-apoio-escuro); }
+.rastro li::before { content: ""; position: absolute; left: 0; top: 2px; width: 20px; height: 20px; border-radius: 50%; box-shadow: inset 0 0 0 2px rgba(242, 242, 240, 0.35); transition: background-color 0.3s; }
+.rastro li:not(:last-child)::after { content: ""; position: absolute; left: 9px; top: 26px; bottom: 2px; width: 2px; background: rgba(242, 242, 240, 0.2); }
+.rastro .feita { color: var(--o-no-escuro); }
+.rastro .feita::before { background: var(--o-luz); box-shadow: none; }
+.rastro [aria-current] { font-weight: 600; }
+.feito__voltar { margin-top: 18px; }
+.cena__linha { display: flex; justify-content: space-between; padding: 9px 14px; border-radius: 12px; background: var(--o-grafite); font-size: 0.9375rem; }
+.cena__linha b { font-weight: 500; font-variant-numeric: tabular-nums; }
+.cena__linha--total { background: var(--o-vermelho); }
+.cena__etapa { display: flex; align-items: center; gap: 12px; padding: 9px 14px; border-radius: 12px; background: var(--o-grafite); color: var(--o-apoio-escuro); font-size: 0.9375rem; }
+.cena__etapa::before { content: ""; width: 12px; height: 12px; border-radius: 50%; box-shadow: inset 0 0 0 2px currentColor; }
+.cena__etapa--feita { color: var(--o-no-escuro); }
+.cena__etapa--feita::before { background: var(--o-luz); box-shadow: none; }
 
 /* ---------- Movimento do pedido ---------- */
 html.movimento-ligado .sacola.recebeu { animation: recebe 0.5s 0.5s var(--o-curva); }

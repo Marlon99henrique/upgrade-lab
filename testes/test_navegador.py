@@ -335,11 +335,11 @@ class TestNavegador(unittest.TestCase):
         cdp = pag.context.new_cdp_session(pag)
         site = "document.querySelector('.nv-tela--3 video').paused"
         video = "document.querySelector('.projeto__palco').classList.contains('sv-segurando')"
-        vitrine = "document.querySelector('#esc-ondalta .sv-banner__tela').classList.contains('sv-segurando')"
+        vitrine = "document.querySelector('#esc-vellora .sv-banner__tela').classList.contains('sv-segurando')"
         for passo in ("prumo", "moveis"):
             pag.locator(f"#ex-{passo} .sv-proximo").tap()
             pag.wait_for_timeout(1500)
-        for alvo, pausado in (("#esc-ondalta .sv-banner__tela", vitrine), (".projeto__palco", video)):
+        for alvo, pausado in (("#esc-vellora .sv-banner__tela", vitrine), (".projeto__palco", video)):
             pag.locator(alvo).first.scroll_into_view_if_needed()
             pag.wait_for_timeout(700)
             pag.wait_for_function("!(" + pausado + ")", timeout=10000)
@@ -449,7 +449,7 @@ class TestNavegador(unittest.TestCase):
         pag = self.abrir("", **CELULAR)
         pag.wait_for_timeout(800)
         self.assertFalse(pag.locator(".nv-trilho").is_visible())
-        ordem = ["prumo", "moveis", "ondalta", "barbearia", "cafe", "oficina"]
+        ordem = ["prumo", "moveis", "vellora", "barbearia", "ondalta", "oficina"]
         # o convite para arrastar aparece, e some no primeiro arraste
         convite = pag.locator(".sv-roda-aviso")
         self.assertEqual(convite.evaluate("e => getComputedStyle(e).opacity"), "1")
@@ -497,7 +497,8 @@ class TestNavegador(unittest.TestCase):
     def test_distancia_padrao_dos_lados(self):
         """Em tela larga, todo exemplo começa na mesma distância da borda (pedido do Marlon)."""
         logos = {"arquitetura": "header a", "servicos": "header a", "catalogo": "header a",
-                 "moveis": ".marca", "barbearia": ".logo", "cafe": ".logo", "oficina": ".menu .logo"}
+                 "moveis": ".marca", "barbearia": ".logo", "cafe": ".logo", "oficina": ".menu .logo",
+                 "moda": ".cab a"}
         pastas = {p.parent.name for p in (SITE / "exemplos").glob("*/index.html")}
         self.assertEqual(pastas, set(logos), "exemplo novo entra nesta lista")
         for nome, logo in logos.items():
@@ -510,7 +511,7 @@ class TestNavegador(unittest.TestCase):
     def test_surgimento_nao_deixa_nada_escondido(self):
         apagados = ("[...document.querySelectorAll('[data-surge], [data-surge-filhos] > *')]"
                     ".filter(e => e.offsetHeight && getComputedStyle(e).opacity < 1).length")
-        for nome in ("moveis", "barbearia", "cafe", "oficina"):
+        for nome in ("moveis", "barbearia", "cafe", "oficina", "moda"):
             pag = self.abrir(f"exemplos/{nome}/", **CELULAR)
             if nome == "moveis":
                 self.assertGreater(pag.evaluate(apagados), 20)  # esperam a pessoa chegar
@@ -596,6 +597,62 @@ class TestNavegador(unittest.TestCase):
         self.assertFalse(parado.locator(".medidor").is_visible())
         parado.check("#t-rosa", force=True)
         self.assertTrue(parado.locator(".p-rosa").is_visible())  # a tinta funciona só com CSS
+
+    def test_vellora_veste_e_monta_o_pedido(self):
+        no_corpo = ("[...document.querySelectorAll('.palco [data-camada]')].filter(c => !c.hidden && c.children.length)"
+                    ".map(c => c.lastElementChild.getAttribute('src').split('/').pop())")
+        pag = self.abrir("exemplos/moda/", **PC)
+        pag.wait_for_timeout(1500)  # a cortina abre
+        self.assertEqual(pag.evaluate(no_corpo), ["blusa-rubi.webp", "saia-ameixa.webp"])
+        # troca de peça e de cor, com o casaco por cima
+        for peca in ("regata", "pantalona", "casaco"):
+            pag.check(f"#op-{peca}")
+        pag.click(".look__pecas [data-cor=marinho]")
+        pag.wait_for_timeout(900)
+        self.assertEqual(set(pag.evaluate(no_corpo)), {"regata-champanhe.webp", "pantalona-ebano.webp", "casaco-marinho.webp"})
+        self.assertIn("Casaco Laço", pag.locator(".palco .manequim").get_attribute("aria-label"))
+        # o pedido vira a mensagem do WhatsApp
+        pag.click("[for=tam-P]")
+        pag.click("[data-pedir]")
+        self.assertEqual(pag.locator("[data-conta]").inner_text(), "3")
+        pag.click("[aria-label='Mais uma Regata Lume']")
+        pag.click("[aria-label='Tirar Casaco Laço']")
+        self.assertEqual(pag.locator(".recado").inner_text().split("\n"), [
+            "Olá! Vi o site da Vellora e quero este pedido:", "2x Regata Lume, champanhe, tamanho P",
+            "1x Pantalona Siena, ébano, tamanho P", "Tem na loja?"])
+        pag.keyboard.press("Escape")
+        self.assertFalse(pag.locator(".pedido").is_visible())
+        # o vestido ocupa o corpo todo
+        pag.check("#op-vestido")
+        pag.wait_for_timeout(900)
+        self.assertNotIn("pantalona-ebano.webp", pag.evaluate(no_corpo))
+        # filtro da coleção e o medidor de tamanho
+        pag.click("[data-filtro=baixo]")
+        pag.wait_for_timeout(600)
+        self.assertEqual(pag.locator(".carta:visible").count(), 3)
+        pag.locator(".reguas input").first.fill("104")
+        self.assertNotEqual(pag.locator("[data-res=cima]").inner_text(), "M")
+        self.assertLessEqual(pag.evaluate("document.documentElement.scrollWidth"), PC["viewport"]["width"])
+        self.assertEqual(pag.erros, [])
+
+    def test_vellora_no_celular_e_sem_js(self):
+        pag = self.abrir("exemplos/moda/", **CELULAR)
+        pag.wait_for_timeout(1500)
+        # o manequim continua à vista enquanto a pessoa escolhe as peças de baixo
+        pag.evaluate("scrollTo({top: 420, behavior: 'instant'})")
+        pag.wait_for_timeout(300)
+        r = pag.evaluate("(r => [r.top, r.bottom])(document.querySelector('.palco').getBoundingClientRect())")
+        self.assertTrue(0 < r[0] and r[1] < 560, r)
+        pag.tap("#op-pantalona", position={"x": 20, "y": 100})
+        self.assertTrue(pag.is_checked("#op-pantalona"))
+        self.assertLessEqual(pag.evaluate("document.documentElement.scrollWidth"), 390)
+        pequenos = pag.evaluate("[...document.querySelectorAll('.cab button, .menu summary, .tam label, .look__pecas button, .filtros button, .carta button')].filter(e => e.offsetParent && (e.offsetHeight < 24 || e.offsetWidth < 24)).map(e => e.className || e.textContent)")
+        self.assertEqual(pequenos, [])
+        self.assertEqual(pag.erros, [])
+        parado = self.abrir("exemplos/moda/", **dict(PC, java_script_enabled=False))
+        self.assertEqual(parado.locator(".carta:visible").count(), 9)
+        self.assertFalse(parado.locator(".arara").is_visible())  # controle que não funcionaria não aparece
+        self.assertTrue(parado.locator(".tabela").count())
 
     def test_exemplos_novos_funcionam(self):
         pag = self.abrir("exemplos/barbearia/", **PC)
@@ -854,7 +911,7 @@ class TestNavegador(unittest.TestCase):
                 self.assertLessEqual(pag.evaluate("document.documentElement.scrollWidth"), pag.viewport_size["width"])
                 self.assertEqual(pag.erros, [])
 
-    def test_ondalta_pedido(self):
+    def test_ondalta_compra(self):
         for nome, opcoes in (("pc", PC), ("celular", CELULAR), ("parado", dict(PC, reduced_motion="reduce"))):
             with self.subTest(nome=nome):
                 pag = self.abrir("exemplos/catalogo/", **opcoes)
@@ -869,13 +926,35 @@ class TestNavegador(unittest.TestCase):
                 self.assertEqual(pag.text_content("#detalhe-titulo"), "Fone Trilho")
                 pag.click(".detalhe .quanto__por")
                 pag.click(".detalhe__ver-pedido")
-                self.assertEqual(pag.text_content(".pedido__mensagem"),
-                                 "Olá! Vi o site da Ondalta e quero pedir: 2 Fone Brasa e 1 Fone Trilho.")
+                conta = lambda qual: pag.inner_text(f"[data-conta-{qual}]")
+                self.assertEqual(conta("total"), "R$ 942")  # 2 x 378 + 186
                 pag.wait_for_timeout(700)
-                caixa = pag.locator(".pedido .botao").bounding_box()
+                caixa = pag.locator(".pedido__avancar").bounding_box()
                 self.assertLessEqual(caixa["y"] + caixa["height"], pag.viewport_size["height"])
+                pag.click(".pedido__item:nth-child(1) .quanto__passo:first-child")
                 pag.click(".pedido__item:nth-child(2) .quanto__passo:first-child")
                 self.assertEqual(pag.locator(".pedido__item").count(), 1)
+                self.assertIn("Faltam R$ 122", pag.inner_text(".gratis"))
+                # entrega, pagamento e acompanhamento
+                pag.click(".pedido__avancar")
+                self.assertEqual((conta("entrega"), conta("total")), ("R$ 18", "R$ 396"))
+                pag.check("[name=entrega][value=rapida]")
+                self.assertEqual(conta("total"), "R$ 414")
+                pag.click(".pedido__avancar")
+                pag.check("[name=pagar][value=cartao]")
+                pag.select_option("#parcelas", "6")
+                self.assertEqual(pag.locator("#parcelas option:checked").inner_text(), "6x de R$ 69")
+                pag.click(".pedido__voltar")
+                self.assertEqual(pag.inner_text(".pedido__titulo"), "Entrega")
+                pag.click(".pedido__avancar")
+                pag.click(".pedido__avancar")
+                self.assertIn("Nada foi cobrado", pag.inner_text(".feito__frase"))
+                self.assertEqual(pag.locator(".rastro .feita").count(), 2)
+                pag.click(".rastro__passar")
+                pag.click(".rastro__passar")
+                self.assertEqual(pag.inner_text(".rastro [aria-current]"), "Entregue")
+                self.assertFalse(pag.locator(".rastro__passar").is_visible())
+                self.assertEqual(pag.inner_text(".sacola__conta"), "0")
                 pag.keyboard.press("Escape")
                 # ajuda para escolher e destaques
                 pag.check("input[name=onde][value=casa]", force=True)

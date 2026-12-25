@@ -40,6 +40,7 @@ const CONFIG = {
     // Os seis níveis (Serviços > Sites) e os exemplos de cada um
     exemploMoveis: 'Olá! Vi o site da Upgrade Lab e quero um site como o exemplo de catálogo de móveis.',
     exemploBarbearia: 'Olá! Vi o site da Upgrade Lab e quero um site como o exemplo de site com agendamento.',
+    exemploModa: 'Olá! Vi o site da Upgrade Lab e quero um site como o exemplo de loja de roupas.',
     exemploCafe: 'Olá! Vi o site da Upgrade Lab e quero um site como o exemplo de loja virtual.',
     exemploOficina: 'Olá! Vi o site da Upgrade Lab e quero um site como o exemplo de área do cliente.',
     nivel1: 'Olá! Vi o site da Upgrade Lab e quero um site como o do nível 1: Site de apresentação.',
@@ -48,7 +49,7 @@ const CONFIG = {
     nivel4: 'Olá! Vi o site da Upgrade Lab e quero um site como o do nível 4: Site com agendamento.',
     nivel5: 'Olá! Vi o site da Upgrade Lab e quero um site como o do nível 5: Loja virtual.',
     nivel6: 'Olá! Vi o site da Upgrade Lab e quero um site como o do nível 6: Área do cliente.',
-    exemploCatalogo: 'Olá! Vi o site da Upgrade Lab e quero um site como o exemplo de catálogo de produtos.',
+    exemploCatalogo: 'Olá! Vi o site da Upgrade Lab e quero um site como o exemplo de loja virtual de eletrônicos.',
   },
 
   // ---------- Só para o site da Upgrade Lab ----------

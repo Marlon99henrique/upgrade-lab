@@ -292,6 +292,19 @@ No HTML final, todas aparecem empilhadas e o resultado visível é o site pronto
 - Os botões de agendar levam à agenda já com a escolha feita. Horários ocupados são inventados por uma conta com a data; domingo, 25/12 e 1/1 fecham.
 - Evitar: preto com tijolo aparente, caveira, navalha cruzada, letra de tatuagem.
 
+## Exemplo: moda
+
+- Nome: Vellora
+- Nível 3, catálogo com carrinho. Moda feminina chique. Ideia do Marlon (2026-12-25): a pessoa escolhe a roupa e ela aparece no manequim.
+- Conceito: **"Vista antes de pedir"**. A página é o provador: cortina, manequim de vitrine e a arara ao lado.
+- Letras: Tenor Sans nos títulos (etiqueta de roupa, elegante e sem serifa) e Hanken Grotesk no texto.
+- Cores: lavanda da cortina `#D9CFDF`, berinjela `#2A1424`, carmim `#A3123A` nos botões e champanhe da seda `#E4CDA4`.
+- Movimento-assinatura: a cortina. Ela abre quando a página chega e fecha e abre no "Monte por mim". Cada peça cai no corpo ao ser escolhida; o casaco chega de lado.
+- Seções: provador (4 de cima, 3 de baixo, casaco, vestido, 3 cores cada, tamanho); quatro looks prontos por ocasião; coleção com filtro e troca de cor; fotos de perto; medidor de tamanho (busto, cintura e quadril); perguntas. O "Meu pedido" abre do lado e mostra a mensagem do WhatsApp.
+- No celular: o botão "Pôr o look no pedido" anda junto enquanto o provador está na tela.
+- Imagens: 3D feito no Blender com corpo e roupas da comunidade MakeHuman (créditos no rodapé e em `creditos-imagens.md`). Cada peça é uma camada com a própria sombra, na mesma câmera.
+- Evitar: bege com serifa fina, preço, selo de desconto, modelo de banco posando.
+
 ## Exemplo: cafés
 
 - Nome: Grão Alto
@@ -306,7 +319,7 @@ No HTML final, todas aparecem empilhadas e o resultado visível é o site pronto
 
 - Nome: Ondalta
 - Pasta: `site/exemplos/catalogo/`. `<title>`: "Ondalta · Site de exemplo". Subtítulo na página: "Áudio e acessórios". O nome não usa a palavra "loja".
-- Ramo: catálogo de fones, caixas de som e acessórios (como a tela de eletrônicos da referência). Filtro por categoria e detalhe do produto. **Sem carrinho, sem preço, sem pagamento.**
+- Ramo: catálogo de fones, caixas de som e acessórios (como a tela de eletrônicos da referência). Filtro por categoria e detalhe do produto. Desde 2026-12-25 é a **loja virtual** da vitrine: preço, carrinho, entrega, pagamento e acompanhamento, tudo de mentira (`loja.js`). Nada é cobrado e a página não pede nenhum dado.
 - Conceito: **"No ar"**. A luz vermelha de "gravando / no ar" dos estúdios de som vira o destaque. Fotos de produto em fundo escuro, catálogo claro e organizado.
 - Busca do nome (2026-12-12): nenhuma marca "Ondalta" encontrada.
 
@@ -325,7 +338,7 @@ No HTML final, todas aparecem empilhadas e o resultado visível é o site pronto
 
 **Seções:** cabeçalho ("Ondalta" + categorias) · topo escuro com o fone em destaque, título "Som sem fio, do jeito certo." e botão "Ver catálogo" · Catálogo: filtros `Todas · Fones · Caixas de som · Relógios · Acessórios` (botões com `aria-pressed`; o ativo fica #C8322B com texto branco) e grade de 8 a 12 produtos (foto, nome inventado sem marca real, categoria, uma frase) · detalhe do produto em `<dialog>` (foto maior, três características em palavras, botão com o rótulo visível "Consultar disponibilidade" e `data-wa="exemploCatalogo"`) · Como pedir (3 passos: escolher, chamar no WhatsApp, combinar a entrega) · rodapé.
 
-**Sem:** "carrinho", "comprar agora", "R$", prazos de entrega, números técnicos inventados (horas de bateria, watts). Fotos sem logo de marca visível.
+**Sem:** promoção, desconto, avaliação de cliente, números técnicos inventados (horas de bateria, watts). Fotos sem logo de marca visível.
 
 **Fotos (Unsplash/Pexels):** "black over-ear headphones dark background", "portable bluetooth speaker product", "minimal smartwatch product shot", "wireless earbuds case product".
 
@@ -671,3 +684,4 @@ Substitui a cena 3D do "Laboratório interativo". Desenho em `docs/superpowers/s
 - 2026-12-24: no computador, os seis níveis trocam com a rolagem (a seção fica parada na tela) e as funcionalidades ficam sempre à vista, sem "ver detalhes". No celular, ficou o texto no formato de antes, e as miniaturas viraram um carrossel em arco (a tela do centro grande, as vizinhas inclinadas, as barrinhas do logo mostrando o nível), com os seis níveis. Recusados no celular: cartões empilhados e um por vez como stories.
 - 2026-12-25: o exemplo de móveis virou a Vitta Móveis, um site completo no nível da Prumo e da Reforlar (ver "Exemplo: móveis").
 - 2026-12-25: a barbearia virou a Lord's Barber, com a cadeira em 3D que gira com a rolagem (ver "Exemplo: barbearia").
+- 2026-12-25: vitrine nova. A Vellora entra no nível 3 (catálogo com carrinho), a Ondalta vira loja virtual e passa para o nível 5, e o Grão Alto sai da vitrine e fica guardado.

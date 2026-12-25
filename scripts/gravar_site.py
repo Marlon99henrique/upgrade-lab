@@ -1,6 +1,6 @@
 """Grava um site de exemplo descendo a tela, com os efeitos dele, para a vitrine de Serviços.
 
-Uso (na pasta do projeto):  python scripts/gravar_site.py prumo   (ou talude, ou ondalta)
+Uso (na pasta do projeto):  python scripts/gravar_site.py prumo   (ou talude, ondalta, vellora)
 Cria site/img/capturas/<nome>.mp4 e a imagem parada <nome>-poster.webp.
 
 O tempo da página anda quadro a quadro (40 ms por quadro), e não no relógio do computador.
@@ -73,11 +73,31 @@ ROTEIROS = {
         ("tocar", ".destaque__troca button:nth-of-type(2)"), ("ficar", 1.5),
         ("tocar", ".destaque__troca button:nth-of-type(3)"), ("ficar", 1.5),
         ("ir", "#como-pedir", 2.2), ("ficar", 1.4),
-        ("tocar", ".sacola"), ("ficar", 1.6),
-        ("tocar", ".pedido__item:last-child .quanto__passo:last-child"), ("ficar", 1.6),
+        ("tocar", ".sacola"), ("ficar", 1.8),
+        ("tocar", ".pedido__avancar"), ("ficar", 1.0),
+        ("tocar", "[name=entrega][value=rapida]"), ("ficar", 1.4),
+        ("tocar", ".pedido__avancar"), ("ficar", 1.0),
+        ("tocar", "[name=pagar][value=cartao]"), ("ficar", 1.4),
+        ("tocar", ".pedido__avancar"), ("ficar", 1.4),
+        ("tocar", ".rastro__passar"), ("ficar", 1.0), ("tocar", ".rastro__passar"), ("ficar", 1.4),
         ("tocar", ".pedido__fechar"), ("ficar", 0.5),
         ("ir", ".rodape", 2.4), ("ficar", 1.0),
         ("topo", 2.6), ("ficar", 0.6),
+    ]),
+    "vellora": ("exemplos/moda/", [
+        ("ficar", 1.4),
+        ("tocar", "#op-gola"), ("ficar", 1.4), ("tocar", "#op-pantalona"), ("ficar", 1.4),
+        ("tocar", "#op-casaco"), ("ficar", 1.4), ("tocar", ".look__pecas [data-cor=marinho]"), ("ficar", 1.5),
+        ("tocar", "#op-casaco"), ("ficar", 0.8), ("tocar", "#op-vestido"), ("ficar", 1.6),
+        ("tocar", ".look__pecas [data-cor=carmim]"), ("ficar", 1.6),
+        ("ir", "#looks", 2.4), ("ficar", 1.6),
+        ("ir", ".cartas", 2.6), ("ficar", 1.2),
+        ("ir", ".perto", 3.0), ("ficar", 1.2),
+        ("ir", "#tamanhos", 2.4), ("arrastar", ".reguas input", 104, 1.6), ("ficar", 1.0),
+        ("topo", 2.8), ("ficar", 0.4),
+        ("tocar", "[data-pedir]"), ("ficar", 0.6), ("tocar", ".sacola"), ("ficar", 2.4),
+        ("tocar", "[data-fechar]"), ("ficar", 0.8),
+        ("tocar", "#op-blusa"), ("tocar", "#op-saia"), ("ficar", 1.4),
     ]),
 }
 

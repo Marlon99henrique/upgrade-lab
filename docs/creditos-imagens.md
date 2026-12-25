@@ -137,3 +137,10 @@ Os vídeos e as imagens paradas de mesmo nome são do Mixkit (licença gratuita,
 | `desenho` | https://mixkit.co/free-stock-video/40122/ |
 | `navalha` | https://mixkit.co/free-stock-video/43225/ |
 | `completo` | https://mixkit.co/free-stock-video/43279/ |
+
+## Vellora (`site/img/exemplos/vellora/` e `site/img/capturas/vellora-og.jpg`)
+
+Imagens 3D feitas por nós no Blender, com o corpo do MPFB (MakeHuman, CC0) e roupas da comunidade MakeHuman (https://static.makehumancommunity.org/assets/assetpacks.html). Mudamos as cores, os tecidos e parte do corte. Para refazer: `scripts/vellora/`.
+
+- **CC BY (o crédito é obrigatório e está no rodapé do site):** punkduck (Regata Lume, Blusa Brisa, Vestido Vésper), Elvaerwyn (Blusa Aura, Pantalona Siena) e Mindfront (Casaco Laço).
+- **CC0 (sem crédito obrigatório):** Margaret Toigo (Gola Íris, Saia Valsa, Saia Compasso e a bota).

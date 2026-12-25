@@ -129,21 +129,22 @@ O visual oficial é **obsidiana e âmbar** (desde dezembro de 2026).
 
 ## Os sites de exemplo
 
-São sete sites inventados, feitos para mostrar o que a Upgrade Lab entrega. Os nomes são inventados e **não são clientes**:
+São oito sites inventados, feitos para mostrar o que a Upgrade Lab entrega. Os nomes são inventados e **não são clientes**:
 
 | Pasta | Empresa inventada | Tipo |
 |---|---|---|
 | `site/exemplos/arquitetura/` | Talude Arquitetura | site institucional (várias seções) |
 | `site/exemplos/servicos/` | Prumo (fisioterapia e pilates) | página única de serviços |
-| `site/exemplos/catalogo/` | Ondalta (fones e caixas de som) | catálogo com filtro, detalhe do produto e "Meu pedido", que vira mensagem de WhatsApp (sem valor e sem pagamento na página) |
+| `site/exemplos/catalogo/` | Ondalta (fones e caixas de som) | loja virtual: preço, carrinho, entrega, pagamento e acompanhamento do pedido, tudo de mentira |
 | `site/exemplos/moveis/` | Vitta Móveis | catálogo com cor da parede, quatro ambientes, ficha de cada peça e o teste "Cabe na sua parede?" |
 | `site/exemplos/barbearia/` | Lord's Barber | agendamento: a cadeira gira com a rolagem; a pessoa escolhe serviço, barbeiro, dia e horário e vê a mensagem pronta |
-| `site/exemplos/cafe/` | Grão Alto | loja virtual: carrinho, entrega e fim da compra |
+| `site/exemplos/moda/` | Vellora | loja de roupas com provador: a peça escolhida aparece no manequim, com 3 cores e tamanho, e o look vira um pedido de WhatsApp |
+| `site/exemplos/cafe/` | Grão Alto | loja virtual simples. **Guardado:** saiu da vitrine em 2026-12-25, quando a Ondalta virou a loja virtual |
 | `site/exemplos/oficina/` | Rota Nove | área do cliente: entrada e acompanhamento do conserto |
 
-Nos quatro últimos, nada é enviado, cobrado ou guardado. Os valores do café são inventados.
+Nos quatro últimos, nada é enviado, cobrado ou guardado. Os valores do café e da Ondalta são inventados.
 
-**Os seis níveis (Serviços > Sites):** cada nível tem quatro peças no `index.html` com o mesmo número: a opção (`nv1`), a tela (`nv-tela--1`), a barra (`nv-barra--1`) e o texto (`nv-info--1`). No computador, a rolagem da página troca o nível; para deixar mais curta ou mais comprida, mude `PASSO` em `js/niveis.js`. No celular, aparece um carrossel em arco com as telas (`sv-roda`) e, embaixo, o texto da tela que está no centro (`sv-banner`), com os mesmos textos. **Para mudar um texto, mude nos dois lugares: no `nv-info` e no `sv-banner`.** O visual dos dois fica em `css/niveis.css`. As mensagens do WhatsApp são `nivel1` a `nivel6` no `config.js`. Se mudar um dos quatro exemplos novos, refaça a imagem da vitrine: `python scripts/capturar_niveis.py cafe` (ou `moveis`, `barbearia`, `oficina`).
+**Os seis níveis (Serviços > Sites):** cada nível tem quatro peças no `index.html` com o mesmo número: a opção (`nv1`), a tela (`nv-tela--1`), a barra (`nv-barra--1`) e o texto (`nv-info--1`). No computador, a rolagem da página troca o nível; para deixar mais curta ou mais comprida, mude `PASSO` em `js/niveis.js`. No celular, aparece um carrossel em arco com as telas (`sv-roda`) e, embaixo, o texto da tela que está no centro (`sv-banner`), com os mesmos textos. **Para mudar um texto, mude nos dois lugares: no `nv-info` e no `sv-banner`.** O visual dos dois fica em `css/niveis.css`. As mensagens do WhatsApp são `nivel1` a `nivel6` no `config.js`. Se mudar um dos quatro exemplos novos, refaça a imagem da vitrine: `python scripts/capturar_niveis.py moveis` (ou `barbearia`, `oficina`). A Prumo, a Vellora e a Ondalta aparecem em vídeo: `python scripts/gravar_site.py vellora` (ou `prumo`, `ondalta`).
 
 Como funcionam:
 
@@ -153,7 +154,7 @@ Como funcionam:
 - Para um texto ou uma foto surgir ao rolar a página, escreva `data-surge` dentro da etiqueta dele no HTML (ou `data-surge-filhos` na caixa, para os itens surgirem um depois do outro). Para tirar o efeito, apague essa palavra.
 - A barra de rolagem de cada exemplo tem as cores dele: são as linhas `--barra-...` no começo do `estilo.css`. O desenho é o mesmo nos três (`exemplos.css`).
 - Os exemplos ficam **fora do Google** (`noindex` no começo de cada página e fora do `sitemap.xml`), para não parecerem empresas de verdade.
-- **Catálogo:** os produtos estão no `index.html` da Ondalta. Cada produto tem uma categoria (`data-categoria`), e os botões de filtro usam os mesmos nomes. Sem JavaScript, todos os produtos aparecem e o link de cada um leva à ficha dele, mais abaixo. O filtro e a janela de detalhe ficam em `catalogo.js`.
+- **Loja virtual (Ondalta):** o preço de cada produto fica no `index.html` em dois lugares, no cartão e na ficha (e no destaque, para os três que aparecem lá). Mude em todos, com a parcela de 6 vezes. O preço da entrega e a compra mínima para ela sair de graça ficam no começo de `loja.js`. Os produtos estão no `index.html`. Cada produto tem uma categoria (`data-categoria`), e os botões de filtro usam os mesmos nomes. Sem JavaScript, todos os produtos aparecem e o link de cada um leva à ficha dele, mais abaixo. O filtro e a janela de detalhe ficam em `catalogo.js`.
 - **Telas do topo:** cada tela mostra um serviço: a Talude é o site, o celular é o atendimento no WhatsApp e a janela "Automação · Clínica Prumo" é a automação. Tudo está escrito no próprio `index.html` (seção `INICIO`), com o visual em `css/telas.css`. Quando a conversa chega em "Pronto, marcado", as quatro etapas acendem uma a uma; os tempos ficam no começo de `js/topo-conversa.js`. Se você mudar o dia ou a hora na conversa, mude também na etapa "Agenda" e na lista de horários. No telefone a janela da automação não aparece (ficam o site e a conversa). As telas do topo não têm clique: os exemplos abrem em Serviços.
 - **Prumo (versão premium):** títulos em Instrument Serif e texto em Lexend (as duas em `site/exemplos/servicos/fonts/`). O movimento fica em `site/exemplos/servicos/prumo.js`: o peso do prumo balançando, a foto de Tratamentos que troca com a rolagem, o fio da Avaliação que se enche, as entradas, o "aberto agora" dos Horários (o horário fica na linha `HORAS` e também na tabela do `index.html`: mude nos dois) e o painel "Monte o seu pedido". Para desligar o movimento, tire a linha `<script src="prumo.js" defer></script>` do `index.html`; a página continua inteira (somem só o "aberto agora" e o painel do pedido).
 - **Fotos:** vêm do Unsplash, em `site/img/exemplos/`. Para baixar de novo ou em outro tamanho, use `python scripts/preparar_fotos.py`.

@@ -103,6 +103,7 @@ function iniciarCatalogo() {
     categoria.textContent = ficha.querySelector('.ficha__categoria').textContent;
     titulo.textContent = ficha.querySelector('.ficha__nome').textContent;
     descricao.textContent = ficha.querySelector('.ficha__descricao').textContent;
+    dialogo.querySelector('.detalhe__preco').replaceChildren(...ficha.querySelector('.preco').cloneNode(true).childNodes);
     lista.replaceChildren(...Array.from(ficha.querySelectorAll('.caracteristicas li'), (li) => {
       const novo = document.createElement('li');
       novo.textContent = li.textContent;
@@ -122,7 +123,7 @@ function iniciarCatalogo() {
       quemAbriu = origem;
       dialogo.showModal();
     }
-    dialogo.dispatchEvent(new Event('trocou')); // o pedido.js acerta a quantidade
+    dialogo.dispatchEvent(new Event('trocou')); // o loja.js acerta a quantidade
     dialogo.scrollTop = 0;
     titulo.focus();
     return true;

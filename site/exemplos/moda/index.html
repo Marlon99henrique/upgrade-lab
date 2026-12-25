@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vellora · Site de exemplo</title>
+  <meta name="description" content="Site de exemplo criado pela Upgrade Lab: Vellora, loja de moda feminina fictícia, com provador na tela e pedido pelo WhatsApp.">
+  <!-- Site de exemplo: fora do Google (não entra no sitemap). -->
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="canonical" href="https://marlon99henrique.github.io/upgrade-lab/exemplos/moda/">
+  <meta name="theme-color" content="#D9CFDF">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:title" content="Vellora · Site de exemplo">
+  <meta property="og:description" content="Vista antes de pedir. Exemplo de loja de roupas com provador na tela, criado pela Upgrade Lab.">
+  <meta property="og:url" content="https://marlon99henrique.github.io/upgrade-lab/exemplos/moda/">
+  <meta property="og:image" content="https://marlon99henrique.github.io/upgrade-lab/img/capturas/vellora-og.jpg">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%232A1424'/%3E%3Cpath d='M7 7l9 19 9-19' fill='none' stroke='%23E4CDA4' stroke-width='3'/%3E%3C/svg%3E">
+  <link rel="preload" href="fonts/tenor.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/hanken.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../exemplos.css">
+  <link rel="stylesheet" href="estilo.css">
+  <script src="../../js/config.js" defer></script>
+  <script src="../../js/whatsapp.js" defer></script>
+  <script src="../exemplos.js" defer></script>
+  <script src="vellora.js" defer></script>
+  <script src="../aviso.js" defer></script>
+  <script src="../surgir.js" defer></script>
+</head>
+<body>
+  <aside class="faixa-exemplo" aria-label="Aviso: site de exemplo">
+    <div class="faixa-exemplo__linha">
+      <p class="faixa-exemplo__texto">
+        <svg class="faixa-exemplo__simbolo" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><rect x="0" y="18" width="11" height="22" fill="#F3F4F6"/><rect x="14" y="29" width="11" height="11" fill="#F3F4F6"/><polygon points="28,6 39,0 39,40 28,40" fill="#E5A93C"/></svg>
+        Site de exemplo criado pela Upgrade Lab
+      </p>
+      <div class="faixa-exemplo__acoes">
+        <a class="faixa-exemplo__voltar" href="../../">Voltar para a Upgrade Lab</a>
+        <a class="faixa-exemplo__botao" data-wa="exemploModa" href="https://wa.me/5561981788041?text=Ol%C3%A1!%20Vi%20o%20site%20da%20Upgrade%20Lab%20e%20quero%20um%20site%20como%20o%20exemplo%20de%20loja%20de%20roupas." target="_blank" rel="noopener">Quero um site assim</a>
+      </div>
+    </div>
+  </aside>
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+
+  <header class="cab">
+    <a class="logo" href="#provador">Vellora</a>
+    <nav aria-label="Principal"><a href="#provador">Provador</a><a href="#looks">Looks</a><a href="#colecao">Coleção</a><a href="#tamanhos">Tamanhos</a><a href="#perguntas">Perguntas</a></nav>
+    <button class="sacola" type="button" data-abrir-pedido hidden>Meu pedido <b data-conta>0</b></button>
+    <details class="menu"><summary>Menu</summary><nav aria-label="Menu do celular"><a href="#provador">Provador</a><a href="#looks">Looks</a><a href="#colecao">Coleção</a><a href="#tamanhos">Tamanhos</a><a href="#perguntas">Perguntas</a></nav></details>
+  </header>
+
+  <main id="conteudo">
+    <!-- ===== PROVADOR ===== -->
+    <section class="provador" id="provador" aria-labelledby="t-provador">
+      <div class="abre">
+        <h1 id="t-provador">Vista antes de pedir.</h1>
+        <p>Escolha as peças e veja o look pronto no manequim.</p>
+      </div>
+      <div class="palco">
+        <div class="manequim" role="img" aria-label="Manequim vestido com Blusa Aura e Saia Valsa">
+          <img class="camada" src="../../img/exemplos/vellora/manequim.webp" alt="" width="1000" height="1800" fetchpriority="high">
+          <span data-camada="cima"><img class="camada" src="../../img/exemplos/vellora/blusa-rubi.webp" alt="" width="1000" height="1800"></span><span data-camada="baixo"><img class="camada" src="../../img/exemplos/vellora/saia-ameixa.webp" alt="" width="1000" height="1800"></span><span data-camada="vestido"></span><span data-camada="casaco"></span>
+        </div>
+        <div class="pano" aria-hidden="true"><i></i><i></i></div>
+      </div>
+      <form class="arara" hidden>
+        <fieldset class="grupo"><legend>Em cima</legend><ul>
+              <li><input type="radio" name="cima" id="op-regata" value="regata"><label for="op-regata"><img src="../../img/exemplos/vellora/mini-regata-champanhe.webp" alt="" width="300" height="334"><b>Regata Lume</b><span>Cetim leve</span></label></li>
+              <li><input type="radio" name="cima" id="op-blusa" value="blusa" checked><label for="op-blusa"><img src="../../img/exemplos/vellora/mini-blusa-rubi.webp" alt="" width="300" height="334"><b>Blusa Aura</b><span>Cetim franzido</span></label></li>
+              <li><input type="radio" name="cima" id="op-gola" value="gola"><label for="op-gola"><img src="../../img/exemplos/vellora/mini-gola-preta.webp" alt="" width="300" height="334"><b>Gola Íris</b><span>Malha encorpada</span></label></li>
+              <li><input type="radio" name="cima" id="op-ombro" value="ombro"><label for="op-ombro"><img src="../../img/exemplos/vellora/mini-ombro-branca.webp" alt="" width="300" height="334"><b>Blusa Brisa</b><span>Algodão canelado</span></label></li>
+        </ul></fieldset>
+        <fieldset class="grupo grupo--baixo"><legend>Embaixo</legend><ul>
+              <li><input type="radio" name="baixo" id="op-saia" value="saia" checked><label for="op-saia"><img src="../../img/exemplos/vellora/mini-saia-ameixa.webp" alt="" width="300" height="334"><b>Saia Valsa</b><span>Cetim pesado</span></label></li>
+              <li><input type="radio" name="baixo" id="op-pantalona" value="pantalona"><label for="op-pantalona"><img src="../../img/exemplos/vellora/mini-pantalona-ebano.webp" alt="" width="300" height="334"><b>Pantalona Siena</b><span>Crepe</span></label></li>
+              <li><input type="radio" name="baixo" id="op-camadas" value="camadas"><label for="op-camadas"><img src="../../img/exemplos/vellora/mini-camadas-champanhe.webp" alt="" width="300" height="334"><b>Saia Compasso</b><span>Crepe acetinado</span></label></li>
+        </ul></fieldset>
+        <fieldset class="grupo grupo--mais"><legend>Para completar</legend><ul>
+              <li><input type="checkbox" name="casaco" id="op-casaco" value="casaco"><label for="op-casaco"><img src="../../img/exemplos/vellora/mini-casaco-areia.webp" alt="" width="300" height="334"><b>Casaco Laço</b><span>por cima do look</span></label></li>
+              <li><input type="radio" name="cima" id="op-vestido" value="vestido"><label for="op-vestido"><img src="../../img/exemplos/vellora/mini-vestido-floresta.webp" alt="" width="300" height="334"><b>Vestido Vésper</b><span>já é o look todo</span></label></li>
+              <li><button type="button" class="sorte" data-sorte><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 17v-3a5 5 0 1 0-5-5M24 17 5 31c-3 2-1 6 2 6h34c3 0 5-4 2-6Z"/></svg><b>Monte por mim</b><span>um look novo</span></button></li>
+        </ul></fieldset>
+      </form>
+      <div class="look" hidden>
+        <ul class="look__pecas" aria-live="polite"></ul>
+        <fieldset class="tam"><legend>Tamanho</legend><input type="radio" name="tam" id="tam-PP" value="PP"><label for="tam-PP">PP</label><input type="radio" name="tam" id="tam-P" value="P"><label for="tam-P">P</label><input type="radio" name="tam" id="tam-M" value="M" checked><label for="tam-M">M</label><input type="radio" name="tam" id="tam-G" value="G"><label for="tam-G">G</label><input type="radio" name="tam" id="tam-GG" value="GG"><label for="tam-GG">GG</label></fieldset>
+        <button class="botao" type="button" data-pedir>Pôr o look no pedido</button>
+      </div>
+    </section>
+
+    <!-- ===== LOOKS ===== -->
+    <section class="looks" id="looks" aria-labelledby="t-looks">
+      <div class="dentro looks__cab"><h2 id="t-looks" data-surge>Para onde você vai?</h2><p data-surge>Quatro convites, quatro looks prontos. Vista um deles e troque o que quiser.</p></div>
+      <div class="looks__fila">
+        <ul data-surge tabindex="0" aria-label="Looks prontos">
+        <li class="convite" data-look="gola:preta pantalona:ebano casaco:areia">
+          <div class="convite__foto"><img class="camada" src="../../img/exemplos/vellora/manequim.webp" alt="" width="1000" height="1800" loading="lazy"><img class="camada" src="../../img/exemplos/vellora/gola-preta.webp" alt="" width="1000" height="1800" loading="lazy"><img class="camada" src="../../img/exemplos/vellora/pantalona-ebano.webp" alt="" width="1000" height="1800" loading="lazy"><img class="camada" src="../../img/exemplos/vellora/casaco-areia.webp" alt="" width="1000" height="1800" loading="lazy"></div>
+          <h3>Reunião às nove</h3>
+          <p>Sóbrio na frente, solto no caminho.</p>
+          <p class="convite__pecas">Gola Íris + Pantalona Siena + Casaco Laço</p>
+          <button type="button" class="botao botao--claro" data-vestir hidden>Vestir este look</button>
+        </li>
+        <li class="convite" data-look="ombro:branca camadas:champanhe">
+          <div class="convite__foto"><img class="camada" src="../../img/exemplos/vellora/manequim.webp" alt="" width="1000" height="1800" loading="lazy"><img class="camada" src="../../img/exemplos/vellora/ombro-branca.webp" alt="" width="1000" height="1800" loading="lazy"><img class="camada" src="../../img/exemplos/vellora/camadas-champanhe.webp" alt="" width="1000" height="1800" loading="lazy"></div>
+          <h3>Almoço de domingo</h3>
+          <p>Para sentar, levantar e repetir a sobremesa.</p>
+          <p class="convite__pecas">Blusa Brisa + Saia Compasso</p>
+          <button type="button" class="botao botao--claro" data-vestir hidden>Vestir este look</button>
+        </li>
+        <li class="convite" data-look="regata:preta saia:esmeralda">
+          <div class="convite__foto"><img class="camada" src="../../img/exemplos/vellora/manequim.webp" alt="" width="1000" height="1800" loading="lazy"><img class="camada" src="../../img/exemplos/vellora/regata-preta.webp" alt="" width="1000" height="1800" loading="lazy"><img class="camada" src="../../img/exemplos/vellora/saia-esmeralda.webp" alt="" width="1000" height="1800" loading="lazy"></div>
+          <h3>Jantar a dois</h3>
+          <p>Cor escura, tecido que acompanha.</p>
+          <p class="convite__pecas">Regata Lume + Saia Valsa</p>
+          <button type="button" class="botao botao--claro" data-vestir hidden>Vestir este look</button>
+        </li>
+        <li class="convite" data-look="vestido:carmim">
+          <div class="convite__foto"><img class="camada" src="../../img/exemplos/vellora/manequim.webp" alt="" width="1000" height="1800" loading="lazy"><img class="camada" src="../../img/exemplos/vellora/vestido-carmim.webp" alt="" width="1000" height="1800" loading="lazy"></div>
+          <h3>Festa até tarde</h3>
+          <p>Uma peça só e você está pronta.</p>
+          <p class="convite__pecas">Vestido Vésper</p>
+          <button type="button" class="botao botao--claro" data-vestir hidden>Vestir este look</button>
+        </li>
+        </ul>
+        <p class="arraste" aria-hidden="true" hidden><svg viewBox="0 0 32 20"><path d="M2 10h28M23 3l7 7-7 7"/></svg>Arraste para o lado</p>
+      </div>
+    </section>
+
+    <!-- ===== COLEÇÃO ===== -->
+    <section class="colecao" id="colecao" aria-labelledby="t-colecao">
+      <div class="dentro">
+        <h2 id="t-colecao" data-surge>Nove peças que conversam</h2>
+        <p class="colecao__apoio" data-surge>Qualquer uma de cima combina com qualquer uma de baixo. Toque na cor para trocar.</p>
+        <div class="filtros" role="group" aria-label="Filtrar a coleção" hidden><button type="button" data-filtro="" aria-pressed="true">Tudo</button><button type="button" data-filtro="cima" aria-pressed="false">Em cima</button><button type="button" data-filtro="baixo" aria-pressed="false">Embaixo</button><button type="button" data-filtro="completa" aria-pressed="false">Casaco e vestido</button></div>
+        <ul class="cartas" data-surge-filhos>
+        <li class="carta carta--blusa" data-peca="blusa" data-nome="Blusa Aura" data-grupo="cima">
+          <button type="button" class="carta__foto" data-provar aria-label="Provar Blusa Aura"><img class="camada" src="../../img/exemplos/vellora/manequim.webp" alt="" width="1000" height="1800" loading="lazy"><img class="camada camada--peca" src="../../img/exemplos/vellora/blusa-rubi.webp" alt="Blusa Aura no manequim" width="1000" height="1800" loading="lazy"><img class="camada" src="../../img/exemplos/vellora/pantalona-ebano.webp" alt="" width="1000" height="1800" loading="lazy"><span class="carta__provar">Provar no manequim</span></button>
+          <div class="carta__linha"><h3>Blusa Aura</h3><span class="cores" role="group" aria-label="Cor"><button type="button" class="cor" data-cor="rubi" data-nome="Rubi" aria-label="Rubi" aria-pressed="true" style="--c:#8E1230"></button><button type="button" class="cor" data-cor="marfim" data-nome="Marfim" aria-label="Marfim" aria-pressed="false" style="--c:#EFE6D6"></button><button type="button" class="cor" data-cor="esmeralda" data-nome="Esmeralda" aria-label="Esmeralda" aria-pressed="false" style="--c:#0F4A41"></button></span></div>
+          <p class="carta__tecido">Cetim franzido · <span data-nome-cor>Rubi</span></p>
+          <p>O franzido sai da gola e desce solto. Veste o busto sem marcar.</p>
+          <button type="button" class="linha" data-por hidden>Pôr no pedido</button>
+        </li>
+        <li class="carta carta--saia" data-peca="saia" data-nome="Saia Valsa" data-grupo="baixo">
+          <button type="button" class="carta__foto" data-provar aria-label="Provar Saia Valsa"><img class="camada" src="../../img/exemplos/vellora/manequim.webp" alt="" width="1000" height="1800" loading="lazy"><img class="camada" src="../../img/exemplos/vellora/gola-preta.webp" alt="" width="1000" height="1800" loading="lazy"><img class="camada camada--peca" src="../../img/exemplos/vellora/saia-ameixa.webp" alt="Saia Valsa no manequim" width="1000" height="1800" loading="lazy"><span class="carta__provar">Provar no manequim</span></button>
+          <div class="carta__linha"><h3>Saia Valsa</h3><span class="cores" role="group" aria-label="Cor"><button type="button" class="cor" data-cor="ameixa" data-nome="Ameixa" aria-label="Ameixa" aria-pressed="true" style="--c:#4E2140"></button><button type="button" class="cor" data-cor="esmeralda" data-nome="Esmeralda" aria-label="Esmeralda" aria-pressed="false" style="--c:#0F4A41"></button><button type="button" class="cor" data-cor="champanhe" data-nome="Champanhe" aria-label="Champanhe" aria-pressed="false" style="--c:#D9BF93"></button></span></div>
+          <p class="carta__tecido">Cetim pesado · <span data-nome-cor>Ameixa</span></p>
+          <p>Godê longa, com cós firme. Abre quando você anda.</p>
+          <button type="button" class="linha" data-por hidden>Pôr no pedido</button>
+        </li>
+        <li class="carta carta--casaco" data-peca="casaco" data-nome="Casaco Laço" data-grupo="completa">
+          <button type="button" class="carta__foto" data-provar aria-label="Provar Casaco Laço"><img class="camada" src="../../img/exemplos/vellora/manequim.webp" alt="" width="1000" height="1800" loading="lazy"><img class="camada" src="../../img/exemplos/vellora/gola-preta.webp" alt="" width="1000" height="1800" loading="lazy"><img class="camada" src="../../img/exemplos/vellora/pantalona-ebano.webp" alt="" width="1000" height="1800" loading="lazy"><img class="camada camada--peca" src="../../img/exemplos/vellora/casaco-areia.webp" alt="Casaco Laço no manequim" width="1000" height="1800" loading="lazy"><span class="carta__provar">Provar no manequim</span></button>
+          <div class="carta__linha"><h3>Casaco Laço</h3><span class="cores" role="group" aria-label="Cor"><button type="button" class="cor" data-cor="areia" data-nome="Areia" aria-label="Areia" aria-pressed="true" style="--c:#B79A78"></button><button type="button" class="cor" data-cor="preto" data-nome="Preto" aria-label="Preto" aria-pressed="false" style="--c:#1B191B"></button><button type="button" class="cor" data-cor="marinho" data-nome="Marinho" aria-label="Marinho" aria-pressed="false" style="--c:#1F2A44"></button></span></div>
+          <p class="carta__tecido">Lã fria · <span data-nome-cor>Areia</span></p>
+          <p>Longo, sem botão, com um laço na gola. Arruma qualquer roupa.</p>
+          <button type="button" class="linha" data-por hidden>Pôr no pedido</button>
+        </li>
+        <li class="carta carta--regata" data-peca="regata" data-nome="Regata Lume" data-grupo="cima">
+          <button type="button" class="carta__foto" data-provar aria-label="Provar Regata Lume"><img class="camada" src="../../img/exemplos/vellora/manequim.webp" alt="" width="1000" height="1800" loading="lazy"><img class="camada camada--peca" src="../../img/exemplos/vellora/regata-champanhe.webp" alt="Regata Lume no manequim" width="1000" height="1800" loading="lazy"><img class="camada" src="../../img/exemplos/vellora/pantalona-ebano.webp" alt="" width="1000" height="1800" loading="lazy"><span class="carta__provar">Provar no manequim</span></button>
+          <div class="carta__linha"><h3>Regata Lume</h3><span class="cores" role="group" aria-label="Cor"><button type="button" class="cor" data-cor="champanhe" data-nome="Champanhe" aria-label="Champanhe" aria-pressed="true" style="--c:#E4CDA4"></button><button type="button" class="cor" data-cor="rosa" data-nome="Rosa-seco" aria-label="Rosa-seco" aria-pressed="false" style="--c:#B97A80"></button><button type="button" class="cor" data-cor="preta" data-nome="Preta" aria-label="Preta" aria-pressed="false" style="--c:#1B191B"></button></span></div>
+          <p class="carta__tecido">Cetim leve · <span data-nome-cor>Champanhe</span></p>
+          <p>Alça fina e decote em V. Por dentro da cintura ou solta, com jeans.</p>
+          <button type="button" class="linha" data-por hidden>Pôr no pedido</button>
+        </li>
+        <li class="carta carta--pantalona" data-peca="pantalona" data-nome="Pantalona Siena" data-grupo="baixo">
+          <button type="button" class="carta__foto" data-provar aria-label="Provar Pantalona Siena"><img class="camada" src="../../img/exemplos/vellora/manequim.webp" alt="" width="1000" height="1800" loading="lazy"><img class="camada" src="../../img/exemplos/vellora/regata-champanhe.webp" alt="" width="1000" height="1800" loading="lazy"><img class="camada camada--peca" src="../../img/exemplos/vellora/pantalona-ebano.webp" alt="Pantalona Siena no manequim" width="1000" height="1800" loading="lazy"><span class="carta__provar">Provar no manequim</span></button>
+          <div class="carta__linha"><h3>Pantalona Siena</h3><span class="cores" role="group" aria-label="Cor"><button type="button" class="cor" data-cor="ebano" data-nome="Ébano" aria-label="Ébano" aria-pressed="true" style="--c:#1C1A1D"></button><button type="button" class="cor" data-cor="marfim" data-nome="Marfim" aria-label="Marfim" aria-pressed="false" style="--c:#EDE4D6"></button><button type="button" class="cor" data-cor="caramelo" data-nome="Caramelo" aria-label="Caramelo" aria-pressed="false" style="--c:#8E5730"></button></span></div>
+          <p class="carta__tecido">Crepe · <span data-nome-cor>Ébano</span></p>
+          <p>Cintura alta e perna larga. Alonga até com sapato baixo.</p>
+          <button type="button" class="linha" data-por hidden>Pôr no pedido</button>
+        </li>
+        <li class="carta carta--gola" data-peca="gola" data-nome="Gola Íris" data-grupo="cima">
+          <button type="button" class="carta__foto" data-provar aria-label="Provar Gola Íris"><img class="camada" src="../../img/exemplos/vellora/manequim.webp" alt="" width="1000" height="1800" loading="lazy"><img class="camada camada--peca" src="../../img/exemplos/vellora/gola-preta.webp" alt="Gola Íris no manequim" width="1000" height="1800" loading="lazy"><img class="camada" src="../../img/exemplos/vellora/saia-champanhe.webp" alt="" width="1000" height="1800" loading="lazy"><span class="carta__provar">Provar no manequim</span></button>
+          <div class="carta__linha"><h3>Gola Íris</h3><span class="cores" role="group" aria-label="Cor"><button type="button" class="cor" data-cor="preta" data-nome="Preta" aria-label="Preta" aria-pressed="true" style="--c:#1B191B"></button><button type="button" class="cor" data-cor="cafe" data-nome="Café" aria-label="Café" aria-pressed="false" style="--c:#4A2C22"></button><button type="button" class="cor" data-cor="marfim" data-nome="Marfim" aria-label="Marfim" aria-pressed="false" style="--c:#EFE6D6"></button></span></div>
+          <p class="carta__tecido">Malha encorpada · <span data-nome-cor>Preta</span></p>
+          <p>Gola alta e ombro de fora. Segura no corpo e não sobe.</p>
+          <button type="button" class="linha" data-por hidden>Pôr no pedido</button>
+        </li>
+        <li class="carta carta--camadas" data-peca="camadas" data-nome="Saia Compasso" data-grupo="baixo">
+          <button type="button" class="carta__foto" data-provar aria-label="Provar Saia Compasso"><img class="camada" src="../../img/exemplos/vellora/manequim.webp" alt="" width="1000" height="1800" loading="lazy"><img class="camada" src="../../img/exemplos/vellora/gola-preta.webp" alt="" width="1000" height="1800" loading="lazy"><img class="camada camada--peca" src="../../img/exemplos/vellora/camadas-champanhe.webp" alt="Saia Compasso no manequim" width="1000" height="1800" loading="lazy"><span class="carta__provar">Provar no manequim</span></button>
+          <div class="carta__linha"><h3>Saia Compasso</h3><span class="cores" role="group" aria-label="Cor"><button type="button" class="cor" data-cor="champanhe" data-nome="Champanhe" aria-label="Champanhe" aria-pressed="true" style="--c:#C09A6B"></button><button type="button" class="cor" data-cor="preta" data-nome="Preta" aria-label="Preta" aria-pressed="false" style="--c:#1D1A1D"></button><button type="button" class="cor" data-cor="rosa" data-nome="Rosa-seco" aria-label="Rosa-seco" aria-pressed="false" style="--c:#B97A80"></button></span></div>
+          <p class="carta__tecido">Crepe acetinado · <span data-nome-cor>Champanhe</span></p>
+          <p>Três camadas até o meio da perna. Leve e sem volume no quadril.</p>
+          <button type="button" class="linha" data-por hidden>Pôr no pedido</button>
+        </li>
+        <li class="carta carta--vestido" data-peca="vestido" data-nome="Vestido Vésper" data-grupo="completa">
+          <button type="button" class="carta__foto" data-provar aria-label="Provar Vestido Vésper"><img class="camada" src="../../img/exemplos/vellora/manequim.webp" alt="" width="1000" height="1800" loading="lazy"><img class="camada camada--peca" src="../../img/exemplos/vellora/vestido-floresta.webp" alt="Vestido Vésper no manequim" width="1000" height="1800" loading="lazy"><span class="carta__provar">Provar no manequim</span></button>
+          <div class="carta__linha"><h3>Vestido Vésper</h3><span class="cores" role="group" aria-label="Cor"><button type="button" class="cor" data-cor="floresta" data-nome="Floresta" aria-label="Floresta" aria-pressed="true" style="--c:#0E3A35"></button><button type="button" class="cor" data-cor="carmim" data-nome="Carmim" aria-label="Carmim" aria-pressed="false" style="--c:#8E1230"></button><button type="button" class="cor" data-cor="preto" data-nome="Preto" aria-label="Preto" aria-pressed="false" style="--c:#1B191B"></button></span></div>
+          <p class="carta__tecido">Cetim drapeado · <span data-nome-cor>Floresta</span></p>
+          <p>Longo e frente única, drapeado na cintura. O look inteiro numa peça.</p>
+          <button type="button" class="linha" data-por hidden>Pôr no pedido</button>
+        </li>
+        <li class="carta carta--ombro" data-peca="ombro" data-nome="Blusa Brisa" data-grupo="cima">
+          <button type="button" class="carta__foto" data-provar aria-label="Provar Blusa Brisa"><img class="camada" src="../../img/exemplos/vellora/manequim.webp" alt="" width="1000" height="1800" loading="lazy"><img class="camada camada--peca" src="../../img/exemplos/vellora/ombro-branca.webp" alt="Blusa Brisa no manequim" width="1000" height="1800" loading="lazy"><img class="camada" src="../../img/exemplos/vellora/pantalona-marfim.webp" alt="" width="1000" height="1800" loading="lazy"><span class="carta__provar">Provar no manequim</span></button>
+          <div class="carta__linha"><h3>Blusa Brisa</h3><span class="cores" role="group" aria-label="Cor"><button type="button" class="cor" data-cor="branca" data-nome="Branca" aria-label="Branca" aria-pressed="true" style="--c:#F3EFEA"></button><button type="button" class="cor" data-cor="azul" data-nome="Azul-claro" aria-label="Azul-claro" aria-pressed="false" style="--c:#9DB6D0"></button><button type="button" class="cor" data-cor="telha" data-nome="Telha" aria-label="Telha" aria-pressed="false" style="--c:#A8492F"></button></span></div>
+          <p class="carta__tecido">Algodão canelado · <span data-nome-cor>Branca</span></p>
+          <p>Ombro aberto e manga longa, para dia fresco e almoço demorado.</p>
+          <button type="button" class="linha" data-por hidden>Pôr no pedido</button>
+        </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ===== DE PERTO ===== -->
+    <section class="perto" aria-labelledby="t-perto">
+      <div class="dentro perto__grade">
+        <h2 id="t-perto" data-surge>Chegue mais perto</h2>
+        <figure data-surge><img src="../../img/exemplos/vellora/perto-laco.webp" alt="Laço fino fechando a gola do Casaco Laço" width="1100" height="1300" loading="lazy"><figcaption><b>O laço é o fecho</b> Sem botão para cair nem zíper para prender.</figcaption></figure>
+        <figure data-surge><img src="../../img/exemplos/vellora/perto-gola.webp" alt="Franzido da Blusa Aura saindo da gola" width="1100" height="1300" loading="lazy"><figcaption><b>Franzido desde a gola</b> O tecido cai reto e não abre no busto.</figcaption></figure>
+        <figure data-surge><img src="../../img/exemplos/vellora/perto-barra.webp" alt="Barra larga da Saia Valsa sobre a bota" width="1100" height="1300" loading="lazy"><figcaption><b>Barra com peso</b> A saia volta para o lugar depois do vento.</figcaption></figure>
+      </div>
+    </section>
+
+    <!-- ===== TAMANHOS ===== -->
+    <section class="tamanhos" id="tamanhos" aria-labelledby="t-tamanhos">
+      <div class="dentro tamanhos__grade">
+        <div class="medido" aria-hidden="true"><div class="manequim"><img class="camada" src="../../img/exemplos/vellora/manequim.webp" alt="" width="1000" height="1800" loading="lazy"><img class="camada" src="../../img/exemplos/vellora/gola-preta.webp" alt="" width="1000" height="1800" loading="lazy"><img class="camada" src="../../img/exemplos/vellora/pantalona-ebano.webp" alt="" width="1000" height="1800" loading="lazy"><i class="fita fita--busto"><b>Busto</b></i><i class="fita fita--cintura"><b>Cintura</b></i><i class="fita fita--quadril"><b>Quadril</b></i></div></div>
+        <div class="tamanhos__texto">
+          <h2 id="t-tamanhos" data-surge>Qual é o seu tamanho aqui?</h2>
+          <p data-surge>Passe a fita onde o manequim mostra e mova as réguas.</p>
+          <form class="reguas" hidden>
+          <label class="regua" for="m-busto"><span>Busto</span><output id="v-busto">90 cm</output><input type="range" id="m-busto" min="76" max="110" value="90"></label>
+          <label class="regua" for="m-cintura"><span>Cintura</span><output id="v-cintura">72 cm</output><input type="range" id="m-cintura" min="58" max="92" value="72"></label>
+          <label class="regua" for="m-quadril"><span>Quadril</span><output id="v-quadril">98 cm</output><input type="range" id="m-quadril" min="84" max="118" value="98"></label>
+            <p class="resultado" role="status"><span>Em cima <b data-res="cima">M</b></span><span>Embaixo <b data-res="baixo">M</b></span><span>Vestido <b data-res="vestido">M</b></span></p>
+            <button type="button" class="botao" data-usar-tam>Usar no provador</button>
+          </form>
+          <details class="tabela"><summary>Ver a tabela de medidas</summary>
+            <table><caption>Até quantos centímetros cada tamanho veste</caption><thead><tr><th scope="col">Tamanho</th><th scope="col">Busto</th><th scope="col">Cintura</th><th scope="col">Quadril</th></tr></thead><tbody><tr data-tam="PP"><th scope="row">PP</th><td>82</td><td>64</td><td>90</td></tr><tr data-tam="P"><th scope="row">P</th><td>86</td><td>68</td><td>94</td></tr><tr data-tam="M"><th scope="row">M</th><td>90</td><td>72</td><td>98</td></tr><tr data-tam="G"><th scope="row">G</th><td>96</td><td>78</td><td>104</td></tr><tr data-tam="GG"><th scope="row">GG</th><td>102</td><td>84</td><td>110</td></tr></tbody></table>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== PERGUNTAS ===== -->
+    <section class="perguntas" id="perguntas" aria-labelledby="t-perguntas">
+      <div class="dentro perguntas__grade">
+        <div><h2 id="t-perguntas" data-surge>Antes de fechar</h2>
+          <p data-surge>Ficou outra dúvida? Chame a gente, de segunda a sábado, das 9h às 19h.</p>
+          <p data-surge><button type="button" class="botao botao--linha" data-so-exemplo>Falar no WhatsApp</button></p></div>
+        <div class="perguntas__lista" data-surge-filhos><details><summary>Como eu compro?</summary><p>Você monta o pedido aqui e ele vai pronto para o nosso WhatsApp, com peça, cor, tamanho e quantidade. A gente confirma se tem na loja, passa o valor e combina o pagamento.</p></details><details><summary>Posso trocar o tamanho?</summary><p>Pode. São 30 dias para trocar, com a etiqueta ainda na peça.</p></details><details><summary>Vocês entregam?</summary><p>Entregamos na cidade no mesmo dia e mandamos pelo correio para o resto do país. Se preferir, separe e busque na loja.</p></details><details><summary>Estou entre dois tamanhos. E agora?</summary><p>Leve o maior nas peças de cetim e o menor na malha, que cede. Na dúvida, mande suas medidas junto com o pedido.</p></details><details><summary>A cor é igual à da tela?</summary><p>Chega bem perto, mas cada tela mostra um pouco diferente. A gente manda foto da peça na luz do dia antes de fechar.</p></details></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="dentro">
+      <p class="rodape__nome">Vellora</p>
+      <p>Vellora é uma loja fictícia. Este site foi criado pela Upgrade Lab para mostrar um catálogo com carrinho. Nenhum pedido é enviado de verdade.</p>
+      <p>Provador em 3D feito pela Upgrade Lab, com modelos da comunidade <a href="https://static.makehumancommunity.org/assets/assetpacks.html" target="_blank" rel="noopener">MakeHuman</a>: roupas de punkduck, Elvaerwyn e Mindfront (<a href="https://creativecommons.org/licenses/by/4.0/deed.pt-br" target="_blank" rel="noopener">CC BY</a>, com cores e cortes alterados) e de Margaret Toigo (CC0).</p>
+      <p><a href="../../">Voltar para a Upgrade Lab</a></p>
+    </div>
+  </footer>
+
+  <!-- ===== MEU PEDIDO ===== -->
+  <dialog class="pedido" aria-labelledby="t-pedido">
+    <div class="pedido__cab"><h2 id="t-pedido">Meu pedido</h2><button type="button" class="fechar" data-fechar aria-label="Fechar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg></button></div>
+    <p class="pedido__vazio">Ainda não tem nada aqui. Monte um look no provador e toque em "Pôr o look no pedido".</p>
+    <ul class="pedido__lista"></ul>
+    <div class="pedido__pe">
+      <p class="pedido__rotulo">É isto que chega no WhatsApp da loja:</p>
+      <p class="recado" id="recado"></p>
+      <button type="button" class="botao" data-so-exemplo data-enviar>Enviar pelo WhatsApp</button>
+      <p class="pedido__nota">O valor e o prazo a gente confirma na conversa.</p>
+    </div>
+  </dialog>
+  <p class="so-leitor" role="status" data-fala></p>
+</body>
+</html>

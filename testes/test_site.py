@@ -336,6 +336,7 @@ DISPLAY_NONE_PERMITIDO = {
     # Páginas de exemplo: o menu em linha e o menu <details> se revezam por largura.
     ".marca__ramo": "exemplos: subtítulo da marca some em tela estreita",
     ".cabecalho__nav": "exemplos: menu em linha some no celular (o <details> .menu assume)",
+    ".cab > nav": "Vellora: menu em linha some no celular (o <details> .menu assume)",
     ".menu": "exemplos: <details> do celular some no computador (a .cabecalho__nav assume)",
     ".menu summary::-webkit-details-marker": "exemplos: troca a seta padrão do <details>",
     ".pergunta summary::-webkit-details-marker": "exemplos: troca a seta padrão do <details>",
@@ -349,7 +350,7 @@ DISPLAY_NONE_PERMITIDO = {
     ".vitrine": "Prumo: a foto parada de Tratamentos é só do computador; no celular cada tratamento mostra a sua",
     ".vitrine__quadro img": "Prumo: cópias das fotos dos tratamentos (aria-hidden), uma de cada vez",
     ".tratamento__foto": "Prumo: no computador a foto parada (vitrine) mostra a mesma foto",
-    ".destaque--troca .destaque__grade:not(.atual)": "Ondalta: classe posta pelo pedido.js, mostra um destaque por vez",
+    ".destaque--troca .destaque__grade:not(.atual)": "Ondalta: classe posta pelo loja.js, mostra um destaque por vez",
     ".produto__pe .produto__acao::after": "Ondalta: o tracinho (enfeite) sai no celular",
     ".sacola__texto": "Ondalta: no celular a sacola fica só com o ícone (o nome segue para leitor de tela)",
     ".cab nav": "exemplo de móveis: menu de âncoras some no celular; o catálogo já é a página",
@@ -1443,7 +1444,7 @@ class TestPaginaInicial(unittest.TestCase):
         self.assertIn("Um site para cada etapa do seu negócio.", self.html)
         self.assertIn("não pacotes fechados", self.html)
         self.assertEqual(re.findall(r'id="nv(\d)"[^>]* checked', self.html), ["1"])
-        exemplos = ["servicos", "moveis", "catalogo", "barbearia", "cafe", "oficina"]
+        exemplos = ["servicos", "moveis", "moda", "barbearia", "catalogo", "oficina"]
         for n, exemplo in enumerate(exemplos, 1):
             for peca in (f'id="nv{n}"', f'class="nv-tela nv-tela--{n}"', f'for="nv{n}"', f'class="nv-info nv-info--{n}"'):
                 self.assertEqual(self.html.count(peca), 1, peca)
@@ -1458,7 +1459,7 @@ class TestPaginaInicial(unittest.TestCase):
             self.assertIn(f'href="exemplos/{exemplo}/"', cel)
             self.assertIn(f'class="nv-ver" href="exemplos/{exemplo}/"', self.html)
             self.assertTrue((SITE / "exemplos" / exemplo / "index.html").is_file(), exemplo)
-        for exemplo in ("moveis", "barbearia", "cafe", "oficina"):
+        for exemplo in ("moveis", "barbearia", "oficina"):
             self.assertIn(f'src="img/capturas/nivel-{exemplo}.webp"', self.html)
             self.assertTrue((SITE / "img" / "capturas" / f"nivel-{exemplo}.webp").is_file(), exemplo)
         self.assertEqual(self.html.count("· site fictício"), 12)  # 6 no computador e 6 no celular
@@ -1472,8 +1473,8 @@ class TestPaginaInicial(unittest.TestCase):
             self.assertIn(f'id="{i}" role="tabpanel"', self.html, i)
             self.assertIn(f'aria-controls="{i}"', self.html, i)
         self.assertNotIn('role="tabpanel" hidden', self.html)
-        # Prumo e Ondalta aparecem em vídeo, com os efeitos delas
-        for exemplo in ("prumo", "ondalta"):
+        # Prumo, Vellora e Ondalta aparecem em vídeo, com os efeitos delas
+        for exemplo in ("prumo", "vellora", "ondalta"):
             self.assertIn(f'poster="img/capturas/{exemplo}-poster.webp"><source src="img/capturas/{exemplo}.mp4"', self.html, exemplo)
             for arquivo in (f"{exemplo}.mp4", f"{exemplo}-poster.webp"):
                 self.assertTrue((SITE / "img" / "capturas" / arquivo).is_file(), arquivo)
@@ -1535,7 +1536,7 @@ class TestPaginaInicial(unittest.TestCase):
             self.assertIn(f'<div class="tela tela--{tela}"', self.html)
         self.assertNotIn('<a class="tela ', self.html)
         # a Talude (arquitetura) saiu da vitrine em 2026-12-24: fica só na tela do topo
-        for exemplo in ("servicos", "moveis", "catalogo", "barbearia", "cafe", "oficina"):
+        for exemplo in ("servicos", "moveis", "catalogo", "barbearia", "moda", "oficina"):
             self.assertIn(f'href="exemplos/{exemplo}/"', self.html)
 
     def test_barbearia_cobre_a_tela_quando_a_barra_do_celular_some(self):

@@ -22,6 +22,7 @@ EXEMPLOS = {
     "catalogo": ("exemploCatalogo", "## Exemplo: catálogo"),
     "moveis": ("exemploMoveis", "## Exemplo: móveis"),
     "barbearia": ("exemploBarbearia", "## Exemplo: barbearia"),
+    "moda": ("exemploModa", "## Exemplo: moda"),
     "cafe": ("exemploCafe", "## Exemplo: cafés"),
     "oficina": ("exemploOficina", "## Exemplo: oficina"),
 }
@@ -431,7 +432,7 @@ class TestServicos(unittest.TestCase):
 
 
 class TestCatalogo(unittest.TestCase):
-    """Ondalta: catálogo com filtro e detalhe do produto, com pedido pelo WhatsApp, sem loja virtual nem preço."""
+    """Ondalta: loja virtual de exemplo, com preço, entrega, pagamento e acompanhamento (desde 2026-12-25)."""
 
     CATEGORIAS = [("todas", "Todas"), ("fones", "Fones"), ("caixas", "Caixas de som"),
                   ("relogios", "Relógios"), ("acessorios", "Acessórios")]
@@ -465,7 +466,7 @@ class TestCatalogo(unittest.TestCase):
         self.assertIn("Áudio e acessórios", cab)
         nav = re.search(r'<nav\b[^>]*class="cabecalho__nav".*?</nav>', cab, re.S).group(0)
         rotulos = [" ".join(x.split()) for x in re.findall(r"<a\b[^>]*>(.*?)</a>", nav, re.S)]
-        self.assertEqual(rotulos, ["Fones", "Caixas de som", "Relógios", "Acessórios", "Como pedir"])
+        self.assertEqual(rotulos, ["Fones", "Caixas de som", "Relógios", "Acessórios", "Como comprar"])
         # categorias levam ao catálogo (sem JS) e pedem o filtro (com JS)
         for cat in ("fones", "caixas", "relogios", "acessorios"):
             self.assertRegex(nav, r'<a\b[^>]*href="#catalogo"[^>]*data-filtro="%s"' % cat)
@@ -524,7 +525,7 @@ class TestCatalogo(unittest.TestCase):
     def test_detalhe_sem_js(self):
         """Cada produto tem o detalhe escrito na página, na âncora #produto-<id>."""
         sec = self.secao("detalhes")
-        self.assertIn("Página de exemplo: os botões não enviam mensagem.", " ".join(sec.split()))
+        self.assertIn("Página de exemplo: nenhum botão faz uma compra de verdade.", " ".join(sec.split()))
         for ident, _, corpo in self.produtos():
             with self.subTest(ident):
                 art = re.search(r'<article\b[^>]*id="produto-%s".*?</article>' % ident, sec, re.S)
@@ -534,7 +535,7 @@ class TestCatalogo(unittest.TestCase):
                 nome = nome.replace("Ver detalhes de ", "")
                 self.assertIn(nome, " ".join(re.sub(r"<[^>]+>", " ", art).split()))
                 self.assertEqual(len(re.findall(r"<li\b", art)), 3, "três características")
-                self.assertRegex(art, r'<button\b[^>]*data-so-exemplo[^>]*>\s*Consultar disponibilidade\s*</button>')
+                self.assertRegex(art, r'<button\b[^>]*data-so-exemplo[^>]*>\s*Comprar\s*</button>')
                 self.assertRegex(art, r'<a\b[^>]*href="#catalogo"')
 
     def test_dialogo(self):
@@ -551,8 +552,8 @@ class TestCatalogo(unittest.TestCase):
     def test_destaque(self):
         sec = self.secao("destaque")
         self.assertRegex(sec, r'<a\b[^>]*href="#produto-[\w-]+"[^>]*data-produto=')
-        self.assertRegex(sec, r'<button\b[^>]*data-so-exemplo[^>]*>\s*Consultar disponibilidade\s*</button>')
-        self.assertIn("Página de exemplo: o botão não envia mensagem.", " ".join(sec.split()))
+        self.assertRegex(sec, r'<button\b[^>]*data-so-exemplo[^>]*>\s*Comprar\s*</button>')
+        self.assertIn("Página de exemplo: nada é cobrado.", " ".join(sec.split()))
 
     def test_como_pedir(self):
         sec = self.secao("como-pedir")
@@ -560,29 +561,35 @@ class TestCatalogo(unittest.TestCase):
         self.assertIsNotNone(lista)
         passos = [" ".join(re.sub(r"<[^>]+>", "", x).split())
                   for x in re.findall(r"<h3\b[^>]*>(.*?)</h3>", lista.group(0), re.S)]
-        self.assertEqual(passos, ["Monte o pedido", "Mande pelo WhatsApp", "Combine a entrega"])
+        self.assertEqual(passos, ["Encha o carrinho", "Escolha a entrega e pague", "Acompanhe até chegar"])
 
-    def test_pedido(self):
-        """O pedido vira uma mensagem; sem JS a sacola e a ajuda não aparecem."""
+    def test_compra(self):
+        """A compra é de mentira: não cobra, não guarda e não pede nenhum dado da pessoa."""
         dlg = re.search(r'<dialog\b[^>]*id="pedido".*?</dialog>', self.html, re.S).group(0)
-        self.assertRegex(dlg, r'<button\b[^>]*data-so-exemplo[^>]*>\s*Enviar pedido pelo WhatsApp\s*</button>')
-        self.assertIn("Página de exemplo: o botão não envia mensagem.", dlg)
+        self.assertEqual(re.findall(r'data-tela="(\w+)"', dlg), ["carrinho", "entrega", "pagamento", "feito"])
+        self.assertIn("Nada foi cobrado.", dlg)
+        self.assertIn("Loja de exemplo: nada é cobrado.", dlg)
+        self.assertEqual({re.search(r'type="(\w+)"', x).group(1) for x in re.findall(r"<input\b[^>]*>", dlg)}, {"radio"})
+        self.assertNotIn("<textarea", dlg)
         self.assertRegex(self.html, r'<button\b[^>]*class="sacola"[^>]*\bhidden\b')
         self.assertRegex(self.html, r'<section\b[^>]*id="ajuda"[^>]*\bhidden\b')
-        js = ler("exemplos/catalogo/pedido.js")
-        self.assertNotIn("innerHTML", js)
+        js = ler("exemplos/catalogo/loja.js")
+        for proibido in ("innerHTML", "wa.me", "fetch("):
+            self.assertNotIn(proibido, js)
         self.assertNotRegex(js, r"(local|session)Storage")
-        self.assertNotIn("wa.me", js)
 
-    def test_sem_loja_virtual(self):
-        pf = Pagina()
-        pf.feed(self.html)
-        texto = pf.texto_limpo.lower()
-        for proibido in ("carrinho", "comprar agora", "r$", "comprar", "preço", "frete", "estoque",
-                         "parcel", "desconto", "promoção", "avaliação", "★", "%", "loja"):
-            self.assertNotIn(proibido, texto, proibido)
-        # sem números técnicos inventados (horas de bateria, watts...) nem prazo
-        self.assertNotRegex(texto, r"\d+\s*(h|horas?|w|watts?|mah|db|dias?)\b")
+    def test_precos_iguais_em_todo_lugar(self):
+        """O preço do cartão é o mesmo da ficha e do destaque, e as 6 parcelas fecham a conta."""
+        par = r"R\$ (\d+)<span>ou 6x de R\$ (\d+)"
+        for ident, _, corpo in self.produtos():
+            with self.subTest(ident):
+                preco, parcela = re.search(par, corpo).groups()
+                self.assertEqual(int(parcela) * 6, int(preco))
+                ficha = re.search(r'id="produto-%s".*?</article>' % ident, self.html, re.S).group(0)
+                self.assertEqual(re.search(par, ficha).groups(), (preco, parcela))
+                destaque = re.search(r'data-id="%s".*?%s' % (ident, par), self.secao("destaque"), re.S)
+                if destaque:
+                    self.assertEqual(destaque.groups(), (preco, parcela))
 
     def test_rodape_diz_que_e_ficticio(self):
         rodape = re.search(r"<footer\b.*?</footer>", self.html, re.S).group(0)
@@ -593,7 +600,7 @@ class TestCatalogo(unittest.TestCase):
         tags = re.findall(r"<script\b[^>]*\bsrc=[^>]*>", self.html)
         fontes = [re.search(r'src="([^"]+)"', t).group(1) for t in tags]
         self.assertEqual(fontes, ["../../js/config.js", "../../js/whatsapp.js", "../exemplos.js",
-                                  "catalogo.js", "pedido.js", "../aviso.js"])
+                                  "catalogo.js", "loja.js", "../aviso.js"])
         self.assertNotIn("innerHTML", self.js)
         self.assertNotRegex(self.js, r"(?m)^\s*(import|export)\s")
         self.assertIn("typeof module !== 'undefined'", self.js)

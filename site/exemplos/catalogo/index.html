@@ -4,14 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Ondalta · Site de exemplo</title>
-  <meta name="description" content="Site de exemplo criado pela Upgrade Lab: Ondalta, catálogo fictício de fones, caixas de som, relógios e acessórios.">
+  <meta name="description" content="Site de exemplo criado pela Upgrade Lab: Ondalta, loja virtual fictícia de fones, caixas de som, relógios e acessórios.">
   <!-- Site de exemplo: fora do Google (não entra no sitemap). -->
   <meta name="robots" content="noindex, nofollow">
   <link rel="canonical" href="https://marlon99henrique.github.io/upgrade-lab/exemplos/catalogo/">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="pt_BR">
   <meta property="og:title" content="Ondalta · Site de exemplo">
-  <meta property="og:description" content="Site de exemplo com catálogo de produtos, criado pela Upgrade Lab.">
+  <meta property="og:description" content="Site de exemplo de loja virtual, criado pela Upgrade Lab.">
   <meta property="og:url" content="https://marlon99henrique.github.io/upgrade-lab/exemplos/catalogo/">
   <meta property="og:image" content="https://marlon99henrique.github.io/upgrade-lab/img/capturas/ondalta-og.jpg">
   <meta property="og:image:width" content="1200">
@@ -28,7 +28,7 @@
   <script src="../../js/whatsapp.js" defer></script>
   <script src="../exemplos.js" defer></script>
   <script src="catalogo.js" defer></script>
-  <script src="pedido.js" defer></script>
+  <script src="loja.js" defer></script>
   <script src="../aviso.js" defer></script>
 </head>
 <body>
@@ -40,7 +40,7 @@
       </p>
       <div class="faixa-exemplo__acoes">
         <a class="faixa-exemplo__voltar" href="../../">Voltar para a Upgrade Lab</a>
-        <a class="faixa-exemplo__botao" data-wa="exemploCatalogo" href="https://wa.me/5561981788041?text=Ol%C3%A1!%20Vi%20o%20site%20da%20Upgrade%20Lab%20e%20quero%20um%20site%20como%20o%20exemplo%20de%20cat%C3%A1logo%20de%20produtos." target="_blank" rel="noopener">Quero um site assim</a>
+        <a class="faixa-exemplo__botao" data-wa="exemploCatalogo" href="https://wa.me/5561981788041?text=Ol%C3%A1!%20Vi%20o%20site%20da%20Upgrade%20Lab%20e%20quero%20um%20site%20como%20o%20exemplo%20de%20loja%20virtual%20de%20eletr%C3%B4nicos." target="_blank" rel="noopener">Quero um site assim</a>
       </div>
     </div>
   </aside>
@@ -60,13 +60,13 @@
           <li><a href="#catalogo" data-filtro="caixas">Caixas de som</a></li>
           <li><a href="#catalogo" data-filtro="relogios">Relógios</a></li>
           <li><a href="#catalogo" data-filtro="acessorios">Acessórios</a></li>
-          <li><a href="#como-pedir">Como pedir</a></li>
+          <li><a href="#como-pedir">Como comprar</a></li>
         </ul>
       </nav>
-      <!-- A sacola nasce escondida: o pedido.js mostra e abre a janela "Meu pedido". -->
+      <!-- A sacola nasce escondida: o loja.js mostra e abre a janela do carrinho. -->
       <button class="sacola" type="button" aria-haspopup="dialog" hidden>
         <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 8h14l1 12H4L5 8Z"/><path d="M8.5 10V7a3.5 3.5 0 0 1 7 0v3"/></svg>
-        <span class="sacola__texto">Meu pedido</span>
+        <span class="sacola__texto">Carrinho</span>
         <span class="sacola__conta">0</span>
       </button>
       <!-- Menu do celular (abaixo de 1024 px): <details> abre e fecha sem JavaScript. -->
@@ -78,7 +78,7 @@
             <li><a href="#catalogo" data-filtro="caixas">Caixas de som</a></li>
             <li><a href="#catalogo" data-filtro="relogios">Relógios</a></li>
             <li><a href="#catalogo" data-filtro="acessorios">Acessórios</a></li>
-            <li><a href="#como-pedir">Como pedir</a></li>
+            <li><a href="#como-pedir">Como comprar</a></li>
           </ul>
         </nav>
       </details>
@@ -95,10 +95,10 @@
         <div class="topo__texto">
           <p class="no-ar" data-revelar><span class="luz" aria-hidden="true"></span>No ar</p>
           <h1 class="topo__titulo" id="titulo-topo"><span class="topo__linha"><span>Som sem fio,</span></span> <span class="topo__linha"><span>do jeito <em>certo.</em></span></span></h1>
-          <p class="topo__abertura" data-revelar>Fones, caixas de som, relógios e acessórios escolhidos a dedo. Escolha o que gostou e mande o pedido pelo WhatsApp.</p>
+          <p class="topo__abertura" data-revelar>Fones, caixas de som, relógios e acessórios escolhidos a dedo. Pague por Pix ou cartão e acompanhe até chegar na sua casa.</p>
           <div class="topo__acoes" data-revelar>
             <a class="botao" href="#catalogo">Ver catálogo</a>
-            <a class="link-seta link-seta--claro" href="#como-pedir">Como pedir</a>
+            <a class="link-seta link-seta--claro" href="#como-pedir">Como comprar</a>
           </div>
         </div>
         <div class="topo__palco">
@@ -156,6 +156,7 @@
               <p class="produto__categoria">Fones</p>
               <h3 class="produto__nome"><a class="produto__link" href="#produto-estudio" data-produto="estudio"><span class="visualmente-escondido">Ver detalhes de </span>Fone Estúdio</a></h3>
               <p class="produto__frase">Fechado e macio, para ouvir cada detalhe.</p>
+              <p class="produto__preco">R$ 486<span>ou 6x de R$ 81</span></p>
               <div class="produto__pe"><span class="produto__acao" aria-hidden="true">Ver detalhes</span></div>
             </div>
           </li>
@@ -168,6 +169,7 @@
               <p class="produto__categoria">Fones</p>
               <h3 class="produto__nome"><a class="produto__link" href="#produto-leve" data-produto="leve"><span class="visualmente-escondido">Ver detalhes de </span>Fone Leve</a></h3>
               <p class="produto__frase">Pequeno, sem fio e com estojo que carrega.</p>
+              <p class="produto__preco">R$ 258<span>ou 6x de R$ 43</span></p>
               <div class="produto__pe"><span class="produto__acao" aria-hidden="true">Ver detalhes</span></div>
             </div>
           </li>
@@ -180,6 +182,7 @@
               <p class="produto__categoria">Fones</p>
               <h3 class="produto__nome"><a class="produto__link" href="#produto-brasa" data-produto="brasa"><span class="visualmente-escondido">Ver detalhes de </span>Fone Brasa</a></h3>
               <p class="produto__frase">Conchas vermelhas e almofadas de tecido.</p>
+              <p class="produto__preco">R$ 378<span>ou 6x de R$ 63</span></p>
               <div class="produto__pe"><span class="produto__acao" aria-hidden="true">Ver detalhes</span></div>
             </div>
           </li>
@@ -192,6 +195,7 @@
               <p class="produto__categoria">Fones</p>
               <h3 class="produto__nome"><a class="produto__link" href="#produto-trilho" data-produto="trilho"><span class="visualmente-escondido">Ver detalhes de </span>Fone Trilho</a></h3>
               <p class="produto__frase">Leve, apoia na orelha e vai na mochila.</p>
+              <p class="produto__preco">R$ 186<span>ou 6x de R$ 31</span></p>
               <div class="produto__pe"><span class="produto__acao" aria-hidden="true">Ver detalhes</span></div>
             </div>
           </li>
@@ -204,6 +208,7 @@
               <p class="produto__categoria">Caixas de som</p>
               <h3 class="produto__nome"><a class="produto__link" href="#produto-mini" data-produto="mini"><span class="visualmente-escondido">Ver detalhes de </span>Caixa Mini</a></h3>
               <p class="produto__frase">Cabe na palma da mão e vai a qualquer canto.</p>
+              <p class="produto__preco">R$ 156<span>ou 6x de R$ 26</span></p>
               <div class="produto__pe"><span class="produto__acao" aria-hidden="true">Ver detalhes</span></div>
             </div>
           </li>
@@ -216,6 +221,7 @@
               <p class="produto__categoria">Caixas de som</p>
               <h3 class="produto__nome"><a class="produto__link" href="#produto-estante" data-produto="estante"><span class="visualmente-escondido">Ver detalhes de </span>Caixa Estante</a></h3>
               <p class="produto__frase">Graves cheios para a sala ou o escritório.</p>
+              <p class="produto__preco">R$ 744<span>ou 6x de R$ 124</span></p>
               <div class="produto__pe"><span class="produto__acao" aria-hidden="true">Ver detalhes</span></div>
             </div>
           </li>
@@ -228,6 +234,7 @@
               <p class="produto__categoria">Caixas de som</p>
               <h3 class="produto__nome"><a class="produto__link" href="#produto-cubo" data-produto="cubo"><span class="visualmente-escondido">Ver detalhes de </span>Caixa Cubo</a></h3>
               <p class="produto__frase">Par de caixas para a mesa do computador.</p>
+              <p class="produto__preco">R$ 294<span>ou 6x de R$ 49</span></p>
               <div class="produto__pe"><span class="produto__acao" aria-hidden="true">Ver detalhes</span></div>
             </div>
           </li>
@@ -240,6 +247,7 @@
               <p class="produto__categoria">Relógios</p>
               <h3 class="produto__nome"><a class="produto__link" href="#produto-pulso" data-produto="pulso"><span class="visualmente-escondido">Ver detalhes de </span>Relógio Pulso</a></h3>
               <p class="produto__frase">Horas, mensagens e passos no pulso.</p>
+              <p class="produto__preco">R$ 546<span>ou 6x de R$ 91</span></p>
               <div class="produto__pe"><span class="produto__acao" aria-hidden="true">Ver detalhes</span></div>
             </div>
           </li>
@@ -252,6 +260,7 @@
               <p class="produto__categoria">Relógios</p>
               <h3 class="produto__nome"><a class="produto__link" href="#produto-giro" data-produto="giro"><span class="visualmente-escondido">Ver detalhes de </span>Relógio Giro</a></h3>
               <p class="produto__frase">Tela redonda, para quem gosta do clássico.</p>
+              <p class="produto__preco">R$ 624<span>ou 6x de R$ 104</span></p>
               <div class="produto__pe"><span class="produto__acao" aria-hidden="true">Ver detalhes</span></div>
             </div>
           </li>
@@ -264,6 +273,7 @@
               <p class="produto__categoria">Acessórios</p>
               <h3 class="produto__nome"><a class="produto__link" href="#produto-capa" data-produto="capa"><span class="visualmente-escondido">Ver detalhes de </span>Capa Couro</a></h3>
               <p class="produto__frase">Protege o estojo dos fones no dia a dia.</p>
+              <p class="produto__preco">R$ 60<span>ou 6x de R$ 10</span></p>
               <div class="produto__pe"><span class="produto__acao" aria-hidden="true">Ver detalhes</span></div>
             </div>
           </li>
@@ -276,6 +286,7 @@
               <p class="produto__categoria">Acessórios</p>
               <h3 class="produto__nome"><a class="produto__link" href="#produto-suporte" data-produto="suporte"><span class="visualmente-escondido">Ver detalhes de </span>Suporte Haste</a></h3>
               <p class="produto__frase">Base de madeira para o fone ficar à mão.</p>
+              <p class="produto__preco">R$ 90<span>ou 6x de R$ 15</span></p>
               <div class="produto__pe"><span class="produto__acao" aria-hidden="true">Ver detalhes</span></div>
             </div>
           </li>
@@ -288,6 +299,7 @@
               <p class="produto__categoria">Acessórios</p>
               <h3 class="produto__nome"><a class="produto__link" href="#produto-cabo" data-produto="cabo"><span class="visualmente-escondido">Ver detalhes de </span>Cabo Palco</a></h3>
               <p class="produto__frase">Cabo de áudio para instrumentos e caixas.</p>
+              <p class="produto__preco">R$ 36<span>ou 6x de R$ 6</span></p>
               <div class="produto__pe"><span class="produto__acao" aria-hidden="true">Ver detalhes</span></div>
             </div>
           </li>
@@ -304,7 +316,7 @@
       <div class="moldura">
         <div class="detalhes__cabeca">
           <h2 id="titulo-detalhes">Detalhes dos produtos</h2>
-          <p class="nota">Página de exemplo: os botões não enviam mensagem.</p>
+          <p class="nota">Página de exemplo: nenhum botão faz uma compra de verdade.</p>
         </div>
         <div class="fichas">
           <article class="ficha" id="produto-estudio" aria-labelledby="ficha-estudio">
@@ -315,13 +327,14 @@
               <p class="ficha__categoria">Fones</p>
               <h3 class="ficha__nome" id="ficha-estudio">Fone Estúdio</h3>
               <p class="ficha__descricao">Um fone grande, de conchas fechadas, para ouvir música ou trabalhar sem o barulho em volta. As almofadas macias deixam usar por muito tempo.</p>
+              <p class="preco">R$ 486<span>ou 6x de R$ 81 sem juros</span></p>
               <ul class="caracteristicas">
                   <li>Conchas fechadas</li>
                   <li>Almofadas macias</li>
                   <li>Sem fio</li>
                 </ul>
               <div class="ficha__acoes">
-                <button type="button" class="botao" data-so-exemplo>Consultar disponibilidade</button>
+                <button type="button" class="botao" data-so-exemplo>Comprar</button>
                 <a class="link-seta" href="#catalogo">Voltar ao catálogo</a>
               </div>
             </div>
@@ -334,13 +347,14 @@
               <p class="ficha__categoria">Fones</p>
               <h3 class="ficha__nome" id="ficha-leve">Fone Leve</h3>
               <p class="ficha__descricao">Fones pequenos, que cabem no ouvido e no bolso. O estojo guarda e carrega os dois enquanto você não está usando.</p>
+              <p class="preco">R$ 258<span>ou 6x de R$ 43 sem juros</span></p>
               <ul class="caracteristicas">
                   <li>Cabe no bolso</li>
                   <li>Estojo que carrega</li>
                   <li>Sem fio</li>
                 </ul>
               <div class="ficha__acoes">
-                <button type="button" class="botao" data-so-exemplo>Consultar disponibilidade</button>
+                <button type="button" class="botao" data-so-exemplo>Comprar</button>
                 <a class="link-seta" href="#catalogo">Voltar ao catálogo</a>
               </div>
             </div>
@@ -353,13 +367,14 @@
               <p class="ficha__categoria">Fones</p>
               <h3 class="ficha__nome" id="ficha-brasa">Fone Brasa</h3>
               <p class="ficha__descricao">Um fone de conchas abertas, com acabamento vermelho e almofadas de tecido que deixam a orelha respirar. Feito para ouvir música em casa, sem pressa.</p>
+              <p class="preco">R$ 378<span>ou 6x de R$ 63 sem juros</span></p>
               <ul class="caracteristicas">
                   <li>Almofadas de tecido</li>
                   <li>Arco ajustável</li>
                   <li>Acabamento vermelho</li>
                 </ul>
               <div class="ficha__acoes">
-                <button type="button" class="botao" data-so-exemplo>Consultar disponibilidade</button>
+                <button type="button" class="botao" data-so-exemplo>Comprar</button>
                 <a class="link-seta" href="#catalogo">Voltar ao catálogo</a>
               </div>
             </div>
@@ -372,13 +387,14 @@
               <p class="ficha__categoria">Fones</p>
               <h3 class="ficha__nome" id="ficha-trilho">Fone Trilho</h3>
               <p class="ficha__descricao">Um fone compacto, que apoia sobre a orelha. É leve para usar na rua e ocupa pouco espaço na mochila.</p>
+              <p class="preco">R$ 186<span>ou 6x de R$ 31 sem juros</span></p>
               <ul class="caracteristicas">
                   <li>Apoia na orelha</li>
                   <li>Leve para levar</li>
                   <li>Sem fio</li>
                 </ul>
               <div class="ficha__acoes">
-                <button type="button" class="botao" data-so-exemplo>Consultar disponibilidade</button>
+                <button type="button" class="botao" data-so-exemplo>Comprar</button>
                 <a class="link-seta" href="#catalogo">Voltar ao catálogo</a>
               </div>
             </div>
@@ -391,13 +407,14 @@
               <p class="ficha__categoria">Caixas de som</p>
               <h3 class="ficha__nome" id="ficha-mini">Caixa Mini</h3>
               <p class="ficha__descricao">Uma caixa de som redonda e pequena, para a mesa de cabeceira, a cozinha ou a viagem. Conecta no celular sem fio.</p>
+              <p class="preco">R$ 156<span>ou 6x de R$ 26 sem juros</span></p>
               <ul class="caracteristicas">
                   <li>Cabe na mão</li>
                   <li>Conecta sem fio</li>
                   <li>Acabamento claro</li>
                 </ul>
               <div class="ficha__acoes">
-                <button type="button" class="botao" data-so-exemplo>Consultar disponibilidade</button>
+                <button type="button" class="botao" data-so-exemplo>Comprar</button>
                 <a class="link-seta" href="#catalogo">Voltar ao catálogo</a>
               </div>
             </div>
@@ -410,13 +427,14 @@
               <p class="ficha__categoria">Caixas de som</p>
               <h3 class="ficha__nome" id="ficha-estante">Caixa Estante</h3>
               <p class="ficha__descricao">Uma caixa de som para estante ou mesa, com o alto-falante à mostra. Boa para ouvir música na sala com som cheio e limpo.</p>
+              <p class="preco">R$ 744<span>ou 6x de R$ 124 sem juros</span></p>
               <ul class="caracteristicas">
                   <li>Para estante ou mesa</li>
                   <li>Graves cheios</li>
                   <li>Acabamento fosco</li>
                 </ul>
               <div class="ficha__acoes">
-                <button type="button" class="botao" data-so-exemplo>Consultar disponibilidade</button>
+                <button type="button" class="botao" data-so-exemplo>Comprar</button>
                 <a class="link-seta" href="#catalogo">Voltar ao catálogo</a>
               </div>
             </div>
@@ -429,13 +447,14 @@
               <p class="ficha__categoria">Caixas de som</p>
               <h3 class="ficha__nome" id="ficha-cubo">Caixa Cubo</h3>
               <p class="ficha__descricao">Duas caixas pequenas para a mesa de trabalho, com uma luz suave em volta do alto-falante. Ligam no computador com um cabo só.</p>
+              <p class="preco">R$ 294<span>ou 6x de R$ 49 sem juros</span></p>
               <ul class="caracteristicas">
                   <li>Par de caixas</li>
                   <li>Liga no computador</li>
                   <li>Luz de destaque</li>
                 </ul>
               <div class="ficha__acoes">
-                <button type="button" class="botao" data-so-exemplo>Consultar disponibilidade</button>
+                <button type="button" class="botao" data-so-exemplo>Comprar</button>
                 <a class="link-seta" href="#catalogo">Voltar ao catálogo</a>
               </div>
             </div>
@@ -448,13 +467,14 @@
               <p class="ficha__categoria">Relógios</p>
               <h3 class="ficha__nome" id="ficha-pulso">Relógio Pulso</h3>
               <p class="ficha__descricao">Um relógio inteligente de tela quadrada, que mostra as horas, avisa as mensagens do celular e conta os passos do dia.</p>
+              <p class="preco">R$ 546<span>ou 6x de R$ 91 sem juros</span></p>
               <ul class="caracteristicas">
                   <li>Tela colorida</li>
                   <li>Avisos do celular</li>
                   <li>Pulseira trocável</li>
                 </ul>
               <div class="ficha__acoes">
-                <button type="button" class="botao" data-so-exemplo>Consultar disponibilidade</button>
+                <button type="button" class="botao" data-so-exemplo>Comprar</button>
                 <a class="link-seta" href="#catalogo">Voltar ao catálogo</a>
               </div>
             </div>
@@ -467,13 +487,14 @@
               <p class="ficha__categoria">Relógios</p>
               <h3 class="ficha__nome" id="ficha-giro">Relógio Giro</h3>
               <p class="ficha__descricao">Um relógio inteligente com tela redonda e pulseira de metal, com cara de relógio clássico. Mostra as horas e acompanha os passos do dia.</p>
+              <p class="preco">R$ 624<span>ou 6x de R$ 104 sem juros</span></p>
               <ul class="caracteristicas">
                   <li>Tela redonda</li>
                   <li>Pulseira de metal</li>
                   <li>Conta os passos</li>
                 </ul>
               <div class="ficha__acoes">
-                <button type="button" class="botao" data-so-exemplo>Consultar disponibilidade</button>
+                <button type="button" class="botao" data-so-exemplo>Comprar</button>
                 <a class="link-seta" href="#catalogo">Voltar ao catálogo</a>
               </div>
             </div>
@@ -486,13 +507,14 @@
               <p class="ficha__categoria">Acessórios</p>
               <h3 class="ficha__nome" id="ficha-capa">Capa Couro</h3>
               <p class="ficha__descricao">Uma capa de couro que veste o estojo dos fones sem fio e protege contra riscos e pequenas quedas.</p>
+              <p class="preco">R$ 60<span>ou 6x de R$ 10 sem juros</span></p>
               <ul class="caracteristicas">
                   <li>Couro</li>
                   <li>Encaixe justo</li>
                   <li>Protege de riscos</li>
                 </ul>
               <div class="ficha__acoes">
-                <button type="button" class="botao" data-so-exemplo>Consultar disponibilidade</button>
+                <button type="button" class="botao" data-so-exemplo>Comprar</button>
                 <a class="link-seta" href="#catalogo">Voltar ao catálogo</a>
               </div>
             </div>
@@ -505,13 +527,14 @@
               <p class="ficha__categoria">Acessórios</p>
               <h3 class="ficha__nome" id="ficha-suporte">Suporte Haste</h3>
               <p class="ficha__descricao">Um suporte de mesa com base de madeira e haste fina, para guardar o fone de ouvido em pé e deixar a mesa arrumada.</p>
+              <p class="preco">R$ 90<span>ou 6x de R$ 15 sem juros</span></p>
               <ul class="caracteristicas">
                   <li>Base de madeira</li>
                   <li>Haste de metal</li>
                   <li>Ocupa pouco espaço</li>
                 </ul>
               <div class="ficha__acoes">
-                <button type="button" class="botao" data-so-exemplo>Consultar disponibilidade</button>
+                <button type="button" class="botao" data-so-exemplo>Comprar</button>
                 <a class="link-seta" href="#catalogo">Voltar ao catálogo</a>
               </div>
             </div>
@@ -524,13 +547,14 @@
               <p class="ficha__categoria">Acessórios</p>
               <h3 class="ficha__nome" id="ficha-cabo">Cabo Palco</h3>
               <p class="ficha__descricao">Um cabo de áudio flexível, com plugue de metal, para ligar instrumentos e caixas de som ativas.</p>
+              <p class="preco">R$ 36<span>ou 6x de R$ 6 sem juros</span></p>
               <ul class="caracteristicas">
                   <li>Plugue de metal</li>
                   <li>Cabo flexível</li>
                   <li>Para instrumentos</li>
                 </ul>
               <div class="ficha__acoes">
-                <button type="button" class="botao" data-so-exemplo>Consultar disponibilidade</button>
+                <button type="button" class="botao" data-so-exemplo>Comprar</button>
                 <a class="link-seta" href="#catalogo">Voltar ao catálogo</a>
               </div>
             </div>
@@ -540,7 +564,7 @@
     </section>
     <!-- ===== FIM: DETALHES DOS PRODUTOS ===== -->
 
-    <!-- ===== SEÇÃO: AJUDA PARA ESCOLHER ===== (só com JavaScript: pedido.js tira o hidden) -->
+    <!-- ===== SEÇÃO: AJUDA PARA ESCOLHER ===== (só com JavaScript: loja.js tira o hidden) -->
     <section class="secao guia" id="ajuda" aria-labelledby="titulo-ajuda" hidden>
       <div class="moldura guia__grade">
         <div class="guia__perguntas">
@@ -585,7 +609,7 @@
     <section class="destaque" id="destaque" aria-labelledby="titulo-destaque">
       <p class="destaque__palavra" aria-hidden="true">Brasa</p>
       <div class="moldura"><p class="rotulo rotulo--escuro" data-revelar><span>03</span>Em destaque</p></div>
-      <!-- Três produtos. Com JavaScript aparece um por vez (pedido.js); sem ele, um embaixo do outro. -->
+      <!-- Três produtos. Com JavaScript aparece um por vez (loja.js); sem ele, um embaixo do outro. -->
       <div class="destaque__cenas">
       <div class="moldura destaque__grade" data-id="brasa" data-palavra="Brasa">
         <div class="destaque__foto">
@@ -600,11 +624,12 @@
             <div class="mesa__linha"><dt>Arco</dt><dd>Ajustável</dd></div>
             <div class="mesa__linha"><dt>Acabamento</dt><dd>Vermelho</dd></div>
           </dl>
+          <p class="preco">R$ 378<span>ou 6x de R$ 63 sem juros</span></p>
           <div class="destaque__acoes">
-            <button type="button" class="botao" data-so-exemplo>Consultar disponibilidade</button>
+            <button type="button" class="botao" data-so-exemplo>Comprar</button>
             <a class="link-seta link-seta--claro" href="#produto-brasa" data-produto="brasa">Ver detalhes<span class="visualmente-escondido"> de Fone Brasa</span></a>
           </div>
-          <p class="nota">Página de exemplo: o botão não envia mensagem.</p>
+          <p class="nota">Página de exemplo: nada é cobrado.</p>
         </div>
       </div>
       <div class="moldura destaque__grade" data-id="cubo" data-palavra="Cubo">
@@ -620,11 +645,12 @@
             <div class="mesa__linha"><dt>Ligação</dt><dd>Um cabo só</dd></div>
             <div class="mesa__linha"><dt>Luz</dt><dd>De destaque</dd></div>
           </dl>
+          <p class="preco">R$ 294<span>ou 6x de R$ 49 sem juros</span></p>
           <div class="destaque__acoes">
-            <button type="button" class="botao" data-so-exemplo>Consultar disponibilidade</button>
+            <button type="button" class="botao" data-so-exemplo>Comprar</button>
             <a class="link-seta link-seta--claro" href="#produto-cubo" data-produto="cubo">Ver detalhes<span class="visualmente-escondido"> de Caixa Cubo</span></a>
           </div>
-          <p class="nota">Página de exemplo: o botão não envia mensagem.</p>
+          <p class="nota">Página de exemplo: nada é cobrado.</p>
         </div>
       </div>
       <div class="moldura destaque__grade" data-id="pulso" data-palavra="Pulso">
@@ -640,11 +666,12 @@
             <div class="mesa__linha"><dt>Avisos</dt><dd>Do celular</dd></div>
             <div class="mesa__linha"><dt>Pulseira</dt><dd>Trocável</dd></div>
           </dl>
+          <p class="preco">R$ 546<span>ou 6x de R$ 91 sem juros</span></p>
           <div class="destaque__acoes">
-            <button type="button" class="botao" data-so-exemplo>Consultar disponibilidade</button>
+            <button type="button" class="botao" data-so-exemplo>Comprar</button>
             <a class="link-seta link-seta--claro" href="#produto-pulso" data-produto="pulso">Ver detalhes<span class="visualmente-escondido"> de Relógio Pulso</span></a>
           </div>
-          <p class="nota">Página de exemplo: o botão não envia mensagem.</p>
+          <p class="nota">Página de exemplo: nada é cobrado.</p>
         </div>
       </div>
       </div>
@@ -662,30 +689,30 @@
     <section class="secao como-pedir" id="como-pedir" aria-labelledby="titulo-como-pedir">
       <div class="moldura">
         <div class="como-pedir__cabeca">
-          <p class="rotulo" data-revelar><span>04</span>Como pedir</p>
-          <h2 id="titulo-como-pedir" data-revelar>Do catálogo para a sua mão.</h2>
-          <p data-revelar>Sem cadastro. O pedido chega pronto no WhatsApp, e o resto é conversa.</p>
+          <p class="rotulo" data-revelar><span>04</span>Como comprar</p>
+          <h2 id="titulo-como-pedir" data-revelar>Da loja para a sua mão.</h2>
+          <p data-revelar>Três telas curtas, sem cadastro comprido. Depois é só acompanhar.</p>
         </div>
         <div class="passos-area">
           <div class="cabo" aria-hidden="true"><span class="cabo__sinal"></span></div>
           <ol class="passos">
             <li class="passo" data-revelar>
               <span class="passo__numero" aria-hidden="true">01</span>
-              <h3>Monte o pedido</h3>
+              <h3>Encha o carrinho</h3>
               <p>Escolha os produtos e a quantidade de cada um.</p>
-              <div class="cena" aria-hidden="true"><span class="cena__item"><img src="../../img/exemplos/ondalta-produto-brasa-400.webp" width="44" height="44" alt="" loading="lazy" decoding="async"><span class="cena__nome">Fone Brasa</span><span class="cena__quanto">1</span></span><span class="cena__item"><img src="../../img/exemplos/ondalta-produto-suporte-400.webp" width="44" height="44" alt="" loading="lazy" decoding="async"><span class="cena__nome">Suporte Haste</span><span class="cena__quanto">1</span></span></div>
+              <div class="cena" aria-hidden="true"><span class="cena__item"><img src="../../img/exemplos/ondalta-produto-brasa-400.webp" width="44" height="44" alt="" loading="lazy" decoding="async"><span class="cena__nome">Fone Brasa</span><span class="cena__quanto">1</span></span><span class="cena__item"><img src="../../img/exemplos/ondalta-produto-suporte-400.webp" width="44" height="44" alt="" loading="lazy" decoding="async"><span class="cena__nome">Suporte Haste</span><span class="cena__quanto">1</span></span><span class="cena__item" hidden><img src="../../img/exemplos/ondalta-produto-leve-400.webp" width="44" height="44" alt="" loading="lazy" decoding="async"><span class="cena__nome"></span><span class="cena__quanto"></span></span></div>
             </li>
             <li class="passo" data-revelar>
               <span class="passo__numero" aria-hidden="true">02</span>
-              <h3>Mande pelo WhatsApp</h3>
-              <p>A mensagem já sai escrita, com tudo o que você escolheu.</p>
-              <div class="cena" aria-hidden="true"><span class="cena__balao cena__balao--cliente cena__mensagem">Olá! Vi o site da Ondalta e quero pedir: 1 Fone Brasa e 1 Suporte Haste.</span></div>
+              <h3>Escolha a entrega e pague</h3>
+              <p>O valor da entrega aparece antes de você pagar.</p>
+              <div class="cena" aria-hidden="true"><span class="cena__linha"><span>Produtos</span><b class="cena__produtos">R$ 468</b></span><span class="cena__linha"><span>Entrega</span><b class="cena__entrega">R$ 18</b></span><span class="cena__linha cena__linha--total"><span>Total</span><b class="cena__total">R$ 486</b></span></div>
             </li>
             <li class="passo" data-revelar>
               <span class="passo__numero" aria-hidden="true">03</span>
-              <h3>Combine a entrega</h3>
-              <p>Valor, pagamento e entrega são acertados ali mesmo.</p>
-              <div class="cena" aria-hidden="true"><span class="cena__balao">Pedido recebido! Prefere entrega ou retirada?</span><span class="cena__balao cena__balao--cliente">Entrega, por favor.</span></div>
+              <h3>Acompanhe até chegar</h3>
+              <p>Cada etapa do pedido aparece para você no site.</p>
+              <div class="cena" aria-hidden="true"><span class="cena__etapa cena__etapa--feita">Pagamento aprovado</span><span class="cena__etapa cena__etapa--feita">Saiu para entrega</span><span class="cena__etapa">Entregue</span></div>
             </li>
           </ol>
         </div>
@@ -699,24 +726,24 @@
         <div class="perguntas__grade">
           <div>
             <p class="rotulo" data-revelar><span>05</span>Perguntas</p>
-            <h2 id="titulo-perguntas" data-revelar>Antes de pedir.</h2>
+            <h2 id="titulo-perguntas" data-revelar>Antes de comprar.</h2>
           </div>
           <div class="perguntas__lista">
             <details class="pergunta" name="perguntas">
-              <summary>Como sei o valor?</summary>
-              <p>Ele vem na resposta do seu pedido, junto com a confirmação de que os produtos estão disponíveis.</p>
-            </details>
-            <details class="pergunta" name="perguntas">
               <summary>Como eu pago?</summary>
-              <p>A forma de pagamento é combinada na conversa. Aqui no site você não paga nada nem informa cartão.</p>
+              <p>Por Pix ou cartão. No cartão, dá para dividir em até 6 vezes sem juros.</p>
             </details>
             <details class="pergunta" name="perguntas">
-              <summary>Vocês entregam?</summary>
-              <p>Você diz onde está e combina a entrega ou a retirada, do jeito que for melhor.</p>
+              <summary>Quanto custa a entrega?</summary>
+              <p>R$ 18 na entrega normal, e ela sai de graça a partir de R$ 500. A rápida custa R$ 36. Retirar na loja não custa nada.</p>
             </details>
             <details class="pergunta" name="perguntas">
-              <summary>E se eu quiser trocar?</summary>
-              <p>É só chamar na mesma conversa. O pedido fica registrado ali, e a troca é combinada com você.</p>
+              <summary>Como sei onde está o meu pedido?</summary>
+              <p>Depois da compra, a tela do pedido mostra cada etapa, do pagamento até a entrega.</p>
+            </details>
+            <details class="pergunta" name="perguntas">
+              <summary>E se eu quiser devolver?</summary>
+              <p>Você tem 7 dias, contados do dia em que recebeu, para desistir da compra e receber o dinheiro de volta.</p>
             </details>
           </div>
         </div>
@@ -748,13 +775,13 @@
           <ul>
             <li><a href="#catalogo">Catálogo</a></li>
             <li><a href="#destaque">Em destaque</a></li>
-            <li><a href="#como-pedir">Como pedir</a></li>
+            <li><a href="#como-pedir">Como comprar</a></li>
             <li><a href="#perguntas">Perguntas</a></li>
           </ul>
         </nav>
       </div>
       <p class="rodape__gigante" aria-hidden="true">Ondalta</p>
-      <p class="rodape__nota">Ondalta é uma marca fictícia, e os produtos são só para mostrar como fica um catálogo. Este é um site de exemplo criado pela <a href="../../">Upgrade Lab</a>.</p>
+      <p class="rodape__nota">Ondalta é uma marca fictícia, e os produtos e preços são só para mostrar como fica uma loja virtual. Nada é cobrado nem entregue. Este é um site de exemplo criado pela <a href="../../">Upgrade Lab</a>.</p>
     </div>
   </footer>
   <!-- ===== FIM: RODAPÉ ===== -->
@@ -775,14 +802,15 @@
         <p class="detalhe__categoria">Fones</p>
         <h2 class="detalhe__nome" id="detalhe-titulo" tabindex="-1">Fone Estúdio</h2>
         <p class="detalhe__descricao">Um fone grande, de conchas fechadas, para ouvir música ou trabalhar sem o barulho em volta. As almofadas macias deixam usar por muito tempo.</p>
+        <p class="preco detalhe__preco">R$ 486<span>ou 6x de R$ 81 sem juros</span></p>
         <ul class="caracteristicas">
                   <li>Conchas fechadas</li>
                   <li>Almofadas macias</li>
                   <li>Sem fio</li>
                 </ul>
-        <!-- o botão "Adicionar ao pedido" é posto aqui pelo pedido.js -->
+        <!-- o botão "Adicionar ao carrinho" é posto aqui pelo loja.js -->
         <div class="detalhe__acoes">
-          <button type="button" class="link-seta link-seta--claro detalhe__ver-pedido" hidden>Ver meu pedido</button>
+          <button type="button" class="link-seta link-seta--claro detalhe__ver-pedido" hidden>Ver o carrinho</button>
         </div>
         <a class="combina" href="#produto-suporte" data-produto="suporte">
           <img src="../../img/exemplos/ondalta-produto-suporte-400.webp" width="56" height="56" alt="" loading="lazy" decoding="async">
@@ -796,27 +824,60 @@
     </div>
   </dialog>
 
-  <!-- ===== MEU PEDIDO (<dialog>) =====
-       Na lateral no computador, de baixo para cima no celular (pedido.js). -->
-  <dialog class="pedido" id="pedido" aria-labelledby="pedido-titulo">
+  <!-- ===== CARRINHO E COMPRA (<dialog>) =====
+       Quatro telas na mesma janela: carrinho, entrega, pagamento e pedido feito.
+       Na lateral no computador, de baixo para cima no celular (loja.js).
+       Nada é cobrado, enviado ou guardado, e a página não pede nenhum dado. -->
+  <dialog class="pedido" id="pedido" aria-labelledby="pedido-titulo" data-etapa="carrinho">
     <div class="pedido__caixa">
       <div class="pedido__topo">
-        <h2 class="pedido__titulo" id="pedido-titulo" tabindex="-1">Meu pedido</h2>
+        <h2 class="pedido__titulo" id="pedido-titulo" tabindex="-1">Carrinho</h2>
         <span class="pedido__conta"></span>
         <button class="detalhe__fechar pedido__fechar" type="button" aria-label="Fechar">
           <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg>
         </button>
       </div>
-      <div class="pedido__vazio">
-        <p>Ainda não tem nada aqui. Toque em “Adicionar” nos produtos que você gostou.</p>
+      <ol class="trilha" aria-label="Etapas da compra">
+        <li data-trilha="carrinho">Carrinho</li><li data-trilha="entrega">Entrega</li><li data-trilha="pagamento">Pagamento</li>
+      </ol>
+      <div data-tela="carrinho">
+        <p class="pedido__vazio">Ainda não tem nada aqui. Toque em “Adicionar” nos produtos que você gostou.</p>
+        <p class="gratis" hidden></p>
+        <ul class="pedido__lista"></ul>
+        <button type="button" class="link-seta link-seta--claro pedido__continuar">Escolher produtos</button>
       </div>
-      <ul class="pedido__lista"></ul>
-      <button type="button" class="link-seta link-seta--claro pedido__continuar">Escolher produtos</button>
+      <div data-tela="entrega" hidden>
+        <p class="endereco"><span>Entregar em</span><strong>Rua dos Ipês, 45, casa 2</strong><span>Endereço de exemplo</span></p>
+        <fieldset class="opcoes"><legend>Como você quer receber?</legend>
+          <label class="opcao"><input type="radio" name="entrega" value="normal" checked><span class="opcao__texto"><strong>Entrega normal</strong><span>Chega em 5 dias úteis</span></span><span class="opcao__valor" data-valor-normal>R$ 18</span></label>
+          <label class="opcao"><input type="radio" name="entrega" value="rapida"><span class="opcao__texto"><strong>Entrega rápida</strong><span>Chega em 2 dias úteis</span></span><span class="opcao__valor" data-valor-rapida>R$ 36</span></label>
+          <label class="opcao"><input type="radio" name="entrega" value="loja"><span class="opcao__texto"><strong>Retirar na loja</strong><span>Pronto no mesmo dia</span></span><span class="opcao__valor" data-valor-loja>Grátis</span></label>
+        </fieldset>
+      </div>
+      <div data-tela="pagamento" hidden>
+        <fieldset class="opcoes"><legend>Como você quer pagar?</legend>
+          <label class="opcao"><input type="radio" name="pagar" value="pix" checked><span class="opcao__texto"><strong>Pix</strong><span>Aprovado na hora</span></span><span class="opcao__valor"></span></label>
+          <label class="opcao"><input type="radio" name="pagar" value="cartao"><span class="opcao__texto"><strong>Cartão de crédito</strong><span>Em até 6 vezes sem juros</span></span><span class="opcao__valor"></span></label>
+        </fieldset>
+        <p class="parcelas" hidden><label for="parcelas">Dividir em</label> <select id="parcelas"></select></p>
+        <p class="pedido__nota">Numa loja de verdade, aqui abre a tela segura do Pix ou do cartão.</p>
+      </div>
+      <div data-tela="feito" hidden>
+        <p class="feito__frase">Compra de exemplo concluída. <strong>Nada foi cobrado.</strong></p>
+        <p class="pedido__nota">É assim que o seu cliente acompanha o pedido:</p>
+        <ol class="rastro">
+          <li>Pedido recebido</li><li>Pagamento aprovado</li><li data-rastro-envio>Saiu para entrega</li><li data-rastro-fim>Entregue</li>
+        </ol>
+        <button type="button" class="botao rastro__passar">Passar para a próxima etapa</button>
+        <button type="button" class="link-seta link-seta--claro feito__voltar">Voltar para a loja</button>
+      </div>
       <div class="pedido__pe" hidden>
-        <p class="pedido__rotulo">A mensagem que vai pelo WhatsApp</p>
-        <p class="cena__balao cena__balao--cliente pedido__mensagem"></p>
-        <button type="button" class="botao" data-so-exemplo>Enviar pedido pelo WhatsApp</button>
-        <p class="nota">Página de exemplo: o botão não envia mensagem.</p>
+        <dl class="contas"><div><dt>Produtos</dt><dd data-conta-produtos></dd></div><div data-linha-entrega><dt>Entrega</dt><dd data-conta-entrega></dd></div><div class="contas__total"><dt>Total</dt><dd data-conta-total></dd></div></dl>
+        <div class="pedido__botoes">
+          <button type="button" class="link-seta link-seta--claro pedido__voltar" hidden>Voltar</button>
+          <button type="button" class="botao pedido__avancar">Escolher a entrega</button>
+        </div>
+        <p class="nota">Loja de exemplo: nada é cobrado.</p>
       </div>
     </div>
   </dialog>
