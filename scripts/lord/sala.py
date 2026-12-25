@@ -6,6 +6,8 @@
     blender -b -P scripts/lord/sala.py -- pc 1 0,1.875,3.75,...,358.125 gp .44,.26,.908,1
     blender -b -P scripts/lord/sala.py -- cel 1 330 basec
     blender -b -P scripts/lord/sala.py -- cel 1 0,2.5,5,...,357.5 gc 0,.21,1,.70
+    blender -b -P scripts/lord/sala.py -- pc 1 1.875 caminho .44,.26,.908,1
+    blender -b -P scripts/lord/sala.py -- cel 1 2.5 caminho 0,.21,1,.70
     python scripts/lord/tratar.py D:/vitta/r
 Pedido: pc ou cel, qualidade (0.16 = rascunho), angulos, nome e o pedaco da tela que vai ser feito.
 """
@@ -87,5 +89,26 @@ def recorte(x0,y0,x1,y1): # em fracao da imagem, de cima para baixo
     r=bpy.context.scene.render; r.use_border=True; r.use_crop_to_border=True; r.border_min_x=x0; r.border_max_x=x1; r.border_min_y=1-y1; r.border_max_y=1-y0
 a=sys.argv[sys.argv.index('--')+1:]; ret=a[0]=='cel'; cad,po=monta(ret,float(a[1]))
 if len(a)>4: recorte(*map(float,a[4].split(',')))
+def caminho(passo,saida):
+    """para onde cada pontinho da cadeira vai entre uma foto e a seguinte (em fracao do recorte). O giro.js usa isso para desenhar as posicoes do meio"""
+    import numpy as np; from mathutils.bvhtree import BVHTree
+    x0,y0,x1,y1=map(float,a[4].split(',')); W=160; ce=bpy.context.scene; H=round(W*(y1-y0)*ce.render.resolution_y/((x1-x0)*ce.render.resolution_x))
+    cad.rotation_euler=(0,0,0); bpy.context.view_layer.update(); dg=bpy.context.evaluated_depsgraph_get(); vs=[]; fs=[]
+    for o in cad.children_recursive:
+        if o.type!='MESH': continue
+        e=o.evaluated_get(dg); m=e.to_mesh(); b=len(vs); vs+=[o.matrix_world@v.co for v in m.vertices]; fs+=[[b+i for i in p.vertices] for p in m.polygons]
+    arv=BVHTree.FromPolygons(vs,fs); c=ce.camera; q=[c.matrix_world@v for v in c.data.view_frame(scene=ce)]; O=c.matrix_world.translation.copy()
+    esq=min(v.x for v in q)-O.x; dir=max(v.x for v in q)-O.x; bai=min(v.z for v in q)-O.z; alt=max(v.z for v in q)-O.z; fun=q[0].y-O.y
+    eixo=cad.matrix_world.translation.copy(); N=round(360/passo); F=np.zeros((N,H,W,2),'float32'); meia=math.radians(passo/2)
+    def tela(P): k=fun/(P.y-O.y); return ((P.x-O.x)*k-esq)/(dir-esq),(alt-(P.z-O.z)*k)/(alt-bai)
+    raios=[(j,i,Vector((esq+(x0+(i+.5)/W*(x1-x0))*(dir-esq),fun,alt-(y0+(j+.5)/H*(y1-y0))*(alt-bai)))) for j in range(H) for i in range(W)]
+    for n in range(N):
+        g=math.radians((n+.5)*passo); volta=Matrix.Rotation(-g,3,'Z'); o2=volta@(O-eixo)+eixo; ant=Matrix.Rotation(g-meia,3,'Z'); dep=Matrix.Rotation(g+meia,3,'Z')
+        for j,i,d in raios:
+            P=arv.ray_cast(o2,volta@d)[0]
+            if P is None: continue
+            P=P-eixo; u,v=tela(ant@P+eixo); s,t=tela(dep@P+eixo); F[n,j,i]=((s-u)/(x1-x0),(t-v)/(y1-y0))
+    np.save(saida,F); print('CAMINHO',F.shape,np.abs(F).max((0,1,2)))
+if a[3]=='caminho': caminho(float(a[2]),R+f'caminho-{a[0]}.npy'); sys.exit()
 for g in a[2].split(','):
     cad.rotation_euler=(0,0,math.radians(float(g))); po.rotation_euler=(0,0,math.radians(float(g)*1.5)); render(R+f'{a[3]}-{float(g):06.1f}.png')

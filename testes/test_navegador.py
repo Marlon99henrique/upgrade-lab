@@ -600,14 +600,26 @@ class TestNavegador(unittest.TestCase):
     def test_exemplos_novos_funcionam(self):
         pag = self.abrir("exemplos/barbearia/", **PC)
         pag.wait_for_timeout(1500)
-        cor = "(() => { const c = document.querySelector('.quadro__cadeira'); return c.width + ':' + [...c.getContext('2d').getImageData(c.width / 2, c.height / 2, 9, 9).data].join() })()"
-        inicio = pag.evaluate(cor)
+        cadeira = lambda: pag.locator('.quadro__cadeira').screenshot()
+        inicio = cadeira()
         pag.evaluate("scrollTo({top: (document.querySelector('.giro').offsetHeight - innerHeight) * .55, behavior: 'instant'})")
         pag.wait_for_timeout(1500)
-        self.assertNotEqual(pag.evaluate(cor), inicio)  # a cadeira girou
-        # parada, entra a foto fina (748 de largura; as do giro têm 749)
-        self.assertEqual(pag.evaluate("document.querySelector('.quadro__cadeira').width"), 748)
+        self.assertNotEqual(cadeira(), inicio)  # a cadeira girou
+        # a placa de vídeo desenha as posições do meio e, parada, entram as fotos finas
+        if pag.evaluate("!!document.createElement('canvas').getContext('webgl')"):
+            pag.wait_for_selector(".quadro__cadeira[data-nitida=sim]", timeout=8000)
+        # a cadeira acompanha a rolagem: um toque pequeno já aparece, sem esperar a próxima foto
+        parada = cadeira()
+        pag.evaluate("scrollBy({top: 6, behavior: 'instant'})")
+        pag.wait_for_timeout(700)
+        self.assertNotEqual(cadeira(), parada)
         self.assertEqual(pag.evaluate("[...document.querySelectorAll('.giro .cena')].map(c => getComputedStyle(c).visibility[0]).join('')"), "hhvh")
+        # as cadeiras dos barbeiros usam o mesmo giro e também param nítidas
+        if pag.locator(".quadro__cadeira[data-nitida]").count():
+            pag.evaluate("scrollTo({top: document.querySelector('.cadeira').getBoundingClientRect().top + scrollY - 150, behavior: 'instant'})")
+            pag.locator(".cadeira").nth(1).hover()
+            pag.wait_for_timeout(2600)
+            pag.wait_for_function("[...document.querySelectorAll('.cadeira canvas')].every(c => c.dataset.nitida === 'sim')", timeout=8000)
         # o botão do serviço já chega na agenda com a escolha feita
         # a rolagem passa por um serviço de cada vez, e o vídeo acompanha
         vistos = []

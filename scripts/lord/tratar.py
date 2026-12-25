@@ -28,7 +28,15 @@ def quadro(k):
     if i%2==0: grava(im,f'{saida}-{i//2:02d}',qw)
     if pre=='gp' and i in (176,16,96): l=min(im.size); im.crop(((im.width-l)//2,0,(im.width-l)//2+l,l)).resize((600,600)).save(O/f'cadeira-{ {176:1,16:2,96:3}[i] }.webp',quality=72)
     return 1
+def caminho(n,colunas):
+    """o mapa do caminho da cadeira (sala.py ... caminho) vira uma imagem cinza: em cima o quanto anda de lado, embaixo o quanto sobe"""
+    F=np.load(R/f'caminho-{n}.npy'); N,h,w,_=F.shape; M=[float(np.abs(F[...,k]).max()) for k in (0,1)]; L=N//colunas; G=np.zeros((2*L*h,colunas*w),'uint8')
+    for k in (0,1):
+        for i in range(N): y=(k*L+i//colunas)*h; x=i%colunas*w; G[y:y+h,x:x+w]=np.round(128+127*F[i,...,k]/M[k])
+    Image.fromarray(G).save(O/f'caminho-{n}.webp',quality=82,method=6); print('caminho',n,'colunas',colunas,'linhas',L,'maximo',M,'celula',w,h,(O/f'caminho-{n}.webp').stat().st_size//1024,'KB')
 if __name__=='__main__':
+    if (R/'caminho-pc.npy').exists(): caminho('pc',16); caminho('cel',12)
+    if 'caminho' in sys.argv: sys.exit()
     from multiprocessing import Pool
     for p in PEDIDOS: grava(Image.open(R/f'{p[0]}-0330.0.png').convert('RGB'),p[1],80)
     with Pool(4) as x: print(sum(x.map(quadro,[(n,i) for n,p in enumerate(PEDIDOS) for i in range(int(360/p[4]))])),'quadros')
